@@ -1459,7 +1459,7 @@ msgstr "Fecha"
 
 #: lib/Notifications/Table/Notifications.php:159
 #: lib/Notifications/Table/Workflows.php:143
-#: modules/calendar/library/calendar-utilities.php:1058
+#: modules/calendar/library/calendar-utilities.php:1058, fuzzy
 msgid "ID"
 msgstr "ID"
 
@@ -2161,11 +2161,11 @@ msgstr "Sáb"
 msgid "Jan"
 msgstr "Ene"
 
-#: modules/calendar/library/calendar-methods.php:1268
+#: modules/calendar/library/calendar-methods.php:1268, fuzzy
 msgid "Feb"
 msgstr "Feb"
 
-#: modules/calendar/library/calendar-methods.php:1269
+#: modules/calendar/library/calendar-methods.php:1269, fuzzy
 msgid "Mar"
 msgstr "Mar"
 
@@ -2173,15 +2173,15 @@ msgstr "Mar"
 msgid "Apr"
 msgstr "Abr"
 
-#: modules/calendar/library/calendar-methods.php:1271
+#: modules/calendar/library/calendar-methods.php:1271, fuzzy
 msgid "May"
 msgstr "May"
 
-#: modules/calendar/library/calendar-methods.php:1272
+#: modules/calendar/library/calendar-methods.php:1272, fuzzy
 msgid "Jun"
 msgstr "Jun"
 
-#: modules/calendar/library/calendar-methods.php:1273
+#: modules/calendar/library/calendar-methods.php:1273, fuzzy
 msgid "Jul"
 msgstr "Jul"
 
@@ -2189,15 +2189,15 @@ msgstr "Jul"
 msgid "Aug"
 msgstr "Ago"
 
-#: modules/calendar/library/calendar-methods.php:1275
+#: modules/calendar/library/calendar-methods.php:1275, fuzzy
 msgid "Sep"
 msgstr "Sep"
 
-#: modules/calendar/library/calendar-methods.php:1276
+#: modules/calendar/library/calendar-methods.php:1276, fuzzy
 msgid "Oct"
 msgstr "Oct"
 
-#: modules/calendar/library/calendar-methods.php:1277
+#: modules/calendar/library/calendar-methods.php:1277, fuzzy
 msgid "Nov"
 msgstr "Nov"
 
@@ -3108,7 +3108,7 @@ msgid "%1$s last updated on %2$s"
 msgstr "%1$s actualizado por última vez el %2$s"
 
 #: modules/dashboard/widgets/dashboard-notepad.php:152
-#: modules/dashboard/widgets/dashboard-notepad.php:168
+#: modules/dashboard/widgets/dashboard-notepad.php:168, fuzzy
 msgid "Dashboard note"
 msgstr "Dashboard note"
 
@@ -3735,7 +3735,7 @@ msgstr "Registrar los campos editoriales para estos tipos de entrada:"
 #: modules/editorial-metadata/input-handlers/editorial-metadata-input-checkbox-handler.php:109
 #: modules/editorial-metadata/input-handlers/editorial-metadata-input-checkbox-handler.php:143
 #: modules/editorial-metadata/library/editorial-metadata-utilities.php:357
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:666
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:666, fuzzy
 msgid "No"
 msgstr "No"
 
@@ -3801,7 +3801,7 @@ msgid "The name is for labeling the editorial fields."
 msgstr "El nombre es para etiquetar los campos editoriales."
 
 #: modules/editorial-metadata/library/editorial-metadata-utilities.php:170
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:464
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:464, fuzzy
 msgid "Slug"
 msgstr "Slug"
 
@@ -4259,7 +4259,7 @@ msgid " Scheduled"
 msgstr " Programado"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:296
-#: modules/notifications-log/library/NotificationsLogTable.php:547
+#: modules/notifications-log/library/NotificationsLogTable.php:547, fuzzy
 msgid "Error"
 msgstr "Error"
 
@@ -4291,7 +4291,7 @@ msgstr "síncrono"
 msgid "Reschedule"
 msgstr "Reprogramar"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:397
+#: modules/notifications-log/library/NotificationsLogTable.php:397, fuzzy
 msgid "Blog: "
 msgstr "Blog: "
 
@@ -4563,7 +4563,7 @@ msgstr "Taxonomías en la lista negra de avisos"
 msgid "Allowed post meta keys for the meta shortcode:"
 msgstr "Claves de metadatos de entradas permitidas para el shortcode de metadatos:"
 
-#: modules/notifications/notifications.php:1924
+#: modules/notifications/notifications.php:1924, fuzzy
 msgid "slug1,slug2"
 msgstr "slug1,slug2"
 
@@ -4643,7 +4643,7 @@ msgstr "El estado se cambió de %1$s #%2$s «%3$s» por %4$s %5$s"
 msgid "This action was taken on %1$s at %2$s %3$s"
 msgstr "Esta acción se realizó el %1$s a las %2$s %3$s"
 
-#: modules/notifications/notifications.php:2242
+#: modules/notifications/notifications.php:2242, fuzzy
 msgid "%1$s => %2$s"
 msgstr "%1$s => %2$s"
 

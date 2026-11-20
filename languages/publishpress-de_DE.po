@@ -191,7 +191,7 @@ msgstr "Revisionsstatus"
 msgid "Post Status"
 msgstr "Beitragsstatus"
 
-#: common/php/class-publishpress.php:510
+#: common/php/class-publishpress.php:510, fuzzy
 msgid "Planner"
 msgstr "Planner"
 
@@ -1476,7 +1476,7 @@ msgstr "Datum"
 
 #: lib/Notifications/Table/Notifications.php:159
 #: lib/Notifications/Table/Workflows.php:143
-#: modules/calendar/library/calendar-utilities.php:1058
+#: modules/calendar/library/calendar-utilities.php:1058, fuzzy
 msgid "ID"
 msgstr "ID"
 
@@ -1824,7 +1824,7 @@ msgstr "Filter erfolgreich zurückgesetzt."
 #: modules/content-overview/content-overview.php:873
 #: modules/content-overview/content-overview.php:897
 #: modules/content-overview/content-overview.php:949
-#: modules/notifications-log/library/NotificationsLogTable.php:514
+#: modules/notifications-log/library/NotificationsLogTable.php:514, fuzzy
 msgid "Status"
 msgstr "Status"
 
@@ -2081,7 +2081,7 @@ msgstr "Die letzten %s Elemente ausblenden"
 
 #: modules/calendar/library/calendar-methods.php:1245
 msgid "Show %s more"
-msgstr "%d mehr anzeigen"
+msgstr "%s weitere anzeigen"
 
 #: modules/calendar/library/calendar-methods.php:1246
 #: modules/calendar/library/calendar-methods.php:1765
@@ -2202,7 +2202,7 @@ msgstr "Juni"
 msgid "Jul"
 msgstr "Juli"
 
-#: modules/calendar/library/calendar-methods.php:1274
+#: modules/calendar/library/calendar-methods.php:1274, fuzzy
 msgid "Aug"
 msgstr "Aug"
 
@@ -2739,7 +2739,7 @@ msgstr "Klicke hier, um dich beim iCal oder Google Kalender anzumelden"
 #: modules/content-board/content-board.php:144
 #: modules/content-board/content-board.php:381
 #: modules/content-board/content-board.php:398
-#: modules/content-board/content-board.php:399
+#: modules/content-board/content-board.php:399, fuzzy
 msgid "Content Board"
 msgstr "Content Board"
 
@@ -3137,7 +3137,7 @@ msgstr "Dashboard-Notiz"
 msgid "Update Note"
 msgstr "Notiz aktualisieren"
 
-#: modules/debug/debug.php:68
+#: modules/debug/debug.php:68, fuzzy
 msgid "Debug"
 msgstr "Debug"
 
@@ -3483,7 +3483,7 @@ msgid "Filter by user"
 msgstr "Nach Benutzer filtern"
 
 #: modules/editorial-comments/library/EditorialCommentsTable.php:208
-#: modules/notifications-log/library/NotificationsLogTable.php:673
+#: modules/notifications-log/library/NotificationsLogTable.php:673, fuzzy
 msgid "Filter"
 msgstr "Filter"
 
@@ -3601,7 +3601,7 @@ msgstr "Nummer"
 msgid "Paragraph"
 msgstr "Absatz"
 
-#: modules/editorial-metadata/editorial-metadata.php:294
+#: modules/editorial-metadata/editorial-metadata.php:294, fuzzy
 msgid "Text"
 msgstr "Text"
 
@@ -3789,12 +3789,12 @@ msgstr "-- Auswählen %s --"
 msgid "-- Select a user --"
 msgstr "-- Benutzer auswählen --"
 
-#: modules/editorial-metadata/library/editorial-metadata-list-table.php:44
+#: modules/editorial-metadata/library/editorial-metadata-list-table.php:44, fuzzy
 msgid "Position"
 msgstr "Position"
 
 #: modules/editorial-metadata/library/editorial-metadata-list-table.php:45
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:450
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:450, fuzzy
 msgid "Name"
 msgstr "Name"
 
@@ -3887,7 +3887,7 @@ msgid "Indicate the select type."
 msgstr "Den ausgewählten Typ angeben."
 
 #: modules/editorial-metadata/library/editorial-metadata-utilities.php:265
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:578
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:578, fuzzy
 msgid "Dropdown Option"
 msgstr "Dropdown Option"
 
@@ -4100,7 +4100,7 @@ msgstr "Stumm"
 
 #: modules/improved-notifications/improved-notifications.php:668
 #: modules/improved-notifications/improved-notifications.php:1519
-#: views/user_profile_notification_channels.html.php:14
+#: views/user_profile_notification_channels.html.php:14, fuzzy
 msgid "Workflows"
 msgstr "Workflows"
 
@@ -4165,7 +4165,7 @@ msgstr "Nutzer, die Änderungen oder Kommentare vornehmen"
 msgid "Workflow"
 msgstr "Workflows"
 
-#: modules/improved-notifications/improved-notifications.php:1340
+#: modules/improved-notifications/improved-notifications.php:1340, fuzzy
 msgid "Format"
 msgstr "Format"
 
@@ -4239,11 +4239,11 @@ msgstr "Benachrichtigungsprotokoll nicht gefunden"
 msgid "The parent log was deleted or probably rescheduled"
 msgstr "Das übergeordnete Protokoll wurde gelöscht oder wahrscheinlich neu geplant."
 
-#: modules/notifications-log/library/NotificationsLogTable.php:116
+#: modules/notifications-log/library/NotificationsLogTable.php:116, fuzzy
 msgid "Workflow: %s"
 msgstr "Workflow: %s"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:128
+#: modules/notifications-log/library/NotificationsLogTable.php:128, fuzzy
 msgid "User: %s (%d)"
 msgstr "User: %s (%d)"
 
@@ -4256,11 +4256,11 @@ msgstr "Gelöschter Beitrag"
 msgid "Post type: %s"
 msgstr "Beitragstyp: %s"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:167
+#: modules/notifications-log/library/NotificationsLogTable.php:167, fuzzy
 msgid "Post ID: %d"
 msgstr "Post ID: %d"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:170
+#: modules/notifications-log/library/NotificationsLogTable.php:170, fuzzy
 msgid "Blog ID: %d"
 msgstr "Blog ID: %d"
 
@@ -4309,7 +4309,7 @@ msgstr "synchron"
 msgid "Reschedule"
 msgstr "Neu planen"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:397
+#: modules/notifications-log/library/NotificationsLogTable.php:397, fuzzy
 msgid "Blog: "
 msgstr "Blog: "
 
@@ -4583,7 +4583,7 @@ msgstr "Blacklisted Taxonomien für Benachrichtigungen"
 msgid "Allowed post meta keys for the meta shortcode:"
 msgstr ""
 
-#: modules/notifications/notifications.php:1924
+#: modules/notifications/notifications.php:1924, fuzzy
 msgid "slug1,slug2"
 msgstr "slug1,slug2"
 
@@ -4659,7 +4659,7 @@ msgstr "Der Status wurde für %1$s #%2$s „%3$s“ von %4$s %5$s geändert."
 msgid "This action was taken on %1$s at %2$s %3$s"
 msgstr "Diese Aktion wurde am %1$s um %2$s %3$s durchgeführt"
 
-#: modules/notifications/notifications.php:2242
+#: modules/notifications/notifications.php:2242, fuzzy
 msgid "%1$s => %2$s"
 msgstr "%1$s => %2$s"
 
@@ -4771,7 +4771,7 @@ msgstr "Kontakt"
 msgid "Visit PublishPress"
 msgstr "Besuchen Sie PublishPress"
 
-#: modules/theeventscalendar-integration/theeventscalendar-integration.php:52
+#: modules/theeventscalendar-integration/theeventscalendar-integration.php:52, fuzzy
 msgid "The Events Calendar Integration"
 msgstr "The Events Calendar Integration"
 

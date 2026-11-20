@@ -114,7 +114,7 @@ msgstr "Groupe"
 msgid "Users"
 msgstr "Comptes"
 
-#: common/php/class-module.php:819
+#: common/php/class-module.php:819, fuzzy
 msgid "E-mails"
 msgstr "E-mails"
 
@@ -1451,7 +1451,7 @@ msgstr "Vue des extraits"
 msgid "Title"
 msgstr "Titre"
 
-#: lib/Notifications/Table/Notifications.php:157
+#: lib/Notifications/Table/Notifications.php:157, fuzzy
 msgid "Message"
 msgstr "Message"
 
@@ -1460,13 +1460,13 @@ msgstr "Message"
 #: modules/content-board/library/content-board-utilities.php:120
 #: modules/content-overview/library/content-overview-methods.php:345
 #: modules/editorial-metadata/editorial-metadata.php:290
-#: modules/notifications-log/library/NotificationsLogTable.php:510
+#: modules/notifications-log/library/NotificationsLogTable.php:510, fuzzy
 msgid "Date"
 msgstr "Date"
 
 #: lib/Notifications/Table/Notifications.php:159
 #: lib/Notifications/Table/Workflows.php:143
-#: modules/calendar/library/calendar-utilities.php:1058
+#: modules/calendar/library/calendar-utilities.php:1058, fuzzy
 msgid "ID"
 msgstr "ID"
 
@@ -1612,7 +1612,7 @@ msgstr "Auteurs"
 msgid "Users who selected \"Notify me\" for the content"
 msgstr "Utilisateurs ayant sélectionné « Me prévenir » pour le contenu"
 
-#: lib/Notifications/Workflow/Step/Receiver/Follower.php:111
+#: lib/Notifications/Workflow/Step/Receiver/Follower.php:111, fuzzy
 msgid "role:%s"
 msgstr "role:%s"
 
@@ -2169,7 +2169,7 @@ msgstr "Ven"
 msgid "Sat"
 msgstr "Sam"
 
-#: modules/calendar/library/calendar-methods.php:1267
+#: modules/calendar/library/calendar-methods.php:1267, fuzzy
 msgid "Jan"
 msgstr "Jan"
 
@@ -2177,7 +2177,7 @@ msgstr "Jan"
 msgid "Feb"
 msgstr "Fév"
 
-#: modules/calendar/library/calendar-methods.php:1269
+#: modules/calendar/library/calendar-methods.php:1269, fuzzy
 msgid "Mar"
 msgstr "Mar"
 
@@ -2201,15 +2201,15 @@ msgstr "Jui"
 msgid "Aug"
 msgstr "Aoû"
 
-#: modules/calendar/library/calendar-methods.php:1275
+#: modules/calendar/library/calendar-methods.php:1275, fuzzy
 msgid "Sep"
 msgstr "Sep"
 
-#: modules/calendar/library/calendar-methods.php:1276
+#: modules/calendar/library/calendar-methods.php:1276, fuzzy
 msgid "Oct"
 msgstr "Oct"
 
-#: modules/calendar/library/calendar-methods.php:1277
+#: modules/calendar/library/calendar-methods.php:1277, fuzzy
 msgid "Nov"
 msgstr "Nov"
 
@@ -3118,7 +3118,7 @@ msgid "%1$s last updated on %2$s"
 msgstr "%1$s mis à jour le %2$s"
 
 #: modules/dashboard/widgets/dashboard-notepad.php:152
-#: modules/dashboard/widgets/dashboard-notepad.php:168
+#: modules/dashboard/widgets/dashboard-notepad.php:168, fuzzy
 msgid "Dashboard note"
 msgstr "Dashboard note"
 
@@ -3775,7 +3775,7 @@ msgstr "-- Sélectionner %s --"
 msgid "-- Select a user --"
 msgstr "-- Sélectionner un utilisateur/utilisatrice --"
 
-#: modules/editorial-metadata/library/editorial-metadata-list-table.php:44
+#: modules/editorial-metadata/library/editorial-metadata-list-table.php:44, fuzzy
 msgid "Position"
 msgstr "Position"
 
@@ -3790,7 +3790,7 @@ msgstr "Type de champ"
 
 #: modules/editorial-metadata/library/editorial-metadata-list-table.php:48
 #: modules/editorial-metadata/library/editorial-metadata-utilities.php:183
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:481
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:481, fuzzy
 msgid "Description"
 msgstr "Description"
 
@@ -3825,7 +3825,7 @@ msgstr ""
 "but du champ."
 
 #: modules/editorial-metadata/library/editorial-metadata-utilities.php:200
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:498
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:498, fuzzy
 msgid "Type"
 msgstr "Type"
 
@@ -4057,7 +4057,7 @@ msgstr "La nouvelle publication est publiée"
 msgid "Notify on editorial comments"
 msgstr "Notifier des commentaires éditoriaux"
 
-#: modules/improved-notifications/improved-notifications.php:612
+#: modules/improved-notifications/improved-notifications.php:612, fuzzy
 msgid "minutes"
 msgstr "minutes"
 
@@ -4116,7 +4116,7 @@ msgstr "Réglages du flux de travail"
 
 #: modules/improved-notifications/improved-notifications.php:1147
 #: views/settings_notification_channels.html.php:5
-#: views/user_profile_notification_channels.html.php:16
+#: views/user_profile_notification_channels.html.php:16, fuzzy
 msgid "Options"
 msgstr "Options"
 
@@ -4157,7 +4157,7 @@ msgstr "Utilisateur/utilisatrice apportant des modifications ou des commentaires
 msgid "Workflow"
 msgstr "Flux de travail"
 
-#: modules/improved-notifications/improved-notifications.php:1340
+#: modules/improved-notifications/improved-notifications.php:1340, fuzzy
 msgid "Format"
 msgstr "Format"
 
@@ -4181,7 +4181,7 @@ msgstr ""
 "Sur chaque code court, vous pouvez sélectionner un ou plusieurs champs. "
 "S’il y en a plusieurs, ils seront affichés séparés par des « , »."
 
-#: modules/improved-notifications/improved-notifications.php:1348
+#: modules/improved-notifications/improved-notifications.php:1348, fuzzy
 msgid "Available fields"
 msgstr "Available fields"
 
@@ -4381,7 +4381,7 @@ msgstr "Tous les états"
 
 #: modules/notifications-log/notifications-log.php:212
 #: publishpress.php:146
-#: publishpress.php:151
+#: publishpress.php:151, fuzzy
 msgid "Notification"
 msgstr "Notification"
 
@@ -4422,7 +4422,7 @@ msgstr ""
 #: modules/notifications/notifications.php:75
 #: modules/notifications/notifications.php:572
 #: publishpress.php:145
-#: publishpress.php:150
+#: publishpress.php:150, fuzzy
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -4583,7 +4583,7 @@ msgstr ""
 "Clés de métadonnées de publication autorisées pour le shortcode de "
 "métadonnées :"
 
-#: modules/notifications/notifications.php:1924
+#: modules/notifications/notifications.php:1924, fuzzy
 msgid "slug1,slug2"
 msgstr "slug1,slug2"
 
@@ -4759,7 +4759,7 @@ msgstr ""
 msgid "About"
 msgstr "À propos"
 
-#: modules/settings/views/footer-base.html.php:25
+#: modules/settings/views/footer-base.html.php:25, fuzzy
 msgid "Documentation"
 msgstr "Documentation"
 
@@ -4767,7 +4767,7 @@ msgstr "Documentation"
 msgid "Contact the PublishPress team"
 msgstr "Contactez l'équipe de PublishPress"
 
-#: modules/settings/views/footer-base.html.php:29
+#: modules/settings/views/footer-base.html.php:29, fuzzy
 msgid "Contact"
 msgstr "Contact"
 

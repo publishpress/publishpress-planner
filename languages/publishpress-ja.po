@@ -12,9 +12,10 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-04-14T18:33:45+00:00\n"
-"PO-Revision-Date: 2026-10-02 16:32+0000\n"
+"PO-Revision-Date: 2026-11-20 17:21+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: publishpress\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Language: ja\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
@@ -24,7 +25,7 @@ msgstr ""
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 "X-Poedit-SearchPathExcluded-1: vendor\n"
 
-#: publishpress.php, fuzzy
+#: publishpress.php
 #. Plugin Name of the plugin
 msgid "PublishPress Planner Free"
 msgstr "PublishPress Planner Free"
@@ -39,10 +40,13 @@ msgstr "https://publishpress.com/"
 msgid ""
 "PublishPress Planner helps you plan and publish content inside WordPress. "
 "Features include a content calendar, kanban board, and notifications."
-msgstr "PublishPress Planner は、WordPress 内でコンテンツを計画して公開するのに役立ちます。機能には、コンテンツカレンダー、かんばんボード、通知が含まれます。"
+msgstr ""
+"PublishPress Planner は、WordPress "
+"内でコンテンツを計画して公開するのに役立ちます。機能には、コンテンツカレンダー、かんばんボード、通知が含まれます。"
 
 #: publishpress.php
-#: modules/calendar/library/calendar-utilities.php:1234
+#: core/Mcp/bootstrap.php:22
+#: modules/calendar/library/calendar-utilities.php:1233
 #: modules/settings/settings.php:61
 #: modules/settings/views/footer-base.html.php:35
 #. Author of the plugin
@@ -54,136 +58,166 @@ msgstr "PublishPress"
 msgid "https://publishpress.com"
 msgstr "https://publishpress.com"
 
-#: common/php/class-module.php:338
-#: modules/calendar/calendar.php:1261
+#: common/php/class-module.php:45
+msgid "You cannot configure this Planner view."
+msgstr "このPlannerビューは設定できません。"
+
+#: common/php/class-module.php:356
+#: modules/calendar/calendar.php:1441
 msgid "Published"
 msgstr "公開済み"
 
-#: common/php/class-module.php:339
+#: common/php/class-module.php:357
 msgid "Draft"
 msgstr "下書き"
 
-#: common/php/class-module.php:340
-#: modules/calendar/calendar.php:1256
-#: modules/content-board/content-board.php:979
-#: modules/notifications-log/library/NotificationsLogTable.php:536
+#: common/php/class-module.php:358
+#: modules/calendar/calendar.php:1436
+#: modules/content-board/content-board.php:988
+#: modules/notifications-log/library/NotificationsLogTable.php:543
 msgid "Scheduled"
 msgstr "予定"
 
-#: common/php/class-module.php:341
-#: modules/content-board/content-board.php:989
+#: common/php/class-module.php:359
+#: modules/content-board/content-board.php:998
 msgid "Private"
 msgstr "プライベート"
 
-#: common/php/class-module.php:342
+#: common/php/class-module.php:360
 msgid "Pending Review"
 msgstr "保留中のレビュー"
 
-#: common/php/class-module.php:343
-#: modules/calendar/library/calendar-methods.php:1252
-#: modules/calendar/library/calendar-utilities.php:1104
-#: modules/content-board/content-board.php:1195
-#: modules/content-board/content-board.php:1290
-#: modules/content-overview/content-overview.php:1267
-#: modules/content-overview/content-overview.php:1761
+#: common/php/class-module.php:361
+#: modules/calendar/library/calendar-methods.php:1292
+#: modules/calendar/library/calendar-utilities.php:1103
+#: modules/content-board/content-board.php:1204
+#: modules/content-board/content-board.php:1299
+#: modules/content-overview/content-overview.php:1299
+#: modules/content-overview/content-overview.php:1794
 msgid "Trash"
 msgstr "ゴミ箱"
 
-#: common/php/class-module.php:772
+#: common/php/class-module.php:790
+#: lib/Notifications/Workflow/Step/Receiver/Role.php:31
 msgid "Roles"
 msgstr "権限グループ"
 
-#: common/php/class-module.php:774
+#: common/php/class-module.php:792
 msgid "Role"
 msgstr "権限グループ"
 
-#: common/php/class-module.php:782
+#: common/php/class-module.php:800
 msgid "Groups"
 msgstr "グループ"
 
-#: common/php/class-module.php:784
+#: common/php/class-module.php:802
 msgid "Group"
 msgstr "グループ"
 
-#: common/php/class-module.php:792
+#: common/php/class-module.php:810
+#: lib/Notifications/Workflow/Step/Receiver/User.php:26
 msgid "Users"
 msgstr "ユーザー"
 
-#: common/php/class-module.php:801
+#: common/php/class-module.php:819
 msgid "E-mails"
 msgstr "電子メール"
 
-#: common/php/class-module.php:1047
+#: common/php/class-module.php:1121
 msgid "Equals (=)"
 msgstr "等しい (=)"
 
-#: common/php/class-module.php:1048
+#: common/php/class-module.php:1122
 msgid "Does not equal (!=)"
 msgstr "等しくない (!=)"
 
-#: common/php/class-module.php:1049
+#: common/php/class-module.php:1123
 msgid "Greater than (>)"
 msgstr "より大きい (>)"
 
-#: common/php/class-module.php:1050
+#: common/php/class-module.php:1124
 msgid "Greater than or equals (>=)"
 msgstr "より大きいか等しい (>=)"
 
-#: common/php/class-module.php:1051
+#: common/php/class-module.php:1125
 msgid "Less than (<)"
 msgstr "より小さい (<)"
 
-#: common/php/class-module.php:1052
+#: common/php/class-module.php:1126
 msgid "Less than or equals (<=)"
 msgstr "より小さいか等しい (<=)"
 
-#: common/php/class-module.php:1053
+#: common/php/class-module.php:1127
 msgid "Like/Contains"
 msgstr "類似/含む"
 
-#: common/php/class-module.php:1054
+#: common/php/class-module.php:1128
 #, fuzzy
 msgid "Not Like"
 msgstr "未設定"
 
-#: common/php/class-module.php:1055
+#: common/php/class-module.php:1129
 msgid "Not Exists/Empty"
 msgstr "存在しない/空"
 
-#: common/php/class-module.php:1108
+#: common/php/class-module.php:1182
 #: views/workflow_receiver_group_field.html.php:10
 #: views/workflow_receiver_role_field.html.php:9
 #: views/workflow_receiver_user_field.html.php:9
-#, php-format
 msgid "Select %s"
 msgstr "%sを選択"
 
-#: common/php/class-module.php:1125
-#: modules/calendar/library/calendar-utilities.php:1191
-#: modules/content-overview/content-overview.php:850
-#: modules/content-overview/content-overview.php:874
-#: modules/content-overview/content-overview.php:926
-#: modules/content-overview/content-overview.php:995
+#: common/php/class-module.php:1199
+#: modules/calendar/library/calendar-utilities.php:1190
+#: modules/content-overview/content-overview.php:876
+#: modules/content-overview/content-overview.php:900
+#: modules/content-overview/content-overview.php:952
+#: modules/content-overview/content-overview.php:1021
 msgid "Revision Status"
 msgstr "リビジョンステータス"
 
-#: common/php/class-module.php:1125
-#: modules/calendar/library/calendar-methods.php:424
-#: modules/calendar/library/calendar-methods.php:858
-#: modules/calendar/library/calendar-methods.php:1257
+#: common/php/class-module.php:1199
+#: modules/calendar/library/calendar-methods.php:411
+#: modules/calendar/library/calendar-methods.php:898
+#: modules/calendar/library/calendar-methods.php:1297
 #: modules/calendar/library/calendar-utilities.php:47
-#: modules/calendar/library/calendar-utilities.php:1070
-#: modules/calendar/library/calendar-utilities.php:1188
-#: modules/content-board/content-board.php:811
-#: modules/content-board/content-board.php:1295
-#: modules/content-board/library/content-board-utilities.php:594
-#: modules/content-board/library/content-board-utilities.php:1165
-#: modules/content-overview/content-overview.php:992
-#: modules/content-overview/content-overview.php:1272
+#: modules/calendar/library/calendar-utilities.php:1069
+#: modules/calendar/library/calendar-utilities.php:1187
+#: modules/content-board/content-board.php:814
+#: modules/content-board/content-board.php:1304
+#: modules/content-board/library/content-board-utilities.php:596
+#: modules/content-board/library/content-board-utilities.php:1167
+#: modules/content-overview/content-overview.php:1018
+#: modules/content-overview/content-overview.php:1304
 #: modules/content-overview/library/content-overview-utilities.php:491
 #: modules/content-overview/library/content-overview-utilities.php:703
 msgid "Post Status"
 msgstr "投稿ステータス"
+
+#: common/php/class-publishpress.php:510, fuzzy
+msgid "Planner"
+msgstr "Planner"
+
+#: common/php/class-publishpress.php:591
+msgid "Configure"
+msgstr "定義設定"
+
+#: common/php/class-publishpress.php:594
+msgid "Please correct your form errors below and try again."
+msgstr "以下のフォームエラーを修正して、やり直してください。"
+
+#: common/php/class-publishpress.php:595
+#: modules/settings/settings.php:410
+msgid "Cheatin&#8217; uh?"
+msgstr "不正なリクエストを検出しました"
+
+#: common/php/class-publishpress.php:596
+msgid "You do not have necessary permissions to complete this action."
+msgstr "この操作を完了するために必要なアクセス許可がありません。"
+
+#: common/php/class-publishpress.php:600
+msgid "Post does not exist"
+msgstr "投稿が存在しません"
 
 #: common/php/util.php:46
 msgid "(no title)"
@@ -194,7 +228,7 @@ msgid "Undefined error found"
 msgstr "未定義のエラーが見つかりました"
 
 #: core/Error.php:80
-#: modules/calendar/library/calendar-methods.php:779
+#: modules/calendar/library/calendar-methods.php:825
 msgid "Invalid nonce"
 msgstr "セキュリティトークンが無効です。"
 
@@ -203,92 +237,1394 @@ msgstr "セキュリティトークンが無効です。"
 msgid "Access denied"
 msgstr "アクセス拒否"
 
+#: core/Mcp/bootstrap.php:23
+msgid "Actions provided by PublishPress plugins."
+msgstr "PublishPressプラグインが提供するアクション。"
+
+#: core/Mcp/Content.php:23
+msgid "Move content to a Board status"
+msgstr "コンテンツをBoardのステータスに移動"
+
+#: core/Mcp/Content.php:24
+msgid ""
+"Move an editable Board item to an authorized native status using "
+"expected_hash. Scheduling accepts a number of days, weeks, months or years; "
+"native publication/date behavior applies. Global schedule defaults remain "
+"unchanged. dry_run does not move content."
+msgstr ""
+"編集可能なBoard項目を、expected_"
+"hashを使用して、許可されたネイティブステータスに移動します。スケジュールには日、週、月、年の数を指定できます。ネイティブの公開日付動作が適用されます"
+"。グローバルなスケジュールのデフォルトは変更されません。dry_runではコンテンツを移動しません。"
+
+#: core/Mcp/Content.php:33
+msgid "Find Planner users, roles and taxonomy choices"
+msgstr "Plannerのユーザー、権限グループ、taxonomyの選択肢を検索"
+
+#: core/Mcp/Content.php:34
+msgid ""
+"Find a bounded page of native users, roles, public taxonomies, terms or "
+"Permissions groups for Planner filters and notification recipients. Returns "
+"identifiers and labels without email/account internals. User lookup "
+"requires list_users; groups require the active Permissions integration and "
+"its settings capability. Category filters use slugs; general workflow term "
+"filters use numeric term IDs."
+msgstr ""
+"Plannerのフィルターや通知先に使う、ネイティブユーザー、権限グループ、公開taxonomy、ターム、Permissionsグループの範囲を限定した"
+"ページを検索します。メールアドレスやアカウントの内部情報は返さず、識別子とラベルを返します。ユーザー検索にはlist_"
+"usersが必要です。グループの検索には、有効なPermissions連携とその設定機能が必要です。カテゴリーのフィルターにはスラッグを、一般的なワーク"
+"フローのタームフィルターには数値のタームIDを使用します。"
+
+#: core/Mcp/Content.php:42
+msgid "Export selected Calendar content"
+msgstr "選択したCalendarのコンテンツをエクスポート"
+
+#: core/Mcp/Content.php:43
+msgid ""
+"Render up to 100 explicitly selected readable/editable Calendar items as "
+"native iCalendar text. Does not create a public URL or return feed "
+"credentials. Editorial details require the native editorial-field viewing "
+"capability."
+msgstr ""
+"明示的に選択された、読み取りまたは編集が可能なCalendar項目を最大100"
+"件、ネイティブのiCalendarテキストとして出力します。公開URLの作成やフィード認証情報の返却は行いません。編集情報の詳細には、ネイティブの編集フ"
+"ィールド閲覧機能が必要です。"
+
+#: core/Mcp/Content.php:52
+msgid "Find Planner content"
+msgstr "Plannerのコンテンツを検索"
+
+#: core/Mcp/Content.php:53
+msgid ""
+"Find editable content for Calendar, Content Board or Content Overview. "
+"Bounded filters include post type, title search, status, author, taxonomy "
+"terms and date range. Every result requires native view and object "
+"permissions. Board and overview display configuration is available "
+"separately."
+msgstr ""
+"Calendar、Content Board、Content "
+"Overviewで編集可能なコンテンツを検索します。範囲を限定したフィルターには、post "
+"type、タイトル検索、ステータス、作成者、taxonomyターム、日付範囲を指定できます。各結果にはネイティブの閲覧権限とオブジェクト権限が必要です。"
+"BoardとOverviewの表示設定は別途利用できます。"
+
+#: core/Mcp/Content.php:62
+msgid "Read a Planner content item"
+msgstr "Plannerのコンテンツ項目を読み取る"
+
+#: core/Mcp/Content.php:63
+msgid ""
+"Read an editable post with its current revision, native post type/status "
+"choices, terms and scheduling dates. Requires the selected Planner view and "
+"edit_post/read_post on this object. Passwords and arbitrary metadata are "
+"excluded."
+msgstr ""
+"編集可能な投稿と、その現在のリビジョン、ネイティブのpost "
+"type／ステータスの選択肢、ターム、スケジュール日付を読み取ります。選択したPlannerビューと、このオブジェクトに対するedit_"
+"post／read_post権限が必要です。パスワードと任意のメタデータは含まれません。"
+
+#: core/Mcp/Content.php:73
+msgid "Create or update Planner content"
+msgstr "Plannerのコンテンツを作成または更新"
+
+#: core/Mcp/Content.php:74
+msgid ""
+"Create a draft or update discovered content using native post controllers, "
+"author/term permissions and Planner hooks. Existing content requires "
+"expected_hash. Changes are a patch; omitted content, authors and terms "
+"remain. Dates use ISO 8601 with a time-zone offset. dry_run performs all "
+"permission and validation checks without saving or triggering notifications."
+msgstr ""
+"ネイティブの投稿コントローラー、作成者／タームの権限、Plannerフックを使用して、下書きを作成するか、見つかったコンテンツを更新します。既存のコンテ"
+"ンツにはexpected_"
+"hashが必要です。変更はパッチとして適用され、省略されたコンテンツ、作成者、タームはそのまま残ります。日付にはタイムゾーンオフセット付きのISO "
+"8601形式を使用します。dry_runでは、保存や通知の実行を行わずに、すべての権限と検証を確認します。"
+
+#: core/Mcp/Content.php:84
+msgid "Reschedule Planner calendar items"
+msgstr "Plannerのカレンダー項目を再スケジュール"
+
+#: core/Mcp/Content.php:85
+msgid ""
+"Move up to 50 Calendar items to YYYY-MM-DD dates, retaining each native "
+"time of day. Uses Calendar publishing/author permissions and move hooks. "
+"All objects and revisions are checked before any writes. dry_run previews "
+"the complete batch. A later failure reports already moved IDs rather than "
+"pretending the batch was unchanged."
+msgstr ""
+"最大50件のCalendar項目をYYYY-MM-"
+"DDの日付に移動し、それぞれのネイティブの時刻は維持します。Calendarの公開／作成者権限と移動フックを使用します。書き込み前にすべてのオブジェクト"
+"とリビジョンを確認します。dry_"
+"runではバッチ全体をプレビューします。後続の処理に失敗した場合、バッチに変更がなかったかのように扱わず、すでに移動したIDを報告します。"
+
+#: core/Mcp/Content.php:93
+msgid "Discover Planner content choices"
+msgstr "Plannerのコンテンツの選択肢を確認"
+
+#: core/Mcp/Content.php:94
+msgid ""
+"Read native post types, post statuses and taxonomies for an enabled Planner "
+"view. Includes object capability names and active Pro editing/integration "
+"state. Use these exact identifiers before content writes."
+msgstr ""
+"有効なPlannerビューのネイティブのpost "
+"type、投稿ステータス、taxonomyを読み取ります。オブジェクトの権限名と、有効なPro編集／連携の状態を含みます。コンテンツを書き込む前に、これ"
+"らの正確な識別子を使用してください。"
+
+#: core/Mcp/Content.php:348
+#: core/Mcp/Content.php:351
+msgid "Use a valid ISO 8601 publication date."
+msgstr "有効なISO 8601形式の公開日を使用してください。"
+
+#: core/Mcp/Content.php:405
+msgid "This post type does not support the supplied content field."
+msgstr "このpost typeは、指定されたコンテンツフィールドに対応していません。"
+
+#: core/Mcp/Content.php:441
+msgid ""
+"Content was saved, but some taxonomy assignments could not be confirmed. "
+"Read this object before retrying."
+msgstr "コンテンツは保存されましたが、一部のtaxonomyの割り当てを確認できませんでした。再試行する前に、このオブジェクトを読み取ってください。"
+
+#: core/Mcp/Content.php:447
+msgid ""
+"Content term assignments could not be confirmed. Read this object before "
+"retrying."
+msgstr "コンテンツのターム割り当てを確認できませんでした。再試行する前に、このオブジェクトを読み取ってください。"
+
+#: core/Mcp/Display.php:16
+msgid "Read native Planner display values"
+msgstr "Plannerのネイティブ表示値を読み取る"
+
+#: core/Mcp/Display.php:17
+msgid ""
+"Read the selected post’s native Calendar information or configured "
+"Board/Overview column values as plain text. Uses active dependency "
+"renderers and native view/object permissions. Editorial fields require "
+"their own viewing capability; protected keys, structured custom metadata, "
+"links and form credentials are withheld."
+msgstr ""
+"選択した投稿のネイティブCalendar情報、または設定済みのBoard／Overview列の値をプレーンテキストとして読み取ります。有効な依存関係レン"
+"ダラーとネイティブのビュー／オブジェクト権限を使用します。編集フィールドには個別の閲覧機能が必要です。保護されたキー、構造化されたカスタムメタデータ、リ"
+"ンク、フォームの認証情報は除外されます。"
+
+#: core/Mcp/Display.php:24
+msgid "Read your Planner view filters"
+msgstr "Plannerビューのフィルターを読み取る"
+
+#: core/Mcp/Display.php:25
+msgid ""
+"Discover the native filter values and exact input schema for your own "
+"Calendar, Board or Overview. Includes active editorial fields, taxonomies "
+"and Pro integrations; no other user preferences are read."
+msgstr ""
+"自分のCalendar、Board、Overviewで使用するネイティブフィルターの値と正確な入力スキーマを確認します。有効な編集フィールド、taxon"
+"omy、Pro連携を含みます。他のユーザーの設定は読み取りません。"
+
+#: core/Mcp/Display.php:32
+msgid "Save your Planner view filters"
+msgstr "Plannerビューのフィルターを保存"
+
+#: core/Mcp/Display.php:33
+msgid ""
+"Patch your own native view filter values using expected_hash and discovery. "
+"Native date, keyword, taxonomy and integration sanitizers apply. Omitted "
+"filters remain. dry_run does not save."
+msgstr ""
+"expected_"
+"hashと検出結果を使用して、自分のネイティブビューのフィルター値にパッチを適用します。ネイティブの日付、キーワード、taxonomy、連携のサニタイズ"
+"処理が適用されます。省略されたフィルターはそのまま残ります。dry_runでは保存されません。"
+
+#: core/Mcp/Display.php:41
+msgid "Find content using native Planner filters"
+msgstr "ネイティブのPlannerフィルターを使ってコンテンツを検索"
+
+#: core/Mcp/Display.php:42
+msgid ""
+"Query a bounded native Planner view using your saved filters or a typed "
+"filter patch. Uses the native Calendar/Board/Overview query, including "
+"active editorial metadata, taxonomy, Checklists, SEO and Revisions "
+"integration filters. Each returned object requires read/edit permission. "
+"Does not change saved preferences."
+msgstr ""
+"保存済みフィルターまたは型指定されたフィルターパッチを使用して、範囲を限定したネイティブPlannerビューを検索します。有効な編集メタデータ、taxo"
+"nomy、Checklists、SEO、Revisionsの連携フィルターを含む、ネイティブのCalendar／Board／Overviewクエリを使用"
+"します。返される各オブジェクトには読み取り／編集権限が必要です。保存済みの設定は変更しません。"
+
+#: core/Mcp/Display.php:52
+msgid "Read Planner view configuration"
+msgstr "Plannerビューの設定を読み取る"
+
+#: core/Mcp/Display.php:53
+msgid ""
+"Discover native ordered columns/filters, custom labels and active "
+"integration choices for Calendar, Board or Overview. Calendar supports "
+"filters only. Native Pro, Checklists, SEO and Revisions filters supply "
+"their own choices."
+msgstr ""
+"Calendar、Board、Overviewのネイティブの順序付き列／フィルター、カスタムラベル、有効な連携の選択肢を確認します。Calendarで利"
+"用できるのはフィルターのみです。ネイティブのPro、Checklists、SEO、Revisionsの各フィルターは、それぞれ独自の選択肢を提供します。"
+
+#: core/Mcp/Display.php:60
+msgid "Configure Planner columns and filters"
+msgstr "Plannerの列とフィルターを設定"
+
+#: core/Mcp/Display.php:61
+msgid ""
+"Replace one ordered list of native columns or filters using discovered "
+"identifiers and expected_hash. Custom metadata keys require explicit "
+"labels; credentials and protected security metadata are rejected. Other "
+"view settings remain unchanged. dry_run validates without writing."
+msgstr ""
+"検出済みの識別子とexpected_hashを使用して、ネイティブの列またはフィルターの順序付きリストを1"
+"つ置き換えます。カスタムメタデータキーには明示的なラベルが必要です。認証情報と保護されたセキュリティメタデータは拒否されます。他のビュー設定は変更されま"
+"せん。dry_runでは書き込みを行わずに検証します。"
+
+#: core/Mcp/Display.php:71
+msgid "Find custom view metadata keys"
+msgstr "カスタムビューのメタデータキーを検索"
+
+#: core/Mcp/Display.php:72
+msgid ""
+"Search up to 20 existing metadata identifiers through native Planner "
+"discovery. No values are exposed; protected/security keys are withheld."
+msgstr ""
+"ネイティブのPlanner検索を通じて、既存のメタデータ識別子を最大20"
+"件検索します。値は公開されません。保護されたキーやセキュリティキーは除外されます。"
+
+#: core/Mcp/Display.php:288
+msgid "Your view filters changed. Read them again."
+msgstr "ビューのフィルターが変更されました。もう一度読み取ってください。"
+
+#: core/Mcp/Editorial.php:15
+msgid "Reorder all editorial fields"
+msgstr "すべての編集フィールドの順序を変更"
+
+#: core/Mcp/Editorial.php:16
+msgid ""
+"Replace the order of all native Editorial Fields, supplying every field ID "
+"and its current expected_hash from discovery. All definitions are validated "
+"before native position updates. dry_run does not write. A failed "
+"multi-field update reports confirmed IDs."
+msgstr ""
+"検出結果から取得した各フィールドIDと現在のexpected_"
+"hashをすべて指定して、ネイティブの編集フィールド全体の順序を置き換えます。ネイティブの位置を更新する前に、すべての定義を検証します。dry_"
+"runでは書き込みを行いません。複数フィールドの更新に失敗した場合、確認済みのIDを報告します。"
+
+#: core/Mcp/Editorial.php:27
+msgid "Discover editorial fields"
+msgstr "編集フィールドを確認"
+
+#: core/Mcp/Editorial.php:28
+msgid ""
+"Read native Editorial Fields, their exact definition schema, types, "
+"dropdown choices, post-type applicability and revisions. Includes checkbox, "
+"text, paragraph, number, date, location and user fields."
+msgstr ""
+"ネイティブの編集フィールド、その正確な定義スキーマ、タイプ、ドロップダウンの選択肢、適用される投稿タイプ、改訂情報を読み取ります。チェックボックス、テキ"
+"スト、段落、数値、日付、場所、ユーザーフィールドが含まれます。"
+
+#: core/Mcp/Editorial.php:37
+msgid "Create or edit an editorial field"
+msgstr "編集フィールドを作成または編集"
+
+#: core/Mcp/Editorial.php:38
+msgid ""
+"Create or patch a native Editorial Field definition using discovered fields "
+"and choices. Existing definitions require expected_hash; existing slug/type "
+"cannot be changed because native post values depend on them. Preserves "
+"unrelated fields. dry_run validates without creating terms."
+msgstr ""
+"検出したフィールドと選択肢を使って、ネイティブの編集フィールド定義を作成または更新します。既存の定義には expected_hash "
+"が必要です。ネイティブの投稿値が依存しているため、既存のスラッグとタイプは変更できません。無関係なフィールドは保持されます。dry_run "
+"はタームを作成せずに検証します。"
+
+#: core/Mcp/Editorial.php:46
+msgid "Delete an editorial field"
+msgstr "編集フィールドを削除"
+
+#: core/Mcp/Editorial.php:47
+msgid ""
+"Delete one native Editorial Field definition with its current revision. "
+"Uses native taxonomy deletion and cache refresh. Existing post metadata "
+"follows the native deletion behavior. dry_run checks access without "
+"deleting."
+msgstr ""
+"現在のリビジョンを指定して、ネイティブの編集フィールド定義を1つ削除します。ネイティブの taxonomy "
+"削除とキャッシュの更新を使用します。既存の投稿メタデータには、ネイティブの削除動作が適用されます。dry_run は削除せずにアクセス権を確認します。"
+
+#: core/Mcp/Editorial.php:57
+msgid "Read a post’s editorial fields"
+msgstr "投稿の編集フィールドを読み取る"
+
+#: core/Mcp/Editorial.php:58
+msgid ""
+"Read fields applicable to one editable post, their JSON schemas, native "
+"stored values and revision. Requires the filtered editorial-field view "
+"capability plus edit_post/read_post. Dates use the native YYYY-MM-DD HH:MM "
+"control format; empty values clear metadata."
+msgstr ""
+"編集可能な投稿1"
+"件に適用されるフィールド、そのJSONスキーマ、ネイティブに保存された値、リビジョンを読み取ります。フィルタリングされた編集フィールドの表示権限に加え、"
+"edit_post/read_post が必要です。日付にはネイティブの YYYY-MM-DD HH:MM "
+"コントロール形式を使用します。値を空にするとメタデータがクリアされます。"
+
+#: core/Mcp/Editorial.php:65
+msgid "Update a post’s editorial fields"
+msgstr "投稿の編集フィールドを更新"
+
+#: core/Mcp/Editorial.php:66
+msgid ""
+"Patch only supplied native Editorial Field slugs using get-editorial-values "
+"discovery and expected_hash. All types, dates, user/role restrictions and "
+"dropdown choices are validated before writing. Omitted fields and term "
+"counts are preserved. Native zero/empty clearing semantics apply. dry_run "
+"previews without saving or firing field-update hooks."
+msgstr ""
+"get-editorial-values による検出と expected_hash "
+"を使用して、指定されたネイティブの編集フィールドのスラッグのみを更新します。書き込み前に、すべてのタイプ、日付、ユーザー/"
+"ロールの制限、ドロップダウンの選択肢を検証します。省略されたフィールドとターム数は保持されます。ネイティブのゼロ/空のクリア動作が適用されます。dry_"
+"run は保存やフィールド更新フックの実行をせずにプレビューします。"
+
+#: core/Mcp/Editorial.php:92
+msgid "Supply every editorial field in the desired order."
+msgstr "すべての編集フィールドを希望する順序で指定してください。"
+
+#: core/Mcp/Editorial.php:165
+#: modules/editorial-metadata/editorial-metadata.php:1549
+msgid "Editorial field not found."
+msgstr "編集フィールドが見つかりません。"
+
+#: core/Mcp/Editorial.php:174
+msgid "Existing field slug and type are fixed by the native data model."
+msgstr "既存のフィールドのスラッグとタイプは、ネイティブのデータモデルによって固定されています。"
+
+#: core/Mcp/Editorial.php:196
+msgid "This editorial field name or slug is already in use."
+msgstr "この編集フィールド名またはスラッグはすでに使用されています。"
+
+#: core/Mcp/Editorial.php:322
+msgid "Editorial fields changed. Read them again."
+msgstr "編集フィールドが変更されました。もう一度読み取ってください。"
+
+#: core/Mcp/Maintenance.php:15
+msgid "Read Planner dashboard content"
+msgstr "Planner の dashboard コンテンツを読み取る"
+
+#: core/Mcp/Maintenance.php:16
+msgid ""
+"Read native unpublished status counts or your own followed content. "
+"Requires the enabled native widget and edit_posts. Counts additionally "
+"require edit_others_posts and read_private_posts; followed items require "
+"per-post read/edit access. No other user subscriptions are queried."
+msgstr ""
+"ネイティブの未公開ステータスの件数、または自分がフォローしているコンテンツを読み取ります。有効になっているネイティブの widget と "
+"edit_posts が必要です。件数の取得には edit_others_posts と read_private_posts "
+"も必要です。フォロー中の項目には、投稿ごとの読み取り/編集権限が必要です。他のユーザーのサブスクリプションは照会されません。"
+
+#: core/Mcp/Maintenance.php:23
+msgid "Rotate the Calendar feed key"
+msgstr "カレンダーフィードキーをローテーション"
+
+#: core/Mcp/Maintenance.php:24
+msgid ""
+"Invalidate existing authenticated Calendar subscription links using the "
+"revision from Calendar settings discovery. The new credential is never "
+"returned. Requires manage_options and an enabled Calendar. dry_run does not "
+"rotate the key."
+msgstr ""
+"カレンダー設定の検出で取得したリビジョンを使って、既存の認証済みカレンダーサブスクリプションリンクを無効にします。新しい認証情報は返されません。mana"
+"ge_options と、有効になっているカレンダーが必要です。dry_run ではキーをローテーションしません。"
+
+#: core/Mcp/Maintenance.php:35
+msgid "Inspect Edit Flow migration status"
+msgstr "Edit Flow の移行ステータスを確認"
+
+#: core/Mcp/Maintenance.php:36
+msgid ""
+"Read a revision and counts for a native Edit Flow migration stage. Raw "
+"options, user data and metadata are never returned. User and content "
+"permissions are checked for affected objects."
+msgstr ""
+"ネイティブの Edit Flow "
+"移行ステージのリビジョンと件数を読み取ります。生のオプション、ユーザーデータ、メタデータは返されません。影響を受けるオブジェクトについて、ユーザーとコン"
+"テンツの権限を確認します。"
+
+#: core/Mcp/Maintenance.php:43
+msgid "Run an Edit Flow migration stage"
+msgstr "Edit Flow の移行ステージを実行"
+
+#: core/Mcp/Maintenance.php:44
+msgid ""
+"Run one native migration stage using expected_hash from status discovery. "
+"Affected users and posts must be editable; configuration locks and network "
+"permissions apply. dry_run validates without writing. These native stages "
+"are not transactional; inspect status after any unconfirmed failure. Stages "
+"are bounded to 1000 source records/objects."
+msgstr ""
+"ステータスの検出で取得した expected_hash "
+"を使って、ネイティブの移行ステージを1"
+"つ実行します。影響を受けるユーザーと投稿は編集可能である必要があります。設定ロックとネットワーク権限が適用されます。dry_run "
+"は書き込みをせずに検証します。これらのネイティブステージはトランザクションではありません。失敗が確認できない場合は、ステータスを確認してください。各ステ"
+"ージの対象は、ソースレコード/オブジェクト1000件までです。"
+
+#: core/Mcp/Maintenance.php:54
+msgid "Read the Planner dashboard note"
+msgstr "Planner の dashboard メモを読み取る"
+
+#: core/Mcp/Maintenance.php:55
+msgid ""
+"Read the native dashboard notepad and its revision. Requires the enabled "
+"notepad and native note editing capability."
+msgstr "ネイティブの dashboard メモ帳とそのリビジョンを読み取ります。有効になっているメモ帳と、ネイティブのメモ編集権限が必要です。"
+
+#: core/Mcp/Maintenance.php:62
+msgid "Update the Planner dashboard note"
+msgstr "Planner の dashboard メモを更新"
+
+#: core/Mcp/Maintenance.php:63
+msgid ""
+"Update the current native notepad using expected_hash. Native plain-text "
+"sanitization and object permission checks apply. dry_run does not save."
+msgstr ""
+"expected_hash "
+"を使って、現在のネイティブのメモ帳を更新します。ネイティブのプレーンテキストのサニタイズとオブジェクト権限の確認が適用されます。dry_run "
+"では保存しません。"
+
+#: core/Mcp/Maintenance.php:72
+msgid "Read Planner diagnostics status"
+msgstr "Planner の診断ステータスを読み取る"
+
+#: core/Mcp/Maintenance.php:73
+msgid ""
+"Read only the native debug log existence, size and revision. Raw log data, "
+"paths, message payloads and credentials are excluded."
+msgstr "ネイティブのデバッグログの有無、サイズ、リビジョンのみを読み取ります。ログの生データ、パス、メッセージペイロード、認証情報は含まれません。"
+
+#: core/Mcp/Maintenance.php:80
+msgid "Clear the Planner debug log"
+msgstr "Planner のデバッグログを消去"
+
+#: core/Mcp/Maintenance.php:81
+msgid ""
+"Delete the native Planner log using its current revision and native "
+"capability. No arbitrary path is accepted. dry_run does not delete."
+msgstr ""
+"現在のリビジョンとネイティブの権限を使って、ネイティブの Planner ログを削除します。任意のパスは指定できません。dry_run "
+"では削除しません。"
+
+#: core/Mcp/Maintenance.php:121
+msgid "Metadata migration is locked by site configuration."
+msgstr "サイト設定によりメタデータの移行がロックされています。"
+
+#: core/Mcp/Maintenance.php:126
+msgid "Use native migration administration for datasets larger than 1000 records."
+msgstr "1000件を超えるデータセットには、ネイティブの移行管理機能を使用してください。"
+
+#: core/Mcp/Maintenance.php:137
+msgid ""
+"Resolve conflicting legacy and Planner metadata in native administration "
+"first."
+msgstr "競合するレガシーメタデータと Planner メタデータは、まずネイティブの管理機能で解決してください。"
+
+#: core/Mcp/Maintenance.php:241
+msgid "The dashboard note changed. Read it again."
+msgstr "dashboard のメモが変更されました。もう一度読み取ってください。"
+
+#: core/Mcp/Maintenance.php:267
+msgid "The debug log changed. Read it again."
+msgstr "デバッグログが変更されました。もう一度読み取ってください。"
+
+#: core/Mcp/Notifications.php:17
+msgid "Read an editorial discussion"
+msgstr "編集ディスカッションを読み取る"
+
+#: core/Mcp/Notifications.php:18
+msgid ""
+"Read a bounded page of private editorial comments across permitted posts or "
+"on one editable/readable post. Cross-post browsing requires edit_posts; "
+"search and author_id filters are supported. Returns author IDs and "
+"permitted attachment IDs without email/IP/user-agent data. Requires "
+"Editorial Comments enabled for this post type."
+msgstr ""
+"許可された投稿全体、または編集/読み取り可能な1件の投稿に関する、非公開の編集コメントをページ単位で読み取ります。投稿をまたいだ閲覧には "
+"edit_posts が必要です。検索と author_id "
+"フィルターに対応しています。メールアドレス/IPアドレス/"
+"ユーザーエージェントのデータを含めず、投稿者IDと許可された添付ファイルIDを返します。この投稿タイプで編集コメントが有効になっている必要があります。"
+
+#: core/Mcp/Notifications.php:25
+msgid "Add or edit an editorial comment"
+msgstr "編集コメントを追加または編集"
+
+#: core/Mcp/Notifications.php:26
+msgid ""
+"Add a comment/reply or edit an existing editorial comment through the "
+"native lifecycle and notification hooks. Editing requires the native "
+"own/others comment capability and expected_hash. Attachments must be "
+"readable/editable existing media. dry_run checks without saving, sending "
+"notifications or altering files."
+msgstr ""
+"ネイティブのライフサイクルと通知フックを通じて、コメント/返信を追加するか、既存の編集コメントを編集します。編集には、ネイティブの自分/"
+"他者のコメントに関する権限と expected_hash "
+"が必要です。添付ファイルは、読み取り/編集可能な既存のメディアである必要があります。dry_run "
+"は保存、通知の送信、ファイルの変更をせずに確認します。"
+
+#: core/Mcp/Notifications.php:36
+msgid "Delete an editorial comment"
+msgstr "編集コメントを削除"
+
+#: core/Mcp/Notifications.php:37
+msgid ""
+"Trash one native editorial comment, or permanently delete an already "
+"trashed comment, with expected_hash and own/others deletion capability. "
+"Native comments with replies cannot be deleted. dry_run validates without "
+"changing the discussion."
+msgstr ""
+"ネイティブの編集コメントを1件ゴミ箱に移動するか、すでにゴミ箱にあるコメントを expected_hash "
+"と自身／他者の削除権限を使って完全に削除します。返信のあるネイティブコメントは削除できません。dry_run はディスカッションを変更せずに検証します。"
+
+#: core/Mcp/Notifications.php:47
+msgid "Read post notification followers"
+msgstr "投稿通知のフォロワーを読み取る"
+
+#: core/Mcp/Notifications.php:48
+msgid ""
+"Read native user, role, group and email follow selections for one editable "
+"post. Native email recipient addresses are included only for an authorized "
+"editable post. Includes expected_hash for supported follower patches."
+msgstr ""
+"編集可能な1"
+"件の投稿について、ネイティブのユーザー、権限グループ、グループ、メールのフォロー選択を読み取ります。ネイティブのメール受信者アドレスは、権限のある編集可"
+"能な投稿についてのみ含まれます。サポート対象のフォロワー更新には expected_hash が含まれます。"
+
+#: core/Mcp/Notifications.php:55
+msgid "Update post notification followers"
+msgstr "投稿通知のフォロワーを更新する"
+
+#: core/Mcp/Notifications.php:56
+msgid ""
+"Patch native user, role, group or email follower lists using expected_hash. "
+"Omitted follower selections remain unchanged. Every ID/role is validated "
+"before native taxonomy relationship writes. Requires "
+"edit_post_subscriptions and object edit/read access. dry_run previews "
+"without writing."
+msgstr ""
+"expected_hash "
+"を使って、ネイティブのユーザー、権限グループ、グループ、またはメールのフォロワーリストを更新します。指定されていないフォロー選択は変更されません。ネイテ"
+"ィブの分類関係を書き込む前に、すべてのID／権限グループを検証します。edit_post_subscriptions "
+"と、オブジェクトの編集／読み取りアクセス権が必要です。dry_run は書き込みを行わずにプレビューします。"
+
+#: core/Mcp/Notifications.php:68
+msgid "Read user notification channels"
+msgstr "ユーザー通知チャネルを読み取る"
+
+#: core/Mcp/Notifications.php:69
+msgid ""
+"Read a user’s native workflow channel preferences. Requires "
+"pp_set_notification_channel and edit_user for that user. Includes available "
+"email/mute and active Pro Slack choices, with no OAuth tokens."
+msgstr ""
+"ユーザーのネイティブなワークフローチャネル設定を読み取ります。pp_set_notification_channel と、そのユーザーに対する "
+"edit_user 権限が必要です。利用可能なメール／ミュート設定と、有効なPro Slackの選択肢が含まれます。OAuthトークンは含まれません。"
+
+#: core/Mcp/Notifications.php:76
+msgid "Update user notification channels"
+msgstr "ユーザー通知チャネルを更新する"
+
+#: core/Mcp/Notifications.php:77
+msgid ""
+"Patch native per-workflow user channel choices using expected_hash. Every "
+"workflow, channel and user permission is checked before writes. Use email, "
+"mute, or Slack when available; Slack destinations require active Pro. "
+"Omitted preferences remain. dry_run sends no messages and stores nothing."
+msgstr ""
+"expected_hash "
+"を使って、ネイティブなワークフローごとのユーザーチャネル選択を更新します。書き込み前に、すべてのワークフロー、チャネル、ユーザー権限を確認します。利用可"
+"能な場合は、メール、ミュート、またはSlackを使用します。Slackの送信先には有効なProが必要です。指定されていない設定は変更されません。dry_"
+"run はメッセージを送信せず、何も保存しません。"
+
+#: core/Mcp/Notifications.php:88
+msgid "Read Planner delivery status"
+msgstr "Plannerの配信ステータスを読み取る"
+
+#: core/Mcp/Notifications.php:89
+msgid ""
+"Read a bounded page of native notification log status. Every referenced "
+"post/workflow requires object access; cross-site records are excluded. "
+"Message bodies, email addresses, raw errors, credentials and cron payloads "
+"are never returned."
+msgstr ""
+"ネイティブ通知ログのステータスを、件数を制限したページ単位で読み取ります。参照されるすべての投稿／ワークフローについて、オブジェクトへのアクセス権が必要"
+"です。別サイトのレコードは除外されます。メッセージ本文、メールアドレス、生のエラー情報、認証情報、cronペイロードは返されません。"
+
+#: core/Mcp/Notifications.php:96
+msgid "Archive or delete selected notification logs"
+msgstr "選択した通知ログをアーカイブまたは削除する"
+
+#: core/Mcp/Notifications.php:97
+msgid ""
+"Archive or delete up to 50 explicitly selected native delivery logs with "
+"their revisions. All permissions and objects are validated before changes. "
+"Deletion uses the native model and cancels that log’s associated queued "
+"task. dry_run does not cancel or delete anything. Partial failures report "
+"completed IDs."
+msgstr ""
+"リビジョンを指定して、選択したネイティブ配信ログを最大50"
+"件までアーカイブまたは削除します。変更前に、すべての権限とオブジェクトを検証します。削除にはネイティブモデルを使用し、そのログに関連付けられたキュー内タ"
+"スクをキャンセルします。dry_run はキャンセルも削除もしません。一部失敗した場合は、完了したIDを報告します。"
+
+#: core/Mcp/Notifications.php:200
+msgid ""
+"Some editorial comment changes could not be confirmed. Read this discussion "
+"before retrying."
+msgstr "一部の編集コメントの変更を確認できませんでした。再試行する前に、このディスカッションを読み取ってください。"
+
+#: core/Mcp/Notifications.php:218
+#: modules/editorial-comments/editorial-comments.php:808
+msgid "A comment with replies cannot be deleted."
+msgstr "返信のあるコメントは削除できません。"
+
+#: core/Mcp/Notifications.php:222
+#: core/Mcp/Workflows.php:258
+msgid "Trash is disabled. Use native administration for permanent deletion."
+msgstr "ゴミ箱機能は無効です。完全に削除するには、ネイティブの管理機能を使用してください。"
+
+#: core/Mcp/Notifications.php:225
+msgid "Trash the comment before permanent deletion."
+msgstr "完全に削除する前に、コメントをゴミ箱に移動してください。"
+
+#: core/Mcp/Notifications.php:262
+msgid "Followers changed. Read them again."
+msgstr "フォロワーが変更されました。もう一度読み取ってください。"
+
+#: core/Mcp/Notifications.php:338
+msgid "Notification preferences changed. Read them again."
+msgstr "通知設定が変更されました。もう一度読み取ってください。"
+
+#: core/Mcp/Registry.php:43
+msgid "Use the exact fields, types and choices returned by discovery."
+msgstr "検出結果で返された正確なフィールド、型、選択肢を使用してください。"
+
+#: core/Mcp/Registry.php:48
+msgid "You do not have permission to use this Planner operation."
+msgstr "このPlanner操作を使用する権限がありません。"
+
+#: core/Mcp/Registry.php:71
+msgid "Invalid JSON type at %s."
+msgstr "%s のJSON型が無効です。"
+
+#: core/Mcp/Registry.php:207
+msgid ""
+"Planner could not complete this operation. Inspect the current state before "
+"retrying; some changes may have been saved."
+msgstr "Plannerはこの操作を完了できませんでした。再試行する前に現在の状態を確認してください。一部の変更は保存されている可能性があります。"
+
+#: core/Mcp/Registry.php:237
+msgid "This object changed. Read it again before saving."
+msgstr "このオブジェクトは変更されました。保存する前に、もう一度読み取ってください。"
+
+#: core/Mcp/Registry.php:242
+msgid ""
+"The operation could not be fully confirmed. Read the object before "
+"retrying; some changes may have been saved."
+msgstr "操作を完全に確認できませんでした。再試行する前にオブジェクトを読み取ってください。一部の変更は保存されている可能性があります。"
+
+#: core/Mcp/Settings.php:15
+msgid "Discover Planner features"
+msgstr "Plannerの機能を検出する"
+
+#: core/Mcp/Settings.php:16
+msgid ""
+"Discover Calendar, Content Board, Content Overview, Editorial Fields, "
+"Editorial Comments, notifications, dashboard, dependencies and Pro "
+"features. Each entry gives its settings schema and native module state. "
+"Secrets and license settings are not exposed."
+msgstr ""
+"Calendar、Content Board、Content Overview、Editorial Fields、Editorial "
+"Comments、通知、dashboard、依存関係、Pro機能を検出します。各項目には設定スキーマとネイティブモジュールの状態が示されます。シークレッ"
+"トとライセンス設定は公開されません。"
+
+#: core/Mcp/Settings.php:24
+msgid "Read Planner settings"
+msgstr "Plannerの設定を読み取る"
+
+#: core/Mcp/Settings.php:25
+msgid ""
+"Read one discovered Planner module, exact JSON types, native choices, "
+"defaults and its revision. For example calendar, content_board, "
+"notifications, editorial_metadata, or Pro reminders/slack."
+msgstr ""
+"検出されたPlannerモジュール1つの正確なJSON型、ネイティブの選択肢、デフォルト値、リビジョンを読み取ります。例: "
+"calendar、content_board、notifications、editorial_metadata、Proのreminders/slack。"
+
+#: core/Mcp/Settings.php:32
+msgid "Update Planner settings"
+msgstr "Plannerの設定を更新する"
+
+#: core/Mcp/Settings.php:33
+msgid ""
+"Patch supplied settings only, using the schema and expected_hash from "
+"get-plugin-settings. Native validators and configuration locks apply. "
+"dry_run validates without writing. Boolean JSON false is distinct from the "
+"string false. Empty lists clear list selections."
+msgstr ""
+"get-plugin-settings のスキーマと expected_hash "
+"を使って、指定された設定のみを更新します。ネイティブのバリデーターと設定ロックが適用されます。dry_run "
+"は書き込みを行わずに検証します。JSONのブール値 false は、文字列の false "
+"とは異なります。空のリストを指定すると、リストの選択がクリアされます。"
+
+#: core/Mcp/Settings.php:41
+msgid "Enable or disable a Planner module"
+msgstr "Plannerモジュールを有効化または無効化する"
+
+#: core/Mcp/Settings.php:42
+msgid ""
+"Change one native optional module switch using the revision returned by "
+"settings discovery. Mandatory/autoloaded modules cannot be disabled. "
+"Feature availability changes after the next request; refresh the AI "
+"connection after changes."
+msgstr ""
+"設定の検出で返されたリビジョンを使って、ネイティブのオプションモジュールスイッチを1"
+"つ変更します。必須モジュール／自動読み込みモジュールは無効化できません。機能の利用可否は次のリクエストから変わります。変更後はAI接続を再読み込みしてく"
+"ださい。"
+
+#: core/Mcp/Settings.php:65
+msgid ""
+"Native Calendar feed public visibility disables per-user visibility filters "
+"for subscription queries. Enable only when that wider visibility is "
+"intended."
+msgstr ""
+"ネイティブCalendarフィードの公開範囲を有効にすると、購読クエリでユーザーごとの公開範囲フィルターが無効になります。この範囲の拡大を意図する場合に"
+"のみ有効にしてください。"
+
+#: core/Mcp/Settings.php:129
+msgid "Planner module is unavailable in this edition."
+msgstr "このエディションではPlannerモジュールを利用できません。"
+
+#: core/Mcp/Settings.php:208
+msgid "Select at least one Calendar post type."
+msgstr "Calendarのpost typeを少なくとも1つ選択してください。"
+
+#: core/Mcp/Settings.php:213
+msgid "This post type is enabled by site code."
+msgstr "このpost typeはサイトコードによって有効化されています。"
+
+#: core/Mcp/Settings.php:249
+#: core/Mcp/Settings.php:285
+msgid "Settings changed during validation. Read them again."
+msgstr "検証中に設定が変更されました。もう一度読み取ってください。"
+
+#: core/Mcp/Settings.php:273
+msgid "Choose an optional native module."
+msgstr "オプションのネイティブモジュールを選択してください。"
+
+#: core/Mcp/WorkflowFields.php:159
+msgid "Use Planner notification placeholders only."
+msgstr "Planner通知のプレースホルダーのみを使用してください。"
+
+#: core/Mcp/WorkflowFields.php:164
+msgid "This placeholder can expose protected data."
+msgstr "このプレースホルダーは保護されたデータを公開する可能性があります。"
+
+#: core/Mcp/WorkflowFields.php:167
+msgid "Protected metadata placeholders are unavailable through MCP."
+msgstr "保護されたメタデータのプレースホルダーはMCP経由では利用できません。"
+
+#: core/Mcp/WorkflowFields.php:236
+msgid "Conflicting values for the same native workflow field."
+msgstr "同じネイティブワークフローフィールドに値の競合があります。"
+
+#: core/Mcp/Workflows.php:15
+msgid "Discover notification workflow fields"
+msgstr "通知ワークフローフィールドを確認する"
+
+#: core/Mcp/Workflows.php:16
+msgid ""
+"Read exact native workflow event, content, receiver, status/taxonomy "
+"filter, template and option schemas. Active Pro modules add before/after "
+"publishing timers and the network administrator receiver. Use these nested "
+"field names before saving; channels are selected in user notification "
+"preferences."
+msgstr ""
+"ネイティブワークフローのイベント、コンテンツ、受信者、ステータス/"
+"taxonomyフィルター、テンプレート、オプションの正確なスキーマを読み取ります。有効なProモジュールでは、公開前後のタイマーとネットワーク管理者の"
+"受信者が追加されます。保存する前に、これらのネストされたフィールド名を使用してください。通知チャンネルはユーザーの通知設定で選択します。"
+
+#: core/Mcp/Workflows.php:23
+msgid "Find Planner notification workflows"
+msgstr "Plannerの通知ワークフローを検索する"
+
+#: core/Mcp/Workflows.php:24
+msgid ""
+"Find a bounded page of native notification workflows, including title, "
+"status and current revision. Requires native notification management and "
+"per-workflow access."
+msgstr ""
+"タイトル、ステータス、現在のリビジョンを含む、ネイティブ通知ワークフローのページを指定範囲内で検索します。ネイティブ通知の管理権限と、各ワークフローへの"
+"アクセス権が必要です。"
+
+#: core/Mcp/Workflows.php:31
+msgid "Read a notification workflow"
+msgstr "通知ワークフローを読み取る"
+
+#: core/Mcp/Workflows.php:32
+msgid ""
+"Read native workflow configuration and expected_hash, including every "
+"supported active step and filter. Internal metadata and authentication "
+"credentials are excluded."
+msgstr ""
+"サポートされている有効なステップとフィルターをすべて含む、ネイティブワークフローの設定とexpected_"
+"hashを読み取ります。内部メタデータと認証情報は除外されます。"
+
+#: core/Mcp/Workflows.php:39
+msgid "Create or update a notification workflow"
+msgstr "通知ワークフローを作成または更新する"
+
+#: core/Mcp/Workflows.php:40
+msgid ""
+"Create a draft or patch supplied native workflow fields. Existing workflows "
+"require expected_hash. Publish only after all configuration writes are "
+"verified. Native event/receiver classes persist values. dry_run validates "
+"choices, edition, object and content-scope permissions without writes or "
+"sending messages. Unconfirmed multi-step writes report the workflow ID and "
+"its active state; inspect it before retrying."
+msgstr ""
+"下書きを作成するか、指定されたネイティブワークフローフィールドにパッチを適用します。既存のワークフローにはexpected_"
+"hashが必要です。すべての設定の書き込みを確認してから公開してください。ネイティブのイベント/受信者クラスが値を保持します。dry_"
+"runでは、書き込みやメッセージの送信を行わずに、選択内容、エディション、オブジェクト、コンテンツ範囲の権限を検証します。複数ステップの書き込みが未確認"
+"の場合、ワークフローIDと有効な状態が報告されます。再試行する前にワークフローを確認してください。"
+
+#: core/Mcp/Workflows.php:48
+msgid "Trash, restore or delete a notification workflow"
+msgstr "通知ワークフローをゴミ箱に移動、復元、または削除する"
+
+#: core/Mcp/Workflows.php:49
+msgid ""
+"Use native workflow trash, restore and deletion with expected_hash and "
+"object permissions. Permanent deletion requires an already trashed "
+"workflow. dry_run checks without writing."
+msgstr ""
+"expected_"
+"hashとオブジェクト権限を使用して、ネイティブのワークフローのゴミ箱への移動、復元、削除を行います。完全に削除するには、ワークフローがすでにゴミ箱に移"
+"動されている必要があります。dry_runでは書き込みを行わずに確認します。"
+
+#: core/Mcp/Workflows.php:59
+msgid "Export Planner notification workflows"
+msgstr "Plannerの通知ワークフローをエクスポートする"
+
+#: core/Mcp/Workflows.php:60
+msgid ""
+"Export up to 50 authorized native notification configurations in the "
+"Planner MCP transfer format. Secrets, license keys and unrelated post "
+"metadata are excluded. Use import-workflows for validated copies."
+msgstr ""
+"権限のあるネイティブ通知設定を最大50件、Planner "
+"MCP転送形式でエクスポートします。シークレット、ライセンスキー、無関係な投稿メタデータは除外されます。検証済みのコピーをインポートするにはimport"
+"-workflowsを使用してください。"
+
+#: core/Mcp/Workflows.php:67
+msgid "Import Planner notification workflows"
+msgstr "Plannerの通知ワークフローをインポートする"
+
+#: core/Mcp/Workflows.php:68
+msgid ""
+"Import up to 50 typed workflow requests. All are validated before writing; "
+"dry_run previews the entire import. Native classes and edition/dependency "
+"rules apply. A later failure reports completed IDs and the failed index; it "
+"never claims an unchanged import."
+msgstr ""
+"型指定されたワークロークリクエストを最大50件インポートします。書き込み前にすべてを検証し、dry_"
+"runではインポート全体をプレビューします。ネイティブクラスとエディション/"
+"依存関係のルールが適用されます。後続の処理で失敗した場合は、完了したIDと失敗したインデックスが報告されます。インポートに変更がなかったとは決して報告し"
+"ません。"
+
+#: core/Mcp/Workflows.php:163
+msgid "A notification title is required."
+msgstr "通知のタイトルは必須です。"
+
+#: core/Mcp/Workflows.php:244
+msgid ""
+"Workflow saving could not be confirmed. Inspect this workflow before "
+"retrying; it may remain inactive with partial changes."
+msgstr ""
+"ワークフローの保存を確認できませんでした。再試行する前にこのワークフローを確認してください。一部の変更が適用された状態で、無効のままになっている可能性が"
+"あります。"
+
 #: includes.php:127
-#, php-format
 msgid ""
 "You're using PublishPress Planner Free. The Pro version has more features "
 "and support. %sUpgrade to Pro%s"
 msgstr "PublishPress Planner Free を使用しています。Pro 版はより多くの機能とサポートがあります。%sPro%s 版にアップグレード"
 
 #: includes.php:161
+#: lib/Legacy/Util.php:216
 msgid "Upgrade to Pro"
 msgstr "Pro 版にアップグレード"
+
+#: lib/Legacy/Util.php:198
+msgid "Upgrade to PublishPress Planner Pro"
+msgstr "PublishPress Planner Proにアップグレード"
+
+#: lib/Legacy/Util.php:203
+msgid "Enhance the power of PublishPress Planner with the Pro version:"
+msgstr "ProバージョンでPublishPress Plannerをさらに活用しましょう："
+
+#: lib/Legacy/Util.php:206
+msgid "PublishPress Revisions integration"
+msgstr "PublishPress Revisionsとの連携"
+
+#: lib/Legacy/Util.php:207
+msgid "Slack integration for notifications"
+msgstr "通知のSlack連携"
+
+#: lib/Legacy/Util.php:208
+msgid "Send reminder notifications"
+msgstr "リマインダー通知を送信"
+
+#: lib/Legacy/Util.php:209
+msgid "Use post meta in notifications"
+msgstr "通知で投稿メタを使用"
+
+#: lib/Legacy/Util.php:210
+msgid "Modals so you can edit posts without changing screen"
+msgstr "画面を切り替えずに投稿を編集できるモーダル"
+
+#: lib/Legacy/Util.php:211
+msgid "Integration with SEO plugins"
+msgstr "SEOプラグインとの連携"
+
+#: lib/Legacy/Util.php:212
+msgid "Remove PublishPress ads and branding"
+msgstr "PublishPressの広告とブランディングを削除"
+
+#: lib/Legacy/Util.php:213
+msgid "Fast, professional support"
+msgstr "迅速でプロフェッショナルなサポート"
+
+#: lib/Legacy/Util.php:223
+msgid "Need PublishPress Planner Support?"
+msgstr "PublishPress Plannerのサポートが必要ですか？"
+
+#: lib/Legacy/Util.php:228
+msgid "If you need help or have a new feature request, let us know."
+msgstr "サポートが必要な場合や、新機能のご要望がある場合は、お知らせください。"
+
+#: lib/Legacy/Util.php:229
+#: lib/Legacy/Util.php:230
+msgid "Request Support"
+msgstr "サポートをリクエスト"
+
+#: lib/Legacy/Util.php:239
+msgid "Detailed documentation is also available on the plugin website."
+msgstr "プラグインのウェブサイトでは、詳細なドキュメントもご覧いただけます。"
+
+#: lib/Legacy/Util.php:240
+#: lib/Legacy/Util.php:241
+msgid "View Knowledge Base"
+msgstr "ナレッジベースを見る"
+
+#: lib/Notifications/Plugin.php:65
+#: modules/improved-notifications/improved-notifications.php:1178
+#: modules/notifications-log/library/NotificationsLogTable.php:511
+msgid "When to notify?"
+msgstr "いつ通知するか ?"
+
+#: lib/Notifications/Plugin.php:66
+msgid "Filter the content?"
+msgstr "コンテンツを絞り込みますか？"
+
+#: lib/Notifications/Plugin.php:67
+#: modules/improved-notifications/improved-notifications.php:1198
+#: modules/notifications-log/library/NotificationsLogTable.php:513
+msgid "Who to notify?"
+msgstr "誰に通知するか ?"
+
+#: lib/Notifications/Plugin.php:253
+#: lib/Notifications/Plugin.php:254
+msgid "Notification workflow updated."
+msgstr "通知ワークフローを更新しました。"
+
+#: lib/Notifications/Plugin.php:255
+msgid "Notification workflow published."
+msgstr "通知ワークフローを公開しました。"
+
+#: lib/Notifications/Plugin.php:256
+msgid "Notification workflow saved."
+msgstr "通知ワークフローを保存しました。"
+
+#: lib/Notifications/Plugin.php:257
+msgid "Notification workflow submitted."
+msgstr "通知ワークフローを送信しました。"
+
+#: lib/Notifications/Plugin.php:259
+msgid "Notification workflow scheduled for: %s."
+msgstr "通知ワークフローの予定日時：%s。"
+
+#: lib/Notifications/Plugin.php:262
+msgid "Notification workflow draft updated."
+msgstr "通知ワークフローの下書きを更新しました。"
+
+#: lib/Notifications/Plugin.php:284
+msgid "%s notification workflow updated."
+msgid_plural "%s notification workflows updated."
+msgstr[0] "%s件の通知ワークフローを更新しました。"
+
+#: lib/Notifications/Plugin.php:290
+msgid "1 notification workflow not updated, somebody is editing it."
+msgstr "1件の通知ワークフローを更新できませんでした。編集中のユーザーがいます。"
+
+#: lib/Notifications/Plugin.php:294
+msgid "%s notification workflow not updated, somebody is editing it."
+msgid_plural "%s notification workflows not updated, somebody is editing them."
+msgstr[0] "%s件の通知ワークフローを更新できませんでした。編集中のユーザーがいます。"
+
+#: lib/Notifications/Plugin.php:300
+msgid "%s notification workflow permanently deleted."
+msgid_plural "%s notification workflows permanently deleted."
+msgstr[0] "%s件の通知ワークフローを完全に削除しました。"
+
+#: lib/Notifications/Plugin.php:306
+msgid "%s notification workflow moved to the Trash."
+msgid_plural "%s notification workflows moved to the Trash."
+msgstr[0] "%s件の通知ワークフローをゴミ箱に移動しました。"
+
+#: lib/Notifications/Plugin.php:312
+msgid "%s notification workflow restored from the Trash."
+msgid_plural "%s notification workflows restored from the Trash."
+msgstr[0] "%s件の通知ワークフローをゴミ箱から復元しました。"
+
+#: lib/Notifications/Plugin.php:346
+msgid "Please select at least one event"
+msgstr "イベントを1つ以上選択してください"
+
+#: lib/Notifications/Plugin.php:379
+msgid "Not filtered"
+msgstr "フィルターなし"
+
+#: lib/Notifications/Table/Base.php:183
+msgid "Excerpt View"
+msgstr "抜粋表示"
+
+#: lib/Notifications/Table/Notifications.php:156
+#: lib/Notifications/Table/Workflows.php:142
+#: modules/calendar/library/calendar-methods.php:893
+#: modules/content-board/content-board.php:423
+#: modules/content-board/library/content-board-utilities.php:246
+#: modules/content-board/library/content-board-utilities.php:1161
+#: modules/content-overview/content-overview.php:430
+#: modules/content-overview/library/content-overview-utilities.php:485
+msgid "Title"
+msgstr "タイトル"
+
+#: lib/Notifications/Table/Notifications.php:157
+msgid "Message"
+msgstr "メッセージ"
+
+#: lib/Notifications/Table/Notifications.php:158
+#: modules/calendar/library/calendar-utilities.php:1063
+#: modules/content-board/library/content-board-utilities.php:120
+#: modules/content-overview/library/content-overview-methods.php:345
+#: modules/editorial-metadata/editorial-metadata.php:290
+#: modules/notifications-log/library/NotificationsLogTable.php:510
+msgid "Date"
+msgstr "日付"
+
+#: lib/Notifications/Table/Notifications.php:159
+#: lib/Notifications/Table/Workflows.php:143
+#: modules/calendar/library/calendar-utilities.php:1058, fuzzy
+msgid "ID"
+msgstr "ID"
+
+#: lib/Notifications/Table/Notifications.php:235
+msgid "You don't have any notifications"
+msgstr "通知はありません"
+
+#: lib/Notifications/Table/Workflows.php:217
+msgid "No workflows found."
+msgstr "ワークフローが見つかりません。"
+
+#: lib/Notifications/Workflow/Option/SkipUser.php:26
+msgid "Skip current user"
+msgstr "現在のユーザーをスキップ"
+
+#: lib/Notifications/Workflow/Option/SkipUser.php:31
+msgid "Skip notifications for the user who triggered the action"
+msgstr "アクションを実行したユーザーへの通知をスキップ"
+
+#: lib/Notifications/Workflow/Step/Channel/Email.php:31
+#: modules/editorial-comments/editorial-comments.php:1323
+msgid "Email"
+msgstr "メールアドレス"
+
+#: lib/Notifications/Workflow/Step/Content/Main.php:29
+#: modules/calendar/library/calendar-methods.php:942
+#: modules/content-board/library/content-board-utilities.php:1209
+#: modules/content-overview/library/content-overview-utilities.php:533
+#: modules/improved-notifications/improved-notifications.php:1336
+#: views/workflow_help.html.php:2
+msgid "Content"
+msgstr "コンテンツ"
+
+#: lib/Notifications/Workflow/Step/Content/Main.php:53
+msgid "Subject"
+msgstr "件名"
+
+#: lib/Notifications/Workflow/Step/Content/Main.php:54
+msgid "Body"
+msgstr "本文"
+
+#: lib/Notifications/Workflow/Step/Event/Editorial_Comment.php:24
+msgid "When an editorial comment is added"
+msgstr "編集コメントが追加されたとき"
+
+#: lib/Notifications/Workflow/Step/Event/Editorial_Comment.php:96
+msgid "Comment: %s (%d)"
+msgstr "コメント: %s (%d)"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Post_Status.php:34
+msgid "When the status is changed"
+msgstr "ステータスが変更されたとき"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Post_Status.php:35
+msgid "Previous status"
+msgstr "変更前のステータス"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Post_Status.php:36
+msgid "New status"
+msgstr "新しいステータス"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Post_Status.php:37
+msgid "- any status -"
+msgstr "- すべてのステータス -"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Post_Status.php:59
+msgid "New"
+msgstr "新規"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Post_Status.php:64
+msgid "Auto-draft"
+msgstr "自動下書き"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Taxonomies.php:34
+#: modules/calendar/library/calendar-utilities.php:1212
+#: modules/content-board/content-board.php:770
+#: modules/content-board/content-board.php:830
+#: modules/content-overview/content-overview.php:976
+#: modules/content-overview/content-overview.php:1043
+msgid "Taxonomies"
+msgstr "タクソノミー"
+
+#: lib/Notifications/Workflow/Step/Event/Post_StatusTransition.php:28
+msgid "When the content is moved to a new status"
+msgstr "コンテンツが新しいステータスに移動されたとき"
+
+#: lib/Notifications/Workflow/Step/Event/Post_StatusTransition.php:118
+msgid "Old post status: %s"
+msgstr "以前の投稿ステータス: %s"
+
+#: lib/Notifications/Workflow/Step/Event/Post_StatusTransition.php:122
+msgid "New post status: %s"
+msgstr "新しい投稿ステータス: %s"
+
+#: lib/Notifications/Workflow/Step/Event/Post_TaxonomyUpdate.php:28
+msgid "When taxonomy is updated"
+msgstr "taxonomyが更新されたとき"
+
+#: lib/Notifications/Workflow/Step/Event/Post_Update.php:26
+msgid "When the content is updated"
+msgstr "コンテンツが更新されたとき"
+
+#: lib/Notifications/Workflow/Step/Event_Content/Category.php:24
+#: modules/calendar/library/calendar-utilities.php:1079
+msgid "Category"
+msgid_plural "Categories"
+msgstr[0] "カテゴリー"
+
+#: lib/Notifications/Workflow/Step/Event_Content/Filter/Category.php:34
+#: modules/calendar/library/calendar-methods.php:925
+#: modules/content-board/library/content-board-utilities.php:1192
+#: modules/content-overview/library/content-overview-utilities.php:516
+msgid "Categories"
+msgstr "カテゴリー"
+
+#: lib/Notifications/Workflow/Step/Event_Content/Filter/Post_Type.php:34
+#: modules/editorial-metadata/library/editorial-metadata-list-table.php:46
+msgid "Post Types"
+msgstr "投稿タイプ"
+
+#: lib/Notifications/Workflow/Step/Event_Content/Filter/Term.php:33
+msgid "Terms"
+msgstr "ターム"
+
+#: lib/Notifications/Workflow/Step/Event_Content/Post_Type.php:24
+msgid "Post type"
+msgstr "post type"
+
+#: lib/Notifications/Workflow/Step/Event_Content/Taxonomy.php:24
+msgid "Taxonomy"
+msgstr "taxonomy"
+
+#: lib/Notifications/Workflow/Step/Receiver/Author.php:26
+msgid "Authors of the content"
+msgstr "コンテンツの作成者"
+
+#: lib/Notifications/Workflow/Step/Receiver/Author.php:96
+msgid "Authors"
+msgstr "作成者"
+
+#: lib/Notifications/Workflow/Step/Receiver/Follower.php:30
+msgid "Users who selected \"Notify me\" for the content"
+msgstr "コンテンツの「通知を受け取る」を選択したユーザー"
+
+#: lib/Notifications/Workflow/Step/Receiver/Follower.php:111, fuzzy
+msgid "role:%s"
+msgstr "role:%s"
+
+#: lib/Notifications/Workflow/Step/Receiver/Follower.php:135
+msgid "group %d: %s"
+msgstr "グループ %d: %s"
+
+#: lib/Notifications/Workflow/Step/Receiver/Follower.php:156
+msgid "user"
+msgstr "ユーザー"
+
+#: lib/Notifications/Workflow/Step/Receiver/Follower.php:171
+msgid "email"
+msgstr "メール"
+
+#: lib/Notifications/Workflow/Step/Receiver/Follower.php:213
+msgid "\"Notify me\""
+msgstr "「通知する」"
+
+#: lib/Notifications/Workflow/Step/Receiver/Group.php:31
+msgid "Permission Groups"
+msgstr "権限グループ"
+
+#: lib/Notifications/Workflow/Step/Receiver/Group.php:237
+msgid "%d Group"
+msgid_plural "%d Groups"
+msgstr[0] "%d グループ"
+
+#: lib/Notifications/Workflow/Step/Receiver/ParentAuthor.php:26
+msgid "Authors of the parent page"
+msgstr "親ページの投稿者"
+
+#: lib/Notifications/Workflow/Step/Receiver/ParentAuthor.php:106
+msgid "Parent Page Authors"
+msgstr "親ページの投稿者"
+
+#: lib/Notifications/Workflow/Step/Receiver/RevisionAuthor.php:39
+msgid "Author of the revision"
+msgstr "リビジョンの投稿者"
+
+#: lib/Notifications/Workflow/Step/Receiver/RevisionAuthor.php:105
+msgid "Revision Author"
+msgstr "リビジョンの投稿者"
+
+#: lib/Notifications/Workflow/Step/Receiver/Role.php:188
+msgid "%d Role"
+msgid_plural "%d Roles"
+msgstr[0] "%d 権限グループ"
+
+#: lib/Notifications/Workflow/Step/Receiver/Site_Admin.php:24
+#: lib/Notifications/Workflow/Step/Receiver/Site_Admin.php:73
+msgid "Site Administrator"
+msgstr "サイト管理者"
+
+#: lib/Notifications/Workflow/Step/Receiver/User.php:167
+msgid "%d User"
+msgid_plural "%d Users"
+msgstr[0] "%d ユーザー"
 
 #: modules/async-notifications/async-notifications.php:71
 msgid "Async Notifications"
 msgstr "非同期通知"
 
 #: modules/async-notifications/async-notifications.php:180
-#, php-format
 msgid "Event: %s, Workflow ID: %s, Post ID: %s, User ID: %s"
 msgstr "イベント: %s、ワークフロー ID: %s、投稿 ID: %s、ユーザー ID: %s"
 
-#: modules/calendar/calendar.php:228
-#: modules/calendar/calendar.php:427
-#: modules/calendar/calendar.php:444
-#: modules/calendar/calendar.php:445
+#: modules/calendar/calendar.php:334
+#: modules/calendar/calendar.php:539
+#: modules/calendar/calendar.php:556
+#: modules/calendar/calendar.php:557
 msgid "Content Calendar"
 msgstr "コンテンツカレンダー"
 
-#: modules/calendar/calendar.php:253
+#: modules/calendar/calendar.php:359
 msgid "Post date updated."
 msgstr "投稿日を更新しました。"
 
-#: modules/calendar/calendar.php:254
+#: modules/calendar/calendar.php:360
 msgid "Post status updated."
 msgstr "投稿ステータスを更新しました。"
 
-#: modules/calendar/calendar.php:255
+#: modules/calendar/calendar.php:361
 msgid "There was an error updating the post. Please try again."
 msgstr "投稿の更新中にエラーが発生しました。もう一度やり直してください。"
 
-#: modules/calendar/calendar.php:259
-#, php-format
+#: modules/calendar/calendar.php:365
 msgid ""
 "Updating the post date dynamically doesn't work for published content. "
 "Please <a href='%s'>edit the post</a>."
 msgstr "投稿日を動的に更新しても、発行済みコンテンツでは機能しません。 <a href='%s'>投稿を編集</a>してください。"
 
-#: modules/calendar/calendar.php:263
+#: modules/calendar/calendar.php:369
 msgid ""
-"iCal secret key regenerated. Please inform all users they will need to "
+"Calendar feed tokens revoked. Please inform all users they will need to "
 "resubscribe."
-msgstr "iCal 秘密鍵を再生成しました。再登録が必要なすべてのユーザーに通知してください。"
+msgstr "カレンダーフィードのトークンが無効化されました。すべてのユーザーに再登録が必要であることをお知らせください。"
 
-#: modules/calendar/calendar.php:271
+#: modules/calendar/calendar.php:373
+msgid ""
+"Your calendar subscription link was revoked. Copy the new link before you "
+"subscribe again."
+msgstr "カレンダーの購読リンクが無効化されました。再度購読する前に、新しいリンクをコピーしてください。"
+
+#: modules/calendar/calendar.php:381
 #: modules/editorial-comments/editorial-comments.php:82
 #: modules/editorial-metadata/editorial-metadata.php:119
-#: modules/notifications/notifications.php:96
+#: modules/notifications/notifications.php:97
 msgid "Overview"
 msgstr "概要"
 
-#: modules/calendar/calendar.php:272
+#: modules/calendar/calendar.php:382
 msgid ""
 "<p>The calendar is a convenient week-by-week or month-by-month view into "
 "your content. Quickly see which stories are on track to being published on "
 "time, and which will need extra effort.</p>"
-msgstr "<p>カレンダーは、週単位または月単位でコンテンツを表示する便利な機能です。どの投稿が予定どおり公開しているか、どの投稿に追加の作業が必要かをすばやく確認できます。</p>"
+msgstr ""
+"<p>カレンダーは、週単位または月単位でコンテンツを表示する便利な機能です。どの投稿が予定どおり公開しているか、どの投稿に追加の作業が必要かをすばやく確"
+"認できます。</p>"
 
-#: modules/calendar/calendar.php:277
+#: modules/calendar/calendar.php:387
 msgid ""
 "<p><strong>For more information:</strong></p><p><a "
 "href=\"https://publishpress.com/features/calendar/\">Calendar "
 "Documentation</a></p><p><a "
 "href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
 "Github</a></p>"
-msgstr "<p><strong>詳細情報:</strong></p> <p><a href=\"https://publishpress.com/features/calendar/\">カレンダーのドキュメント</a></p><p><a href=\"https://github.com/ostraining/PublishPress\">PublishPress on Github</a></p>"
+msgstr ""
+"<p><strong>詳細情報:</strong></p> <p><a "
+"href=\"https://publishpress.com/features/calendar/\">カレンダーのドキュメント</a></"
+"p><p><a href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
+"Github</a></p>"
 
-#: modules/calendar/calendar.php:746
-#: modules/calendar/library/calendar-utilities.php:1266
-#: modules/content-board/content-board.php:1043
+#: modules/calendar/calendar.php:628
+msgid ""
+"Calendar subscription links from before this update no longer work. Open "
+"the Content Calendar and copy a new subscribe link."
+msgstr "この更新以前のカレンダー購読リンクは使えなくなりました。コンテンツカレンダーを開き、新しい購読リンクをコピーしてください。"
+
+#: modules/calendar/calendar.php:912
+#: modules/calendar/library/calendar-utilities.php:1265
+#: modules/content-board/content-board.php:1052
 msgid "Weeks"
 msgstr "週"
 
-#: modules/calendar/calendar.php:747
+#: modules/calendar/calendar.php:913
 msgid "Start Date"
 msgstr "開始日"
 
-#: modules/calendar/calendar.php:748
+#: modules/calendar/calendar.php:914
 #: modules/calendar/library/calendar-utilities.php:467
 #: modules/calendar/library/calendar-utilities.php:468
 #: modules/content-board/library/content-board-utilities.php:28
@@ -296,113 +1632,117 @@ msgstr "開始日"
 msgid "Me Mode"
 msgstr "私モード"
 
-#: modules/calendar/calendar.php:749
+#: modules/calendar/calendar.php:915
 msgid "Show Revision"
 msgstr "リビジョンを表示"
 
-#: modules/calendar/calendar.php:750
+#: modules/calendar/calendar.php:916
 #: modules/calendar/library/calendar-utilities.php:486
-#: modules/content-board/library/content-board-utilities.php:98
-#: modules/content-overview/library/content-overview-methods.php:323
+#: modules/content-board/library/content-board-utilities.php:102
+#: modules/content-overview/library/content-overview-methods.php:327
 msgid "Search"
 msgstr "検索"
 
-#: modules/calendar/calendar.php:928
-#: modules/content-board/library/content-board-methods.php:166
-#: modules/content-overview/content-overview.php:684
+#: modules/calendar/calendar.php:1094
+#: modules/content-board/library/content-board-methods.php:147
+#: modules/content-overview/content-overview.php:694
 msgid "Filter updated successfully."
 msgstr "フィルターを正常に更新しました。"
 
-#: modules/calendar/calendar.php:935
+#: modules/calendar/calendar.php:1101
 msgid "Filter reset successfully."
 msgstr "フィルターのリセットに成功しました。"
 
-#: modules/calendar/calendar.php:1008
-#: modules/content-board/content-board.php:709
-#: modules/content-overview/content-overview.php:847
-#: modules/content-overview/content-overview.php:871
-#: modules/content-overview/content-overview.php:923
-#: modules/notifications-log/library/NotificationsLogTable.php:507
+#: modules/calendar/calendar.php:1174
+#: modules/content-board/content-board.php:712
+#: modules/content-overview/content-overview.php:873
+#: modules/content-overview/content-overview.php:897
+#: modules/content-overview/content-overview.php:949
+#: modules/notifications-log/library/NotificationsLogTable.php:514
 msgid "Status"
 msgstr "ステータス"
 
-#: modules/calendar/calendar.php:1009
-#: modules/calendar/calendar.php:1240
-#: modules/calendar/library/calendar-methods.php:875
-#: modules/calendar/library/calendar-methods.php:1260
+#: modules/calendar/calendar.php:1175
+#: modules/calendar/calendar.php:1420
+#: modules/calendar/library/calendar-methods.php:915
+#: modules/calendar/library/calendar-methods.php:1300
 #: modules/calendar/library/calendar-utilities.php:115
-#: modules/calendar/library/calendar-utilities.php:1075
-#: modules/calendar/library/calendar-utilities.php:1194
-#: modules/content-board/content-board.php:699
-#: modules/content-board/content-board.php:710
-#: modules/content-board/content-board.php:753
-#: modules/content-board/content-board.php:812
-#: modules/content-board/library/content-board-utilities.php:647
-#: modules/content-board/library/content-board-utilities.php:1180
-#: modules/content-overview/content-overview.php:854
-#: modules/content-overview/content-overview.php:877
-#: modules/content-overview/content-overview.php:930
-#: modules/content-overview/content-overview.php:998
-#: modules/content-overview/content-overview.php:1264
+#: modules/calendar/library/calendar-utilities.php:1074
+#: modules/calendar/library/calendar-utilities.php:1193
+#: modules/content-board/content-board.php:702
+#: modules/content-board/content-board.php:713
+#: modules/content-board/content-board.php:756
+#: modules/content-board/content-board.php:815
+#: modules/content-board/library/content-board-utilities.php:649
+#: modules/content-board/library/content-board-utilities.php:1182
+#: modules/content-overview/content-overview.php:880
+#: modules/content-overview/content-overview.php:903
+#: modules/content-overview/content-overview.php:956
+#: modules/content-overview/content-overview.php:1024
+#: modules/content-overview/content-overview.php:1296
 #: modules/content-overview/library/content-overview-utilities.php:506
 #: modules/content-overview/library/content-overview-utilities.php:769
-#: modules/editorial-comments/library/EditorialCommentsTable.php:230
+#: modules/editorial-comments/library/EditorialCommentsTable.php:226
 msgid "Author"
 msgid_plural "Authors"
 msgstr[0] "投稿者"
 
-#: modules/calendar/calendar.php:1010
-#: modules/calendar/calendar.php:1248
+#: modules/calendar/calendar.php:1176
+#: modules/calendar/calendar.php:1428
 #: modules/calendar/library/calendar-utilities.php:146
-#: modules/calendar/library/calendar-utilities.php:1054
-#: modules/calendar/library/calendar-utilities.php:1195
-#: modules/content-board/content-board.php:698
-#: modules/content-board/content-board.php:711
-#: modules/content-board/content-board.php:752
-#: modules/content-board/content-board.php:813
-#: modules/content-board/library/content-board-utilities.php:677
-#: modules/content-board/library/content-board-utilities.php:1153
-#: modules/content-overview/content-overview.php:853
-#: modules/content-overview/content-overview.php:878
-#: modules/content-overview/content-overview.php:929
-#: modules/content-overview/content-overview.php:999
+#: modules/calendar/library/calendar-utilities.php:1053
+#: modules/calendar/library/calendar-utilities.php:1194
+#: modules/content-board/content-board.php:701
+#: modules/content-board/content-board.php:714
+#: modules/content-board/content-board.php:755
+#: modules/content-board/content-board.php:816
+#: modules/content-board/library/content-board-utilities.php:679
+#: modules/content-board/library/content-board-utilities.php:1155
+#: modules/content-overview/content-overview.php:879
+#: modules/content-overview/content-overview.php:904
+#: modules/content-overview/content-overview.php:955
+#: modules/content-overview/content-overview.php:1025
 #: modules/content-overview/library/content-overview-utilities.php:479
 #: modules/content-overview/library/content-overview-utilities.php:799
 msgid "Post Type"
 msgstr "投稿タイプ"
 
-#: modules/calendar/calendar.php:1131
+#: modules/calendar/calendar.php:1311
 msgid "Post moved to the trash."
 msgid_plural "%d posts moved to the trash."
 msgstr[0] "投稿がゴミ箱に移動されました。"
 
-#: modules/calendar/calendar.php:1147
-#: modules/content-board/content-board.php:614
+#: modules/calendar/calendar.php:1327
+#: modules/content-board/content-board.php:617
 #: modules/content-overview/library/content-overview-methods.php:214
 msgid "Undo"
 msgstr "取り消し"
 
-#: modules/calendar/calendar.php:1157
+#: modules/calendar/calendar.php:1337
 msgid "Post restored from the Trash."
 msgid_plural "%d posts restored from the Trash."
 msgstr[0] "投稿がゴミ箱から復元されました。"
 
-#: modules/calendar/calendar.php:1189
+#: modules/calendar/calendar.php:1369
 #, fuzzy
 msgid "Initializing the calendar. Please wait..."
 msgstr "カレンダーを初期化しています。しばらくお待ちください ..."
 
-#: modules/calendar/calendar.php:1193
+#: modules/calendar/calendar.php:1373
 msgid ""
 "It seems like it is taking too long. Please, try reloading the page again "
 "and check the browser console looking for errors."
 msgstr "時間がかかりすぎているようです。ページを再度読み込み、ブラウザのコンソールでエラーがないか確認してみてください。"
 
-#: modules/calendar/calendar.php:1837
+#: modules/calendar/calendar.php:2089
 msgid ""
 "The selected user doesn't have enough permissions to be set as the post "
 "author."
 msgstr "選択したユーザーには、投稿者として設定するのに十分な権限がありません。"
+
+#: modules/calendar/calendar.php:2098
+msgid "You do not have permission to set another user as the post author."
+msgstr "別のユーザーを投稿者に設定する権限がありません。"
 
 #: modules/calendar/library/calendar-methods.php:87
 msgid "Post types to show"
@@ -448,424 +1788,410 @@ msgstr "常に完全な投稿タイトルを表示"
 msgid "At least one post type must be selected"
 msgstr "少なくとも1つの投稿タイプを選択する必要があります"
 
-#: modules/calendar/library/calendar-methods.php:294
+#: modules/calendar/library/calendar-methods.php:281
 msgid "edit"
 msgstr "編集"
 
-#: modules/calendar/library/calendar-methods.php:308
-#, php-format
+#: modules/calendar/library/calendar-methods.php:295
 msgid ""
 "For Revisions integration on the Content Calendar, Overview and Content "
 "Board, please update %sPublishPress Revisions Pro%s."
-msgstr "コンテンツカレンダー、概要、コンテンツボードに Revisions を統合するには、%sPublishPress Revisions Pro%s を更新してください。"
+msgstr ""
+"コンテンツカレンダー、概要、コンテンツボードに Revisions を統合するには、%sPublishPress Revisions Pro%s "
+"を更新してください。"
 
-#: modules/calendar/library/calendar-methods.php:309
-#, php-format
+#: modules/calendar/library/calendar-methods.php:296
 msgid ""
 "For Revisions integration on the Content Calendar, Overview and Content "
 "Board, please update %sPublishPress Revisions%s."
-msgstr "コンテンツカレンダー、概要、コンテンツボードに Revisions を統合するには、%sPublishPress Revisions%s を更新してください。"
+msgstr ""
+"コンテンツカレンダー、概要、コンテンツボードに Revisions を統合するには、%sPublishPress Revisions%s "
+"を更新してください。"
 
-#: modules/calendar/library/calendar-methods.php:326
-#, php-format
+#: modules/calendar/library/calendar-methods.php:313
 msgid ""
 "To refine your workflow with custom Post Statuses, install the "
 "%sPublishPress Statuses%s plugin."
 msgstr "カスタム投稿ステータスを使用してワークフローを改善するには、%sPublishPress Statuses%s プラグインをインストールします。"
 
-#: modules/calendar/library/calendar-methods.php:340
-#, php-format
+#: modules/calendar/library/calendar-methods.php:327
 msgid "For custom Revision Statuses, upgrade to %sPublishPress Statuses Pro%s."
 msgstr "リビジョンステータスをカスタマイズするには、%sPublishPress Statuses Pro%s にアップグレードしてください。"
 
-#: modules/calendar/library/calendar-methods.php:423
+#: modules/calendar/library/calendar-methods.php:410
 msgid "Publishing Time"
 msgstr "公開時刻"
 
-#: modules/calendar/library/calendar-methods.php:479
+#: modules/calendar/library/calendar-methods.php:466
 msgid "All posts"
 msgstr "すべての投稿"
 
-#: modules/calendar/library/calendar-methods.php:527
-#: modules/dashboard/dashboard.php:368
-#: modules/dashboard/dashboard.php:391
-#: modules/dashboard/dashboard.php:425
+#: modules/calendar/library/calendar-methods.php:514
+#: modules/dashboard/dashboard.php:370
+#: modules/dashboard/dashboard.php:393
+#: modules/dashboard/dashboard.php:427
 msgid "Disabled"
 msgstr "無効化"
 
-#: modules/calendar/library/calendar-methods.php:528
-#: modules/dashboard/dashboard.php:369
-#: modules/dashboard/dashboard.php:392
-#: modules/dashboard/dashboard.php:426
+#: modules/calendar/library/calendar-methods.php:515
+#: modules/dashboard/dashboard.php:371
+#: modules/dashboard/dashboard.php:394
+#: modules/dashboard/dashboard.php:428
 msgid "Enabled"
 msgstr "有効化"
 
-#: modules/calendar/library/calendar-methods.php:546
-msgid "Regenerate calendar feed secret"
-msgstr "カレンダーフィードの秘密を再生成する"
+#: modules/calendar/library/calendar-methods.php:533
+msgid "Revoke all calendar feed tokens"
+msgstr "すべてのカレンダーフィードトークンを無効化"
 
-#: modules/calendar/library/calendar-methods.php:788
+#: modules/calendar/library/calendar-methods.php:677
+msgid "You cannot rotate the feed key."
+msgstr "フィードキーをローテーションすることはできません。"
+
+#: modules/calendar/library/calendar-methods.php:834
 #, fuzzy
 msgid "Invalid input"
 msgstr "無効な入力"
 
-#: modules/calendar/library/calendar-methods.php:794
+#: modules/calendar/library/calendar-methods.php:852
 msgid "Post not found"
 msgstr "投稿が見つかりません"
 
-#: modules/calendar/library/calendar-methods.php:799
-#, fuzzy
-msgid "No enough permissions"
-msgstr "十分な権限がありません"
+#: modules/calendar/library/calendar-methods.php:855
+msgid "Not enough permissions"
+msgstr "権限が不足しています"
 
-#: modules/calendar/library/calendar-methods.php:808
+#: modules/calendar/library/calendar-methods.php:858
+#: modules/calendar/library/calendar-methods.php:864
 msgid "Invalid date"
 msgstr "無効な日付"
 
-#: modules/calendar/library/calendar-methods.php:853
-#: modules/content-board/content-board.php:421
-#: modules/content-board/library/content-board-utilities.php:244
-#: modules/content-board/library/content-board-utilities.php:1159
-#: modules/content-overview/content-overview.php:430
-#: modules/content-overview/library/content-overview-utilities.php:485
-msgid "Title"
-msgstr "タイトル"
-
-#: modules/calendar/library/calendar-methods.php:864
+#: modules/calendar/library/calendar-methods.php:904
 msgid "Publish Time"
 msgstr "公開時刻"
 
-#: modules/calendar/library/calendar-methods.php:885
-#: modules/content-board/library/content-board-utilities.php:1190
-#: modules/content-overview/library/content-overview-utilities.php:516
-msgid "Categories"
-msgstr "カテゴリー"
-
-#: modules/calendar/library/calendar-methods.php:894
-#: modules/content-board/library/content-board-utilities.php:1199
+#: modules/calendar/library/calendar-methods.php:934
+#: modules/content-board/library/content-board-utilities.php:1201
 #: modules/content-overview/library/content-overview-utilities.php:525
 msgid "Tags"
 msgstr "タグ"
 
-#: modules/calendar/library/calendar-methods.php:902
-#: modules/content-board/library/content-board-utilities.php:1207
-#: modules/content-overview/library/content-overview-utilities.php:533
-#: modules/improved-notifications/improved-notifications.php:1337
-#: views/workflow_help.html.php:2
-msgid "Content"
-msgstr "コンテンツ"
-
-#: modules/calendar/library/calendar-methods.php:1001
+#: modules/calendar/library/calendar-methods.php:1041
 msgid "Publish on"
 msgstr "公開"
 
-#: modules/calendar/library/calendar-methods.php:1200
-#: modules/calendar/library/calendar-methods.php:1249
+#: modules/calendar/library/calendar-methods.php:1240
+#: modules/calendar/library/calendar-methods.php:1289
 #: modules/notifications-log/notifications-log.php:213
 msgid "Loading..."
 msgstr "読み込み中…"
 
-#: modules/calendar/library/calendar-methods.php:1201
+#: modules/calendar/library/calendar-methods.php:1241
 msgid "Loading item..."
 msgstr "項目を読み込み中 ..."
 
-#: modules/calendar/library/calendar-methods.php:1202
+#: modules/calendar/library/calendar-methods.php:1242
 msgid "Click to add"
 msgstr "クリックして追加"
 
-#: modules/calendar/library/calendar-methods.php:1203
+#: modules/calendar/library/calendar-methods.php:1243
 msgid "Moving the item..."
 msgstr "項目を移動 ..."
 
-#: modules/calendar/library/calendar-methods.php:1204
-#, php-format
+#: modules/calendar/library/calendar-methods.php:1244
 msgid "Hide the %s last items"
 msgstr "最後の%s項目を非表示"
 
-#: modules/calendar/library/calendar-methods.php:1205
-#, php-format
+#: modules/calendar/library/calendar-methods.php:1245
 msgid "Show %s more"
 msgstr "さらに%sを表示"
 
-#: modules/calendar/library/calendar-methods.php:1206
-#: modules/calendar/library/calendar-methods.php:1716
+#: modules/calendar/library/calendar-methods.php:1246
+#: modules/calendar/library/calendar-methods.php:1765
 msgid "Untitled"
 msgstr "無題"
 
-#: modules/calendar/library/calendar-methods.php:1207
+#: modules/calendar/library/calendar-methods.php:1247
 msgid "Refresh"
 msgstr "更新"
 
-#: modules/calendar/library/calendar-methods.php:1208
+#: modules/calendar/library/calendar-methods.php:1248
 msgid "Previous page"
 msgstr "前のページ"
 
-#: modules/calendar/library/calendar-methods.php:1209
+#: modules/calendar/library/calendar-methods.php:1249
 msgid "Previous week"
 msgstr "前の週"
 
-#: modules/calendar/library/calendar-methods.php:1210
+#: modules/calendar/library/calendar-methods.php:1250
 msgid "Next week"
 msgstr "次の週"
 
-#: modules/calendar/library/calendar-methods.php:1211
+#: modules/calendar/library/calendar-methods.php:1251
 msgid "Next page"
 msgstr "次のページ"
 
-#: modules/calendar/library/calendar-methods.php:1212
+#: modules/calendar/library/calendar-methods.php:1252
 #: modules/calendar/library/calendar-utilities.php:477
 #: modules/calendar/library/calendar-utilities.php:507
+#: modules/calendar/library/calendar-utilities.php:541
 msgid "Close"
 msgstr "閉じる"
 
-#: modules/calendar/library/calendar-methods.php:1213
+#: modules/calendar/library/calendar-methods.php:1253
+#: modules/editorial-comments/lib/editorial-comments.js:347
 msgid "Save"
 msgstr "保存"
 
-#: modules/calendar/library/calendar-methods.php:1214
+#: modules/calendar/library/calendar-methods.php:1254
 msgid "Saving..."
 msgstr "保存中 ..."
 
-#: modules/calendar/library/calendar-methods.php:1215
+#: modules/calendar/library/calendar-methods.php:1255
 msgid "Save and edit"
 msgstr "保存と編集"
 
-#: modules/calendar/library/calendar-methods.php:1216
-#, php-format
+#: modules/calendar/library/calendar-methods.php:1256
 msgid "Add content for %s"
 msgstr "%sにコンテンツを追加"
 
-#: modules/calendar/library/calendar-methods.php:1217
+#: modules/calendar/library/calendar-methods.php:1257
 msgid "Post type not found"
 msgstr "投稿タイプが見つかりません"
 
-#: modules/calendar/library/calendar-methods.php:1218
+#: modules/calendar/library/calendar-methods.php:1258
 msgid "Post type:"
 msgstr "投稿タイプ:"
 
-#: modules/calendar/library/calendar-methods.php:1219
-#: modules/content-board/library/content-board-utilities.php:1130
+#: modules/calendar/library/calendar-methods.php:1259
+#: modules/content-board/library/content-board-utilities.php:1132
 #: modules/content-overview/library/content-overview-utilities.php:456
 msgid "Please, wait! Loading the form fields..."
 msgstr "しばらくお待ちください。フォームフィールドを読み込み中です ..."
 
-#: modules/calendar/library/calendar-methods.php:1220
+#: modules/calendar/library/calendar-methods.php:1260
 msgid "Sun"
 msgstr "日曜"
 
-#: modules/calendar/library/calendar-methods.php:1221
+#: modules/calendar/library/calendar-methods.php:1261
 msgid "Mon"
 msgstr "月"
 
-#: modules/calendar/library/calendar-methods.php:1222
+#: modules/calendar/library/calendar-methods.php:1262
 msgid "Tue"
 msgstr "火曜"
 
-#: modules/calendar/library/calendar-methods.php:1223
+#: modules/calendar/library/calendar-methods.php:1263
 msgid "Wed"
 msgstr "水曜"
 
-#: modules/calendar/library/calendar-methods.php:1224
+#: modules/calendar/library/calendar-methods.php:1264
 msgid "Thu"
 msgstr "木曜"
 
-#: modules/calendar/library/calendar-methods.php:1225
+#: modules/calendar/library/calendar-methods.php:1265
 msgid "Fri"
 msgstr "金曜"
 
-#: modules/calendar/library/calendar-methods.php:1226
+#: modules/calendar/library/calendar-methods.php:1266
 #, fuzzy
 msgid "Sat"
 msgstr "土曜"
 
-#: modules/calendar/library/calendar-methods.php:1227
+#: modules/calendar/library/calendar-methods.php:1267
 msgid "Jan"
 msgstr "1月"
 
-#: modules/calendar/library/calendar-methods.php:1228
+#: modules/calendar/library/calendar-methods.php:1268
 msgid "Feb"
 msgstr "2月"
 
-#: modules/calendar/library/calendar-methods.php:1229
+#: modules/calendar/library/calendar-methods.php:1269
 msgid "Mar"
 msgstr "3月"
 
-#: modules/calendar/library/calendar-methods.php:1230
+#: modules/calendar/library/calendar-methods.php:1270
 msgid "Apr"
 msgstr "4月"
 
-#: modules/calendar/library/calendar-methods.php:1231
+#: modules/calendar/library/calendar-methods.php:1271
 #, fuzzy
 msgid "May"
 msgstr "5月"
 
-#: modules/calendar/library/calendar-methods.php:1232
+#: modules/calendar/library/calendar-methods.php:1272
 msgid "Jun"
 msgstr "6月"
 
-#: modules/calendar/library/calendar-methods.php:1233
+#: modules/calendar/library/calendar-methods.php:1273
 msgid "Jul"
 msgstr "7月"
 
-#: modules/calendar/library/calendar-methods.php:1234
+#: modules/calendar/library/calendar-methods.php:1274
 msgid "Aug"
 msgstr "8月"
 
-#: modules/calendar/library/calendar-methods.php:1235
+#: modules/calendar/library/calendar-methods.php:1275
 msgid "Sep"
 msgstr "9月"
 
-#: modules/calendar/library/calendar-methods.php:1236
+#: modules/calendar/library/calendar-methods.php:1276
 msgid "Oct"
 msgstr "10月"
 
-#: modules/calendar/library/calendar-methods.php:1237
+#: modules/calendar/library/calendar-methods.php:1277
 msgid "Nov"
 msgstr "11月"
 
-#: modules/calendar/library/calendar-methods.php:1238
+#: modules/calendar/library/calendar-methods.php:1278
 msgid "Dec"
 msgstr "12月"
 
-#: modules/calendar/library/calendar-methods.php:1239
+#: modules/calendar/library/calendar-methods.php:1279
 #: modules/calendar/library/calendar-utilities.php:51
-#: modules/content-board/library/content-board-utilities.php:598
+#: modules/content-board/library/content-board-utilities.php:600
 #: modules/content-overview/library/content-overview-utilities.php:707
 msgid "All statuses"
 msgstr "すべてのステータス"
 
-#: modules/calendar/library/calendar-methods.php:1240
+#: modules/calendar/library/calendar-methods.php:1280
 msgid "All categories"
 msgstr "すべてのカテゴリー"
 
-#: modules/calendar/library/calendar-methods.php:1241
+#: modules/calendar/library/calendar-methods.php:1281
 msgid "All tags"
 msgstr "すべてのタグ"
 
-#: modules/calendar/library/calendar-methods.php:1242
+#: modules/calendar/library/calendar-methods.php:1282
 #: modules/calendar/library/calendar-utilities.php:117
 #: modules/calendar/library/calendar-utilities.php:120
-#: modules/content-board/library/content-board-utilities.php:649
-#: modules/content-board/library/content-board-utilities.php:652
+#: modules/content-board/library/content-board-utilities.php:651
+#: modules/content-board/library/content-board-utilities.php:654
 #: modules/content-overview/library/content-overview-utilities.php:771
 #: modules/content-overview/library/content-overview-utilities.php:774
 msgid "All authors"
 msgstr "すべての投稿者"
 
-#: modules/calendar/library/calendar-methods.php:1243
+#: modules/calendar/library/calendar-methods.php:1283
 msgid "All types"
 msgstr "すベてのタイプ"
 
-#: modules/calendar/library/calendar-methods.php:1244
-#: modules/calendar/library/calendar-utilities.php:513
-#, php-format
+#: modules/calendar/library/calendar-methods.php:1284
+#: modules/calendar/library/calendar-utilities.php:512
+#: modules/calendar/lib/async-calendar/js/FilterBar.jsx:37
 msgid "%d week"
 msgid_plural "%d weeks"
 msgstr[0] "%d 週"
 
-#: modules/calendar/library/calendar-methods.php:1245
-#, php-format
+#: modules/calendar/library/calendar-methods.php:1285
 msgid "%d weeks"
 msgstr "%d週"
 
-#: modules/calendar/library/calendar-methods.php:1246
+#: modules/calendar/library/calendar-methods.php:1286
 msgid "Today"
 msgstr "今日"
 
-#: modules/calendar/library/calendar-methods.php:1247
+#: modules/calendar/library/calendar-methods.php:1287
 msgid "No terms"
 msgstr "条件なし"
 
-#: modules/calendar/library/calendar-methods.php:1248
-#: modules/content-board/content-board.php:1268
-#: modules/content-overview/content-overview.php:1240
+#: modules/calendar/library/calendar-methods.php:1288
+#: modules/content-board/content-board.php:1277
+#: modules/content-overview/content-overview.php:1272
 msgid "No results found"
 msgstr "結果が見つかりません"
 
-#: modules/calendar/library/calendar-methods.php:1250
-#: modules/content-board/content-board.php:1288
-#: modules/content-overview/content-overview.php:855
-#: modules/content-overview/content-overview.php:931
-#: modules/content-overview/content-overview.php:1265
+#: modules/calendar/library/calendar-methods.php:1290
+#: modules/content-board/content-board.php:1297
+#: modules/content-overview/content-overview.php:881
+#: modules/content-overview/content-overview.php:957
+#: modules/content-overview/content-overview.php:1297
 msgid "Post Date"
 msgstr "投稿日"
 
-#: modules/calendar/library/calendar-methods.php:1251
-#: modules/calendar/library/calendar-utilities.php:1097
-#: modules/content-board/content-board.php:1183
-#: modules/content-board/content-board.php:1289
-#: modules/content-overview/content-overview.php:1266
-#: modules/content-overview/content-overview.php:1749
-#: modules/editorial-comments/editorial-comments.php:644
-#: modules/editorial-metadata/library/editorial-metadata-list-table.php:159
+#: modules/calendar/library/calendar-methods.php:1291
+#: modules/calendar/library/calendar-utilities.php:1096
+#: modules/content-board/content-board.php:1192
+#: modules/content-board/content-board.php:1298
+#: modules/content-overview/content-overview.php:1298
+#: modules/content-overview/content-overview.php:1782
+#: modules/editorial-comments/editorial-comments.php:647
+#: modules/editorial-metadata/library/editorial-metadata-list-table.php:157
 msgid "Edit"
 msgstr "編集"
 
-#: modules/calendar/library/calendar-methods.php:1253
-#: modules/calendar/library/calendar-utilities.php:1114
-#: modules/content-board/content-board.php:1224
-#: modules/content-board/content-board.php:1291
-#: modules/content-overview/content-overview.php:1268
-#: modules/content-overview/content-overview.php:1790
+#: modules/calendar/library/calendar-methods.php:1293
+#: modules/calendar/library/calendar-utilities.php:1113
+#: modules/content-board/content-board.php:1233
+#: modules/content-board/content-board.php:1300
+#: modules/content-overview/content-overview.php:1300
+#: modules/content-overview/content-overview.php:1823
 msgid "Preview"
 msgstr "プレビュー"
 
-#: modules/calendar/library/calendar-methods.php:1254
-#: modules/calendar/library/calendar-utilities.php:1111
-#: modules/content-board/content-board.php:1211
-#: modules/content-board/content-board.php:1292
-#: modules/content-overview/content-overview.php:1269
-#: modules/content-overview/content-overview.php:1777
+#: modules/calendar/library/calendar-methods.php:1294
+#: modules/calendar/library/calendar-utilities.php:1110
+#: modules/content-board/content-board.php:1220
+#: modules/content-board/content-board.php:1301
+#: modules/content-overview/content-overview.php:1301
+#: modules/content-overview/content-overview.php:1810
 msgid "View"
 msgstr "表示"
 
-#: modules/calendar/library/calendar-methods.php:1255
-#: modules/content-board/content-board.php:1293
-#: modules/content-overview/content-overview.php:1270
+#: modules/calendar/library/calendar-methods.php:1295
+#: modules/content-board/content-board.php:1302
+#: modules/content-overview/content-overview.php:1302
 msgid "Previous Post"
 msgstr "前の投稿"
 
-#: modules/calendar/library/calendar-methods.php:1256
-#: modules/content-board/content-board.php:1294
-#: modules/content-overview/content-overview.php:1271
+#: modules/calendar/library/calendar-methods.php:1296
+#: modules/content-board/content-board.php:1303
+#: modules/content-overview/content-overview.php:1303
 msgid "Next Post"
 msgstr "次の投稿"
 
-#: modules/calendar/library/calendar-methods.php:1258
-#: modules/content-board/content-board.php:1296
-#: modules/content-overview/content-overview.php:1273
+#: modules/calendar/library/calendar-methods.php:1298
+#: modules/content-board/content-board.php:1305
+#: modules/content-overview/content-overview.php:1305
 msgid "Save Changes"
 msgstr "変更を保存"
 
-#: modules/calendar/library/calendar-methods.php:1259
-#: modules/content-board/content-board.php:1297
-#: modules/content-overview/content-overview.php:1274
+#: modules/calendar/library/calendar-methods.php:1299
+#: modules/content-board/content-board.php:1306
+#: modules/content-overview/content-overview.php:1306
 msgid "Taxonomy not set."
 msgstr "タクソノミーを設定していません。"
 
-#: modules/calendar/library/calendar-methods.php:1699
+#: modules/calendar/library/calendar-methods.php:1740
 msgid "No date supplied."
 msgstr "日付を指定していません。"
 
-#: modules/calendar/library/calendar-methods.php:1710
+#: modules/calendar/library/calendar-methods.php:1751
+#: modules/calendar/library/calendar-methods.php:1759
 #, fuzzy
 msgid "The selected post type is not enabled for the calendar."
 msgstr "選択した投稿タイプはカレンダーで有効化されていません。"
 
-#: modules/calendar/library/calendar-methods.php:1740
+#: modules/calendar/library/calendar-methods.php:1789
 msgid "Invalid Status supplied."
 msgstr "無効なステータスを指定しました。"
 
-#: modules/calendar/library/calendar-methods.php:1764
+#: modules/calendar/library/calendar-methods.php:1793
+#: modules/content-board/library/content-board-methods.php:177
+#: modules/content-overview/content-overview.php:724
+msgid "You do not have permission to create a post with the selected status."
+msgstr "選択したステータスで投稿を作成する権限がありません。"
+
+#: modules/calendar/library/calendar-methods.php:1817
 msgid "Invalid Publish Date supplied."
 msgstr "発行日が無効です。"
 
-#: modules/calendar/library/calendar-methods.php:1833
+#: modules/calendar/library/calendar-methods.php:1889
 #, fuzzy
 msgid "Post created successfully"
 msgstr "投稿を正常に作成しました"
 
-#: modules/calendar/library/calendar-methods.php:1840
+#: modules/calendar/library/calendar-methods.php:1896
 msgid "Post could not be created"
 msgstr "投稿を作成できませんでした"
 
@@ -876,25 +2202,24 @@ msgstr "(すべて非表示)"
 
 #: modules/calendar/library/calendar-utilities.php:90
 #: modules/calendar/library/calendar-utilities.php:93
-#: modules/content-board/library/content-board-utilities.php:624
-#: modules/content-board/library/content-board-utilities.php:627
+#: modules/content-board/library/content-board-utilities.php:626
+#: modules/content-board/library/content-board-utilities.php:629
 #: modules/content-overview/library/content-overview-utilities.php:746
 #: modules/content-overview/library/content-overview-utilities.php:749
-#, php-format
 msgid "All %s"
 msgstr "すべての%s"
 
 #: modules/calendar/library/calendar-utilities.php:150
-#: modules/content-board/library/content-board-utilities.php:681
+#: modules/content-board/library/content-board-utilities.php:683
 #: modules/content-overview/library/content-overview-utilities.php:803
 msgid "All post types"
 msgstr "すべての投稿タイプ"
 
 #: modules/calendar/library/calendar-utilities.php:169
 #: modules/calendar/library/calendar-utilities.php:485
-#: modules/content-board/library/content-board-utilities.php:97
-#: modules/content-board/library/content-board-utilities.php:700
-#: modules/content-overview/library/content-overview-methods.php:322
+#: modules/content-board/library/content-board-utilities.php:101
+#: modules/content-board/library/content-board-utilities.php:702
+#: modules/content-overview/library/content-overview-methods.php:326
 #: modules/content-overview/library/content-overview-utilities.php:822
 msgid "Search box"
 msgstr "検索ボックス"
@@ -903,13 +2228,13 @@ msgstr "検索ボックス"
 #: modules/calendar/library/calendar-utilities.php:309
 #: modules/calendar/library/calendar-utilities.php:347
 #: modules/calendar/library/calendar-utilities.php:433
-#: modules/content-board/content-board.php:1064
-#: modules/content-board/library/content-board-utilities.php:548
-#: modules/content-board/library/content-board-utilities.php:558
-#: modules/content-board/library/content-board-utilities.php:729
-#: modules/content-board/library/content-board-utilities.php:840
-#: modules/content-board/library/content-board-utilities.php:878
-#: modules/content-board/library/content-board-utilities.php:958
+#: modules/content-board/content-board.php:1073
+#: modules/content-board/library/content-board-utilities.php:550
+#: modules/content-board/library/content-board-utilities.php:560
+#: modules/content-board/library/content-board-utilities.php:731
+#: modules/content-board/library/content-board-utilities.php:842
+#: modules/content-board/library/content-board-utilities.php:880
+#: modules/content-board/library/content-board-utilities.php:960
 #: modules/content-overview/library/content-overview-utilities.php:653
 #: modules/content-overview/library/content-overview-utilities.php:663
 #: modules/content-overview/library/content-overview-utilities.php:851
@@ -920,57 +2245,57 @@ msgid "Apply"
 msgstr "適用"
 
 #: modules/calendar/library/calendar-utilities.php:211
-#: modules/content-board/library/content-board-utilities.php:742
+#: modules/content-board/library/content-board-utilities.php:744
 #: modules/content-overview/library/content-overview-utilities.php:864
 msgid "Select option..."
 msgstr "オプションを選択 ..."
 
 #: modules/calendar/library/calendar-utilities.php:245
 #: modules/calendar/library/calendar-utilities.php:279
-#: modules/content-board/library/content-board-utilities.php:112
-#: modules/content-board/library/content-board-utilities.php:776
-#: modules/content-board/library/content-board-utilities.php:810
-#: modules/content-overview/library/content-overview-methods.php:337
+#: modules/content-board/library/content-board-utilities.php:116
+#: modules/content-board/library/content-board-utilities.php:778
+#: modules/content-board/library/content-board-utilities.php:812
+#: modules/content-overview/library/content-overview-methods.php:341
 #: modules/content-overview/library/content-overview-utilities.php:898
 #: modules/content-overview/library/content-overview-utilities.php:932
 msgid "to"
 msgstr "から"
 
 #: modules/calendar/library/calendar-utilities.php:329
-#: modules/content-board/library/content-board-utilities.php:860
+#: modules/content-board/library/content-board-utilities.php:862
 #: modules/content-overview/library/content-overview-utilities.php:982
 msgid "Checked"
 msgstr "チェック済み"
 
 #: modules/calendar/library/calendar-utilities.php:370
-#: modules/content-board/library/content-board-utilities.php:895
+#: modules/content-board/library/content-board-utilities.php:897
 #: modules/content-overview/library/content-overview-utilities.php:1023
 msgid "All status"
 msgstr "すべてのステータス"
 
 #: modules/calendar/library/calendar-utilities.php:373
-#: modules/content-board/library/content-board-utilities.php:898
+#: modules/content-board/library/content-board-utilities.php:900
 #: modules/content-overview/library/content-overview-utilities.php:1026
 msgid "Passed"
 msgstr "合格した"
 
 #: modules/calendar/library/calendar-utilities.php:374
-#: modules/content-board/library/content-board-utilities.php:899
+#: modules/content-board/library/content-board-utilities.php:901
 #: modules/content-overview/library/content-overview-utilities.php:1027
-#: modules/notifications-log/library/NotificationsLogTable.php:284
-#: modules/notifications-log/library/NotificationsLogTable.php:300
+#: modules/notifications-log/library/NotificationsLogTable.php:291
+#: modules/notifications-log/library/NotificationsLogTable.php:307
 msgid "Failed"
 msgstr "失敗"
 
 #: modules/calendar/library/calendar-utilities.php:473
-#: modules/content-board/library/content-board-utilities.php:42
-#: modules/content-overview/library/content-overview-methods.php:267
+#: modules/content-board/library/content-board-utilities.php:43
+#: modules/content-overview/library/content-overview-methods.php:268
 msgid "Customize Filters"
 msgstr "フィルターのカスタマイズ"
 
 #: modules/calendar/library/calendar-utilities.php:485
-#: modules/content-board/library/content-board-utilities.php:97
-#: modules/content-overview/library/content-overview-methods.php:322
+#: modules/content-board/library/content-board-utilities.php:101
+#: modules/content-overview/library/content-overview-methods.php:326
 msgid "Search content"
 msgstr "コンテンツを検索"
 
@@ -980,524 +2305,516 @@ msgid "Period"
 msgstr "期間"
 
 #: modules/calendar/library/calendar-utilities.php:503
-#, php-format
 msgid "%1s weeks"
 msgstr "%1s週"
 
-#: modules/calendar/library/calendar-utilities.php:553
-#: modules/content-board/library/content-board-utilities.php:152
-#: modules/content-overview/library/content-overview-methods.php:377
+#: modules/calendar/library/calendar-utilities.php:552
+#: modules/content-board/library/content-board-utilities.php:156
+#: modules/content-overview/library/content-overview-methods.php:381
 msgid "Reset Filters"
 msgstr "フィルターをリセット"
 
-#: modules/calendar/library/calendar-utilities.php:554
-#: modules/content-board/library/content-board-utilities.php:153
-#: modules/content-board/library/content-board-utilities.php:551
-#: modules/content-overview/library/content-overview-methods.php:378
+#: modules/calendar/library/calendar-utilities.php:553
+#: modules/content-board/library/content-board-utilities.php:157
+#: modules/content-board/library/content-board-utilities.php:553
+#: modules/content-overview/library/content-overview-methods.php:382
 #: modules/content-overview/library/content-overview-utilities.php:656
 msgid "Reset"
 msgstr "リセット"
 
-#: modules/calendar/library/calendar-utilities.php:582
-#: modules/content-board/library/content-board-utilities.php:363
+#: modules/calendar/library/calendar-utilities.php:581
+#: modules/content-board/library/content-board-utilities.php:365
 #: modules/content-overview/library/content-overview-utilities.php:171
 msgid "Enable Filters"
 msgstr "フィルターを有効化"
 
-#: modules/calendar/library/calendar-utilities.php:583
-#: modules/content-board/library/content-board-utilities.php:364
+#: modules/calendar/library/calendar-utilities.php:582
+#: modules/content-board/library/content-board-utilities.php:366
 #: modules/content-overview/library/content-overview-utilities.php:172
 msgid "Reorder Filters"
 msgstr "フィルターの並べ替え"
 
-#: modules/calendar/library/calendar-utilities.php:588
+#: modules/calendar/library/calendar-utilities.php:587
 msgid "Enable or Disable Content calendar filter."
 msgstr "コンテンツカレンダーフィルターを有効化または無効化する。"
 
-#: modules/calendar/library/calendar-utilities.php:601
-#: modules/content-board/library/content-board-utilities.php:236
-#: modules/content-board/library/content-board-utilities.php:253
-#: modules/content-board/library/content-board-utilities.php:382
+#: modules/calendar/library/calendar-utilities.php:600
+#: modules/content-board/library/content-board-utilities.php:238
+#: modules/content-board/library/content-board-utilities.php:255
+#: modules/content-board/library/content-board-utilities.php:384
 #: modules/content-overview/library/content-overview-utilities.php:44
 #: modules/content-overview/library/content-overview-utilities.php:190
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:68
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:75
 msgid "Add New"
 msgstr "新規追加"
 
-#: modules/calendar/library/calendar-utilities.php:609
-#: modules/content-board/library/content-board-utilities.php:390
+#: modules/calendar/library/calendar-utilities.php:608
+#: modules/content-board/library/content-board-utilities.php:392
 #: modules/content-overview/library/content-overview-utilities.php:198
 msgid "Filter Title"
 msgstr "フィルター名"
 
-#: modules/calendar/library/calendar-utilities.php:613
-#: modules/content-board/library/content-board-utilities.php:248
+#: modules/calendar/library/calendar-utilities.php:612
+#: modules/content-board/library/content-board-utilities.php:250
 #: modules/content-overview/library/content-overview-utilities.php:56
 msgid "Search Metakey"
 msgstr "メタキーを検索"
 
-#: modules/calendar/library/calendar-utilities.php:618
-#: modules/content-board/library/content-board-utilities.php:399
+#: modules/calendar/library/calendar-utilities.php:617
+#: modules/content-board/library/content-board-utilities.php:401
 #: modules/content-overview/library/content-overview-utilities.php:207
 msgid "Add Filter"
 msgstr "フィルターを追加"
 
-#: modules/calendar/library/calendar-utilities.php:661
-#: modules/content-board/library/content-board-utilities.php:442
+#: modules/calendar/library/calendar-utilities.php:660
+#: modules/content-board/library/content-board-utilities.php:444
 #: modules/content-overview/library/content-overview-utilities.php:250
 msgid "Drag to change enabled filters order."
 msgstr "有効な列の表示順を変更するにはドラッグしてください。"
 
-#: modules/calendar/library/calendar-utilities.php:702
-#: modules/content-board/library/content-board-utilities.php:71
-#: modules/content-board/library/content-board-utilities.php:337
-#: modules/content-board/library/content-board-utilities.php:483
-#: modules/content-overview/library/content-overview-methods.php:296
+#: modules/calendar/library/calendar-utilities.php:701
+#: modules/content-board/library/content-board-utilities.php:74
+#: modules/content-board/library/content-board-utilities.php:339
+#: modules/content-board/library/content-board-utilities.php:485
+#: modules/content-overview/library/content-overview-methods.php:299
 #: modules/content-overview/library/content-overview-utilities.php:145
 #: modules/content-overview/library/content-overview-utilities.php:291
 msgid "Apply Changes"
 msgstr "変更を適用"
 
-#: modules/calendar/library/calendar-utilities.php:1059, fuzzy
-msgid "ID"
-msgstr "ID"
-
-#: modules/calendar/library/calendar-utilities.php:1064
-#: modules/content-board/library/content-board-utilities.php:116
-#: modules/content-overview/library/content-overview-methods.php:341
-#: modules/editorial-metadata/editorial-metadata.php:290
-#: modules/notifications-log/library/NotificationsLogTable.php:503
-msgid "Date"
-msgstr "日付"
-
-#: modules/calendar/library/calendar-utilities.php:1080
-msgid "Category"
-msgid_plural "Categories"
-msgstr[0] "カテゴリー"
-
-#: modules/calendar/library/calendar-utilities.php:1085
+#: modules/calendar/library/calendar-utilities.php:1084
 msgid "Tag"
 msgid_plural "Tags"
 msgstr[0] "タグ"
 
-#: modules/calendar/library/calendar-utilities.php:1181
-#: modules/content-board/content-board.php:802
-#: modules/content-overview/content-overview.php:985
+#: modules/calendar/library/calendar-utilities.php:1180
+#: modules/content-board/content-board.php:805
+#: modules/content-overview/content-overview.php:1011
 msgid "Custom filters"
 msgstr "カスタムフィルター"
 
-#: modules/calendar/library/calendar-utilities.php:1182
-#: modules/content-board/content-board.php:803
-#: modules/content-overview/content-overview.php:986
+#: modules/calendar/library/calendar-utilities.php:1181
+#: modules/content-board/content-board.php:806
+#: modules/content-overview/content-overview.php:1012
 msgid "Click the \"Add New\" button to create new filters."
 msgstr "「新規追加」 ボタンをクリックして、新しいフィルターを作成します。"
 
-#: modules/calendar/library/calendar-utilities.php:1199
-#: modules/content-board/content-board.php:809
-#: modules/content-overview/content-overview.php:1003
+#: modules/calendar/library/calendar-utilities.php:1198
+#: modules/content-board/content-board.php:812
+#: modules/content-overview/content-overview.php:1029
 msgid "Inbuilt filters"
 msgstr "作り付けフィルター"
 
-#: modules/calendar/library/calendar-utilities.php:1206
-#: modules/content-board/content-board.php:760
-#: modules/content-board/content-board.php:820
-#: modules/content-overview/content-overview.php:943
-#: modules/content-overview/content-overview.php:1010
+#: modules/calendar/library/calendar-utilities.php:1205
+#: modules/content-board/content-board.php:763
+#: modules/content-board/content-board.php:823
+#: modules/content-overview/content-overview.php:969
+#: modules/content-overview/content-overview.php:1036
 #: modules/editorial-metadata/editorial-metadata.php:95
-#: modules/editorial-metadata/editorial-metadata.php:511
-#: modules/editorial-metadata/editorial-metadata.php:1720
-#: modules/editorial-metadata/editorial-metadata.php:1721
+#: modules/editorial-metadata/editorial-metadata.php:508
+#: modules/editorial-metadata/editorial-metadata.php:1734
+#: modules/editorial-metadata/editorial-metadata.php:1735
 msgid "Editorial Fields"
 msgstr "編集フィールド"
 
-#: modules/calendar/library/calendar-utilities.php:1207
-#: modules/content-board/content-board.php:761
-#: modules/content-board/content-board.php:821
-#: modules/content-overview/content-overview.php:944
-#: modules/content-overview/content-overview.php:1011
+#: modules/calendar/library/calendar-utilities.php:1206
+#: modules/content-board/content-board.php:764
+#: modules/content-board/content-board.php:824
+#: modules/content-overview/content-overview.php:970
+#: modules/content-overview/content-overview.php:1037
 msgid "You do not have any editorial fields enabled"
 msgstr "編集フィールドが有効化されていません"
 
 #: modules/calendar/library/calendar-utilities.php:1213
-#: modules/content-board/content-board.php:767
-#: modules/content-board/content-board.php:827
-#: modules/content-overview/content-overview.php:950
-#: modules/content-overview/content-overview.php:1017
-msgid "Taxonomies"
-msgstr "タクソノミー"
-
-#: modules/calendar/library/calendar-utilities.php:1214
-#: modules/content-board/content-board.php:768
-#: modules/content-board/content-board.php:828
-#: modules/content-overview/content-overview.php:951
-#: modules/content-overview/content-overview.php:1018
+#: modules/content-board/content-board.php:771
+#: modules/content-board/content-board.php:831
+#: modules/content-overview/content-overview.php:977
+#: modules/content-overview/content-overview.php:1044
 msgid "You do not have any public taxonomies"
 msgstr "公開タクソノミーがありません"
 
-#: modules/calendar/library/calendar-utilities.php:1236
-#: modules/calendar/library/calendar-utilities.php:1326
+#: modules/calendar/library/calendar-utilities.php:1235
+#: modules/calendar/library/calendar-utilities.php:1345
 msgid "Subscribe in iCal or Google Calendar"
 msgstr "iCal または Google カレンダーに登録"
 
-#: modules/calendar/library/calendar-utilities.php:1241
+#: modules/calendar/library/calendar-utilities.php:1240
 msgid "Start date"
 msgstr "開始日"
 
-#: modules/calendar/library/calendar-utilities.php:1245
+#: modules/calendar/library/calendar-utilities.php:1244
 msgid "Current week"
 msgstr "現在の週"
 
-#: modules/calendar/library/calendar-utilities.php:1247
+#: modules/calendar/library/calendar-utilities.php:1246
 msgid "One month ago"
 msgstr "1か月前"
 
-#: modules/calendar/library/calendar-utilities.php:1249
+#: modules/calendar/library/calendar-utilities.php:1248
 #, fuzzy
 msgid "Two months ago"
 msgstr "2か月前"
 
-#: modules/calendar/library/calendar-utilities.php:1251
+#: modules/calendar/library/calendar-utilities.php:1250
 #, fuzzy
 msgid "Three months ago"
 msgstr "3か月前"
 
-#: modules/calendar/library/calendar-utilities.php:1253
+#: modules/calendar/library/calendar-utilities.php:1252
 #, fuzzy
 msgid "Four months ago"
 msgstr "4か月前"
 
-#: modules/calendar/library/calendar-utilities.php:1255
+#: modules/calendar/library/calendar-utilities.php:1254
 #, fuzzy
 msgid "Five months ago"
 msgstr "5か月前"
 
-#: modules/calendar/library/calendar-utilities.php:1257
+#: modules/calendar/library/calendar-utilities.php:1256
 msgid "Six months ago"
 msgstr "6か月前"
 
-#: modules/calendar/library/calendar-utilities.php:1263
+#: modules/calendar/library/calendar-utilities.php:1262
 msgid "End date"
 msgstr "終了日"
 
-#: modules/calendar/library/calendar-utilities.php:1268
+#: modules/calendar/library/calendar-utilities.php:1267
 msgid "One week"
 msgstr "1週間"
 
-#: modules/calendar/library/calendar-utilities.php:1270
+#: modules/calendar/library/calendar-utilities.php:1269
 msgid "Two weeks"
 msgstr "2週間"
 
-#: modules/calendar/library/calendar-utilities.php:1272
+#: modules/calendar/library/calendar-utilities.php:1271
 msgid "Three weeks"
 msgstr "3週間"
 
-#: modules/calendar/library/calendar-utilities.php:1274
+#: modules/calendar/library/calendar-utilities.php:1273
 msgid "Four weeks"
 msgstr "4週間"
 
-#: modules/calendar/library/calendar-utilities.php:1278
-#: modules/content-board/content-board.php:1044
+#: modules/calendar/library/calendar-utilities.php:1277
+#: modules/content-board/content-board.php:1053
 msgid "Months"
 msgstr "月"
 
-#: modules/calendar/library/calendar-utilities.php:1280
+#: modules/calendar/library/calendar-utilities.php:1279
 msgid "One month"
 msgstr "1か月"
 
-#: modules/calendar/library/calendar-utilities.php:1283
+#: modules/calendar/library/calendar-utilities.php:1282
 msgid "Two months"
 msgstr "2か月"
 
-#: modules/calendar/library/calendar-utilities.php:1285
+#: modules/calendar/library/calendar-utilities.php:1284
 msgid "Three months"
 msgstr "3か月"
 
-#: modules/calendar/library/calendar-utilities.php:1287
+#: modules/calendar/library/calendar-utilities.php:1286
 msgid "Four months"
 msgstr "4か月前"
 
-#: modules/calendar/library/calendar-utilities.php:1289
+#: modules/calendar/library/calendar-utilities.php:1288
 msgid "Five months"
 msgstr "5か月前"
 
-#: modules/calendar/library/calendar-utilities.php:1291
+#: modules/calendar/library/calendar-utilities.php:1290
 msgid "Six months"
 msgstr "6か月"
 
-#: modules/calendar/library/calendar-utilities.php:1293
+#: modules/calendar/library/calendar-utilities.php:1292
 msgid "Seven months"
 msgstr "7か月前"
 
-#: modules/calendar/library/calendar-utilities.php:1295
+#: modules/calendar/library/calendar-utilities.php:1294
 msgid "Eight months"
 msgstr "8か月前"
 
-#: modules/calendar/library/calendar-utilities.php:1297
+#: modules/calendar/library/calendar-utilities.php:1296
 msgid "Nine months"
 msgstr "9か月前"
 
-#: modules/calendar/library/calendar-utilities.php:1299
+#: modules/calendar/library/calendar-utilities.php:1298
 msgid "Ten months"
 msgstr "10か月前"
 
-#: modules/calendar/library/calendar-utilities.php:1301
+#: modules/calendar/library/calendar-utilities.php:1300
 msgid "Eleven months"
 msgstr "11か月前"
 
-#: modules/calendar/library/calendar-utilities.php:1303
+#: modules/calendar/library/calendar-utilities.php:1302
 msgid "Twelve months"
 msgstr "12か月前"
 
-#: modules/calendar/library/calendar-utilities.php:1315
+#: modules/calendar/library/calendar-utilities.php:1314
 msgid "Download .ics file"
 msgstr ".ics ファイルのダウンロード"
 
-#: modules/calendar/library/calendar-utilities.php:1322
+#: modules/calendar/library/calendar-utilities.php:1321
 msgid "Copy to the clipboard"
 msgstr "パスをクリップボードにコピーする"
 
-#: modules/calendar/library/calendar-utilities.php:1328
+#: modules/calendar/library/calendar-utilities.php:1338
+msgid "Revoke this subscription link"
+msgstr "この購読リンクを無効化"
+
+#: modules/calendar/library/calendar-utilities.php:1347
 msgid "Click here to subscribe in iCal or Google Calendar"
 msgstr "iCal または Google カレンダーを購読するには、ここをクリックしてください"
 
-#: modules/content-board/content-board.php:142
-#: modules/content-board/content-board.php:379
-#: modules/content-board/content-board.php:396
-#: modules/content-board/content-board.php:397
+#: modules/content-board/content-board.php:144
+#: modules/content-board/content-board.php:381
+#: modules/content-board/content-board.php:398
+#: modules/content-board/content-board.php:399
 msgid "Content Board"
 msgstr "コンテンツボード"
 
-#: modules/content-board/content-board.php:743
+#: modules/content-board/content-board.php:746
 msgid "Custom Items"
 msgstr "カスタム項目"
 
-#: modules/content-board/content-board.php:744
+#: modules/content-board/content-board.php:747
 msgid "Click the \"Add New\" button to create new card data."
 msgstr "「新規追加」ボタンをクリックして、新しいカードデータを作成します。"
 
-#: modules/content-board/content-board.php:750
+#: modules/content-board/content-board.php:753
 msgid "Inbuilt Card Data"
 msgstr "作り付けカードデータ"
 
-#: modules/content-board/content-board.php:847
-#: modules/content-board/library/content-board-methods.php:39
-#: modules/content-board/library/content-board-methods.php:107
-#: modules/content-overview/content-overview.php:1037
+#: modules/content-board/content-board.php:850
+#: modules/content-board/content-board.php:856
+#: modules/content-board/library/content-board-methods.php:79
+#: modules/content-overview/content-overview.php:1063
+#: modules/content-overview/content-overview.php:1069
 msgid "An error occured"
 msgstr "エラーが発生しました"
 
-#: modules/content-board/content-board.php:851
-#: modules/content-board/library/content-board-methods.php:43
-#: modules/content-board/library/content-board-methods.php:111
-#: modules/content-overview/content-overview.php:1041
+#: modules/content-board/content-board.php:854
+#: modules/content-board/library/content-board-methods.php:38
+#: modules/content-board/library/content-board-methods.php:83
+#: modules/content-overview/content-overview.php:1067
 msgid "Error validating nonce. Please reload this page and try again."
 msgstr "セキュリティチェックに失敗しました。ページを再読み込みして、もう一度お試しください。"
 
-#: modules/content-board/content-board.php:853
-#: modules/content-board/library/content-board-methods.php:45
-#: modules/content-board/library/content-board-methods.php:115
-#: modules/content-overview/content-overview.php:1043
+#: modules/content-board/content-board.php:858
+#: modules/content-board/library/content-board-methods.php:87
+#: modules/content-overview/content-overview.php:1071
 msgid "Invalid form request."
 msgstr "フォームリクエストが無効です。"
 
-#: modules/content-board/content-board.php:1026
+#: modules/content-board/content-board.php:1035
 msgid "Move posts here to change their status"
 msgstr "投稿をここに移動してステータスを変更"
 
-#: modules/content-board/content-board.php:1029
+#: modules/content-board/content-board.php:1038
 msgid "You do not have permission to move post to this status"
 msgstr "投稿をこのステータスに移動する権限がありません"
 
-#: modules/content-board/content-board.php:1042
+#: modules/content-board/content-board.php:1051
 msgid "Days"
 msgstr "日"
 
-#: modules/content-board/content-board.php:1045
+#: modules/content-board/content-board.php:1054
 msgid "Years"
 msgstr "年"
 
-#: modules/content-board/content-board.php:1054
-#: modules/content-board/content-board.php:1071
+#: modules/content-board/content-board.php:1063
+#: modules/content-board/content-board.php:1080
 msgid "Default Date"
-msgstr "デフォルト\n日付"
+msgstr ""
+"デフォルト\n"
+"日付"
 
-#: modules/content-board/content-board.php:1061
+#: modules/content-board/content-board.php:1070
 msgid ""
 "This is the default publish date from today for posts moving to the "
 "Scheduled status."
 msgstr "ステータスを「予定」へ切り替えた投稿は、公開日がデフォルトで今日日付になります。"
 
-#: modules/content-board/content-board.php:1105
-#: modules/content-board/content-board.php:1247
+#: modules/content-board/content-board.php:1114
+#: modules/content-board/content-board.php:1256
 msgid "Only editable posts will be moveable."
 msgstr "編集可能な投稿のみが移動可能です。"
 
-#: modules/content-board/content-board.php:1179
-#: modules/content-overview/content-overview.php:1745
-#: modules/dashboard/dashboard.php:299
+#: modules/content-board/content-board.php:1188
+#: modules/content-overview/content-overview.php:1778
+#: modules/dashboard/dashboard.php:301
 msgid "Edit this post"
 msgstr "投稿を編集"
 
-#: modules/content-board/content-board.php:1191
-#: modules/content-overview/content-overview.php:1757
+#: modules/content-board/content-board.php:1200
+#: modules/content-overview/content-overview.php:1790
 msgid "Move this item to the Trash"
 msgstr "この項目をゴミ箱に移動する"
 
-#: modules/content-board/content-board.php:1205
-#: modules/content-overview/content-overview.php:1771
-#, php-format
+#: modules/content-board/content-board.php:1214
+#: modules/content-overview/content-overview.php:1804
 msgid "View &#8220;%s&#8221;"
 msgstr "表示 &#8220;%s&#8221;"
 
-#: modules/content-board/content-board.php:1221
-#: modules/content-overview/content-overview.php:1787
-#, php-format
+#: modules/content-board/content-board.php:1230
+#: modules/content-overview/content-overview.php:1820
 msgid "Preview &#8220;%s&#8221;"
 msgstr "&#8220;%s&#8221; をプレビュー"
 
-#: modules/content-board/content-board.php:1273
-#: modules/content-overview/content-overview.php:1245
+#: modules/content-board/content-board.php:1282
+#: modules/content-overview/content-overview.php:1277
 msgid "There are no posts in the range or filter specified."
 msgstr "指定した範囲またはフィルターに該当する投稿がありません。"
 
-#: modules/content-board/content-board.php:1605
-#: modules/content-overview/content-overview.php:1625
+#: modules/content-board/content-board.php:1615
+#: modules/content-overview/content-overview.php:1658
 msgid "None"
 msgstr "なし"
 
-#: modules/content-board/library/content-board-methods.php:53
-msgid "Error fetching post data."
-msgstr "投稿データの取得エラー。"
-
-#: modules/content-board/library/content-board-methods.php:63
-msgid "You do not have permission to edit selected post."
-msgstr "選択した投稿を編集する権限がありません。"
-
-#: modules/content-board/library/content-board-methods.php:65
-msgid "You do not have permission to move post to selected post status."
-msgstr "選択した投稿ステータスに投稿を移動する権限がありません。"
-
-#: modules/content-board/library/content-board-methods.php:95
-#: modules/content-board/library/content-board-methods.php:125
+#: modules/content-board/library/content-board-methods.php:43
+#: modules/content-board/library/content-board-methods.php:97
 msgid "Changes saved!"
 msgstr "変更を保存しました"
 
-#: modules/content-board/library/content-board-methods.php:113
+#: modules/content-board/library/content-board-methods.php:49
+msgid "You cannot edit this content."
+msgstr "このコンテンツを編集することはできません。"
+
+#: modules/content-board/library/content-board-methods.php:54
+msgid "Use an authorized status and valid schedule period."
+msgstr "許可されたステータスと有効なスケジュール期間を使用してください。"
+
+#: modules/content-board/library/content-board-methods.php:58
+msgid "Post type unavailable."
+msgstr "post typeを利用できません。"
+
+#: modules/content-board/library/content-board-methods.php:59
+msgid "You cannot publish this content."
+msgstr "このコンテンツを公開することはできません。"
+
+#: modules/content-board/library/content-board-methods.php:85
 msgid "You do not have permission to update schedule settings."
 msgstr "スケジュール設定を更新する権限がありません。"
 
+#: modules/content-board/library/content-board-methods.php:114
+#: modules/content-board/library/content-board-methods.php:133
 #: modules/content-board/library/content-board-methods.php:152
+#: modules/content-overview/content-overview.php:661
+#: modules/content-overview/content-overview.php:680
+#: modules/content-overview/content-overview.php:699
+msgid "You do not have permission to update these settings."
+msgstr "これらの設定を更新する権限がありません。"
+
+#: modules/content-board/library/content-board-methods.php:128
 msgid "Card Data updated successfully."
 msgstr "カードデータを正常に更新しました。"
 
-#: modules/content-board/library/content-board-methods.php:174
-#: modules/content-overview/content-overview.php:692
+#: modules/content-board/library/content-board-methods.php:160
+#: modules/content-overview/content-overview.php:707
 msgid "Settings updated successfully."
 msgstr "設定を正常に更新しました。"
 
-#: modules/content-board/library/content-board-methods.php:252
-#: modules/content-overview/content-overview.php:770
-#, php-format
+#: modules/content-board/library/content-board-methods.php:246
+#: modules/content-overview/content-overview.php:793
 msgid "%s created successfully. <a href=\"%s\" target=\"_blank\">Edit %s</a>"
 msgstr "%sを正常に作成しました。<a href=\"%s\"target=\"_blank\">%sの編集</a>"
 
-#: modules/content-board/library/content-board-methods.php:255
-#: modules/content-overview/content-overview.php:773
-#, php-format
+#: modules/content-board/library/content-board-methods.php:249
+#: modules/content-overview/content-overview.php:796
 msgid "%s could not be created"
 msgstr "%sを作成できませんでした。"
 
-#: modules/content-board/library/content-board-methods.php:260
-#: modules/content-overview/content-overview.php:778
-#, php-format
+#: modules/content-board/library/content-board-methods.php:255
+#: modules/content-overview/content-overview.php:802
+msgid "post"
+msgstr "投稿"
+
+#: modules/content-board/library/content-board-methods.php:257
+#: modules/content-overview/content-overview.php:804
 msgid "You do not have permission to add new %s"
 msgstr "新しい%sを追加する権限がありません"
 
-#: modules/content-board/library/content-board-methods.php:439
+#: modules/content-board/library/content-board-methods.php:436
 #: modules/content-overview/library/content-overview-methods.php:160
 msgid "Post types to show:"
 msgstr "表示する投稿タイプ:"
 
-#: modules/content-board/library/content-board-utilities.php:32
+#: modules/content-board/library/content-board-utilities.php:33
 msgid "Customize Card Data"
 msgstr "カードデータのカスタマイズ"
 
-#: modules/content-board/library/content-board-utilities.php:51
-#: modules/content-overview/library/content-overview-methods.php:276
+#: modules/content-board/library/content-board-utilities.php:53
+#: modules/content-overview/library/content-overview-methods.php:278
 msgid "Print"
 msgstr "印刷"
 
-#: modules/content-board/library/content-board-utilities.php:63
-#: modules/content-overview/library/content-overview-methods.php:288
+#: modules/content-board/library/content-board-utilities.php:66
+#: modules/content-overview/library/content-overview-methods.php:291
 msgid "Maximum number of posts to display"
 msgstr "最大表示投稿数"
 
-#: modules/content-board/library/content-board-utilities.php:84
-#: modules/content-overview/library/content-overview-methods.php:309
+#: modules/content-board/library/content-board-utilities.php:88
+#: modules/content-overview/library/content-overview-methods.php:313
 msgid "New Post"
 msgstr "新規投稿"
 
-#: modules/content-board/library/content-board-utilities.php:217
+#: modules/content-board/library/content-board-utilities.php:219
 msgid "Enable or Disable"
 msgstr "有効化または無効化"
 
-#: modules/content-board/library/content-board-utilities.php:218
+#: modules/content-board/library/content-board-utilities.php:220
 msgid "Reorder"
 msgstr "並べ替え"
 
-#: modules/content-board/library/content-board-utilities.php:223
+#: modules/content-board/library/content-board-utilities.php:225
 msgid "Enable or Disable Content Board Card Data."
 msgstr "コンテンツボードカードデータを有効化または無効化する。"
 
-#: modules/content-board/library/content-board-utilities.php:296
+#: modules/content-board/library/content-board-utilities.php:298
 msgid "Drag to change enabled card data order."
 msgstr "有効なカードデータの表示順を変更するにはドラッグしてください。"
 
-#: modules/content-board/library/content-board-utilities.php:369
+#: modules/content-board/library/content-board-utilities.php:371
 msgid "Enable or Disable Content Board filter."
 msgstr "コンテンツボードフィルターを有効化または無効化する。"
 
-#: modules/content-board/library/content-board-utilities.php:394
+#: modules/content-board/library/content-board-utilities.php:396
 #: modules/content-overview/library/content-overview-utilities.php:202
 msgid "Select Metakey"
 msgstr "メタキーを選択"
 
-#: modules/content-board/library/content-board-utilities.php:509
+#: modules/content-board/library/content-board-utilities.php:511
 #: modules/content-overview/library/content-overview-utilities.php:614
 msgid "Show content from"
 msgstr "コンテンツ表示期間"
 
-#: modules/content-board/library/content-board-utilities.php:554
+#: modules/content-board/library/content-board-utilities.php:556
 #: modules/content-overview/library/content-overview-utilities.php:659
-#: modules/editorial-comments/editorial-comments.php:588
-#: modules/editorial-comments/editorial-comments.php:590
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:425
+#: modules/editorial-comments/editorial-comments.php:591
+#: modules/editorial-comments/editorial-comments.php:593
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:432
+#: modules/editorial-comments/lib/editorial-comments.js:348
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: modules/content-board/library/content-board-utilities.php:555
+#: modules/content-board/library/content-board-utilities.php:557
 #: modules/content-overview/library/content-overview-utilities.php:660
 msgid "Change"
 msgstr "変更"
 
-#: modules/content-board/library/content-board-utilities.php:987
+#: modules/content-board/library/content-board-utilities.php:989
 #: modules/content-overview/library/content-overview-utilities.php:314
-#, php-format
 msgid "Add New %s"
 msgstr "新しい%sを追加"
 
-#: modules/content-board/library/content-board-utilities.php:1121
+#: modules/content-board/library/content-board-utilities.php:1123
 #: modules/content-overview/library/content-overview-utilities.php:447
-#, php-format
 msgid "Create %s"
 msgstr "%sを作成"
 
-#: modules/content-board/library/content-board-utilities.php:1123
+#: modules/content-board/library/content-board-utilities.php:1125
 #: modules/content-overview/library/content-overview-utilities.php:449
 msgid "Submit"
 msgstr "投稿する"
 
-#: modules/content-board/library/content-board-utilities.php:1171
+#: modules/content-board/library/content-board-utilities.php:1173
 #: modules/content-overview/library/content-overview-utilities.php:497
 msgid "Publish Date"
 msgstr "公開日"
@@ -1509,24 +2826,24 @@ msgstr "公開日"
 msgid "Content Overview"
 msgstr "コンテンツ概要"
 
-#: modules/content-overview/content-overview.php:670
+#: modules/content-overview/content-overview.php:675
 msgid "Column updated successfully."
 msgstr "カラムを正常に更新しました。"
 
-#: modules/content-overview/content-overview.php:856
-#: modules/content-overview/content-overview.php:932
+#: modules/content-overview/content-overview.php:882
+#: modules/content-overview/content-overview.php:958
 msgid "Last Modified"
 msgstr "最終編集日"
 
-#: modules/content-overview/content-overview.php:916
+#: modules/content-overview/content-overview.php:942
 msgid "Custom Columns"
 msgstr "カスタムカラム"
 
-#: modules/content-overview/content-overview.php:917
+#: modules/content-overview/content-overview.php:943
 msgid "Click the \"Add New\" button to create new columns."
 msgstr "新しいカラムを作成するには、「新規追加」ボタンをクリックします。"
 
-#: modules/content-overview/content-overview.php:936
+#: modules/content-overview/content-overview.php:962
 msgid "Inbuilt Columns"
 msgstr "作り付けカラム"
 
@@ -1540,7 +2857,7 @@ msgid "Item restored from the Trash."
 msgid_plural "%d items restored from the Trash."
 msgstr[0] "アイテムがゴミ箱から復元されました。"
 
-#: modules/content-overview/library/content-overview-methods.php:257
+#: modules/content-overview/library/content-overview-methods.php:258
 msgid "Customize Columns"
 msgstr "カラムのカスタマイズ"
 
@@ -1585,32 +2902,32 @@ msgid "Unpublished Content"
 msgstr "未公開コンテンツ"
 
 #: modules/dashboard/dashboard.php:174
-#: modules/dashboard/dashboard.php:353
+#: modules/dashboard/dashboard.php:355
 msgid "Notepad"
 msgstr "メモ帳"
 
 #: modules/dashboard/dashboard.php:183
-#: modules/dashboard/dashboard.php:346
+#: modules/dashboard/dashboard.php:348
 msgid "My Content Notifications"
 msgstr "マイ コンテンツ通知"
 
-#: modules/dashboard/dashboard.php:211
+#: modules/dashboard/dashboard.php:222
 msgid "Posts at a Glance"
 msgstr "一目で投稿する"
 
-#: modules/dashboard/dashboard.php:305
+#: modules/dashboard/dashboard.php:307
 msgid "This post was last updated on "
 msgstr "この投稿の最終更新日 "
 
-#: modules/dashboard/dashboard.php:316
+#: modules/dashboard/dashboard.php:318
 msgid "Sorry! You're not subscribed to any posts!"
 msgstr "どの投稿も購読していません。"
 
-#: modules/dashboard/dashboard.php:339
+#: modules/dashboard/dashboard.php:341
 msgid "Post Status Widget"
 msgstr "投稿ステータスウィジェット"
 
-#: modules/dashboard/dashboard.php:410
+#: modules/dashboard/dashboard.php:412
 msgid "The notifications module will need to be enabled for this widget to display."
 msgstr "このウィジェットを表示するには、通知モジュールを有効化する必要があります。"
 
@@ -1618,17 +2935,24 @@ msgstr "このウィジェットを表示するには、通知モジュールを
 msgid "Dashboard Note"
 msgstr "ダッシュボードの注意"
 
-#: modules/dashboard/widgets/dashboard-notepad.php:140
-#, php-format
+#: modules/dashboard/widgets/dashboard-notepad.php:108
+msgid "You cannot update the dashboard note."
+msgstr "dashboardのメモを更新することはできません。"
+
+#: modules/dashboard/widgets/dashboard-notepad.php:112
+msgid "You cannot update this dashboard note."
+msgstr "このdashboardのメモを更新することはできません。"
+
+#: modules/dashboard/widgets/dashboard-notepad.php:132
 msgid "%1$s last updated on %2$s"
 msgstr "%1$sの最終更新日 %2$s"
 
-#: modules/dashboard/widgets/dashboard-notepad.php:160
-#: modules/dashboard/widgets/dashboard-notepad.php:176, fuzzy
+#: modules/dashboard/widgets/dashboard-notepad.php:152
+#: modules/dashboard/widgets/dashboard-notepad.php:168, fuzzy
 msgid "Dashboard note"
 msgstr "Dashboard note"
 
-#: modules/dashboard/widgets/dashboard-notepad.php:169
+#: modules/dashboard/widgets/dashboard-notepad.php:161
 msgid "Update Note"
 msgstr "更新ノート"
 
@@ -1696,18 +3020,18 @@ msgstr "エラーが発生した場合、または PublishPress に関する情�
 msgid "Click to delete the log file. Be careful, this operation can not be undone. "
 msgstr "クリックすると、ログファイルを削除します。この操作は元に戻せませんのでご注意ください。 "
 
-#: modules/debug/debug.php:358
+#: modules/debug/debug.php:371
 msgid "Action nonce not found."
 msgstr "アクション検証トークンが見つかりませんでした。"
 
-#: modules/debug/debug.php:365
+#: modules/debug/debug.php:378
 msgid "Invalid action nonce."
 msgstr "操作用のセキュリティトークンが無効です。"
 
 #: modules/editorial-comments/editorial-comments.php:63
 #: modules/editorial-comments/editorial-comments.php:235
 #: modules/editorial-comments/editorial-comments.php:236
-#: modules/editorial-comments/editorial-comments.php:469
+#: modules/editorial-comments/editorial-comments.php:472
 msgid "Editorial Comments"
 msgstr "編集コメント"
 
@@ -1725,7 +3049,12 @@ msgid ""
 "in progress will also have the ability to comment on it. If you have "
 "notifications enabled, those following the post will receive an email every "
 "time a comment is left.</p>"
-msgstr "<p>編集コメントを使用すると、過剰な量のメールを減らし、会話の内容を重要なポイント (コンテンツ) に近づけることができます。管理画面では、ブログの最後に表示されるスレッド形式のコメント機能と同様に、投稿者や編集者が非公開でフィードバックを残したり、公開前に変更すべき点について話し合ったりすることができます。</p><p>進行中の投稿を閲覧できるユーザーは、投稿にコメントを付けることもできます。通知を有効化しておくと、コメントが残されるたびに、その投稿をフォローしているユーザーにメールが届きます。</p>"
+msgstr ""
+"<p>編集コメントを使用すると、過剰な量のメールを減らし、会話の内容を重要なポイント (コンテンツ) "
+"に近づけることができます。管理画面では、ブログの最後に表示されるスレッド形式のコメント機能と同様に、投稿者や編集者が非公開でフィードバックを残したり、公"
+"開前に変更すべき点について話し合ったりすることができます。</"
+"p><p>進行中の投稿を閲覧できるユーザーは、投稿にコメントを付けることもできます。通知を有効化しておくと、コメントが残されるたびに、その投稿をフォロー"
+"しているユーザーにメールが届きます。</p>"
 
 #: modules/editorial-comments/editorial-comments.php:88
 msgid ""
@@ -1734,27 +3063,31 @@ msgid ""
 "Comments Documentation</a></p><p><a "
 "href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
 "Github</a></p>"
-msgstr "<p><strong>詳細情報:</strong></p> <p><a href=\"https://publishpress.com/features/editorial-comments/\">編集コメントのドキュメント</a></p><p><a href=\"https://github.com/ostraining/PublishPress\">PublishPress on Github</a></p>"
+msgstr ""
+"<p><strong>詳細情報:</strong></p> <p><a "
+"href=\"https://publishpress.com/features/editorial-comments/\""
+">編集コメントのドキュメント</a></p><p><a "
+"href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
+"Github</a></p>"
 
 #: modules/editorial-comments/editorial-comments.php:205
-#: modules/editorial-comments/editorial-comments.php:733
+#: modules/editorial-comments/editorial-comments.php:736
 msgid "Remove"
 msgstr "削除"
 
 #: modules/editorial-comments/editorial-comments.php:206
-#: modules/editorial-comments/library/EditorialCommentsTable.php:182
+#: modules/editorial-comments/library/EditorialCommentsTable.php:180
 #: modules/notifications-log/notifications-log.php:207
 msgid "All Posts"
 msgstr "すべての投稿"
 
 #: modules/editorial-comments/editorial-comments.php:207
-#: modules/editorial-comments/library/EditorialCommentsTable.php:198
+#: modules/editorial-comments/library/EditorialCommentsTable.php:196
 msgid "All Users"
 msgstr "すべてのユーザー"
 
 #: modules/editorial-comments/editorial-comments.php:276
 #. translators: %s: search keywords
-#, php-format
 msgid "Search results for &#8220;%s&#8221;"
 msgstr "&#8220;%s&#8221; の検索結果"
 
@@ -1762,154 +3095,171 @@ msgstr "&#8220;%s&#8221; の検索結果"
 msgid "Search Comments"
 msgstr "コメントを検索"
 
-#: modules/editorial-comments/editorial-comments.php:544
+#: modules/editorial-comments/editorial-comments.php:547
 msgid ""
 "You can add editorial comments to a post once you've saved it for the first "
 "time."
 msgstr "投稿を初めて保存すると、投稿に編集コメントを追加できます。"
 
-#: modules/editorial-comments/editorial-comments.php:564
-#: modules/editorial-comments/editorial-comments.php:568
+#: modules/editorial-comments/editorial-comments.php:567
+#: modules/editorial-comments/editorial-comments.php:571
 msgid "Add an editorial comment"
 msgstr "編集コメントを追加する"
 
-#: modules/editorial-comments/editorial-comments.php:573
-#: modules/editorial-comments/editorial-comments.php:574
+#: modules/editorial-comments/editorial-comments.php:576
+#: modules/editorial-comments/editorial-comments.php:577
 msgid "Attach file"
 msgstr "添付ファイル"
 
-#: modules/editorial-comments/editorial-comments.php:584
-#: modules/editorial-comments/editorial-comments.php:586
+#: modules/editorial-comments/editorial-comments.php:587
+#: modules/editorial-comments/editorial-comments.php:589
 msgid "Add Comment"
 msgstr "コメントを追加"
 
-#: modules/editorial-comments/editorial-comments.php:632
+#: modules/editorial-comments/editorial-comments.php:635
 msgid "Reply to this comment"
 msgstr "このコメントに返信"
 
-#: modules/editorial-comments/editorial-comments.php:635
+#: modules/editorial-comments/editorial-comments.php:638
 msgid "Reply"
 msgstr "返信"
 
-#: modules/editorial-comments/editorial-comments.php:655
-#: modules/editorial-comments/library/EditorialCommentsTable.php:436
-#: modules/editorial-metadata/library/editorial-metadata-list-table.php:161
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:303
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:333
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:614
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:644
-#: modules/notifications-log/library/NotificationsLogTable.php:383
-#: modules/notifications-log/library/NotificationsLogTable.php:414
+#: modules/editorial-comments/editorial-comments.php:658
+#: modules/editorial-comments/library/EditorialCommentsTable.php:432
+#: modules/editorial-metadata/library/editorial-metadata-list-table.php:159
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:310
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:340
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:621
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:651
+#: modules/notifications-log/library/NotificationsLogTable.php:390
+#: modules/notifications-log/library/NotificationsLogTable.php:421
 msgid "Delete"
 msgstr "削除"
 
-#: modules/editorial-comments/editorial-comments.php:700
-#, php-format
+#: modules/editorial-comments/editorial-comments.php:703
 msgid "said on %1$s at %2$s"
 msgstr "%2$sで%1$sに言った"
 
-#: modules/editorial-comments/editorial-comments.php:761
+#: modules/editorial-comments/editorial-comments.php:764
+#: modules/editorial-comments/editorial-comments.php:767
+msgid "You cannot edit this editorial comment."
+msgstr "この編集コメントを編集することはできません。"
+
+#: modules/editorial-comments/editorial-comments.php:771
+#: modules/editorial-comments/editorial-comments.php:778
+msgid "Comment changes are not authorized."
+msgstr "コメントの変更は許可されていません。"
+
+#: modules/editorial-comments/editorial-comments.php:780
+msgid "Comment could not be saved."
+msgstr "コメントを保存できませんでした。"
+
+#: modules/editorial-comments/editorial-comments.php:805
+msgid "You cannot delete this editorial comment."
+msgstr "この編集コメントを削除することはできません。"
+
+#: modules/editorial-comments/editorial-comments.php:824
 msgid ""
 "Nonce check failed. Please ensure you're supposed to be adding editorial "
 "comments."
 msgstr "セキュリティチェックに失敗しました。編集コメントを追加する権限があるか確認してください。"
 
-#: modules/editorial-comments/editorial-comments.php:769
-#: modules/editorial-comments/editorial-comments.php:910
-#: modules/editorial-comments/editorial-comments.php:1042
-#: modules/editorial-comments/editorial-comments.php:1158
+#: modules/editorial-comments/editorial-comments.php:832
+#: modules/editorial-comments/editorial-comments.php:962
+#: modules/editorial-comments/editorial-comments.php:1087
+#: modules/editorial-comments/editorial-comments.php:1198
 msgid "Invalid comment data"
 msgstr "無効なコメントデータ"
 
-#: modules/editorial-comments/editorial-comments.php:782
+#: modules/editorial-comments/editorial-comments.php:845
 msgid ""
 "Sorry, you don't have the privileges to add editorial comments. Please talk "
 "to your Administrator."
 msgstr "編集コメントを追加する権限がありません。管理者にご相談ください。"
 
-#: modules/editorial-comments/editorial-comments.php:792
-#: modules/editorial-comments/editorial-comments.php:956
+#: modules/editorial-comments/editorial-comments.php:855
+#: modules/editorial-comments/editorial-comments.php:1008
 msgid "Please enter a comment."
 msgstr "コメントを入力してください。"
 
-#: modules/editorial-comments/editorial-comments.php:879
-#: modules/editorial-comments/editorial-comments.php:1009
-#: modules/editorial-comments/editorial-comments.php:1119
-#: modules/editorial-comments/editorial-comments.php:1203
+#: modules/editorial-comments/editorial-comments.php:931
+#: modules/editorial-comments/editorial-comments.php:1054
+#: modules/editorial-comments/editorial-comments.php:1159
+#: modules/editorial-comments/editorial-comments.php:1243
 msgid "There was a problem of some sort. Try again or contact your administrator."
 msgstr "何らかの問題が発生しました。再度実行するか、管理者に問い合わせてください。"
 
-#: modules/editorial-comments/editorial-comments.php:899
-#: modules/editorial-comments/editorial-comments.php:1031
-#: modules/editorial-comments/editorial-comments.php:1148
+#: modules/editorial-comments/editorial-comments.php:951
+#: modules/editorial-comments/editorial-comments.php:1076
+#: modules/editorial-comments/editorial-comments.php:1188
 msgid ""
 "Nonce check failed. Please ensure you're supposed to be editing editorial "
 "comments."
 msgstr "セキュリティチェックに失敗しました。編集コメントを編集する権限があるか確認してください。"
 
-#: modules/editorial-comments/editorial-comments.php:925
-#: modules/editorial-comments/editorial-comments.php:1057
+#: modules/editorial-comments/editorial-comments.php:977
+#: modules/editorial-comments/editorial-comments.php:1102
 msgid ""
 "Sorry, you don't have the privileges to edit editorial comments. Please "
 "talk to your Administrator."
 msgstr "編集コメントを編集する権限がありません。管理者にご相談ください。"
 
-#: modules/editorial-comments/editorial-comments.php:943
+#: modules/editorial-comments/editorial-comments.php:995
 msgid ""
 "Sorry, you don't have the privileges to edit this editorial comment. Please "
 "talk to your Administrator."
 msgstr "この編集コメントを編集する権限がありません。管理者にご相談ください。"
 
-#: modules/editorial-comments/editorial-comments.php:1073
-#: modules/editorial-comments/editorial-comments.php:1177
+#: modules/editorial-comments/editorial-comments.php:1118
+#: modules/editorial-comments/editorial-comments.php:1217
 msgid ""
 "Sorry, you don't have the privileges to delete this editorial comment. "
 "Please talk to your Administrator."
 msgstr "編集コメントを削除する権限がありません。管理者にご相談ください。"
 
-#: modules/editorial-comments/editorial-comments.php:1094
+#: modules/editorial-comments/editorial-comments.php:1139
 msgid "Sorry, you can't delete this editorial comment because it has some replies."
 msgstr "編集コメントに返信があるため削除できません。"
 
-#: modules/editorial-comments/editorial-comments.php:1195
+#: modules/editorial-comments/editorial-comments.php:1229
+msgid "The editorial comment could not be deleted."
+msgstr "編集コメントを削除できませんでした。"
+
+#: modules/editorial-comments/editorial-comments.php:1235
 msgid "Comment deleted successfully."
 msgstr "コメントを正常に削除しました。"
 
-#: modules/editorial-comments/editorial-comments.php:1246
+#: modules/editorial-comments/editorial-comments.php:1286
 msgid "Enable for these post types:"
 msgstr "有効化する投稿タイプ:"
 
-#: modules/editorial-comments/editorial-comments.php:1253
+#: modules/editorial-comments/editorial-comments.php:1293
 msgid "Comment author name field:"
 msgstr "コメント投稿者名フィールド:"
 
-#: modules/editorial-comments/editorial-comments.php:1278
+#: modules/editorial-comments/editorial-comments.php:1318
 msgid "Nickname"
 msgstr "ニックネーム"
 
-#: modules/editorial-comments/editorial-comments.php:1279
+#: modules/editorial-comments/editorial-comments.php:1319
 msgid "Username"
 msgstr "ユーザー名"
 
-#: modules/editorial-comments/editorial-comments.php:1280
+#: modules/editorial-comments/editorial-comments.php:1320
 msgid "Display Name"
 msgstr "表示名"
 
-#: modules/editorial-comments/editorial-comments.php:1281
+#: modules/editorial-comments/editorial-comments.php:1321
 #, fuzzy
 msgid "First Name"
 msgstr "名前"
 
-#: modules/editorial-comments/editorial-comments.php:1282
+#: modules/editorial-comments/editorial-comments.php:1322
 #, fuzzy
 msgid "Last Name"
 msgstr "名字"
 
-#: modules/editorial-comments/editorial-comments.php:1283
-msgid "Email"
-msgstr "メールアドレス"
-
-#: modules/editorial-comments/editorial-comments.php:1284
+#: modules/editorial-comments/editorial-comments.php:1324
 msgid "User Url"
 msgstr "ユーザー URL"
 
@@ -1917,37 +3267,36 @@ msgstr "ユーザー URL"
 msgid "No editorial comments."
 msgstr "編集コメントはありません。"
 
-#: modules/editorial-comments/library/EditorialCommentsTable.php:180
-#: modules/notifications-log/library/NotificationsLogTable.php:576
+#: modules/editorial-comments/library/EditorialCommentsTable.php:178
+#: modules/notifications-log/library/NotificationsLogTable.php:583
 msgid "Filter by post"
 msgstr "投稿でフィルタ"
 
-#: modules/editorial-comments/library/EditorialCommentsTable.php:196
+#: modules/editorial-comments/library/EditorialCommentsTable.php:194
 msgid "Filter by user"
 msgstr "ユーザーでフィルタ"
 
-#: modules/editorial-comments/library/EditorialCommentsTable.php:212
-#: modules/notifications-log/library/NotificationsLogTable.php:666
+#: modules/editorial-comments/library/EditorialCommentsTable.php:208
+#: modules/notifications-log/library/NotificationsLogTable.php:673
 msgid "Filter"
 msgstr "フィルター"
 
-#: modules/editorial-comments/library/EditorialCommentsTable.php:231
+#: modules/editorial-comments/library/EditorialCommentsTable.php:227
 msgid "Comment"
 msgstr "コメント"
 
-#: modules/editorial-comments/library/EditorialCommentsTable.php:233
+#: modules/editorial-comments/library/EditorialCommentsTable.php:229
 msgid "Post"
 msgstr "投稿"
 
-#: modules/editorial-comments/library/EditorialCommentsTable.php:235
+#: modules/editorial-comments/library/EditorialCommentsTable.php:231
 msgid "Submitted on"
 msgstr "投稿"
 
-#: modules/editorial-comments/library/EditorialCommentsTable.php:338
+#: modules/editorial-comments/library/EditorialCommentsTable.php:334
 #: modules/editorial-metadata/input-handlers/editorial-metadata-input-date-handler.php:201
-#: modules/notifications/notifications.php:2014
+#: modules/notifications/notifications.php:2075
 #. translators: 1: Comment date, 2: Comment time.
-#, php-format
 msgid "%1$s at %2$s"
 msgstr "%2$s で %1$s"
 
@@ -1985,7 +3334,11 @@ msgid ""
 "overview. Make an editorial fields item visible to have it appear to the "
 "rest of your team. Keep it hidden to restrict the information between the "
 "writer and their editor.</p>"
-msgstr "<p>編集フィールドでコンテンツの重要な詳細を管理しましょう。この機能では、日付、テキスト、数値などのフィールドを必要な数だけ作成し、連絡先の詳細や面接の場所などの情報を保存できます。</p><p>フィールドを設定すると、編集フィールドをカレンダーとコンテンツ概要の両方に組み込みます。編集フィールドの項目を表示することで、チームの他のメンバーに見えるようになります。投稿者と編集者の間の情報を制限するには、非表示のままにします。</p>"
+msgstr ""
+"<p>編集フィールドでコンテンツの重要な詳細を管理しましょう。この機能では、日付、テキスト、数値などのフィールドを必要な数だけ作成し、連絡先の詳細や面接"
+"の場所などの情報を保存できます。</"
+"p><p>フィールドを設定すると、編集フィールドをカレンダーとコンテンツ概要の両方に組み込みます。編集フィールドの項目を表示することで、チームの他のメン"
+"バーに見えるようになります。投稿者と編集者の間の情報を制限するには、非表示のままにします。</p>"
 
 #: modules/editorial-metadata/editorial-metadata.php:125
 msgid ""
@@ -1994,7 +3347,12 @@ msgid ""
 "Fields Documentation</a></p><p><a "
 "href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
 "Github</a></p>"
-msgstr "<p><strong>詳細情報:</strong></p> <p><a href=\"https://publishpress.com/features/editorial-metadata/\">編集フィールドのドキュメント</a></p><p><a href=\"https://github.com/ostraining/PublishPress\">PublishPress on Github</a></p>"
+msgstr ""
+"<p><strong>詳細情報:</strong></p> <p><a "
+"href=\"https://publishpress.com/features/editorial-metadata/\""
+">編集フィールドのドキュメント</a></p><p><a "
+"href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
+"Github</a></p>"
 
 #: modules/editorial-metadata/editorial-metadata.php:212
 msgid "First Draft Date"
@@ -2040,139 +3398,146 @@ msgstr "テキスト"
 msgid "User"
 msgstr "ユーザー"
 
-#: modules/editorial-metadata/editorial-metadata.php:372
+#: modules/editorial-metadata/editorial-metadata.php:369
 msgid ""
 "Are you sure you want to delete this term? Any metadata for this term will "
 "remain but will not be visible unless this term is re-added."
 msgstr "この項目を削除してもよろしいですか ? この項目のメタデータは残りますが、この項目を再度追加しない限り表示しません。"
 
-#: modules/editorial-metadata/editorial-metadata.php:453
+#: modules/editorial-metadata/editorial-metadata.php:450
 msgid "Search Editorial Fields"
 msgstr "編集フィールドを検索"
 
-#: modules/editorial-metadata/editorial-metadata.php:454
+#: modules/editorial-metadata/editorial-metadata.php:451
 msgid "Popular Editorial Fields"
 msgstr "人気のある編集フィールド"
 
-#: modules/editorial-metadata/editorial-metadata.php:455
+#: modules/editorial-metadata/editorial-metadata.php:452
 msgid "All Editorial Fields"
 msgstr "すべての編集フィールド"
 
-#: modules/editorial-metadata/editorial-metadata.php:456
+#: modules/editorial-metadata/editorial-metadata.php:453
 msgid "Edit Editorial Fields"
 msgstr "編集フィールドの編集"
 
-#: modules/editorial-metadata/editorial-metadata.php:457
+#: modules/editorial-metadata/editorial-metadata.php:454
 msgid "Update Editorial Fields"
 msgstr "編集フィールドの更新"
 
-#: modules/editorial-metadata/editorial-metadata.php:458
+#: modules/editorial-metadata/editorial-metadata.php:455
 msgid "Add New Editorial Fields"
 msgstr "新しい編集フィールドの追加"
 
-#: modules/editorial-metadata/editorial-metadata.php:459
+#: modules/editorial-metadata/editorial-metadata.php:456
 msgid "New Editorial Fields"
 msgstr "新しい編集フィールド"
 
-#: modules/editorial-metadata/editorial-metadata.php:549
+#: modules/editorial-metadata/editorial-metadata.php:546
 msgid "No editorial fields available."
 msgstr "編集フィールドはありません。"
 
-#: modules/editorial-metadata/editorial-metadata.php:551
-#, php-format
+#: modules/editorial-metadata/editorial-metadata.php:548
 msgid " <a href=\"%s\">Add fields to get started</a>."
 msgstr "<a href=\"%s\">開始するフィールドを追加</a>します。"
 
-#: modules/editorial-metadata/editorial-metadata.php:553
+#: modules/editorial-metadata/editorial-metadata.php:550
 msgid ""
 " Encourage your site administrator to configure your editorial workflow by "
 "adding editorial fields."
 msgstr " 編集フィールドを追加して、サイト管理者に編集ワークフローの構成を促します。"
 
-#: modules/editorial-metadata/editorial-metadata.php:1244
-#: modules/editorial-metadata/editorial-metadata.php:1401
+#: modules/editorial-metadata/editorial-metadata.php:1251
+#: modules/editorial-metadata/editorial-metadata.php:1408
 msgid "All options value and labels are required."
 msgstr "すべてのオプション値とラベルが必須です。"
 
-#: modules/editorial-metadata/editorial-metadata.php:1253
+#: modules/editorial-metadata/editorial-metadata.php:1260
 msgid "Please enter a name for the editorial fields."
 msgstr "編集フィールドの名前を入力してください。"
 
-#: modules/editorial-metadata/editorial-metadata.php:1260
+#: modules/editorial-metadata/editorial-metadata.php:1267
 msgid "Please enter a slug for the editorial fields."
 msgstr "編集フィールドにスラッグを入力してください。"
 
-#: modules/editorial-metadata/editorial-metadata.php:1266
+#: modules/editorial-metadata/editorial-metadata.php:1273
 msgid "Name conflicts with existing term. Please choose another."
 msgstr "名前が既存の項目と重複しています。ほかの名前を選んでください。"
 
-#: modules/editorial-metadata/editorial-metadata.php:1273
-#: modules/editorial-metadata/editorial-metadata.php:1433
+#: modules/editorial-metadata/editorial-metadata.php:1280
+#: modules/editorial-metadata/editorial-metadata.php:1440
 msgid "Name already in use. Please choose another."
 msgstr "名前はすでに使用しています。他の名前を選択してください。"
 
-#: modules/editorial-metadata/editorial-metadata.php:1277
+#: modules/editorial-metadata/editorial-metadata.php:1284
 msgid "Slug already in use. Please choose another."
 msgstr "スラッグはすでに使用しています。他を選択してください。"
 
-#: modules/editorial-metadata/editorial-metadata.php:1283
 #: modules/editorial-metadata/editorial-metadata.php:1290
-#: modules/editorial-metadata/editorial-metadata.php:1446
+#: modules/editorial-metadata/editorial-metadata.php:1297
+#: modules/editorial-metadata/editorial-metadata.php:1453
 msgid "Name cannot exceed 200 characters. Please try a shorter name."
 msgstr "名前は200文字以内です。短い名前を試してください。"
 
-#: modules/editorial-metadata/editorial-metadata.php:1300
+#: modules/editorial-metadata/editorial-metadata.php:1307
 msgid "Please select a valid metadata type."
 msgstr "有効なメタデータタイプを選択してください。"
 
-#: modules/editorial-metadata/editorial-metadata.php:1332
+#: modules/editorial-metadata/editorial-metadata.php:1339
 msgid "Error adding term."
 msgstr "項目の追加中にエラーが発生しました。"
 
-#: modules/editorial-metadata/editorial-metadata.php:1410
+#: modules/editorial-metadata/editorial-metadata.php:1417
 msgid "Please enter a name for the editorial fields"
 msgstr "編集フィールドの名前を入力してください"
 
-#: modules/editorial-metadata/editorial-metadata.php:1415
+#: modules/editorial-metadata/editorial-metadata.php:1422
 msgid "Please enter a valid, non-numeric name for the editorial fields."
 msgstr "編集フィールドに有効な、数字以外の名前を入力してください。"
 
-#: modules/editorial-metadata/editorial-metadata.php:1424
+#: modules/editorial-metadata/editorial-metadata.php:1431
 msgid "Metadata name conflicts with existing term. Please choose another."
 msgstr "メタデータ名が既存の項目と重複しています。ほかの名前を選んでください。"
 
-#: modules/editorial-metadata/editorial-metadata.php:1438
+#: modules/editorial-metadata/editorial-metadata.php:1445
 msgid "Name conflicts with slug for another term. Please choose something else."
 msgstr "名前が別の項目のスラッグと重複しています。ほかの名前を選んでください。"
 
-#: modules/editorial-metadata/editorial-metadata.php:1482
-#: modules/editorial-metadata/editorial-metadata.php:1525
+#: modules/editorial-metadata/editorial-metadata.php:1489
+#: modules/editorial-metadata/editorial-metadata.php:1532
 msgid "Error updating term."
 msgstr "項目の更新中にエラーが発生しました。"
 
-#: modules/editorial-metadata/editorial-metadata.php:1550
+#: modules/editorial-metadata/editorial-metadata.php:1548
+msgid "You cannot reorder editorial fields."
+msgstr "編集フィールドの順序を変更することはできません。"
+
+#: modules/editorial-metadata/editorial-metadata.php:1553
+msgid "Some field positions could not be confirmed."
+msgstr "一部のフィールド位置を確認できませんでした。"
+
+#: modules/editorial-metadata/editorial-metadata.php:1570
 msgid "Terms not set."
 msgstr "条件を設定していません。"
 
-#: modules/editorial-metadata/editorial-metadata.php:1591
+#: modules/editorial-metadata/editorial-metadata.php:1605
 msgid "Error deleting term."
 msgstr "項目の削除中にエラーが発生しました。"
 
-#: modules/editorial-metadata/editorial-metadata.php:1638
+#: modules/editorial-metadata/editorial-metadata.php:1652
 msgid "Register editorial fields for these post types:"
 msgstr "編集フィールドを追加する投稿タイプ:"
 
 #: modules/editorial-metadata/input-handlers/editorial-metadata-input-checkbox-handler.php:109
 #: modules/editorial-metadata/input-handlers/editorial-metadata-input-checkbox-handler.php:143
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:350
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:659
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:357
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:666
 msgid "No"
 msgstr "いいえ"
 
 #: modules/editorial-metadata/input-handlers/editorial-metadata-input-checkbox-handler.php:110
 #: modules/editorial-metadata/input-handlers/editorial-metadata-input-checkbox-handler.php:142
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:351
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:660
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:358
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:667
 msgid "Yes"
 msgstr "はい"
 
@@ -2187,12 +3552,10 @@ msgid "Not set"
 msgstr "未設定"
 
 #: modules/editorial-metadata/input-handlers/editorial-metadata-input-location-handler.php:82
-#, php-format
 msgid "View &#8220;%s&#8221; on Google Maps"
 msgstr "Google マップで「%s」を見る"
 
 #: modules/editorial-metadata/input-handlers/editorial-metadata-input-select-handler.php:255
-#, php-format
 msgid "-- Select %s --"
 msgstr "-- %sを選択 --"
 
@@ -2205,192 +3568,192 @@ msgid "Position"
 msgstr "位置"
 
 #: modules/editorial-metadata/library/editorial-metadata-list-table.php:45
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:443
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:450
 msgid "Name"
 msgstr "名前"
-
-#: modules/editorial-metadata/library/editorial-metadata-list-table.php:46
-msgid "Post Types"
-msgstr "投稿タイプ"
 
 #: modules/editorial-metadata/library/editorial-metadata-list-table.php:47
 msgid "Field Type"
 msgstr "フィールドタイプ"
 
 #: modules/editorial-metadata/library/editorial-metadata-list-table.php:48
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:176
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:474
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:183
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:481
 msgid "Description"
 msgstr "説明"
 
-#: modules/editorial-metadata/library/editorial-metadata-list-table.php:135
+#: modules/editorial-metadata/library/editorial-metadata-list-table.php:133
 msgid "No editorial fields found."
 msgstr "編集フィールドが見つかりません。"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:158
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:452
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:62
+msgid "Invalid request."
+msgstr "無効なリクエストです。"
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:165
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:459
 msgid "The name is for labeling the editorial fields."
 msgstr "この名前は編集フィールドにラベルを付けるために使用します。"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:163
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:457
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:170
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:464
 msgid "Slug"
 msgstr "スラッグ"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:168
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:175
 msgid "The slug cannot be changed once the term has been created."
 msgstr "一度作成したスラッグは変更できません。"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:184
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:191
 msgid ""
 "The description can be used to communicate with your team about what the "
 "field is for."
 msgstr "説明文は、フィールドが何のためにあるのかをチームに伝えるために使うことができます。"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:193
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:491
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:200
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:498
 msgid "Type"
 msgstr "タイプ"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:198
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:205
 msgid "The field type cannot be changed once created."
 msgstr "一度作成したフィールドタイプは変更できません。"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:204
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:516
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:211
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:523
 msgid "User role"
 msgstr "ユーザー権限グループ"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:211
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:523
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:218
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:530
 msgid "Select roles..."
 msgstr "権限グループを選択 ..."
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:223
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:537
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:230
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:544
 msgid ""
 "Filter the list of users in the editorial meta to users in the selected "
 "roles."
 msgstr "編集メタのユーザーリストを、選択した権限グループのユーザーにフィルタリングします。"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:229
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:542
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:236
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:549
 msgid "Select Type"
 msgstr "選択タイプ"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:233
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:545
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:240
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:552
 msgid "Single Select"
 msgstr "単一選択"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:234
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:546
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:241
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:553
 msgid "Multiple Select"
 msgstr "複数選択"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:251
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:566
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:258
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:573
 msgid "Indicate the select type."
 msgstr "選択タイプを指定します。"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:258
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:571
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:265
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:578
 msgid "Dropdown Option"
 msgstr "ドロップダウンオプション"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:263
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:574
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:270
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:581
 msgid ""
 "Enter the dropdown option value and label. You can move options to change "
 "their order."
 msgstr "ドロップダウンオプションの値とラベルを入力します。オプションを移動して順序を変更することができます。"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:285
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:316
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:596
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:627
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:292
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:323
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:603
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:634
 msgid "Meta Value"
 msgstr "メタ値"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:291
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:322
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:602
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:633
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:298
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:329
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:609
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:640
 msgid "Display Label"
 msgstr "表示ラベル"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:300
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:330
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:611
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:641
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:307
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:337
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:618
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:648
 msgid "Default option"
 msgstr "デフォルトオプション"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:303
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:333
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:614
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:644
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:310
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:340
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:621
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:651
 msgid "Delete option"
 msgstr "オプションを削除"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:338
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:649
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:345
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:656
 msgid "Add Another Option"
 msgstr "別のオプションを追加"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:346
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:656
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:353
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:663
 msgid "Show on Content Calendar and Overview form"
 msgstr "コンテンツカレンダーと概要フォームに表示"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:361
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:674
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:368
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:681
 msgid ""
 "If enabled, this field will be available when adding new posts on the "
 "Content Calendar and Overview screen."
 msgstr "有効化すると、コンテンツカレンダーと概要画面で新しい投稿を追加するときにこのフィールドが使用できるようになります。"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:370
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:682
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:377
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:689
 msgid "Add to post types"
 msgstr "投稿タイプに追加"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:375
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:686
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:382
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:693
 msgid "This field will be available for these post types."
 msgstr "このフィールドはこれらの投稿タイプで使用できます。"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:394
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:704
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:401
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:711
 msgid "Show on Post Types screen"
 msgstr "投稿タイプ画面に表示"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:399
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:708
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:406
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:715
 msgid "This field will be viewable on the overview screens for these post types."
 msgstr "このフィールドは、これらの投稿タイプの概要画面で表示できます。"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:422
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:429
 msgid "Update Editorial fields term"
 msgstr "編集フィールド項目の更新"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:466
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:473
 msgid ""
 "The \"slug\" is the URL-friendly version of the name. It is usually all "
 "lowercase and contains only letters, numbers, and hyphens."
 msgstr "「スラッグ」は URL で使いやすい名前のことです。通常はすべて小文字で、文字、数字、ハイフンのみで構成します。"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:483
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:490
 msgid ""
 "The description can be used to communicate with your team about what the "
 "metadata is for."
 msgstr "説明文は、メタデータが何のためにあるのかをチームに伝えるために使うことができます。"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:511
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:518
 msgid "Indicate the type of editorial fields."
 msgstr "編集フィールドのタイプを示す。"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:730
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:737
 msgid "Add New Editorial fields term"
 msgstr "新しい編集フィールド項目の追加"
 
@@ -2399,7 +3762,41 @@ msgid ""
 "Edit Flow should not be used alongside PublishPress Planner. If you want to "
 "use PublishPress Planner, please complete Edit Flow data migration and then "
 "deactivate Edit Flow."
-msgstr "Edit Flow は PublishPress Planner と同時に使用しないでください。PublishPress Planner を使用したい場合は、Edit Flow のデータ移行を完了し、Edit Flow を停止してください。"
+msgstr ""
+"Edit Flow は PublishPress Planner と同時に使用しないでください。PublishPress Planner "
+"を使用したい場合は、Edit Flow のデータ移行を完了し、Edit Flow を停止してください。"
+
+#: modules/efmigration/efmigration.php:372
+msgid "You cannot migrate Planner data."
+msgstr "Plannerデータを移行することはできません。"
+
+#: modules/efmigration/efmigration.php:374
+msgid "Unknown migration step."
+msgstr "不明な移行手順です。"
+
+#: modules/efmigration/efmigration.php:376
+msgid "Editorial metadata migration is disabled by site configuration."
+msgstr "サイト設定により、編集メタデータの移行が無効になっています。"
+
+#: modules/efmigration/efmigration.php:381
+msgid "Invalid legacy module options."
+msgstr "従来のモジュールオプションが無効です。"
+
+#: modules/efmigration/efmigration.php:433
+msgid "Some module options could not be confirmed."
+msgstr "一部のモジュールオプションを確認できませんでした。"
+
+#: modules/efmigration/efmigration.php:453
+msgid "Some user preferences could not be confirmed."
+msgstr "一部のユーザー設定を確認できませんでした。"
+
+#: modules/efmigration/efmigration.php:559
+msgid "Term migration failed."
+msgstr "用語の移行に失敗しました。"
+
+#: modules/efmigration/efmigration.php:577
+msgid "Post metadata migration failed."
+msgstr "投稿メタデータの移行に失敗しました。"
 
 #: modules/improved-notifications/improved-notifications.php:102
 msgid "Advanced Notifications"
@@ -2429,47 +3826,49 @@ msgstr "新しい投稿を公開"
 msgid "Notify on editorial comments"
 msgstr "編集コメントで通知する"
 
-#: modules/improved-notifications/improved-notifications.php:607
+#: modules/improved-notifications/improved-notifications.php:612
 msgid "minutes"
 msgstr "分"
 
-#: modules/improved-notifications/improved-notifications.php:611
+#: modules/improved-notifications/improved-notifications.php:616
 msgid ""
 "This will prevent too many notifications being sent for the same or similar "
 "events. Set this to a higher number if you are receiving duplicate emails."
-msgstr "これにより、同じまたは類似したイベントに対して送信する通知が多くなりすぎるのを防ぐことができます。重複した電子メールを受信する場合は、この値を大きく設定します。"
+msgstr ""
+"これにより、同じまたは類似したイベントに対して送信する通知が多くなりすぎるのを防ぐことができます。重複した電子メールを受信する場合は、この値を大きく設定"
+"します。"
 
-#: modules/improved-notifications/improved-notifications.php:657
-#: modules/improved-notifications/improved-notifications.php:1514
+#: modules/improved-notifications/improved-notifications.php:662
+#: modules/improved-notifications/improved-notifications.php:1513
 #: views/user_profile_notification_channels.html.php:1
 msgid "Editorial Notifications"
 msgstr "編集通知"
 
-#: modules/improved-notifications/improved-notifications.php:658
-#: modules/improved-notifications/improved-notifications.php:1515
+#: modules/improved-notifications/improved-notifications.php:663
+#: modules/improved-notifications/improved-notifications.php:1514
 #: views/user_profile_notification_channels.html.php:6
 msgid "Choose the channels where each workflow will send notifications to:"
 msgstr "各ワークフローが通知を送信するチャネルを選択してください:"
 
-#: modules/improved-notifications/improved-notifications.php:662
-#: modules/improved-notifications/improved-notifications.php:1502
-#: modules/improved-notifications/improved-notifications.php:1519
+#: modules/improved-notifications/improved-notifications.php:667
+#: modules/improved-notifications/improved-notifications.php:1501
+#: modules/improved-notifications/improved-notifications.php:1518
 msgid "Muted"
 msgstr "ミュート"
 
-#: modules/improved-notifications/improved-notifications.php:663
-#: modules/improved-notifications/improved-notifications.php:1520
+#: modules/improved-notifications/improved-notifications.php:668
+#: modules/improved-notifications/improved-notifications.php:1519
 #: views/user_profile_notification_channels.html.php:14
 msgid "Workflows"
 msgstr "ワークフロー"
 
-#: modules/improved-notifications/improved-notifications.php:664
-#: modules/improved-notifications/improved-notifications.php:1521
+#: modules/improved-notifications/improved-notifications.php:669
+#: modules/improved-notifications/improved-notifications.php:1520
 #: views/user_profile_notification_channels.html.php:15
 msgid "Channels"
 msgstr "チャンネル"
 
-#: modules/improved-notifications/improved-notifications.php:1104
+#: modules/improved-notifications/improved-notifications.php:1103
 #: modules/notifications-log/notifications-log.php:75
 #: modules/notifications-log/notifications-log.php:266
 #: modules/notifications-log/notifications-log.php:492
@@ -2477,94 +3876,94 @@ msgstr "チャンネル"
 msgid "Notifications Log"
 msgstr "通知ログ"
 
-#: modules/improved-notifications/improved-notifications.php:1138
+#: modules/improved-notifications/improved-notifications.php:1137
 msgid "Workflow Settings"
 msgstr "ワークフローの設定"
 
-#: modules/improved-notifications/improved-notifications.php:1148
+#: modules/improved-notifications/improved-notifications.php:1147
 #: views/settings_notification_channels.html.php:5
 #: views/user_profile_notification_channels.html.php:16
 msgid "Options"
 msgstr "オプション"
 
-#: modules/improved-notifications/improved-notifications.php:1158
+#: modules/improved-notifications/improved-notifications.php:1157
 msgid "Help"
 msgstr "ヘルプ"
 
-#: modules/improved-notifications/improved-notifications.php:1179
-#: modules/notifications-log/library/NotificationsLogTable.php:504
-msgid "When to notify?"
-msgstr "いつ通知するか ?"
-
-#: modules/improved-notifications/improved-notifications.php:1189
-#: modules/notifications-log/library/NotificationsLogTable.php:505
+#: modules/improved-notifications/improved-notifications.php:1188
+#: modules/notifications-log/library/NotificationsLogTable.php:512
 msgid "For which content?"
 msgstr "どのコンテンツか ?"
 
-#: modules/improved-notifications/improved-notifications.php:1199
-#: modules/notifications-log/library/NotificationsLogTable.php:506
-msgid "Who to notify?"
-msgstr "誰に通知するか ?"
-
-#: modules/improved-notifications/improved-notifications.php:1209
+#: modules/improved-notifications/improved-notifications.php:1208
 msgid "What to say?"
 msgstr "メール本文の内容"
 
-#: modules/improved-notifications/improved-notifications.php:1329
+#: modules/improved-notifications/improved-notifications.php:1328
 msgid "Select at least one option for each section."
 msgstr "各セクションで少なくとも1つの選択肢を選んでください。"
 
-#: modules/improved-notifications/improved-notifications.php:1333
+#: modules/improved-notifications/improved-notifications.php:1332
 msgid ""
 "You can add dynamic information to the Subject or Body text using the "
 "following shortcodes:"
 msgstr "次のショートコードを使用して、件名または本文テキストに動的な情報を追加できます。"
 
-#: modules/improved-notifications/improved-notifications.php:1338
+#: modules/improved-notifications/improved-notifications.php:1337
 msgid "Editorial Comment"
 msgstr "編集コメント"
 
-#: modules/improved-notifications/improved-notifications.php:1339
+#: modules/improved-notifications/improved-notifications.php:1338
 msgid "User making changes or comments"
 msgstr "ユーザーによる変更またはコメント"
 
-#: modules/improved-notifications/improved-notifications.php:1340
+#: modules/improved-notifications/improved-notifications.php:1339
 msgid "Workflow"
 msgstr "ワークフロー"
 
-#: modules/improved-notifications/improved-notifications.php:1341
+#: modules/improved-notifications/improved-notifications.php:1340
 msgid "Format"
 msgstr "フォーマット"
 
-#: modules/improved-notifications/improved-notifications.php:1342
+#: modules/improved-notifications/improved-notifications.php:1341
 msgid "Receiver"
 msgstr "受信者"
 
-#: modules/improved-notifications/improved-notifications.php:1343
+#: modules/improved-notifications/improved-notifications.php:1342
 msgid "shortcode"
 msgstr "ショートコード"
 
-#: modules/improved-notifications/improved-notifications.php:1344
+#: modules/improved-notifications/improved-notifications.php:1343
 msgid "field"
 msgstr "フィールド"
 
-#: modules/improved-notifications/improved-notifications.php:1345
+#: modules/improved-notifications/improved-notifications.php:1344
 msgid ""
 "On each shortcode, you can select one or more fields. If more than one, "
 "they will be displayed separated by \", \"."
 msgstr "各ショートコードでは、1つ以上のフィールドを選択できます。複数の場合は、「, 」で区切って表示します。"
 
-#: modules/improved-notifications/improved-notifications.php:1349
+#: modules/improved-notifications/improved-notifications.php:1348
 msgid "Available fields"
 msgstr "使用可能なフィールド"
 
-#: modules/improved-notifications/improved-notifications.php:1350
+#: modules/improved-notifications/improved-notifications.php:1349
 msgid "Meta fields"
 msgstr "メタフィールド"
 
-#: modules/improved-notifications/improved-notifications.php:1351
+#: modules/improved-notifications/improved-notifications.php:1350
 msgid "Click here to read more about shortcode options..."
 msgstr "ショートコードオプションの詳細については、ここをクリックしてください。"
+
+#: modules/improved-notifications/improved-notifications.php:1643
+msgid "You cannot change these notification preferences."
+msgstr "これらの通知設定は変更できません。"
+
+#: modules/improved-notifications/improved-notifications.php:1649
+msgid ""
+"Some channel changes could not be confirmed. Read preferences before "
+"retrying."
+msgstr "一部のチャンネル変更を確認できませんでした。再試行する前に設定を読み込んでください。"
 
 #: modules/modules-settings/modules-settings.php:50
 msgid "Features"
@@ -2596,135 +3995,129 @@ msgid "The parent log was deleted or probably rescheduled"
 msgstr "親ログを削除したか、再スケジュールした可能性があります"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:116
-#, php-format
 msgid "Workflow: %s"
 msgstr "ワークフロー: %s"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:128
-#, php-format
 msgid "User: %s (%d)"
 msgstr "ユーザー: %s (%d)"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:157
-#: modules/notifications-log/library/NotificationsLogTable.php:568
+#: modules/notifications-log/library/NotificationsLogTable.php:575
 msgid "Deleted post"
 msgstr "削除された投稿"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:163
-#, php-format
 msgid "Post type: %s"
 msgstr "投稿タイプ %s を検索できます"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:167
-#, php-format
 msgid "Post ID: %d"
 msgstr "投稿 ID: %d"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:170
-#, php-format
 msgid "Blog ID: %d"
 msgstr "ブログ ID: %d"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:240
-#, php-format
+#: modules/notifications-log/library/NotificationsLogTable.php:247
 msgid "Scheduled for %d receivers. Click here to display them."
 msgstr "%d人の受信者へ配信予定です。受信者を表示するにはここをクリックしてください。"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:268
+#: modules/notifications-log/library/NotificationsLogTable.php:275
 msgid " Scheduled, but late"
 msgstr " スケジュール済みですが、過ぎています"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:270
+#: modules/notifications-log/library/NotificationsLogTable.php:277
 msgid " Scheduled"
 msgstr " 予定"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:289
-#: modules/notifications-log/library/NotificationsLogTable.php:540
+#: modules/notifications-log/library/NotificationsLogTable.php:296
+#: modules/notifications-log/library/NotificationsLogTable.php:547
 msgid "Error"
 msgstr "エラー"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:290
+#: modules/notifications-log/library/NotificationsLogTable.php:297
 msgid "The notification was set as \"Scheduled\" but the cron task is not found"
 msgstr "通知を「予定」に設定しましたが、cron タスクが見つかりません。"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:295
+#: modules/notifications-log/library/NotificationsLogTable.php:302
 msgid "Sent"
 msgstr "送信"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:298
-#: modules/notifications-log/library/NotificationsLogTable.php:532
+#: modules/notifications-log/library/NotificationsLogTable.php:305
+#: modules/notifications-log/library/NotificationsLogTable.php:539
 msgid "Skipped"
 msgstr "スキップ済み"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:311
+#: modules/notifications-log/library/NotificationsLogTable.php:318
 msgid "asynchronous"
 msgstr "非同期"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:311
+#: modules/notifications-log/library/NotificationsLogTable.php:318
 msgid "synchronous"
 msgstr "同期"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:368
-#: modules/notifications-log/library/NotificationsLogTable.php:413
+#: modules/notifications-log/library/NotificationsLogTable.php:375
+#: modules/notifications-log/library/NotificationsLogTable.php:420
 msgid "Reschedule"
 msgstr "再スケジュール"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:390
+#: modules/notifications-log/library/NotificationsLogTable.php:397
 #, fuzzy
 msgid "Blog: "
 msgstr "ブログ: "
 
-#: modules/notifications-log/library/NotificationsLogTable.php:415
+#: modules/notifications-log/library/NotificationsLogTable.php:422
 msgid "Delete All"
 msgstr "すべてを削除"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:524
+#: modules/notifications-log/library/NotificationsLogTable.php:531
 msgid "All"
 msgstr "すべて"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:528
+#: modules/notifications-log/library/NotificationsLogTable.php:535
 msgid "Success"
 msgstr "成功"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:587
+#: modules/notifications-log/library/NotificationsLogTable.php:594
 msgid "Deleted workflow"
 msgstr "削除されたワークフロー"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:595
+#: modules/notifications-log/library/NotificationsLogTable.php:602
 msgid "Filter by workflow"
 msgstr "ワークフローでフィルタ"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:602
+#: modules/notifications-log/library/NotificationsLogTable.php:609
 msgid "Filter by event"
 msgstr "イベントでフィルタ"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:606
+#: modules/notifications-log/library/NotificationsLogTable.php:613
 msgid "All events"
 msgstr "すべてのイベント"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:620
+#: modules/notifications-log/library/NotificationsLogTable.php:627
 msgid "Filter by channel"
 msgstr "チャンネルでフィルタ"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:624
+#: modules/notifications-log/library/NotificationsLogTable.php:631
 msgid "All channels"
 msgstr "すべてのチャンネル"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:641
-#: modules/notifications-log/library/NotificationsLogTable.php:644
+#: modules/notifications-log/library/NotificationsLogTable.php:648
+#: modules/notifications-log/library/NotificationsLogTable.php:651
 msgid "From date"
 msgstr "日付から"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:648
-#: modules/notifications-log/library/NotificationsLogTable.php:651
+#: modules/notifications-log/library/NotificationsLogTable.php:655
+#: modules/notifications-log/library/NotificationsLogTable.php:658
 msgid "To date"
 msgstr "現在まで"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:659
+#: modules/notifications-log/library/NotificationsLogTable.php:666
 msgid "Filter by receiver"
 msgstr "受信者でフィルタ"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:660
+#: modules/notifications-log/library/NotificationsLogTable.php:667
 msgid "All Receivers"
 msgstr "すべての受信者"
 
@@ -2745,13 +4138,12 @@ msgid "All Statuses"
 msgstr "ステータス一覧"
 
 #: modules/notifications-log/notifications-log.php:212
-#: publishpress.php:1441
-#: publishpress.php:1446
+#: publishpress.php:146
+#: publishpress.php:151
 msgid "Notification"
 msgstr "通知"
 
 #: modules/notifications-log/notifications-log.php:275
-#, php-format
 msgid "%s notification found."
 msgid_plural "%s notifications found."
 msgstr[0] "%s通知が見つかりました。"
@@ -2761,7 +4153,6 @@ msgid "No notifications found."
 msgstr "通知が見つかりません。"
 
 #: modules/notifications-log/notifications-log.php:445
-#, php-format
 msgid ""
 "This notification is very similar to another one sent less than %d minutes "
 "ago for the same receiver"
@@ -2782,289 +4173,280 @@ msgid ""
 msgstr "これは通知予定のメッセージのプレビューです。コンテンツは通知が送信されるまで変更できます。"
 
 #: modules/notifications/notifications.php:75
-#: modules/notifications/notifications.php:571
-#: publishpress.php:1440
-#: publishpress.php:1445
+#: modules/notifications/notifications.php:572
+#: publishpress.php:145
+#: publishpress.php:150
 msgid "Notifications"
 msgstr "通知"
 
-#: modules/notifications/notifications.php:97
+#: modules/notifications/notifications.php:98
 msgid ""
 "<p>Notifications ensure you keep up to date with progress your most "
 "important content. Users can be subscribed to notifications on a post one "
 "by one or by selecting roles.</p><p>When enabled, notifications can be sent "
 "when a post changes status or an editorial comment is left by a writer or "
 "an editor.</p>"
-msgstr "<p>通知機能により、あなたは最も重要なコンテンツの進捗状況を常に把握できます。ユーザーは、投稿ごとに、または権限グループを選択して、通知を購読できます。</p><p>有効化すると、投稿のステータスが変更されたときや、投稿者または編集者によって編集コメントが残されたときに、通知を送信できます。</p>"
+msgstr ""
+"<p>通知機能により、あなたは最も重要なコンテンツの進捗状況を常に把握できます。ユーザーは、投稿ごとに、または権限グループを選択して、通知を購読できます"
+"。</p><p>有効化すると、投稿のステータスが変更されたときや、投稿者または編集者によって編集コメントが残されたときに、通知を送信できます。</p>"
 
-#: modules/notifications/notifications.php:102
+#: modules/notifications/notifications.php:103
 msgid ""
 "<p><strong>For more information:</strong></p><p><a "
 "href=\"https://publishpress.com/features/notifications/\">Notifications "
 "Documentation</a></p><p><a "
 "href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
 "Github</a></p>"
-msgstr "<p><strong>詳細情報:</strong></p> <p><a href=\"https://publishpress.com/features/notifications/\">通知のドキュメント</a></p><p><a href=\"https://github.com/ostraining/PublishPress\">PublishPress on Github</a></p>"
+msgstr ""
+"<p><strong>詳細情報:</strong></p> <p><a "
+"href=\"https://publishpress.com/features/notifications/\">通知のドキュメント</a></"
+"p><p><a href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
+"Github</a></p>"
 
-#: modules/notifications/notifications.php:302
-#: modules/notifications/notifications.php:305
+#: modules/notifications/notifications.php:303
+#: modules/notifications/notifications.php:306
 msgid "Notify User"
 msgstr "通知ユーザー"
 
-#: modules/notifications/notifications.php:304
+#: modules/notifications/notifications.php:305
 msgid "Notify Users"
 msgstr "通知ユーザー"
 
-#: modules/notifications/notifications.php:317
-#: modules/notifications/notifications.php:320
+#: modules/notifications/notifications.php:318
+#: modules/notifications/notifications.php:321
 msgid "Notify Role"
 msgstr "通知権限グループ"
 
-#: modules/notifications/notifications.php:319
+#: modules/notifications/notifications.php:320
 msgid "Notify Roles"
 msgstr "通知権限グループ"
 
-#: modules/notifications/notifications.php:333
-#: modules/notifications/notifications.php:336
+#: modules/notifications/notifications.php:334
+#: modules/notifications/notifications.php:337
 msgid "Notification Group"
 msgstr "通知グループ"
 
-#: modules/notifications/notifications.php:335
+#: modules/notifications/notifications.php:336
 msgid "Notification Groups"
 msgstr "通知グループ"
 
-#: modules/notifications/notifications.php:349
-#: modules/notifications/notifications.php:352
+#: modules/notifications/notifications.php:350
+#: modules/notifications/notifications.php:353
 msgid "Notify Email"
 msgstr "通知メール"
 
-#: modules/notifications/notifications.php:351
+#: modules/notifications/notifications.php:352
 msgid "Notify Emails"
 msgstr "通知メール"
 
-#: modules/notifications/notifications.php:529
-#: modules/notifications/notifications.php:980
+#: modules/notifications/notifications.php:530
+#: modules/notifications/notifications.php:981
 msgid "Click to stop being notified on updates for this post"
 msgstr "この投稿の更新通知を停止するにはここをクリック"
 
-#: modules/notifications/notifications.php:530
-#: modules/notifications/notifications.php:979
+#: modules/notifications/notifications.php:531
+#: modules/notifications/notifications.php:980
 msgid "Stop notifying me"
 msgstr "通知を停止"
 
-#: modules/notifications/notifications.php:533
-#: modules/notifications/notifications.php:986
+#: modules/notifications/notifications.php:534
+#: modules/notifications/notifications.php:987
 msgid "Click to start being notified on updates for this post"
 msgstr "この投稿の更新通知を受け取るにはここをクリック"
 
-#: modules/notifications/notifications.php:534
-#: modules/notifications/notifications.php:985
+#: modules/notifications/notifications.php:535
+#: modules/notifications/notifications.php:986
 msgid "Notify me"
 msgstr "通知する"
 
-#: modules/notifications/notifications.php:639
+#: modules/notifications/notifications.php:640
 msgid ""
 "Enter users, roles, or email addresses that should receive notifications "
 "for this post."
 msgstr "この投稿の通知を受け取るユーザー、ロール、または電子メールアドレスを入力します。"
 
-#: modules/notifications/notifications.php:643
+#: modules/notifications/notifications.php:644
 msgid "Show active notifications"
 msgstr "アクティブな通知を表示"
 
-#: modules/notifications/notifications.php:682
+#: modules/notifications/notifications.php:683
 msgid ""
 "This won't have any effect unless you have at least one workflow targeting "
 "the \"Users who selected \"Notify me\" for the content\" option."
 msgstr "「コンテンツで「通知する」を選択したユーザー」を対象とするワークフローが少なくとも 1 つなければ、この設定は有効になりません。"
 
-#: modules/notifications/notifications.php:696
+#: modules/notifications/notifications.php:697
 msgid "Active Notifications"
 msgstr "アクティブな通知"
 
-#: modules/notifications/notifications.php:724
+#: modules/notifications/notifications.php:725
 msgid "Workflow has users enrolled"
 msgstr "ワークフローにユーザーが登録されています"
 
-#: modules/notifications/notifications.php:731
-#, php-format
+#: modules/notifications/notifications.php:732
 msgid "No active notifications found for this %s."
 msgstr "この%sに対するアクティブな通知が見つかりません。"
 
-#: modules/notifications/notifications.php:1094
-#, php-format
+#: modules/notifications/notifications.php:1095
 msgid "You are receiving this email because you are subscribed to \"%s\"."
 msgstr "このメールは「%s」を登録しているので受信しています。"
 
-#: modules/notifications/notifications.php:1099
-#, php-format
+#: modules/notifications/notifications.php:1100
 msgid "This email was sent %s."
 msgstr "このメールを%sに送信しました。"
 
-#: modules/notifications/notifications.php:1755
+#: modules/notifications/notifications.php:1770
 msgid "Show the \"Notify me\" and \"Stop notifying me\" links for these post types:"
 msgstr "「通知する」または 「通知を停止」を表示する投稿タイプ:"
 
-#: modules/notifications/notifications.php:1763
+#: modules/notifications/notifications.php:1778
 msgid "Email from:"
 msgstr "メール送信者:"
 
-#: modules/notifications/notifications.php:1771
+#: modules/notifications/notifications.php:1786
 msgid "Always notify the author of the content:"
 msgstr "コンテンツ投稿者へ常に通知:"
 
-#: modules/notifications/notifications.php:1779
+#: modules/notifications/notifications.php:1794
 msgid "Always notify users who have edited the content:"
 msgstr "コンテンツを編集したユーザーへ常に通知:"
 
-#: modules/notifications/notifications.php:1787
+#: modules/notifications/notifications.php:1802
 msgid "Blacklisted taxonomies for Notifications"
 msgstr "通知から除外するタクソノミー"
 
-#: modules/notifications/notifications.php:1901
+#: modules/notifications/notifications.php:1810
+msgid "Allowed post meta keys for the meta shortcode:"
+msgstr "メタショートコードで許可されている投稿メタキー："
+
+#: modules/notifications/notifications.php:1924
 msgid "slug1,slug2"
 msgstr "スラッグ1、スラッグ2"
 
-#: modules/notifications/notifications.php:1907
+#: modules/notifications/notifications.php:1930
 msgid ""
 "Add a list of taxonomy-slugs separated by comma that should not be loaded "
 "by the Taxonomy content filter when adding a new Notification Workflow."
 msgstr "通知ワークフローを新規追加する際、タクソノミーコンテンツフィルターで読み込まないタクソノミースラッグのリストをカンマ区切りで追加します。"
 
-#: modules/notifications/notifications.php:2043
+#: modules/notifications/notifications.php:1963
+msgid ""
+"Enter exact meta keys, separated by commas or line breaks. Use a key in "
+"[psppno_post meta:key]. Planner editorial metadata is already allowed. A "
+"key that is not in this list stays blank."
+msgstr ""
+"正確なメタキーを入力してください。複数入力する場合は、カンマまたは改行で区切ってください。[psppno_post meta:key] "
+"でキーを使用してください。Planner の編集メタデータはすでに許可されています。このリストにないキーは空欄のままになります。"
+
+#: modules/notifications/notifications.php:2104
 msgid "WordPress Scheduler"
 msgstr "WordPress スケジューラ"
 
-#: modules/notifications/notifications.php:2052
-#, php-format
+#: modules/notifications/notifications.php:2113
 msgid "[%1$s] New %2$s Created: \"%3$s\""
 msgstr "[%1$s] 新しい%2$s作成: 「%3$s」"
 
-#: modules/notifications/notifications.php:2059
-#, php-format
+#: modules/notifications/notifications.php:2120
 msgid "A new %1$s (#%2$s \"%3$s\" ) was created by %4$s %5$s"
 msgstr "新しい%1$s (#%2$s 「%3$s」) を %4$s %5$s によって作成しました"
 
-#: modules/notifications/notifications.php:2069
-#, php-format
+#: modules/notifications/notifications.php:2130
 msgid "[%1$s] %2$s Trashed: \"%3$s\""
 msgstr "[%1$s] %2$s ゴミ箱: 「%3$s」"
 
-#: modules/notifications/notifications.php:2076
-#, php-format
+#: modules/notifications/notifications.php:2137
 msgid "%1$s #%2$s \"%3$s\" was moved to the trash by %4$s %5$s"
 msgstr "%1$s #%2$s「%3$s」は%4$s %5$sによってゴミ箱に移動しました"
 
-#: modules/notifications/notifications.php:2086
-#, php-format
+#: modules/notifications/notifications.php:2147
 msgid "[%1$s] %2$s Restored (from Trash ): \"%3$s\""
 msgstr "[%1$s] 復元%2$s (ゴミ箱から): 「%3$s」"
 
-#: modules/notifications/notifications.php:2093
-#, php-format
+#: modules/notifications/notifications.php:2154
 msgid "%1$s #%2$s \"%3$s\" was restored from trash by %4$s %5$s"
 msgstr "%1$s #%2$s「%3$s」は%4$s %5$sによってゴミ箱から復元しました"
 
-#: modules/notifications/notifications.php:2116
-#, php-format
+#: modules/notifications/notifications.php:2177
 msgid "[%1$s] %2$s Published: \"%3$s\""
 msgstr "[%1$s] %2$s 公開: 「%3$s」"
 
-#: modules/notifications/notifications.php:2123
-#, php-format
+#: modules/notifications/notifications.php:2184
 msgid "%1$s #%2$s \"%3$s\" was published by %4$s %5$s"
 msgstr "%1$s #%2$s「%3$s」は%4$s %5$sによって公開しました"
 
-#: modules/notifications/notifications.php:2133
-#, php-format
+#: modules/notifications/notifications.php:2194
 msgid "[%1$s] %2$s Unpublished: \"%3$s\""
 msgstr "[%1$s] %2$s 未公開:  「%3$s」"
 
-#: modules/notifications/notifications.php:2140
-#, php-format
+#: modules/notifications/notifications.php:2201
 msgid "%1$s #%2$s \"%3$s\" was unpublished by %4$s %5$s"
 msgstr "%1$s #%2$s「%3$s」は%4$s %5$sによって非公開としました"
 
-#: modules/notifications/notifications.php:2150
-#, php-format
+#: modules/notifications/notifications.php:2211
 msgid "[%1$s] %2$s Status Changed for \"%3$s\""
 msgstr "[%1$s] %2$s「%3$s」のステータスを変更しました"
 
-#: modules/notifications/notifications.php:2157
-#, php-format
+#: modules/notifications/notifications.php:2218
 msgid "Status was changed for %1$s #%2$s \"%3$s\" by %4$s %5$s"
 msgstr "%1$s #%2$s「%3$s」は%4$s %5$sによってステータスを変更しました"
 
-#: modules/notifications/notifications.php:2168
-#, php-format
+#: modules/notifications/notifications.php:2229
 msgid "This action was taken on %1$s at %2$s %3$s"
 msgstr "この操作は%1$s (%2$s %3$s) に行われました"
 
-#: modules/notifications/notifications.php:2181
-#, fuzzy, php-format
+#: modules/notifications/notifications.php:2242, fuzzy
 msgid "%1$s => %2$s"
 msgstr "%1$s => %2$s"
 
-#: modules/notifications/notifications.php:2189
-#, php-format
+#: modules/notifications/notifications.php:2250
 msgid "== %s Details =="
 msgstr "== %s 詳細 =="
 
-#: modules/notifications/notifications.php:2190
-#, php-format
+#: modules/notifications/notifications.php:2251
 msgid "Title: %s"
 msgstr "タイトル: %s"
 
-#: modules/notifications/notifications.php:2194
-#, php-format
+#: modules/notifications/notifications.php:2255
 msgid "Author: %1$s (%2$s )"
 msgstr "投稿者: %1$s (%2$s)"
 
-#: modules/notifications/notifications.php:2208
-#: modules/notifications/notifications.php:2261
+#: modules/notifications/notifications.php:2269
+#: modules/notifications/notifications.php:2322
 msgid "== Actions =="
 msgstr "== アクション=="
 
-#: modules/notifications/notifications.php:2210
-#: modules/notifications/notifications.php:2267
-#, php-format
+#: modules/notifications/notifications.php:2271
+#: modules/notifications/notifications.php:2328
 msgid "Add editorial comment: %s"
 msgstr "編集コメントを追加する: %s"
 
-#: modules/notifications/notifications.php:2213
-#: modules/notifications/notifications.php:2270
-#, php-format
+#: modules/notifications/notifications.php:2274
+#: modules/notifications/notifications.php:2331
 msgid "Edit: %s"
 msgstr "%s 編集"
 
-#: modules/notifications/notifications.php:2214
-#: modules/notifications/notifications.php:2271
-#, php-format
+#: modules/notifications/notifications.php:2275
+#: modules/notifications/notifications.php:2332
 msgid "View: %s"
 msgstr "表示: %s"
 
-#: modules/notifications/notifications.php:2225
-#, php-format
+#: modules/notifications/notifications.php:2286
 msgid "[%1$s] New Editorial Comment: \"%2$s\""
 msgstr "[%1$s] 新しい編集コメント:「%2$s」"
 
-#: modules/notifications/notifications.php:2232
-#, php-format
+#: modules/notifications/notifications.php:2293
 msgid "A new editorial comment was added to %3$s #%1$s \"%2$s\""
 msgstr "新しい編集コメントを%3$s #%1$s 「%2$s」に追加しました"
 
-#: modules/notifications/notifications.php:2239
-#, php-format
+#: modules/notifications/notifications.php:2300
 msgid "%1$s (%2$s ) said on %3$s at %4$s:"
 msgstr "%1$s(%2$s)は%4$sで%3$sに言いました:"
 
-#: modules/notifications/notifications.php:2263
-#, php-format
+#: modules/notifications/notifications.php:2324
 msgid "Reply: %s"
 msgstr "返信: %s"
 
-#: modules/notifications/notifications.php:2274
-#, php-format
+#: modules/notifications/notifications.php:2335
 msgid "You can see all editorial comments on this %s here: "
 msgstr "この%sに対するすべての編集用コメントは以下で読むことができます: "
 
@@ -3084,30 +4466,23 @@ msgstr "PublishPress の設定"
 msgid "Settings"
 msgstr "設定"
 
-#: modules/settings/settings.php:266, fuzzy
+#: modules/settings/settings.php:272
 msgid "PublishPress Planner"
 msgstr "PublishPress Planner"
 
-#: modules/settings/settings.php:269
-#, php-format
+#: modules/settings/settings.php:275
 msgid "If you like %s please leave us a %s rating. Thank you!"
 msgstr "もし %s が気に入りましたら、%s 評価をお願いします。ありがとうございました !"
 
-#: modules/settings/settings.php:289
+#: modules/settings/settings.php:295
 msgid "There are no PublishPress modules registered"
 msgstr "PublishPress モジュールを登録していません"
 
-#: modules/settings/settings.php:380
-#, php-format
+#: modules/settings/settings.php:386
 msgid ""
 "Disabled because add_post_type_support('%1$s', '%2$s') is included in a "
 "loaded file."
 msgstr "読み込まれたファイルに add_post_type_support('%1$s'、'%2$s') が含まれているため無効です。"
-
-#: modules/settings/settings.php:404
-#: publishpress.php:689
-msgid "Cheatin&#8217; uh?"
-msgstr "不正なリクエストを検出しました"
 
 #: modules/settings/views/footer-base.html.php:21
 msgid "About"
@@ -3137,51 +4512,33 @@ msgstr "イベントカレンダーの統合"
 msgid "Integrate with the The Events Calendar plugin"
 msgstr "The Events Calendar プラグインとの統合"
 
-#: publishpress.php:604, fuzzy
-msgid "Planner"
-msgstr "Planner"
-
-#: publishpress.php:685
-msgid "Configure"
-msgstr "定義設定"
-
-#: publishpress.php:688
-msgid "Please correct your form errors below and try again."
-msgstr "以下のフォームエラーを修正して、やり直してください。"
-
-#: publishpress.php:690
-msgid "You do not have necessary permissions to complete this action."
-msgstr "この操作を完了するために必要なアクセス許可がありません。"
-
-#: publishpress.php:694
-msgid "Post does not exist"
-msgstr "投稿が存在しません"
-
-#: publishpress.php:1442
+#: publishpress.php:147
 msgid "Add New Notification"
 msgstr "新しい通知の追加"
 
-#: publishpress.php:1443
+#: publishpress.php:148
 msgid "Edit Notification"
 msgstr "通知を編集"
 
-#: publishpress.php:1444
+#: publishpress.php:149
 msgid "Search Notifications"
 msgstr "通知を検索"
 
-#: publishpress.php:1447
-#: publishpress.php:1448
+#: publishpress.php:152
+#: publishpress.php:153
 msgid "No notification found"
 msgstr "通知が見つかりません"
 
-#: publishpress.php:1489
+#: publishpress.php:194
 msgid ""
 "PublishPress Planner tried to load multiple times. Please, deactivate and "
 "remove other instances of PublishPress, specially if you are using "
 "PublishPress Pro."
-msgstr "PublishPress Planner は複数回読み込みを試行しました。特に PublishPress Pro を使用している場合は、PublishPress の他のインスタンスを無効にして削除してください。"
+msgstr ""
+"PublishPress Planner は複数回読み込みを試行しました。特に PublishPress Pro "
+"を使用している場合は、PublishPress の他のインスタンスを無効にして削除してください。"
 
-#: publishpress.php:1497
+#: publishpress.php:202
 msgid "Warning"
 msgstr "注意"
 
@@ -3189,19 +4546,45 @@ msgstr "注意"
 msgid "Read more about notification workflows"
 msgstr "通知ワークフローについて詳しく読む"
 
-#: modules/content-board/library/content-board-utilities.php:538
+#: modules/editorial-comments/lib/editorial-comments.js:203
+#: modules/editorial-comments/lib/editorial-comments.js:369
+msgid "Please enter a comment"
+msgstr "コメントを入力してください"
+
+#: modules/editorial-comments/lib/editorial-comments.js:375
+msgid "Sending content..."
+msgstr "コンテンツを送信しています..."
+
+#: modules/editorial-comments/lib/editorial-comments.js:432
+msgid ""
+"This comment can't be deleted because it has one or more replies. Before "
+"deleting it make sure to delete all the replies first."
+msgstr "このコメントには返信が1件以上あるため、削除できません。削除する前に、すべての返信を削除してください。"
+
+#: modules/editorial-comments/lib/editorial-comments.js:436
+msgid "Are you sure you want to delete this comment?"
+msgstr "このコメントを削除してもよろしいですか？"
+
+#: modules/notifications-log/assets/js/admin.js:73
+msgid "for"
+msgstr "対象："
+
+#: modules/notifications-log/assets/js/admin.js:73
+msgid "by"
+msgstr "投稿者："
+
+#: modules/content-board/library/content-board-utilities.php:540
 #: modules/content-overview/library/content-overview-utilities.php:643
-#, php-format
 msgctxt "%1$s = start date, %2$s = end date"
 msgid " %1$s <div class=\"input-divider\">to</div> %2$s"
 msgstr " %1$s <div class=\"input-divider\">から</div> %2$s"
 
-#: modules/editorial-metadata/editorial-metadata.php:451
+#: modules/editorial-metadata/editorial-metadata.php:448
 msgctxt "taxonomy general name"
 msgid "Editorial Field"
 msgstr "編集フィールド"
 
-#: modules/editorial-metadata/editorial-metadata.php:452
+#: modules/editorial-metadata/editorial-metadata.php:449
 msgctxt "taxonomy singular name"
 msgid "Editorial Field"
 msgstr "編集フィールド"

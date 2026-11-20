@@ -1433,7 +1433,7 @@ msgstr "Päivämäärä"
 
 #: lib/Notifications/Table/Notifications.php:159
 #: lib/Notifications/Table/Workflows.php:143
-#: modules/calendar/library/calendar-utilities.php:1058
+#: modules/calendar/library/calendar-utilities.php:1058, fuzzy
 msgid "ID"
 msgstr "ID"
 
@@ -3756,7 +3756,7 @@ msgid "The name is for labeling the editorial fields."
 msgstr "Nimi on tarkoitettu toimituksellisten kenttien merkitsemiseen."
 
 #: modules/editorial-metadata/library/editorial-metadata-utilities.php:170
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:464
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:464, fuzzy
 msgid "Slug"
 msgstr "Slug"
 
@@ -4511,7 +4511,7 @@ msgstr "Mustalla listalla olevat taksonomiat ilmoituksille"
 msgid "Allowed post meta keys for the meta shortcode:"
 msgstr "Sallitut artikkelin meta-avaimet meta-shortcodea varten:"
 
-#: modules/notifications/notifications.php:1924
+#: modules/notifications/notifications.php:1924, fuzzy
 msgid "slug1,slug2"
 msgstr "slug1,slug2"
 
@@ -4591,7 +4591,7 @@ msgstr "Tilaa muutettiin %1$s #%2$s \"%3$s\" %4$s %5$s toimesta"
 msgid "This action was taken on %1$s at %2$s %3$s"
 msgstr "Tämä toiminto suoritettiin %1$s klo %2$s %3$s"
 
-#: modules/notifications/notifications.php:2242
+#: modules/notifications/notifications.php:2242, fuzzy
 msgid "%1$s => %2$s"
 msgstr "%1$s => %2$s"
 
@@ -4776,7 +4776,7 @@ msgid "by"
 msgstr "tekijä"
 
 #: modules/content-board/library/content-board-utilities.php:540
-#: modules/content-overview/library/content-overview-utilities.php:643
+#: modules/content-overview/library/content-overview-utilities.php:643, fuzzy
 msgctxt "%1$s = start date, %2$s = end date"
 msgid " %1$s <div class=\"input-divider\">to</div> %2$s"
 msgstr " %1$s <div class=\"input-divider\">to</div> %2$s"

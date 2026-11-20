@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-11-20T15:18:31+00:00\n"
-"PO-Revision-Date: 2026-11-20 15:54+0000\n"
+"PO-Revision-Date: 2026-11-20 17:25+0000\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: publishpress\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -4208,112 +4208,116 @@ msgstr "Pa Gbogbo Rẹ́"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:531
 msgid "All"
-msgstr ""
+msgstr "Gbogbo"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:535
 msgid "Success"
-msgstr ""
+msgstr "Aṣeyọrí"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:594
 msgid "Deleted workflow"
-msgstr ""
+msgstr "Iṣẹ́ ìṣàn iṣẹ́ tí a pa rẹ́"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:602
 msgid "Filter by workflow"
-msgstr ""
+msgstr "Ṣàlẹ̀mọ́ nípa ìṣàn iṣẹ́"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:609
 msgid "Filter by event"
-msgstr ""
+msgstr "Ṣàlẹ̀mọ́ nípa ìṣẹ̀lẹ̀"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:613
 msgid "All events"
-msgstr ""
+msgstr "Gbogbo àwọn ìṣẹ̀lẹ̀"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:627
 msgid "Filter by channel"
-msgstr ""
+msgstr "Ṣàlẹ̀mọ́ nípa ikanni"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:631
 msgid "All channels"
-msgstr ""
+msgstr "Gbogbo àwọn ikanni"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:648
 #: modules/notifications-log/library/NotificationsLogTable.php:651
 msgid "From date"
-msgstr ""
+msgstr "Láti ọjọ́"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:655
 #: modules/notifications-log/library/NotificationsLogTable.php:658
 msgid "To date"
-msgstr ""
+msgstr "Títí di ọjọ́"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:666
 msgid "Filter by receiver"
-msgstr ""
+msgstr "Ṣàlẹ̀mọ́ nípa olùgbà"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:667
 msgid "All Receivers"
-msgstr ""
+msgstr "Gbogbo àwọn Olùgbà"
 
 #: modules/notifications-log/notifications-log.php:208
 msgid "All Workflows"
-msgstr ""
+msgstr "Gbogbo àwọn Ìṣàn Iṣẹ́"
 
 #: modules/notifications-log/notifications-log.php:209
 msgid "All Actions"
-msgstr ""
+msgstr "Gbogbo àwọn Ìṣe"
 
 #: modules/notifications-log/notifications-log.php:210
 msgid "All Channels"
-msgstr ""
+msgstr "Gbogbo àwọn Ikanni"
 
 #: modules/notifications-log/notifications-log.php:211
 msgid "All Statuses"
-msgstr ""
+msgstr "Gbogbo àwọn Ipò"
 
 #: modules/notifications-log/notifications-log.php:212
 #: publishpress.php:146
 #: publishpress.php:151
 msgid "Notification"
-msgstr ""
+msgstr "Ìfitónilétí"
 
 #: modules/notifications-log/notifications-log.php:275
 msgid "%s notification found."
 msgid_plural "%s notifications found."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ìfitónilétí %s ni a rí."
+msgstr[1] "Àwọn ìfitónilétí %s ni a rí."
 
 #: modules/notifications-log/notifications-log.php:287
 msgid "No notifications found."
-msgstr ""
+msgstr "A kò rí ìfitónilétí kankan."
 
 #: modules/notifications-log/notifications-log.php:445
 msgid ""
 "This notification is very similar to another one sent less than %d minutes "
 "ago for the same receiver"
 msgstr ""
+"Ìfitónilétí yìí jọ èyí tí a fi ránṣẹ́ sí olùgbà kan náà ní ìṣẹ́jú tí kò tó "
+"%d sẹ́yìn gan-an"
 
 #: modules/notifications-log/notifications-log.php:820
 msgid "Subject:"
-msgstr ""
+msgstr "Kókó ọ̀rọ̀:"
 
 #: modules/notifications-log/notifications-log.php:828
 msgid "Content:"
-msgstr ""
+msgstr "Àkóónú:"
 
 #: modules/notifications-log/notifications-log.php:838
 msgid ""
 "This is a preview of the scheduled message. The content can still change "
 "until the notification is sent."
 msgstr ""
+"Èyí jẹ́ àwòkọ́ṣe ti ìfiránṣẹ́ tí a ṣètò. Àkóónú náà ṣì lè yí padà títí di "
+"ìgbà tí a ó fi ìfitónilétí náà ránṣẹ́."
 
 #: modules/notifications/notifications.php:75
 #: modules/notifications/notifications.php:572
 #: publishpress.php:145
 #: publishpress.php:150
 msgid "Notifications"
-msgstr ""
+msgstr "Àwọn Ìfitónilétí"
 
 #: modules/notifications/notifications.php:98
 msgid ""
@@ -4323,6 +4327,11 @@ msgid ""
 "when a post changes status or an editorial comment is left by a writer or "
 "an editor.</p>"
 msgstr ""
+"<p>Àwọn ìfitónilétí ń jẹ́ kí o mọ̀ nípa ìlọsíwájú àwọn àkóónú rẹ tó ṣe "
+"pàtàkì jù. A lè ṣe àlábàápín àwọn olùlò sí ìfitónilétí lórí ìfìwéránṣẹ́ "
+"kọ̀ọ̀kan, tàbí nípa yíyan àwọn ipa.</p><p>Nígbà tí a bá mú wọn ṣiṣẹ́, a lè "
+"fi ìfitónilétí ránṣẹ́ nígbà tí ipò ìfìwéránṣẹ́ bá yí padà tàbí tí akọ̀wé "
+"tàbí olóòtú bá kọ àlàyé àtúnṣe sí i.</p>"
 
 #: modules/notifications/notifications.php:103
 msgid ""
@@ -4332,72 +4341,79 @@ msgid ""
 "href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
 "Github</a></p>"
 msgstr ""
+"<p><strong>Fún ìwífún síwájú sí i:</strong></p><p><a "
+"href=\"https://publishpress.com/features/notifications/\">Àkọsílẹ̀ "
+"Ìfitónilétí</a></p><p><a "
+"href=\"https://github.com/ostraining/PublishPress\">PublishPress lórí "
+"Github</a></p>"
 
 #: modules/notifications/notifications.php:303
 #: modules/notifications/notifications.php:306
 msgid "Notify User"
-msgstr ""
+msgstr "Fi ìfitónilétí ránṣẹ́ sí Olùlò"
 
 #: modules/notifications/notifications.php:305
 msgid "Notify Users"
-msgstr ""
+msgstr "Fi ìfitónilétí ránṣẹ́ sí Àwọn Olùlò"
 
 #: modules/notifications/notifications.php:318
 #: modules/notifications/notifications.php:321
 msgid "Notify Role"
-msgstr ""
+msgstr "Fi ìfitónilétí ránṣẹ́ sí Ipa"
 
 #: modules/notifications/notifications.php:320
 msgid "Notify Roles"
-msgstr ""
+msgstr "Fi ìfitónilétí ránṣẹ́ sí Àwọn Ipa"
 
 #: modules/notifications/notifications.php:334
 #: modules/notifications/notifications.php:337
 msgid "Notification Group"
-msgstr ""
+msgstr "Ẹgbẹ́ Ìfitónilétí"
 
 #: modules/notifications/notifications.php:336
 msgid "Notification Groups"
-msgstr ""
+msgstr "Àwọn Ẹgbẹ́ Ìfitónilétí"
 
 #: modules/notifications/notifications.php:350
 #: modules/notifications/notifications.php:353
 msgid "Notify Email"
-msgstr ""
+msgstr "Fi ìfitónilétí ránṣẹ́ sí Ímeèlì"
 
 #: modules/notifications/notifications.php:352
 msgid "Notify Emails"
-msgstr ""
+msgstr "Fi ìfitónilétí ránṣẹ́ sí Àwọn Ímeèlì"
 
 #: modules/notifications/notifications.php:530
 #: modules/notifications/notifications.php:981
 msgid "Click to stop being notified on updates for this post"
-msgstr ""
+msgstr "Tẹ̀ láti dáwọ́ gbigba ìfitónilétí nípa àwọn àtúnṣe sí ìfìwéránṣẹ́ yìí dúró"
 
 #: modules/notifications/notifications.php:531
 #: modules/notifications/notifications.php:980
 msgid "Stop notifying me"
-msgstr ""
+msgstr "Dáwọ́ fífi ìfitónilétí ránṣẹ́ sí mi dúró"
 
 #: modules/notifications/notifications.php:534
 #: modules/notifications/notifications.php:987
 msgid "Click to start being notified on updates for this post"
-msgstr ""
+msgstr "Tẹ̀ láti bẹ̀rẹ̀ sí í gba ìfitónilétí nípa àwọn àtúnṣe sí ìfìwéránṣẹ́ yìí"
 
 #: modules/notifications/notifications.php:535
 #: modules/notifications/notifications.php:986
 msgid "Notify me"
-msgstr ""
+msgstr "Fi ìfitónilétí ránṣẹ́ sí mi"
 
 #: modules/notifications/notifications.php:640
 msgid ""
 "Enter users, roles, or email addresses that should receive notifications "
 "for this post."
 msgstr ""
+"Tẹ àwọn olùlò, àwọn ipa, tàbí àwọn àdírẹ́sì ímeèlì tí ó yẹ kí wọ́n gba "
+"ìfitónilétí fún ìfìwéránṣẹ́ yìí."
 
 #: modules/notifications/notifications.php:644
 msgid "Show active notifications"
-msgstr ""
+msgstr "Ṣàfihàn àwọn ìfitónilétí tí ó ń ṣiṣẹ́"
 
 #: modules/notifications/notifications.php:683
 msgid ""

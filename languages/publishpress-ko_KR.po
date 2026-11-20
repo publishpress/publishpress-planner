@@ -12,16 +12,16 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-04-14T18:33:45+00:00\n"
-"PO-Revision-Date: 2026-10-02 16:32+0000\n"
+"PO-Revision-Date: 2026-11-20 17:22+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: publishpress\n"
-"Language: ko_KR\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ko-KR\n"
 
-#: publishpress.php, fuzzy
+#: publishpress.php
 #. Plugin Name of the plugin
 msgid "PublishPress Planner Free"
-msgstr "PublishPress 플래너 무료 버전"
+msgstr "PublishPress Planner Free"
 
 #: publishpress.php
 #. Plugin URI of the plugin
@@ -36,7 +36,8 @@ msgid ""
 msgstr "PublishPress Planner는 워드프레스 내에서 콘텐츠를 기획하고 게시하는 데 도움을 줍니다. 주요 기능으로는 콘텐츠 캘린더, 칸반 보드, 알림 등이 있습니다."
 
 #: publishpress.php
-#: modules/calendar/library/calendar-utilities.php:1234
+#: core/Mcp/bootstrap.php:22
+#: modules/calendar/library/calendar-utilities.php:1233
 #: modules/settings/settings.php:61
 #: modules/settings/views/footer-base.html.php:35
 #. Author of the plugin
@@ -48,136 +49,166 @@ msgstr "PublishPress"
 msgid "https://publishpress.com"
 msgstr "https://publishpress.com"
 
-#: common/php/class-module.php:338
-#: modules/calendar/calendar.php:1261
+#: common/php/class-module.php:45
+msgid "You cannot configure this Planner view."
+msgstr "이 Planner 보기는 구성할 수 없습니다."
+
+#: common/php/class-module.php:356
+#: modules/calendar/calendar.php:1441
 msgid "Published"
 msgstr "게시됨"
 
-#: common/php/class-module.php:339
+#: common/php/class-module.php:357
 msgid "Draft"
 msgstr "임시글"
 
-#: common/php/class-module.php:340
-#: modules/calendar/calendar.php:1256
-#: modules/content-board/content-board.php:979
-#: modules/notifications-log/library/NotificationsLogTable.php:536
+#: common/php/class-module.php:358
+#: modules/calendar/calendar.php:1436
+#: modules/content-board/content-board.php:988
+#: modules/notifications-log/library/NotificationsLogTable.php:543
 msgid "Scheduled"
 msgstr "예정"
 
-#: common/php/class-module.php:341
-#: modules/content-board/content-board.php:989
+#: common/php/class-module.php:359
+#: modules/content-board/content-board.php:998
 msgid "Private"
 msgstr "비공개"
 
-#: common/php/class-module.php:342
+#: common/php/class-module.php:360
 msgid "Pending Review"
 msgstr "검토 중"
 
-#: common/php/class-module.php:343
-#: modules/calendar/library/calendar-methods.php:1252
-#: modules/calendar/library/calendar-utilities.php:1104
-#: modules/content-board/content-board.php:1195
-#: modules/content-board/content-board.php:1290
-#: modules/content-overview/content-overview.php:1267
-#: modules/content-overview/content-overview.php:1761
+#: common/php/class-module.php:361
+#: modules/calendar/library/calendar-methods.php:1292
+#: modules/calendar/library/calendar-utilities.php:1103
+#: modules/content-board/content-board.php:1204
+#: modules/content-board/content-board.php:1299
+#: modules/content-overview/content-overview.php:1299
+#: modules/content-overview/content-overview.php:1794
 msgid "Trash"
 msgstr "휴지통"
 
-#: common/php/class-module.php:772
+#: common/php/class-module.php:790
+#: lib/Notifications/Workflow/Step/Receiver/Role.php:31
 msgid "Roles"
 msgstr "역할"
 
-#: common/php/class-module.php:774
+#: common/php/class-module.php:792
 msgid "Role"
 msgstr "역할"
 
-#: common/php/class-module.php:782
+#: common/php/class-module.php:800
 msgid "Groups"
 msgstr "그룹"
 
-#: common/php/class-module.php:784
+#: common/php/class-module.php:802
 msgid "Group"
 msgstr "그룹"
 
-#: common/php/class-module.php:792
+#: common/php/class-module.php:810
+#: lib/Notifications/Workflow/Step/Receiver/User.php:26
 msgid "Users"
 msgstr "사용자"
 
-#: common/php/class-module.php:801
+#: common/php/class-module.php:819
 msgid "E-mails"
 msgstr "이메일"
 
-#: common/php/class-module.php:1047
+#: common/php/class-module.php:1121
 msgid "Equals (=)"
 msgstr "등호 (=)"
 
-#: common/php/class-module.php:1048
+#: common/php/class-module.php:1122
 msgid "Does not equal (!=)"
 msgstr "같지 않음 (!=)"
 
-#: common/php/class-module.php:1049
+#: common/php/class-module.php:1123
 msgid "Greater than (>)"
 msgstr "보다 크다 (>)"
 
-#: common/php/class-module.php:1050
+#: common/php/class-module.php:1124
 msgid "Greater than or equals (>=)"
 msgstr "크거나 같음 (>=)"
 
-#: common/php/class-module.php:1051
+#: common/php/class-module.php:1125
 msgid "Less than (<)"
 msgstr "보다 작음 (<)"
 
-#: common/php/class-module.php:1052
+#: common/php/class-module.php:1126
 msgid "Less than or equals (<=)"
 msgstr "보다 작거나 같음 (<=)"
 
-#: common/php/class-module.php:1053
+#: common/php/class-module.php:1127
 msgid "Like/Contains"
 msgstr "~와 유사/포함"
 
-#: common/php/class-module.php:1054
+#: common/php/class-module.php:1128
 #, fuzzy
 msgid "Not Like"
 msgstr "~와는 달리"
 
-#: common/php/class-module.php:1055
+#: common/php/class-module.php:1129
 msgid "Not Exists/Empty"
 msgstr "없음/비어 있음"
 
-#: common/php/class-module.php:1108
+#: common/php/class-module.php:1182
 #: views/workflow_receiver_group_field.html.php:10
 #: views/workflow_receiver_role_field.html.php:9
 #: views/workflow_receiver_user_field.html.php:9
-#, php-format
 msgid "Select %s"
 msgstr "%s 선택"
 
-#: common/php/class-module.php:1125
-#: modules/calendar/library/calendar-utilities.php:1191
-#: modules/content-overview/content-overview.php:850
-#: modules/content-overview/content-overview.php:874
-#: modules/content-overview/content-overview.php:926
-#: modules/content-overview/content-overview.php:995
+#: common/php/class-module.php:1199
+#: modules/calendar/library/calendar-utilities.php:1190
+#: modules/content-overview/content-overview.php:876
+#: modules/content-overview/content-overview.php:900
+#: modules/content-overview/content-overview.php:952
+#: modules/content-overview/content-overview.php:1021
 msgid "Revision Status"
 msgstr "검토 현황"
 
-#: common/php/class-module.php:1125
-#: modules/calendar/library/calendar-methods.php:424
-#: modules/calendar/library/calendar-methods.php:858
-#: modules/calendar/library/calendar-methods.php:1257
+#: common/php/class-module.php:1199
+#: modules/calendar/library/calendar-methods.php:411
+#: modules/calendar/library/calendar-methods.php:898
+#: modules/calendar/library/calendar-methods.php:1297
 #: modules/calendar/library/calendar-utilities.php:47
-#: modules/calendar/library/calendar-utilities.php:1070
-#: modules/calendar/library/calendar-utilities.php:1188
-#: modules/content-board/content-board.php:811
-#: modules/content-board/content-board.php:1295
-#: modules/content-board/library/content-board-utilities.php:594
-#: modules/content-board/library/content-board-utilities.php:1165
-#: modules/content-overview/content-overview.php:992
-#: modules/content-overview/content-overview.php:1272
+#: modules/calendar/library/calendar-utilities.php:1069
+#: modules/calendar/library/calendar-utilities.php:1187
+#: modules/content-board/content-board.php:814
+#: modules/content-board/content-board.php:1304
+#: modules/content-board/library/content-board-utilities.php:596
+#: modules/content-board/library/content-board-utilities.php:1167
+#: modules/content-overview/content-overview.php:1018
+#: modules/content-overview/content-overview.php:1304
 #: modules/content-overview/library/content-overview-utilities.php:491
 #: modules/content-overview/library/content-overview-utilities.php:703
 msgid "Post Status"
 msgstr "게시물 상태"
+
+#: common/php/class-publishpress.php:510
+msgid "Planner"
+msgstr "플래너"
+
+#: common/php/class-publishpress.php:591
+msgid "Configure"
+msgstr "구성"
+
+#: common/php/class-publishpress.php:594
+msgid "Please correct your form errors below and try again."
+msgstr "아래의 양식 오류를 수정하신 후 다시 시도해 주세요."
+
+#: common/php/class-publishpress.php:595
+#: modules/settings/settings.php:410
+msgid "Cheatin&#8217; uh?"
+msgstr "바람 피우는 거야?"
+
+#: common/php/class-publishpress.php:596
+msgid "You do not have necessary permissions to complete this action."
+msgstr "이 작업을 완료하는 데 필요한 권한이 없습니다."
+
+#: common/php/class-publishpress.php:600
+msgid "Post does not exist"
+msgstr "해당 게시물이 없습니다."
 
 #: common/php/util.php:46
 msgid "(no title)"
@@ -188,7 +219,7 @@ msgid "Undefined error found"
 msgstr "정의되지 않은 오류가 발견되었습니다."
 
 #: core/Error.php:80
-#: modules/calendar/library/calendar-methods.php:779
+#: modules/calendar/library/calendar-methods.php:825
 msgid "Invalid nonce"
 msgstr "잘못된 논스"
 
@@ -196,205 +227,1495 @@ msgstr "잘못된 논스"
 msgid "Access denied"
 msgstr "접근 거부됨"
 
+#: core/Mcp/bootstrap.php:23
+msgid "Actions provided by PublishPress plugins."
+msgstr "PublishPress 플러그인에서 제공하는 작업입니다."
+
+#: core/Mcp/Content.php:23
+msgid "Move content to a Board status"
+msgstr "콘텐츠를 Board 상태로 이동"
+
+#: core/Mcp/Content.php:24
+msgid ""
+"Move an editable Board item to an authorized native status using "
+"expected_hash. Scheduling accepts a number of days, weeks, months or years; "
+"native publication/date behavior applies. Global schedule defaults remain "
+"unchanged. dry_run does not move content."
+msgstr ""
+"편집 가능한 Board 항목을 expected_hash를 사용하여 승인된 네이티브 상태로 이동합니다. 예약에는 일, 주, 월 또는 연 "
+"단위의 숫자를 사용할 수 있으며, 네이티브 게시일/날짜 동작이 적용됩니다. 전역 예약 기본값은 변경되지 않습니다. dry_run은 "
+"콘텐츠를 이동하지 않습니다."
+
+#: core/Mcp/Content.php:33
+msgid "Find Planner users, roles and taxonomy choices"
+msgstr "Planner 사용자, 역할 및 taxonomy 선택 항목 찾기"
+
+#: core/Mcp/Content.php:34
+msgid ""
+"Find a bounded page of native users, roles, public taxonomies, terms or "
+"Permissions groups for Planner filters and notification recipients. Returns "
+"identifiers and labels without email/account internals. User lookup "
+"requires list_users; groups require the active Permissions integration and "
+"its settings capability. Category filters use slugs; general workflow term "
+"filters use numeric term IDs."
+msgstr ""
+"Planner 필터 및 알림 수신자에 사용할 네이티브 사용자, 역할, 공개 taxonomy, 용어 또는 Permissions 그룹의 "
+"제한된 페이지를 찾습니다. 이메일/계정 내부 정보 없이 식별자와 레이블을 반환합니다. 사용자 조회에는 list_users 권한이 "
+"필요하며, 그룹을 조회하려면 활성 Permissions 통합 및 해당 설정 기능이 필요합니다. Category 필터는 슬러그를 "
+"사용하고, 일반 워크플로 용어 필터는 숫자 term ID를 사용합니다."
+
+#: core/Mcp/Content.php:42
+msgid "Export selected Calendar content"
+msgstr "선택한 Calendar 콘텐츠 내보내기"
+
+#: core/Mcp/Content.php:43
+msgid ""
+"Render up to 100 explicitly selected readable/editable Calendar items as "
+"native iCalendar text. Does not create a public URL or return feed "
+"credentials. Editorial details require the native editorial-field viewing "
+"capability."
+msgstr ""
+"명시적으로 선택한 읽기/편집 가능한 Calendar 항목을 최대 100개까지 네이티브 iCalendar 텍스트로 렌더링합니다. 공개 "
+"URL을 만들거나 피드 자격 증명을 반환하지 않습니다. 편집 세부 정보에는 네이티브 편집 필드 보기 기능이 필요합니다."
+
+#: core/Mcp/Content.php:52
+msgid "Find Planner content"
+msgstr "Planner 콘텐츠 찾기"
+
+#: core/Mcp/Content.php:53
+msgid ""
+"Find editable content for Calendar, Content Board or Content Overview. "
+"Bounded filters include post type, title search, status, author, taxonomy "
+"terms and date range. Every result requires native view and object "
+"permissions. Board and overview display configuration is available "
+"separately."
+msgstr ""
+"Calendar, Content Board 또는 Content Overview에서 편집 가능한 콘텐츠를 찾습니다. 제한된 필터에는 "
+"post type, 제목 검색, 상태, 작성자, taxonomy 용어 및 날짜 범위가 포함됩니다. 각 결과에는 네이티브 보기 권한과 "
+"개체 권한이 필요합니다. Board 및 Overview 표시 구성은 별도로 확인할 수 있습니다."
+
+#: core/Mcp/Content.php:62
+msgid "Read a Planner content item"
+msgstr "Planner 콘텐츠 항목 읽기"
+
+#: core/Mcp/Content.php:63
+msgid ""
+"Read an editable post with its current revision, native post type/status "
+"choices, terms and scheduling dates. Requires the selected Planner view and "
+"edit_post/read_post on this object. Passwords and arbitrary metadata are "
+"excluded."
+msgstr ""
+"현재 리비전, 네이티브 post type/상태 선택 항목, 용어 및 예약 날짜가 포함된 편집 가능한 게시물을 읽습니다. 선택한 "
+"Planner 보기와 이 개체에 대한 edit_post/read_post 권한이 필요합니다. 비밀번호와 임의 메타데이터는 제외됩니다."
+
+#: core/Mcp/Content.php:73
+msgid "Create or update Planner content"
+msgstr "Planner 콘텐츠 만들기 또는 업데이트"
+
+#: core/Mcp/Content.php:74
+msgid ""
+"Create a draft or update discovered content using native post controllers, "
+"author/term permissions and Planner hooks. Existing content requires "
+"expected_hash. Changes are a patch; omitted content, authors and terms "
+"remain. Dates use ISO 8601 with a time-zone offset. dry_run performs all "
+"permission and validation checks without saving or triggering notifications."
+msgstr ""
+"네이티브 게시물 컨트롤러, 작성자/용어 권한 및 Planner 후크를 사용해 임시 글을 만들거나 검색된 콘텐츠를 업데이트합니다. 기존 "
+"콘텐츠에는 expected_hash가 필요합니다. 변경 사항은 패치로 적용되며, 생략된 콘텐츠, 작성자 및 용어는 그대로 유지됩니다. "
+"날짜는 시간대 오프셋이 포함된 ISO 8601 형식을 사용합니다. dry_run은 저장하거나 알림을 트리거하지 않고 모든 권한 및 "
+"유효성 검사를 수행합니다."
+
+#: core/Mcp/Content.php:84
+msgid "Reschedule Planner calendar items"
+msgstr "Planner 캘린더 항목 일정 변경"
+
+#: core/Mcp/Content.php:85
+msgid ""
+"Move up to 50 Calendar items to YYYY-MM-DD dates, retaining each native "
+"time of day. Uses Calendar publishing/author permissions and move hooks. "
+"All objects and revisions are checked before any writes. dry_run previews "
+"the complete batch. A later failure reports already moved IDs rather than "
+"pretending the batch was unchanged."
+msgstr ""
+"최대 50개의 Calendar 항목을 YYYY-MM-DD 날짜로 이동하면서 각 항목의 네이티브 시간을 유지합니다. Calendar "
+"게시/작성자 권한 및 이동 후크를 사용합니다. 쓰기 전에 모든 개체와 리비전을 확인합니다. dry_run은 전체 일괄 작업의 미리보기를 "
+"표시합니다. 이후 단계에서 실패하면 일괄 작업이 변경되지 않았다고 가장하지 않고 이미 이동된 ID를 보고합니다."
+
+#: core/Mcp/Content.php:93
+msgid "Discover Planner content choices"
+msgstr "Planner 콘텐츠 선택 항목 확인"
+
+#: core/Mcp/Content.php:94
+msgid ""
+"Read native post types, post statuses and taxonomies for an enabled Planner "
+"view. Includes object capability names and active Pro editing/integration "
+"state. Use these exact identifiers before content writes."
+msgstr ""
+"활성화된 Planner 보기의 네이티브 post type, 게시물 상태 및 taxonomy를 읽습니다. 개체 기능 이름과 활성 Pro "
+"편집/통합 상태가 포함됩니다. 콘텐츠를 쓰기 전에 이 정확한 식별자를 사용하세요."
+
+#: core/Mcp/Content.php:348
+#: core/Mcp/Content.php:351
+msgid "Use a valid ISO 8601 publication date."
+msgstr "유효한 ISO 8601 게시 날짜를 사용하세요."
+
+#: core/Mcp/Content.php:405
+msgid "This post type does not support the supplied content field."
+msgstr "이 post type은 제공된 콘텐츠 필드를 지원하지 않습니다."
+
+#: core/Mcp/Content.php:441
+msgid ""
+"Content was saved, but some taxonomy assignments could not be confirmed. "
+"Read this object before retrying."
+msgstr "콘텐츠를 저장했지만 일부 taxonomy 할당을 확인하지 못했습니다. 다시 시도하기 전에 이 개체를 읽으세요."
+
+#: core/Mcp/Content.php:447
+msgid ""
+"Content term assignments could not be confirmed. Read this object before "
+"retrying."
+msgstr "콘텐츠 용어 할당을 확인하지 못했습니다. 다시 시도하기 전에 이 개체를 읽으세요."
+
+#: core/Mcp/Display.php:16
+msgid "Read native Planner display values"
+msgstr "네이티브 Planner 표시 값 읽기"
+
+#: core/Mcp/Display.php:17
+msgid ""
+"Read the selected post’s native Calendar information or configured "
+"Board/Overview column values as plain text. Uses active dependency "
+"renderers and native view/object permissions. Editorial fields require "
+"their own viewing capability; protected keys, structured custom metadata, "
+"links and form credentials are withheld."
+msgstr ""
+"선택한 게시물의 네이티브 Calendar 정보 또는 구성된 Board/Overview 열 값을 일반 텍스트로 읽습니다. 활성 종속 항목 "
+"렌더러와 네이티브 보기/개체 권한을 사용합니다. 편집 필드에는 별도의 보기 기능이 필요하며, 보호된 키, 구조화된 사용자 지정 "
+"메타데이터, 링크 및 양식 자격 증명은 제외됩니다."
+
+#: core/Mcp/Display.php:24
+msgid "Read your Planner view filters"
+msgstr "Planner 보기 필터 읽기"
+
+#: core/Mcp/Display.php:25
+msgid ""
+"Discover the native filter values and exact input schema for your own "
+"Calendar, Board or Overview. Includes active editorial fields, taxonomies "
+"and Pro integrations; no other user preferences are read."
+msgstr ""
+"사용자의 Calendar, Board 또는 Overview에 대한 네이티브 필터 값과 정확한 입력 스키마를 확인합니다. 활성 편집 "
+"필드, taxonomy 및 Pro 통합이 포함되며 다른 사용자의 기본 설정은 읽지 않습니다."
+
+#: core/Mcp/Display.php:32
+msgid "Save your Planner view filters"
+msgstr "Planner 보기 필터 저장"
+
+#: core/Mcp/Display.php:33
+msgid ""
+"Patch your own native view filter values using expected_hash and discovery. "
+"Native date, keyword, taxonomy and integration sanitizers apply. Omitted "
+"filters remain. dry_run does not save."
+msgstr ""
+"expected_hash와 검색 결과를 사용해 사용자의 네이티브 보기 필터 값을 패치합니다. 네이티브 날짜, 키워드, taxonomy "
+"및 통합 정리기가 적용됩니다. 생략된 필터는 그대로 유지됩니다. dry_run은 저장하지 않습니다."
+
+#: core/Mcp/Display.php:41
+msgid "Find content using native Planner filters"
+msgstr "네이티브 Planner 필터로 콘텐츠 찾기"
+
+#: core/Mcp/Display.php:42
+msgid ""
+"Query a bounded native Planner view using your saved filters or a typed "
+"filter patch. Uses the native Calendar/Board/Overview query, including "
+"active editorial metadata, taxonomy, Checklists, SEO and Revisions "
+"integration filters. Each returned object requires read/edit permission. "
+"Does not change saved preferences."
+msgstr ""
+"저장된 필터 또는 유형이 지정된 필터 패치를 사용해 제한된 네이티브 Planner 보기를 조회합니다. 활성 편집 메타데이터, "
+"taxonomy, Checklists, SEO 및 Revisions 통합 필터를 포함한 네이티브 "
+"Calendar/Board/Overview 쿼리를 사용합니다. 반환되는 각 개체에는 읽기/편집 권한이 필요합니다. 저장된 기본 설정은 "
+"변경하지 않습니다."
+
+#: core/Mcp/Display.php:52
+msgid "Read Planner view configuration"
+msgstr "Planner 보기 구성 읽기"
+
+#: core/Mcp/Display.php:53
+msgid ""
+"Discover native ordered columns/filters, custom labels and active "
+"integration choices for Calendar, Board or Overview. Calendar supports "
+"filters only. Native Pro, Checklists, SEO and Revisions filters supply "
+"their own choices."
+msgstr ""
+"Calendar, Board 또는 Overview의 네이티브 정렬 열/필터, 사용자 지정 레이블 및 활성 통합 선택 항목을 확인합니다. "
+"Calendar는 필터만 지원합니다. 네이티브 Pro, Checklists, SEO 및 Revisions 필터는 자체 선택 항목을 "
+"제공합니다."
+
+#: core/Mcp/Display.php:60
+msgid "Configure Planner columns and filters"
+msgstr "Planner 열 및 필터 구성"
+
+#: core/Mcp/Display.php:61
+msgid ""
+"Replace one ordered list of native columns or filters using discovered "
+"identifiers and expected_hash. Custom metadata keys require explicit "
+"labels; credentials and protected security metadata are rejected. Other "
+"view settings remain unchanged. dry_run validates without writing."
+msgstr ""
+"검색한 식별자와 expected_hash를 사용해 네이티브 열 또는 필터의 정렬 목록 하나를 교체합니다. 사용자 지정 메타데이터 키에는 "
+"명시적 레이블이 필요하며, 자격 증명 및 보호된 보안 메타데이터는 거부됩니다. 다른 보기 설정은 변경되지 않습니다. dry_run은 "
+"쓰기 없이 유효성을 검사합니다."
+
+#: core/Mcp/Display.php:71
+msgid "Find custom view metadata keys"
+msgstr "사용자 지정 보기 메타데이터 키 찾기"
+
+#: core/Mcp/Display.php:72
+msgid ""
+"Search up to 20 existing metadata identifiers through native Planner "
+"discovery. No values are exposed; protected/security keys are withheld."
+msgstr ""
+"네이티브 Planner 검색을 통해 기존 메타데이터 식별자를 최대 20개까지 검색합니다. 값은 공개되지 않으며 보호/보안 키는 "
+"제외됩니다."
+
+#: core/Mcp/Display.php:288
+msgid "Your view filters changed. Read them again."
+msgstr "보기 필터가 변경되었습니다. 다시 읽으세요."
+
+#: core/Mcp/Editorial.php:15
+msgid "Reorder all editorial fields"
+msgstr "모든 편집 필드 순서 변경"
+
+#: core/Mcp/Editorial.php:16
+msgid ""
+"Replace the order of all native Editorial Fields, supplying every field ID "
+"and its current expected_hash from discovery. All definitions are validated "
+"before native position updates. dry_run does not write. A failed "
+"multi-field update reports confirmed IDs."
+msgstr ""
+"네이티브 Editorial Fields 전체의 순서를 바꾸려면 모든 필드 ID와 검색 결과의 현재 expected_hash를 제공해야 "
+"합니다. 네이티브 위치를 업데이트하기 전에 모든 정의의 유효성을 검사합니다. dry_run은 쓰지 않습니다. 여러 필드 업데이트가 "
+"실패하면 확인된 ID를 보고합니다."
+
+#: core/Mcp/Editorial.php:27
+msgid "Discover editorial fields"
+msgstr "편집 필드 확인"
+
+#: core/Mcp/Editorial.php:28
+msgid ""
+"Read native Editorial Fields, their exact definition schema, types, "
+"dropdown choices, post-type applicability and revisions. Includes checkbox, "
+"text, paragraph, number, date, location and user fields."
+msgstr ""
+"네이티브 편집 필드와 해당 필드의 정확한 정의 스키마, 유형, 드롭다운 선택 항목, 적용 가능한 post type 및 개정 정보를 "
+"읽습니다. 확인란, 텍스트, 단락, 숫자, 날짜, 위치 및 사용자 필드를 포함합니다."
+
+#: core/Mcp/Editorial.php:37
+msgid "Create or edit an editorial field"
+msgstr "편집 필드 만들기 또는 편집"
+
+#: core/Mcp/Editorial.php:38
+msgid ""
+"Create or patch a native Editorial Field definition using discovered fields "
+"and choices. Existing definitions require expected_hash; existing slug/type "
+"cannot be changed because native post values depend on them. Preserves "
+"unrelated fields. dry_run validates without creating terms."
+msgstr ""
+"검색된 필드와 선택 항목을 사용하여 네이티브 편집 필드 정의를 만들거나 수정합니다. 기존 정의를 수정하려면 expected_hash가 "
+"필요합니다. 네이티브 post 값이 해당 값에 종속되므로 기존 슬러그와 유형은 변경할 수 없습니다. 관련 없는 필드는 유지됩니다. "
+"dry_run은 용어를 만들지 않고 유효성을 검사합니다."
+
+#: core/Mcp/Editorial.php:46
+msgid "Delete an editorial field"
+msgstr "편집 필드 삭제"
+
+#: core/Mcp/Editorial.php:47
+msgid ""
+"Delete one native Editorial Field definition with its current revision. "
+"Uses native taxonomy deletion and cache refresh. Existing post metadata "
+"follows the native deletion behavior. dry_run checks access without "
+"deleting."
+msgstr ""
+"현재 개정 정보를 사용하여 네이티브 편집 필드 정의 하나를 삭제합니다. 네이티브 taxonomy 삭제 및 캐시 새로 고침을 사용합니다. "
+"기존 post 메타데이터에는 네이티브 삭제 동작이 적용됩니다. dry_run은 삭제하지 않고 액세스 권한을 확인합니다."
+
+#: core/Mcp/Editorial.php:57
+msgid "Read a post’s editorial fields"
+msgstr "post의 편집 필드 읽기"
+
+#: core/Mcp/Editorial.php:58
+msgid ""
+"Read fields applicable to one editable post, their JSON schemas, native "
+"stored values and revision. Requires the filtered editorial-field view "
+"capability plus edit_post/read_post. Dates use the native YYYY-MM-DD HH:MM "
+"control format; empty values clear metadata."
+msgstr ""
+"편집 가능한 post 하나에 적용되는 필드, JSON 스키마, 네이티브 저장 값 및 개정 정보를 읽습니다. 필터링된 편집 필드 보기 "
+"권한과 edit_post/read_post가 필요합니다. 날짜는 네이티브 YYYY-MM-DD HH:MM 컨트롤 형식을 사용합니다. 빈 "
+"값은 메타데이터를 지웁니다."
+
+#: core/Mcp/Editorial.php:65
+msgid "Update a post’s editorial fields"
+msgstr "post의 편집 필드 업데이트"
+
+#: core/Mcp/Editorial.php:66
+msgid ""
+"Patch only supplied native Editorial Field slugs using get-editorial-values "
+"discovery and expected_hash. All types, dates, user/role restrictions and "
+"dropdown choices are validated before writing. Omitted fields and term "
+"counts are preserved. Native zero/empty clearing semantics apply. dry_run "
+"previews without saving or firing field-update hooks."
+msgstr ""
+"get-editorial-values 검색 및 expected_hash를 사용하여 제공된 네이티브 편집 필드 슬러그만 패치합니다. 쓰기 "
+"전에 모든 유형, 날짜, 사용자/역할 제한 및 드롭다운 선택 항목의 유효성을 검사합니다. 생략된 필드와 용어 개수는 유지됩니다. "
+"네이티브의 0/빈 값 지우기 의미 체계가 적용됩니다. dry_run은 저장하거나 필드 업데이트 훅을 실행하지 않고 미리 봅니다."
+
+#: core/Mcp/Editorial.php:92
+msgid "Supply every editorial field in the desired order."
+msgstr "원하는 순서대로 모든 편집 필드를 제공하세요."
+
+#: core/Mcp/Editorial.php:165
+#: modules/editorial-metadata/editorial-metadata.php:1549
+msgid "Editorial field not found."
+msgstr "편집 필드를 찾을 수 없습니다."
+
+#: core/Mcp/Editorial.php:174
+msgid "Existing field slug and type are fixed by the native data model."
+msgstr "기존 필드의 슬러그와 유형은 네이티브 데이터 모델에 따라 고정됩니다."
+
+#: core/Mcp/Editorial.php:196
+msgid "This editorial field name or slug is already in use."
+msgstr "이 편집 필드 이름 또는 슬러그는 이미 사용 중입니다."
+
+#: core/Mcp/Editorial.php:322
+msgid "Editorial fields changed. Read them again."
+msgstr "편집 필드가 변경되었습니다. 다시 읽으세요."
+
+#: core/Mcp/Maintenance.php:15
+msgid "Read Planner dashboard content"
+msgstr "Planner dashboard 콘텐츠 읽기"
+
+#: core/Mcp/Maintenance.php:16
+msgid ""
+"Read native unpublished status counts or your own followed content. "
+"Requires the enabled native widget and edit_posts. Counts additionally "
+"require edit_others_posts and read_private_posts; followed items require "
+"per-post read/edit access. No other user subscriptions are queried."
+msgstr ""
+"네이티브 미게시 상태 개수 또는 내가 팔로우하는 콘텐츠를 읽습니다. 활성화된 네이티브 widget과 edit_posts가 필요합니다. "
+"개수를 읽으려면 edit_others_posts 및 read_private_posts도 필요합니다. 팔로우하는 항목을 읽으려면 각 "
+"post에 대한 읽기/편집 권한이 필요합니다. 다른 사용자의 구독은 조회하지 않습니다."
+
+#: core/Mcp/Maintenance.php:23
+msgid "Rotate the Calendar feed key"
+msgstr "Calendar 피드 키 교체"
+
+#: core/Mcp/Maintenance.php:24
+msgid ""
+"Invalidate existing authenticated Calendar subscription links using the "
+"revision from Calendar settings discovery. The new credential is never "
+"returned. Requires manage_options and an enabled Calendar. dry_run does not "
+"rotate the key."
+msgstr ""
+"Calendar 설정 검색에서 얻은 개정 정보를 사용하여 기존 인증된 Calendar 구독 링크를 무효화합니다. 새 자격 증명은 "
+"반환되지 않습니다. manage_options와 활성화된 Calendar가 필요합니다. dry_run은 키를 교체하지 않습니다."
+
+#: core/Mcp/Maintenance.php:35
+msgid "Inspect Edit Flow migration status"
+msgstr "Edit Flow 마이그레이션 상태 검사"
+
+#: core/Mcp/Maintenance.php:36
+msgid ""
+"Read a revision and counts for a native Edit Flow migration stage. Raw "
+"options, user data and metadata are never returned. User and content "
+"permissions are checked for affected objects."
+msgstr ""
+"네이티브 Edit Flow 마이그레이션 단계의 개정 정보와 개수를 읽습니다. 원시 옵션, 사용자 데이터 및 메타데이터는 반환되지 "
+"않습니다. 영향을 받는 객체에 대해 사용자 및 콘텐츠 권한을 확인합니다."
+
+#: core/Mcp/Maintenance.php:43
+msgid "Run an Edit Flow migration stage"
+msgstr "Edit Flow 마이그레이션 단계 실행"
+
+#: core/Mcp/Maintenance.php:44
+msgid ""
+"Run one native migration stage using expected_hash from status discovery. "
+"Affected users and posts must be editable; configuration locks and network "
+"permissions apply. dry_run validates without writing. These native stages "
+"are not transactional; inspect status after any unconfirmed failure. Stages "
+"are bounded to 1000 source records/objects."
+msgstr ""
+"상태 검색에서 얻은 expected_hash를 사용하여 네이티브 마이그레이션 단계를 하나 실행합니다. 영향을 받는 사용자와 post를 "
+"편집할 수 있어야 하며, 구성 잠금과 네트워크 권한이 적용됩니다. dry_run은 쓰기 없이 유효성을 검사합니다. 이러한 네이티브 "
+"단계는 트랜잭션이 아닙니다. 실패 여부가 확인되지 않은 경우 상태를 검사하세요. 단계당 원본 레코드/객체는 최대 1000개로 제한됩니다."
+
+#: core/Mcp/Maintenance.php:54
+msgid "Read the Planner dashboard note"
+msgstr "Planner dashboard 메모 읽기"
+
+#: core/Mcp/Maintenance.php:55
+msgid ""
+"Read the native dashboard notepad and its revision. Requires the enabled "
+"notepad and native note editing capability."
+msgstr "네이티브 dashboard 메모장과 개정 정보를 읽습니다. 활성화된 메모장과 네이티브 메모 편집 권한이 필요합니다."
+
+#: core/Mcp/Maintenance.php:62
+msgid "Update the Planner dashboard note"
+msgstr "Planner dashboard 메모 업데이트"
+
+#: core/Mcp/Maintenance.php:63
+msgid ""
+"Update the current native notepad using expected_hash. Native plain-text "
+"sanitization and object permission checks apply. dry_run does not save."
+msgstr ""
+"expected_hash를 사용하여 현재 네이티브 메모장을 업데이트합니다. 네이티브 일반 텍스트 정리 및 객체 권한 확인이 적용됩니다. "
+"dry_run은 저장하지 않습니다."
+
+#: core/Mcp/Maintenance.php:72
+msgid "Read Planner diagnostics status"
+msgstr "Planner 진단 상태 읽기"
+
+#: core/Mcp/Maintenance.php:73
+msgid ""
+"Read only the native debug log existence, size and revision. Raw log data, "
+"paths, message payloads and credentials are excluded."
+msgstr ""
+"네이티브 디버그 로그의 존재 여부, 크기 및 개정 정보만 읽습니다. 원시 로그 데이터, 경로, 메시지 페이로드 및 자격 증명은 "
+"제외됩니다."
+
+#: core/Mcp/Maintenance.php:80
+msgid "Clear the Planner debug log"
+msgstr "Planner 디버그 로그 지우기"
+
+#: core/Mcp/Maintenance.php:81
+msgid ""
+"Delete the native Planner log using its current revision and native "
+"capability. No arbitrary path is accepted. dry_run does not delete."
+msgstr ""
+"현재 개정 정보와 네이티브 권한을 사용하여 네이티브 Planner 로그를 삭제합니다. 임의 경로는 허용되지 않습니다. dry_run은 "
+"삭제하지 않습니다."
+
+#: core/Mcp/Maintenance.php:121
+msgid "Metadata migration is locked by site configuration."
+msgstr "사이트 구성에 의해 메타데이터 마이그레이션이 잠겨 있습니다."
+
+#: core/Mcp/Maintenance.php:126
+msgid "Use native migration administration for datasets larger than 1000 records."
+msgstr "1000개가 넘는 레코드가 있는 데이터 세트에는 네이티브 마이그레이션 관리 기능을 사용하세요."
+
+#: core/Mcp/Maintenance.php:137
+msgid ""
+"Resolve conflicting legacy and Planner metadata in native administration "
+"first."
+msgstr "네이티브 관리 기능에서 기존 메타데이터와 Planner 메타데이터 간 충돌을 먼저 해결하세요."
+
+#: core/Mcp/Maintenance.php:241
+msgid "The dashboard note changed. Read it again."
+msgstr "dashboard 메모가 변경되었습니다. 다시 읽으세요."
+
+#: core/Mcp/Maintenance.php:267
+msgid "The debug log changed. Read it again."
+msgstr "디버그 로그가 변경되었습니다. 다시 읽으세요."
+
+#: core/Mcp/Notifications.php:17
+msgid "Read an editorial discussion"
+msgstr "편집 토론 읽기"
+
+#: core/Mcp/Notifications.php:18
+msgid ""
+"Read a bounded page of private editorial comments across permitted posts or "
+"on one editable/readable post. Cross-post browsing requires edit_posts; "
+"search and author_id filters are supported. Returns author IDs and "
+"permitted attachment IDs without email/IP/user-agent data. Requires "
+"Editorial Comments enabled for this post type."
+msgstr ""
+"권한이 있는 post 전반 또는 읽기/편집 가능한 post 하나에서 비공개 편집 댓글의 페이지를 제한된 범위로 읽습니다. 여러 post "
+"탐색에는 edit_posts가 필요합니다. 검색 및 author_id 필터를 지원합니다. 이메일/IP/사용자 에이전트 데이터 없이 "
+"작성자 ID와 권한이 있는 첨부 파일 ID를 반환합니다. 이 post type에 편집 댓글 기능이 활성화되어 있어야 합니다."
+
+#: core/Mcp/Notifications.php:25
+msgid "Add or edit an editorial comment"
+msgstr "편집 댓글 추가 또는 수정"
+
+#: core/Mcp/Notifications.php:26
+msgid ""
+"Add a comment/reply or edit an existing editorial comment through the "
+"native lifecycle and notification hooks. Editing requires the native "
+"own/others comment capability and expected_hash. Attachments must be "
+"readable/editable existing media. dry_run checks without saving, sending "
+"notifications or altering files."
+msgstr ""
+"네이티브 수명 주기 및 알림 훅을 통해 댓글/답글을 추가하거나 기존 편집 댓글을 수정합니다. 수정에는 본인/다른 사용자의 댓글에 대한 "
+"네이티브 권한과 expected_hash가 필요합니다. 첨부 파일은 읽기/편집 가능한 기존 미디어여야 합니다. dry_run은 저장, "
+"알림 전송 또는 파일 변경 없이 확인합니다."
+
+#: core/Mcp/Notifications.php:36
+msgid "Delete an editorial comment"
+msgstr "편집 댓글 삭제"
+
+#: core/Mcp/Notifications.php:37
+msgid ""
+"Trash one native editorial comment, or permanently delete an already "
+"trashed comment, with expected_hash and own/others deletion capability. "
+"Native comments with replies cannot be deleted. dry_run validates without "
+"changing the discussion."
+msgstr ""
+"네이티브 편집 댓글 하나를 휴지통으로 이동하거나, 이미 휴지통에 있는 댓글을 expected_hash 및 본인/타인 삭제 권한을 "
+"확인하여 영구 삭제합니다. 답글이 있는 네이티브 댓글은 삭제할 수 없습니다. dry_run은 토론 내용을 변경하지 않고 유효성을 "
+"검사합니다."
+
+#: core/Mcp/Notifications.php:47
+msgid "Read post notification followers"
+msgstr "게시물 알림 팔로워 읽기"
+
+#: core/Mcp/Notifications.php:48
+msgid ""
+"Read native user, role, group and email follow selections for one editable "
+"post. Native email recipient addresses are included only for an authorized "
+"editable post. Includes expected_hash for supported follower patches."
+msgstr ""
+"편집 가능한 게시물 하나에 대해 네이티브 사용자, 역할, 그룹 및 이메일 팔로우 선택 항목을 읽습니다. 네이티브 이메일 수신자 주소는 "
+"권한이 있는 편집 가능한 게시물에 대해서만 포함됩니다. 지원되는 팔로워 패치에 대한 expected_hash가 포함됩니다."
+
+#: core/Mcp/Notifications.php:55
+msgid "Update post notification followers"
+msgstr "게시물 알림 팔로워 업데이트"
+
+#: core/Mcp/Notifications.php:56
+msgid ""
+"Patch native user, role, group or email follower lists using expected_hash. "
+"Omitted follower selections remain unchanged. Every ID/role is validated "
+"before native taxonomy relationship writes. Requires "
+"edit_post_subscriptions and object edit/read access. dry_run previews "
+"without writing."
+msgstr ""
+"expected_hash를 사용하여 네이티브 사용자, 역할, 그룹 또는 이메일 팔로워 목록을 패치합니다. 생략된 팔로워 선택 항목은 "
+"변경되지 않습니다. 네이티브 taxonomy 관계를 기록하기 전에 모든 ID/역할의 유효성을 검사합니다. "
+"edit_post_subscriptions 권한과 객체 편집/읽기 권한이 필요합니다. dry_run은 기록하지 않고 미리 봅니다."
+
+#: core/Mcp/Notifications.php:68
+msgid "Read user notification channels"
+msgstr "사용자 알림 채널 읽기"
+
+#: core/Mcp/Notifications.php:69
+msgid ""
+"Read a user’s native workflow channel preferences. Requires "
+"pp_set_notification_channel and edit_user for that user. Includes available "
+"email/mute and active Pro Slack choices, with no OAuth tokens."
+msgstr ""
+"사용자의 네이티브 워크플로 채널 기본 설정을 읽습니다. 해당 사용자에 대해 pp_set_notification_channel 및 "
+"edit_user 권한이 필요합니다. 사용 가능한 이메일/음소거 및 활성 Pro Slack 선택 항목이 포함되며 OAuth 토큰은 "
+"포함되지 않습니다."
+
+#: core/Mcp/Notifications.php:76
+msgid "Update user notification channels"
+msgstr "사용자 알림 채널 업데이트"
+
+#: core/Mcp/Notifications.php:77
+msgid ""
+"Patch native per-workflow user channel choices using expected_hash. Every "
+"workflow, channel and user permission is checked before writes. Use email, "
+"mute, or Slack when available; Slack destinations require active Pro. "
+"Omitted preferences remain. dry_run sends no messages and stores nothing."
+msgstr ""
+"expected_hash를 사용하여 워크플로별 네이티브 사용자 채널 선택 항목을 패치합니다. 기록 전에 모든 워크플로, 채널 및 사용자 "
+"권한을 확인합니다. 사용 가능한 경우 이메일, 음소거 또는 Slack을 사용합니다. Slack 대상에는 활성 Pro가 필요합니다. "
+"생략된 기본 설정은 유지됩니다. dry_run은 메시지를 보내거나 내용을 저장하지 않습니다."
+
+#: core/Mcp/Notifications.php:88
+msgid "Read Planner delivery status"
+msgstr "Planner 전송 상태 읽기"
+
+#: core/Mcp/Notifications.php:89
+msgid ""
+"Read a bounded page of native notification log status. Every referenced "
+"post/workflow requires object access; cross-site records are excluded. "
+"Message bodies, email addresses, raw errors, credentials and cron payloads "
+"are never returned."
+msgstr ""
+"네이티브 알림 로그 상태의 제한된 페이지를 읽습니다. 참조된 모든 게시물/워크플로에 객체 접근 권한이 필요하며, 사이트 간 레코드는 "
+"제외됩니다. 메시지 본문, 이메일 주소, 원시 오류, 자격 증명 및 cron 페이로드는 반환되지 않습니다."
+
+#: core/Mcp/Notifications.php:96
+msgid "Archive or delete selected notification logs"
+msgstr "선택한 알림 로그 보관 또는 삭제"
+
+#: core/Mcp/Notifications.php:97
+msgid ""
+"Archive or delete up to 50 explicitly selected native delivery logs with "
+"their revisions. All permissions and objects are validated before changes. "
+"Deletion uses the native model and cancels that log’s associated queued "
+"task. dry_run does not cancel or delete anything. Partial failures report "
+"completed IDs."
+msgstr ""
+"수정 버전과 함께 명시적으로 선택한 네이티브 전송 로그를 최대 50개까지 보관하거나 삭제합니다. 변경 전에 모든 권한과 객체를 "
+"확인합니다. 삭제에는 네이티브 모델을 사용하며 해당 로그와 연결된 대기 작업을 취소합니다. dry_run은 아무것도 취소하거나 삭제하지 "
+"않습니다. 부분 실패 시 완료된 ID를 보고합니다."
+
+#: core/Mcp/Notifications.php:200
+msgid ""
+"Some editorial comment changes could not be confirmed. Read this discussion "
+"before retrying."
+msgstr "일부 편집 댓글 변경 사항을 확인할 수 없습니다. 다시 시도하기 전에 이 토론을 읽어 보세요."
+
+#: core/Mcp/Notifications.php:218
+#: modules/editorial-comments/editorial-comments.php:808
+msgid "A comment with replies cannot be deleted."
+msgstr "답글이 있는 댓글은 삭제할 수 없습니다."
+
+#: core/Mcp/Notifications.php:222
+#: core/Mcp/Workflows.php:258
+msgid "Trash is disabled. Use native administration for permanent deletion."
+msgstr "휴지통 기능이 비활성화되어 있습니다. 영구 삭제하려면 네이티브 관리 기능을 사용하세요."
+
+#: core/Mcp/Notifications.php:225
+msgid "Trash the comment before permanent deletion."
+msgstr "영구 삭제하기 전에 댓글을 휴지통으로 이동하세요."
+
+#: core/Mcp/Notifications.php:262
+msgid "Followers changed. Read them again."
+msgstr "팔로워가 변경되었습니다. 다시 읽어 보세요."
+
+#: core/Mcp/Notifications.php:338
+msgid "Notification preferences changed. Read them again."
+msgstr "알림 기본 설정이 변경되었습니다. 다시 읽어 보세요."
+
+#: core/Mcp/Registry.php:43
+msgid "Use the exact fields, types and choices returned by discovery."
+msgstr "검색 결과에 반환된 정확한 필드, 유형 및 선택 항목을 사용하세요."
+
+#: core/Mcp/Registry.php:48
+msgid "You do not have permission to use this Planner operation."
+msgstr "이 Planner 작업을 사용할 권한이 없습니다."
+
+#: core/Mcp/Registry.php:71
+msgid "Invalid JSON type at %s."
+msgstr "%s에 잘못된 JSON 유형이 있습니다."
+
+#: core/Mcp/Registry.php:207
+msgid ""
+"Planner could not complete this operation. Inspect the current state before "
+"retrying; some changes may have been saved."
+msgstr "Planner가 이 작업을 완료하지 못했습니다. 다시 시도하기 전에 현재 상태를 확인하세요. 일부 변경 사항이 저장되었을 수 있습니다."
+
+#: core/Mcp/Registry.php:237
+msgid "This object changed. Read it again before saving."
+msgstr "이 객체가 변경되었습니다. 저장하기 전에 다시 읽어 보세요."
+
+#: core/Mcp/Registry.php:242
+msgid ""
+"The operation could not be fully confirmed. Read the object before "
+"retrying; some changes may have been saved."
+msgstr "작업을 완전히 확인할 수 없습니다. 다시 시도하기 전에 객체를 읽어 보세요. 일부 변경 사항이 저장되었을 수 있습니다."
+
+#: core/Mcp/Settings.php:15
+msgid "Discover Planner features"
+msgstr "Planner 기능 검색"
+
+#: core/Mcp/Settings.php:16
+msgid ""
+"Discover Calendar, Content Board, Content Overview, Editorial Fields, "
+"Editorial Comments, notifications, dashboard, dependencies and Pro "
+"features. Each entry gives its settings schema and native module state. "
+"Secrets and license settings are not exposed."
+msgstr ""
+"Calendar, Content Board, Content Overview, Editorial Fields, Editorial "
+"Comments, 알림, dashboard, 종속성 및 Pro 기능을 검색합니다. 각 항목에는 설정 스키마와 네이티브 모듈 상태가 "
+"표시됩니다. 비밀 정보와 라이선스 설정은 공개되지 않습니다."
+
+#: core/Mcp/Settings.php:24
+msgid "Read Planner settings"
+msgstr "Planner 설정 읽기"
+
+#: core/Mcp/Settings.php:25
+msgid ""
+"Read one discovered Planner module, exact JSON types, native choices, "
+"defaults and its revision. For example calendar, content_board, "
+"notifications, editorial_metadata, or Pro reminders/slack."
+msgstr ""
+"검색된 Planner 모듈 하나, 정확한 JSON 유형, 네이티브 선택 항목, 기본값 및 수정 버전을 읽습니다. 예: calendar, "
+"content_board, notifications, editorial_metadata 또는 Pro reminders/slack."
+
+#: core/Mcp/Settings.php:32
+msgid "Update Planner settings"
+msgstr "Planner 설정 업데이트"
+
+#: core/Mcp/Settings.php:33
+msgid ""
+"Patch supplied settings only, using the schema and expected_hash from "
+"get-plugin-settings. Native validators and configuration locks apply. "
+"dry_run validates without writing. Boolean JSON false is distinct from the "
+"string false. Empty lists clear list selections."
+msgstr ""
+"get-plugin-settings에서 가져온 스키마와 expected_hash를 사용하여 제공된 설정만 패치합니다. 네이티브 유효성 "
+"검사기와 구성 잠금이 적용됩니다. dry_run은 기록하지 않고 유효성을 검사합니다. JSON 불리언 false는 문자열 false와 "
+"다릅니다. 빈 목록은 목록 선택 항목을 지웁니다."
+
+#: core/Mcp/Settings.php:41
+msgid "Enable or disable a Planner module"
+msgstr "Planner 모듈 활성화 또는 비활성화"
+
+#: core/Mcp/Settings.php:42
+msgid ""
+"Change one native optional module switch using the revision returned by "
+"settings discovery. Mandatory/autoloaded modules cannot be disabled. "
+"Feature availability changes after the next request; refresh the AI "
+"connection after changes."
+msgstr ""
+"설정 검색에서 반환된 수정 버전을 사용하여 네이티브 선택 모듈 스위치 하나를 변경합니다. 필수 모듈/자동 로드 모듈은 비활성화할 수 "
+"없습니다. 기능 사용 가능 여부는 다음 요청부터 변경됩니다. 변경 후 AI 연결을 새로 고치세요."
+
+#: core/Mcp/Settings.php:65
+msgid ""
+"Native Calendar feed public visibility disables per-user visibility filters "
+"for subscription queries. Enable only when that wider visibility is "
+"intended."
+msgstr ""
+"네이티브 Calendar 피드의 공개 표시 여부를 설정하면 구독 쿼리에서 사용자별 표시 여부 필터가 비활성화됩니다. 이러한 범위 확대가 "
+"의도된 경우에만 활성화하세요."
+
+#: core/Mcp/Settings.php:129
+msgid "Planner module is unavailable in this edition."
+msgstr "이 에디션에서는 Planner 모듈을 사용할 수 없습니다."
+
+#: core/Mcp/Settings.php:208
+msgid "Select at least one Calendar post type."
+msgstr "Calendar post type을 하나 이상 선택하세요."
+
+#: core/Mcp/Settings.php:213
+msgid "This post type is enabled by site code."
+msgstr "이 post type은 사이트 코드에서 활성화되어 있습니다."
+
+#: core/Mcp/Settings.php:249
+#: core/Mcp/Settings.php:285
+msgid "Settings changed during validation. Read them again."
+msgstr "유효성 검사 중 설정이 변경되었습니다. 다시 읽어 보세요."
+
+#: core/Mcp/Settings.php:273
+msgid "Choose an optional native module."
+msgstr "선택적 네이티브 모듈을 선택하세요."
+
+#: core/Mcp/WorkflowFields.php:159
+msgid "Use Planner notification placeholders only."
+msgstr "Planner 알림 플레이스홀더만 사용하세요."
+
+#: core/Mcp/WorkflowFields.php:164
+msgid "This placeholder can expose protected data."
+msgstr "이 자리표시자는 보호된 데이터를 노출할 수 있습니다."
+
+#: core/Mcp/WorkflowFields.php:167
+msgid "Protected metadata placeholders are unavailable through MCP."
+msgstr "보호된 메타데이터 자리표시자는 MCP를 통해 사용할 수 없습니다."
+
+#: core/Mcp/WorkflowFields.php:236
+msgid "Conflicting values for the same native workflow field."
+msgstr "동일한 기본 워크플로 필드에 값이 충돌합니다."
+
+#: core/Mcp/Workflows.php:15
+msgid "Discover notification workflow fields"
+msgstr "알림 워크플로 필드 확인"
+
+#: core/Mcp/Workflows.php:16
+msgid ""
+"Read exact native workflow event, content, receiver, status/taxonomy "
+"filter, template and option schemas. Active Pro modules add before/after "
+"publishing timers and the network administrator receiver. Use these nested "
+"field names before saving; channels are selected in user notification "
+"preferences."
+msgstr ""
+"정확한 기본 워크플로 이벤트, 콘텐츠, 수신자, 상태/taxonomy 필터, 템플릿 및 옵션 스키마를 확인합니다. 활성 Pro 모듈은 "
+"게시 전/후 타이머와 네트워크 관리자 수신자를 추가합니다. 저장하기 전에 이러한 중첩 필드 이름을 사용하세요. 채널은 사용자 알림 "
+"환경설정에서 선택합니다."
+
+#: core/Mcp/Workflows.php:23
+msgid "Find Planner notification workflows"
+msgstr "Planner 알림 워크플로 찾기"
+
+#: core/Mcp/Workflows.php:24
+msgid ""
+"Find a bounded page of native notification workflows, including title, "
+"status and current revision. Requires native notification management and "
+"per-workflow access."
+msgstr ""
+"제목, 상태 및 현재 리비전을 포함하여 기본 알림 워크플로의 제한된 페이지를 찾습니다. 기본 알림 관리 권한과 각 워크플로에 대한 "
+"액세스 권한이 필요합니다."
+
+#: core/Mcp/Workflows.php:31
+msgid "Read a notification workflow"
+msgstr "알림 워크플로 읽기"
+
+#: core/Mcp/Workflows.php:32
+msgid ""
+"Read native workflow configuration and expected_hash, including every "
+"supported active step and filter. Internal metadata and authentication "
+"credentials are excluded."
+msgstr ""
+"모든 지원되는 활성 단계와 필터를 포함하여 기본 워크플로 구성 및 expected_hash를 읽습니다. 내부 메타데이터와 인증 정보는 "
+"제외됩니다."
+
+#: core/Mcp/Workflows.php:39
+msgid "Create or update a notification workflow"
+msgstr "알림 워크플로 생성 또는 업데이트"
+
+#: core/Mcp/Workflows.php:40
+msgid ""
+"Create a draft or patch supplied native workflow fields. Existing workflows "
+"require expected_hash. Publish only after all configuration writes are "
+"verified. Native event/receiver classes persist values. dry_run validates "
+"choices, edition, object and content-scope permissions without writes or "
+"sending messages. Unconfirmed multi-step writes report the workflow ID and "
+"its active state; inspect it before retrying."
+msgstr ""
+"초안을 만들거나 지정된 기본 워크플로 필드를 패치합니다. 기존 워크플로에는 expected_hash가 필요합니다. 모든 구성 쓰기가 "
+"확인된 후에만 게시하세요. 기본 이벤트/수신자 클래스가 값을 저장합니다. dry_run은 쓰기 또는 메시지 전송 없이 선택 항목, "
+"에디션, 객체 및 콘텐츠 범위 권한을 검증합니다. 여러 단계 쓰기가 확인되지 않으면 워크플로 ID와 활성 상태를 보고합니다. 재시도하기 "
+"전에 워크플로를 확인하세요."
+
+#: core/Mcp/Workflows.php:48
+msgid "Trash, restore or delete a notification workflow"
+msgstr "알림 워크플로 휴지통으로 이동, 복원 또는 삭제"
+
+#: core/Mcp/Workflows.php:49
+msgid ""
+"Use native workflow trash, restore and deletion with expected_hash and "
+"object permissions. Permanent deletion requires an already trashed "
+"workflow. dry_run checks without writing."
+msgstr ""
+"expected_hash 및 객체 권한을 사용하여 기본 워크플로를 휴지통으로 이동, 복원 및 삭제합니다. 영구 삭제하려면 워크플로가 "
+"이미 휴지통에 있어야 합니다. dry_run은 쓰기 없이 확인합니다."
+
+#: core/Mcp/Workflows.php:59
+msgid "Export Planner notification workflows"
+msgstr "Planner 알림 워크플로 내보내기"
+
+#: core/Mcp/Workflows.php:60
+msgid ""
+"Export up to 50 authorized native notification configurations in the "
+"Planner MCP transfer format. Secrets, license keys and unrelated post "
+"metadata are excluded. Use import-workflows for validated copies."
+msgstr ""
+"Planner MCP 전송 형식으로 권한이 있는 기본 알림 구성을 최대 50개까지 내보냅니다. 비밀 정보, 라이선스 키 및 관련 없는 "
+"게시물 메타데이터는 제외됩니다. 검증된 사본을 가져오려면 import-workflows를 사용하세요."
+
+#: core/Mcp/Workflows.php:67
+msgid "Import Planner notification workflows"
+msgstr "Planner 알림 워크플로 가져오기"
+
+#: core/Mcp/Workflows.php:68
+msgid ""
+"Import up to 50 typed workflow requests. All are validated before writing; "
+"dry_run previews the entire import. Native classes and edition/dependency "
+"rules apply. A later failure reports completed IDs and the failed index; it "
+"never claims an unchanged import."
+msgstr ""
+"유형이 지정된 워크플로 요청을 최대 50개까지 가져옵니다. 쓰기 전에 모두 검증되며, dry_run은 전체 가져오기 내용을 미리 "
+"봅니다. 기본 클래스와 에디션/종속성 규칙이 적용됩니다. 이후 단계에서 실패하면 완료된 ID와 실패한 인덱스를 보고하며, 변경되지 않은 "
+"가져오기가 완료되었다고 주장하지 않습니다."
+
+#: core/Mcp/Workflows.php:163
+msgid "A notification title is required."
+msgstr "알림 제목은 필수입니다."
+
+#: core/Mcp/Workflows.php:244
+msgid ""
+"Workflow saving could not be confirmed. Inspect this workflow before "
+"retrying; it may remain inactive with partial changes."
+msgstr ""
+"워크플로 저장을 확인할 수 없습니다. 재시도하기 전에 이 워크플로를 확인하세요. 일부 변경 사항이 적용된 상태로 비활성화되어 있을 수 "
+"있습니다."
+
 #: includes.php:127
-#, php-format
 msgid ""
 "You're using PublishPress Planner Free. The Pro version has more features "
 "and support. %sUpgrade to Pro%s"
 msgstr "현재 PublishPress Planner Free 버전을 사용 중입니다. Pro 버전은 더 많은 기능과 지원 서비스를 제공합니다. %sPro 버전으로 업그레이드하기%s"
 
 #: includes.php:161
+#: lib/Legacy/Util.php:216
 msgid "Upgrade to Pro"
 msgstr "Pro 버전으로 업그레이드"
+
+#: lib/Legacy/Util.php:198
+msgid "Upgrade to PublishPress Planner Pro"
+msgstr "PublishPress Planner Pro로 업그레이드"
+
+#: lib/Legacy/Util.php:203
+msgid "Enhance the power of PublishPress Planner with the Pro version:"
+msgstr "Pro 버전으로 PublishPress Planner의 기능을 강화하세요:"
+
+#: lib/Legacy/Util.php:206
+msgid "PublishPress Revisions integration"
+msgstr "PublishPress Revisions 통합"
+
+#: lib/Legacy/Util.php:207
+msgid "Slack integration for notifications"
+msgstr "알림용 Slack 통합"
+
+#: lib/Legacy/Util.php:208
+msgid "Send reminder notifications"
+msgstr "알림 미리 알림 보내기"
+
+#: lib/Legacy/Util.php:209
+msgid "Use post meta in notifications"
+msgstr "알림에서 게시물 메타 사용"
+
+#: lib/Legacy/Util.php:210
+msgid "Modals so you can edit posts without changing screen"
+msgstr "화면을 전환하지 않고 게시물을 편집할 수 있는 모달"
+
+#: lib/Legacy/Util.php:211
+msgid "Integration with SEO plugins"
+msgstr "SEO 플러그인과 통합"
+
+#: lib/Legacy/Util.php:212
+msgid "Remove PublishPress ads and branding"
+msgstr "PublishPress 광고 및 브랜딩 제거"
+
+#: lib/Legacy/Util.php:213
+msgid "Fast, professional support"
+msgstr "신속하고 전문적인 지원"
+
+#: lib/Legacy/Util.php:223
+msgid "Need PublishPress Planner Support?"
+msgstr "PublishPress Planner 지원이 필요하신가요?"
+
+#: lib/Legacy/Util.php:228
+msgid "If you need help or have a new feature request, let us know."
+msgstr "도움이 필요하거나 새로운 기능을 요청하려면 알려주세요."
+
+#: lib/Legacy/Util.php:229
+#: lib/Legacy/Util.php:230
+msgid "Request Support"
+msgstr "지원 요청"
+
+#: lib/Legacy/Util.php:239
+msgid "Detailed documentation is also available on the plugin website."
+msgstr "플러그인 웹사이트에서 자세한 설명서도 확인할 수 있습니다."
+
+#: lib/Legacy/Util.php:240
+#: lib/Legacy/Util.php:241
+msgid "View Knowledge Base"
+msgstr "지식 베이스 보기"
+
+#: lib/Notifications/Plugin.php:65
+#: modules/improved-notifications/improved-notifications.php:1178
+#: modules/notifications-log/library/NotificationsLogTable.php:511
+msgid "When to notify?"
+msgstr "언제 통보해야 할까요?"
+
+#: lib/Notifications/Plugin.php:66
+msgid "Filter the content?"
+msgstr "콘텐츠를 필터링하시겠습니까?"
+
+#: lib/Notifications/Plugin.php:67
+#: modules/improved-notifications/improved-notifications.php:1198
+#: modules/notifications-log/library/NotificationsLogTable.php:513
+msgid "Who to notify?"
+msgstr "누구에게 알려야 할까요?"
+
+#: lib/Notifications/Plugin.php:253
+#: lib/Notifications/Plugin.php:254
+msgid "Notification workflow updated."
+msgstr "알림 워크플로가 업데이트되었습니다."
+
+#: lib/Notifications/Plugin.php:255
+msgid "Notification workflow published."
+msgstr "알림 워크플로가 게시되었습니다."
+
+#: lib/Notifications/Plugin.php:256
+msgid "Notification workflow saved."
+msgstr "알림 워크플로가 저장되었습니다."
+
+#: lib/Notifications/Plugin.php:257
+msgid "Notification workflow submitted."
+msgstr "알림 워크플로가 제출되었습니다."
+
+#: lib/Notifications/Plugin.php:259
+msgid "Notification workflow scheduled for: %s."
+msgstr "알림 워크플로 예약 시간: %s."
+
+#: lib/Notifications/Plugin.php:262
+msgid "Notification workflow draft updated."
+msgstr "알림 워크플로 초안이 업데이트되었습니다."
+
+#: lib/Notifications/Plugin.php:284
+msgid "%s notification workflow updated."
+msgid_plural "%s notification workflows updated."
+msgstr[0] "%s개의 알림 워크플로가 업데이트되었습니다."
+
+#: lib/Notifications/Plugin.php:290
+msgid "1 notification workflow not updated, somebody is editing it."
+msgstr "알림 워크플로 1개가 업데이트되지 않았습니다. 누군가 편집 중입니다."
+
+#: lib/Notifications/Plugin.php:294
+msgid "%s notification workflow not updated, somebody is editing it."
+msgid_plural "%s notification workflows not updated, somebody is editing them."
+msgstr[0] "%s개의 알림 워크플로가 업데이트되지 않았습니다. 누군가 편집 중입니다."
+
+#: lib/Notifications/Plugin.php:300
+msgid "%s notification workflow permanently deleted."
+msgid_plural "%s notification workflows permanently deleted."
+msgstr[0] "%s개의 알림 워크플로가 영구적으로 삭제되었습니다."
+
+#: lib/Notifications/Plugin.php:306
+msgid "%s notification workflow moved to the Trash."
+msgid_plural "%s notification workflows moved to the Trash."
+msgstr[0] "%s개의 알림 워크플로가 휴지통으로 이동되었습니다."
+
+#: lib/Notifications/Plugin.php:312
+msgid "%s notification workflow restored from the Trash."
+msgid_plural "%s notification workflows restored from the Trash."
+msgstr[0] "%s개의 알림 워크플로가 휴지통에서 복원되었습니다."
+
+#: lib/Notifications/Plugin.php:346
+msgid "Please select at least one event"
+msgstr "이벤트를 하나 이상 선택하세요"
+
+#: lib/Notifications/Plugin.php:379
+msgid "Not filtered"
+msgstr "필터링되지 않음"
+
+#: lib/Notifications/Table/Base.php:183
+msgid "Excerpt View"
+msgstr "발췌 보기"
+
+#: lib/Notifications/Table/Notifications.php:156
+#: lib/Notifications/Table/Workflows.php:142
+#: modules/calendar/library/calendar-methods.php:893
+#: modules/content-board/content-board.php:423
+#: modules/content-board/library/content-board-utilities.php:246
+#: modules/content-board/library/content-board-utilities.php:1161
+#: modules/content-overview/content-overview.php:430
+#: modules/content-overview/library/content-overview-utilities.php:485
+msgid "Title"
+msgstr "제목"
+
+#: lib/Notifications/Table/Notifications.php:157
+msgid "Message"
+msgstr "메시지"
+
+#: lib/Notifications/Table/Notifications.php:158
+#: modules/calendar/library/calendar-utilities.php:1063
+#: modules/content-board/library/content-board-utilities.php:120
+#: modules/content-overview/library/content-overview-methods.php:345
+#: modules/editorial-metadata/editorial-metadata.php:290
+#: modules/notifications-log/library/NotificationsLogTable.php:510
+msgid "Date"
+msgstr "날짜"
+
+#: lib/Notifications/Table/Notifications.php:159
+#: lib/Notifications/Table/Workflows.php:143
+#: modules/calendar/library/calendar-utilities.php:1058, fuzzy
+msgid "ID"
+msgstr "ID"
+
+#: lib/Notifications/Table/Notifications.php:235
+msgid "You don't have any notifications"
+msgstr "알림이 없습니다"
+
+#: lib/Notifications/Table/Workflows.php:217
+msgid "No workflows found."
+msgstr "워크플로를 찾을 수 없습니다."
+
+#: lib/Notifications/Workflow/Option/SkipUser.php:26
+msgid "Skip current user"
+msgstr "현재 사용자 건너뛰기"
+
+#: lib/Notifications/Workflow/Option/SkipUser.php:31
+msgid "Skip notifications for the user who triggered the action"
+msgstr "작업을 트리거한 사용자에게 알림 보내지 않기"
+
+#: lib/Notifications/Workflow/Step/Channel/Email.php:31
+#: modules/editorial-comments/editorial-comments.php:1323
+msgid "Email"
+msgstr "이메일"
+
+#: lib/Notifications/Workflow/Step/Content/Main.php:29
+#: modules/calendar/library/calendar-methods.php:942
+#: modules/content-board/library/content-board-utilities.php:1209
+#: modules/content-overview/library/content-overview-utilities.php:533
+#: modules/improved-notifications/improved-notifications.php:1336
+#: views/workflow_help.html.php:2
+msgid "Content"
+msgstr "내용"
+
+#: lib/Notifications/Workflow/Step/Content/Main.php:53
+msgid "Subject"
+msgstr "제목"
+
+#: lib/Notifications/Workflow/Step/Content/Main.php:54
+msgid "Body"
+msgstr "본문"
+
+#: lib/Notifications/Workflow/Step/Event/Editorial_Comment.php:24
+msgid "When an editorial comment is added"
+msgstr "편집 댓글이 추가된 경우"
+
+#: lib/Notifications/Workflow/Step/Event/Editorial_Comment.php:96
+msgid "Comment: %s (%d)"
+msgstr "댓글: %s (%d)"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Post_Status.php:34
+msgid "When the status is changed"
+msgstr "상태가 변경된 경우"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Post_Status.php:35
+msgid "Previous status"
+msgstr "이전 상태"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Post_Status.php:36
+msgid "New status"
+msgstr "새 상태"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Post_Status.php:37
+msgid "- any status -"
+msgstr "- 모든 상태 -"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Post_Status.php:59
+msgid "New"
+msgstr "새로 만들기"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Post_Status.php:64
+msgid "Auto-draft"
+msgstr "자동 초안"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Taxonomies.php:34
+#: modules/calendar/library/calendar-utilities.php:1212
+#: modules/content-board/content-board.php:770
+#: modules/content-board/content-board.php:830
+#: modules/content-overview/content-overview.php:976
+#: modules/content-overview/content-overview.php:1043
+msgid "Taxonomies"
+msgstr "분류 체계"
+
+#: lib/Notifications/Workflow/Step/Event/Post_StatusTransition.php:28
+msgid "When the content is moved to a new status"
+msgstr "콘텐츠가 새 상태로 이동된 경우"
+
+#: lib/Notifications/Workflow/Step/Event/Post_StatusTransition.php:118
+msgid "Old post status: %s"
+msgstr "이전 글 상태: %s"
+
+#: lib/Notifications/Workflow/Step/Event/Post_StatusTransition.php:122
+msgid "New post status: %s"
+msgstr "새 글 상태: %s"
+
+#: lib/Notifications/Workflow/Step/Event/Post_TaxonomyUpdate.php:28
+msgid "When taxonomy is updated"
+msgstr "taxonomy가 업데이트된 경우"
+
+#: lib/Notifications/Workflow/Step/Event/Post_Update.php:26
+msgid "When the content is updated"
+msgstr "콘텐츠가 업데이트된 경우"
+
+#: lib/Notifications/Workflow/Step/Event_Content/Category.php:24
+#: modules/calendar/library/calendar-utilities.php:1079
+msgid "Category"
+msgid_plural "Categories"
+msgstr[0] "카테고리"
+
+#: lib/Notifications/Workflow/Step/Event_Content/Filter/Category.php:34
+#: modules/calendar/library/calendar-methods.php:925
+#: modules/content-board/library/content-board-utilities.php:1192
+#: modules/content-overview/library/content-overview-utilities.php:516
+msgid "Categories"
+msgstr "카테고리"
+
+#: lib/Notifications/Workflow/Step/Event_Content/Filter/Post_Type.php:34
+#: modules/editorial-metadata/library/editorial-metadata-list-table.php:46
+msgid "Post Types"
+msgstr "게시물 유형"
+
+#: lib/Notifications/Workflow/Step/Event_Content/Filter/Term.php:33
+msgid "Terms"
+msgstr "용어"
+
+#: lib/Notifications/Workflow/Step/Event_Content/Post_Type.php:24
+msgid "Post type"
+msgstr "post type"
+
+#: lib/Notifications/Workflow/Step/Event_Content/Taxonomy.php:24
+msgid "Taxonomy"
+msgstr "taxonomy"
+
+#: lib/Notifications/Workflow/Step/Receiver/Author.php:26
+msgid "Authors of the content"
+msgstr "콘텐츠 작성자"
+
+#: lib/Notifications/Workflow/Step/Receiver/Author.php:96
+msgid "Authors"
+msgstr "작성자"
+
+#: lib/Notifications/Workflow/Step/Receiver/Follower.php:30
+msgid "Users who selected \"Notify me\" for the content"
+msgstr "콘텐츠에서 \"알림 받기\"를 선택한 사용자"
+
+#: lib/Notifications/Workflow/Step/Receiver/Follower.php:111, fuzzy
+msgid "role:%s"
+msgstr "role:%s"
+
+#: lib/Notifications/Workflow/Step/Receiver/Follower.php:135
+msgid "group %d: %s"
+msgstr "그룹 %d: %s"
+
+#: lib/Notifications/Workflow/Step/Receiver/Follower.php:156
+msgid "user"
+msgstr "사용자"
+
+#: lib/Notifications/Workflow/Step/Receiver/Follower.php:171
+msgid "email"
+msgstr "이메일"
+
+#: lib/Notifications/Workflow/Step/Receiver/Follower.php:213
+msgid "\"Notify me\""
+msgstr "\"알림 받기\""
+
+#: lib/Notifications/Workflow/Step/Receiver/Group.php:31
+msgid "Permission Groups"
+msgstr "권한 그룹"
+
+#: lib/Notifications/Workflow/Step/Receiver/Group.php:237
+msgid "%d Group"
+msgid_plural "%d Groups"
+msgstr[0] "%d개 그룹"
+
+#: lib/Notifications/Workflow/Step/Receiver/ParentAuthor.php:26
+msgid "Authors of the parent page"
+msgstr "상위 페이지 작성자"
+
+#: lib/Notifications/Workflow/Step/Receiver/ParentAuthor.php:106
+msgid "Parent Page Authors"
+msgstr "상위 페이지 작성자"
+
+#: lib/Notifications/Workflow/Step/Receiver/RevisionAuthor.php:39
+msgid "Author of the revision"
+msgstr "개정 작성자"
+
+#: lib/Notifications/Workflow/Step/Receiver/RevisionAuthor.php:105
+msgid "Revision Author"
+msgstr "개정 작성자"
+
+#: lib/Notifications/Workflow/Step/Receiver/Role.php:188
+msgid "%d Role"
+msgid_plural "%d Roles"
+msgstr[0] "%d개 역할"
+
+#: lib/Notifications/Workflow/Step/Receiver/Site_Admin.php:24
+#: lib/Notifications/Workflow/Step/Receiver/Site_Admin.php:73
+msgid "Site Administrator"
+msgstr "사이트 관리자"
+
+#: lib/Notifications/Workflow/Step/Receiver/User.php:167
+msgid "%d User"
+msgid_plural "%d Users"
+msgstr[0] "%d명의 사용자"
 
 #: modules/async-notifications/async-notifications.php:71
 msgid "Async Notifications"
 msgstr "비동기 알림"
 
 #: modules/async-notifications/async-notifications.php:180
-#, php-format
 msgid "Event: %s, Workflow ID: %s, Post ID: %s, User ID: %s"
 msgstr "이벤트: %s, 워크플로 ID: %s, 게시물 ID: %s, 사용자 ID: %s"
 
-#: modules/calendar/calendar.php:228
-#: modules/calendar/calendar.php:427
-#: modules/calendar/calendar.php:444
-#: modules/calendar/calendar.php:445
+#: modules/calendar/calendar.php:334
+#: modules/calendar/calendar.php:539
+#: modules/calendar/calendar.php:556
+#: modules/calendar/calendar.php:557
 msgid "Content Calendar"
 msgstr "콘텐츠 일정"
 
-#: modules/calendar/calendar.php:253
+#: modules/calendar/calendar.php:359
 msgid "Post date updated."
 msgstr "게시일 업데이트됨."
 
-#: modules/calendar/calendar.php:254
+#: modules/calendar/calendar.php:360
 msgid "Post status updated."
 msgstr "게시물 상태가 업데이트되었습니다."
 
-#: modules/calendar/calendar.php:255
+#: modules/calendar/calendar.php:361
 msgid "There was an error updating the post. Please try again."
 msgstr "게시물 업데이트 중에 오류가 발생했습니다. 다시 시도해 주세요."
 
-#: modules/calendar/calendar.php:259
-#, php-format
+#: modules/calendar/calendar.php:365
 msgid ""
 "Updating the post date dynamically doesn't work for published content. "
 "Please <a href='%s'>edit the post</a>."
 msgstr "게시된 콘텐츠의 경우 게시 날짜를 동적으로 업데이트할 수 없습니다. <a href='%s'>게시물을 수정</a>해 주세요."
 
-#: modules/calendar/calendar.php:263
+#: modules/calendar/calendar.php:369
 msgid ""
-"iCal secret key regenerated. Please inform all users they will need to "
+"Calendar feed tokens revoked. Please inform all users they will need to "
 "resubscribe."
-msgstr "iCal 비밀키가 재생성되었습니다. 모든 사용자에게 재구독이 필요하다고 알려주세요."
+msgstr "캘린더 피드 토큰이 취소되었습니다. 모든 사용자에게 다시 구독해야 한다고 알려 주세요."
 
-#: modules/calendar/calendar.php:271
+#: modules/calendar/calendar.php:373
+msgid ""
+"Your calendar subscription link was revoked. Copy the new link before you "
+"subscribe again."
+msgstr "캘린더 구독 링크가 취소되었습니다. 다시 구독하기 전에 새 링크를 복사하세요."
+
+#: modules/calendar/calendar.php:381
 #: modules/editorial-comments/editorial-comments.php:82
 #: modules/editorial-metadata/editorial-metadata.php:119
-#: modules/notifications/notifications.php:96
+#: modules/notifications/notifications.php:97
 msgid "Overview"
 msgstr "개요"
 
-#: modules/calendar/calendar.php:272
+#: modules/calendar/calendar.php:382
 msgid ""
 "<p>The calendar is a convenient week-by-week or month-by-month view into "
 "your content. Quickly see which stories are on track to being published on "
 "time, and which will need extra effort.</p>"
-msgstr "<p>이 캘린더를 사용하면 콘텐츠를 주 단위 또는 월 단위로 편리하게 확인할 수 있습니다. 어떤 기사가 예정대로 게시될 예정인지, 어떤 기사에 추가적인 노력이 필요한지 한눈에 파악할 수 있습니다.</p>"
+msgstr ""
+"<p>이 캘린더를 사용하면 콘텐츠를 주 단위 또는 월 단위로 편리하게 확인할 수 있습니다. 어떤 기사가 예정대로 게시될 예정인지, 어떤 "
+"기사에 추가적인 노력이 필요한지 한눈에 파악할 수 있습니다.</p>"
 
-#: modules/calendar/calendar.php:277
+#: modules/calendar/calendar.php:387
 msgid ""
 "<p><strong>For more information:</strong></p><p><a "
 "href=\"https://publishpress.com/features/calendar/\">Calendar "
 "Documentation</a></p><p><a "
 "href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
 "Github</a></p>"
-msgstr "<p><strong>자세한 정보:</strong></p><p><a href=\"https://publishpress.com/features/calendar/\">캘린더 문서</a></p><p><a href=\"https://github.com/ostraining/PublishPress\">GitHub의 PublishPress</a></p>"
+msgstr ""
+"<p><strong>자세한 정보:</strong></p><p><a "
+"href=\"https://publishpress.com/features/calendar/\">캘린더 문서</a></p><p><a "
+"href=\"https://github.com/ostraining/PublishPress\">GitHub의 "
+"PublishPress</a></p>"
 
-#: modules/calendar/calendar.php:746
-#: modules/calendar/library/calendar-utilities.php:1266
-#: modules/content-board/content-board.php:1043
+#: modules/calendar/calendar.php:628
+msgid ""
+"Calendar subscription links from before this update no longer work. Open "
+"the Content Calendar and copy a new subscribe link."
+msgstr "이번 업데이트 이전의 캘린더 구독 링크는 더 이상 작동하지 않습니다. 콘텐츠 캘린더를 열고 새 구독 링크를 복사하세요."
+
+#: modules/calendar/calendar.php:912
+#: modules/calendar/library/calendar-utilities.php:1265
+#: modules/content-board/content-board.php:1052
 msgid "Weeks"
 msgstr "주"
 
-#: modules/calendar/calendar.php:747
+#: modules/calendar/calendar.php:913
 msgid "Start Date"
 msgstr "시작일"
 
-#: modules/calendar/calendar.php:748
+#: modules/calendar/calendar.php:914
 #: modules/calendar/library/calendar-utilities.php:467
 #: modules/calendar/library/calendar-utilities.php:468
 #: modules/content-board/library/content-board-utilities.php:28
-#: modules/content-overview/library/content-overview-methods.php:253
+#: modules/content-overview/library/content-overview-methods.php:253, fuzzy
 msgid "Me Mode"
 msgstr "Me Mode"
 
-#: modules/calendar/calendar.php:749
+#: modules/calendar/calendar.php:915
 msgid "Show Revision"
 msgstr "수정 내역 보기"
 
-#: modules/calendar/calendar.php:750
+#: modules/calendar/calendar.php:916
 #: modules/calendar/library/calendar-utilities.php:486
-#: modules/content-board/library/content-board-utilities.php:98
-#: modules/content-overview/library/content-overview-methods.php:323
+#: modules/content-board/library/content-board-utilities.php:102
+#: modules/content-overview/library/content-overview-methods.php:327
 msgid "Search"
 msgstr "검색"
 
-#: modules/calendar/calendar.php:928
-#: modules/content-board/library/content-board-methods.php:166
-#: modules/content-overview/content-overview.php:684
+#: modules/calendar/calendar.php:1094
+#: modules/content-board/library/content-board-methods.php:147
+#: modules/content-overview/content-overview.php:694
 msgid "Filter updated successfully."
 msgstr "필터가 성공적으로 업데이트되었습니다."
 
-#: modules/calendar/calendar.php:935
+#: modules/calendar/calendar.php:1101
 msgid "Filter reset successfully."
 msgstr "필터 재설정이 성공적으로 완료되었습니다."
 
-#: modules/calendar/calendar.php:1008
-#: modules/content-board/content-board.php:709
-#: modules/content-overview/content-overview.php:847
-#: modules/content-overview/content-overview.php:871
-#: modules/content-overview/content-overview.php:923
-#: modules/notifications-log/library/NotificationsLogTable.php:507
+#: modules/calendar/calendar.php:1174
+#: modules/content-board/content-board.php:712
+#: modules/content-overview/content-overview.php:873
+#: modules/content-overview/content-overview.php:897
+#: modules/content-overview/content-overview.php:949
+#: modules/notifications-log/library/NotificationsLogTable.php:514
 msgid "Status"
 msgstr "상태"
 
-#: modules/calendar/calendar.php:1009
-#: modules/calendar/calendar.php:1240
-#: modules/calendar/library/calendar-methods.php:875
-#: modules/calendar/library/calendar-methods.php:1260
+#: modules/calendar/calendar.php:1175
+#: modules/calendar/calendar.php:1420
+#: modules/calendar/library/calendar-methods.php:915
+#: modules/calendar/library/calendar-methods.php:1300
 #: modules/calendar/library/calendar-utilities.php:115
-#: modules/calendar/library/calendar-utilities.php:1075
-#: modules/calendar/library/calendar-utilities.php:1194
-#: modules/content-board/content-board.php:699
-#: modules/content-board/content-board.php:710
-#: modules/content-board/content-board.php:753
-#: modules/content-board/content-board.php:812
-#: modules/content-board/library/content-board-utilities.php:647
-#: modules/content-board/library/content-board-utilities.php:1180
-#: modules/content-overview/content-overview.php:854
-#: modules/content-overview/content-overview.php:877
-#: modules/content-overview/content-overview.php:930
-#: modules/content-overview/content-overview.php:998
-#: modules/content-overview/content-overview.php:1264
+#: modules/calendar/library/calendar-utilities.php:1074
+#: modules/calendar/library/calendar-utilities.php:1193
+#: modules/content-board/content-board.php:702
+#: modules/content-board/content-board.php:713
+#: modules/content-board/content-board.php:756
+#: modules/content-board/content-board.php:815
+#: modules/content-board/library/content-board-utilities.php:649
+#: modules/content-board/library/content-board-utilities.php:1182
+#: modules/content-overview/content-overview.php:880
+#: modules/content-overview/content-overview.php:903
+#: modules/content-overview/content-overview.php:956
+#: modules/content-overview/content-overview.php:1024
+#: modules/content-overview/content-overview.php:1296
 #: modules/content-overview/library/content-overview-utilities.php:506
 #: modules/content-overview/library/content-overview-utilities.php:769
-#: modules/editorial-comments/library/EditorialCommentsTable.php:230
+#: modules/editorial-comments/library/EditorialCommentsTable.php:226
 msgid "Author"
 msgid_plural "Authors"
 msgstr[0] "작성자"
 
-#: modules/calendar/calendar.php:1010
-#: modules/calendar/calendar.php:1248
+#: modules/calendar/calendar.php:1176
+#: modules/calendar/calendar.php:1428
 #: modules/calendar/library/calendar-utilities.php:146
-#: modules/calendar/library/calendar-utilities.php:1054
-#: modules/calendar/library/calendar-utilities.php:1195
-#: modules/content-board/content-board.php:698
-#: modules/content-board/content-board.php:711
-#: modules/content-board/content-board.php:752
-#: modules/content-board/content-board.php:813
-#: modules/content-board/library/content-board-utilities.php:677
-#: modules/content-board/library/content-board-utilities.php:1153
-#: modules/content-overview/content-overview.php:853
-#: modules/content-overview/content-overview.php:878
-#: modules/content-overview/content-overview.php:929
-#: modules/content-overview/content-overview.php:999
+#: modules/calendar/library/calendar-utilities.php:1053
+#: modules/calendar/library/calendar-utilities.php:1194
+#: modules/content-board/content-board.php:701
+#: modules/content-board/content-board.php:714
+#: modules/content-board/content-board.php:755
+#: modules/content-board/content-board.php:816
+#: modules/content-board/library/content-board-utilities.php:679
+#: modules/content-board/library/content-board-utilities.php:1155
+#: modules/content-overview/content-overview.php:879
+#: modules/content-overview/content-overview.php:904
+#: modules/content-overview/content-overview.php:955
+#: modules/content-overview/content-overview.php:1025
 #: modules/content-overview/library/content-overview-utilities.php:479
 #: modules/content-overview/library/content-overview-utilities.php:799
 msgid "Post Type"
 msgstr "게시물 유형"
 
-#: modules/calendar/calendar.php:1131
+#: modules/calendar/calendar.php:1311
 msgid "Post moved to the trash."
 msgid_plural "%d posts moved to the trash."
 msgstr[0] "휴지통으로 이동된 게시물입니다."
 
-#: modules/calendar/calendar.php:1147
-#: modules/content-board/content-board.php:614
+#: modules/calendar/calendar.php:1327
+#: modules/content-board/content-board.php:617
 #: modules/content-overview/library/content-overview-methods.php:214
 msgid "Undo"
 msgstr "실행 취소"
 
-#: modules/calendar/calendar.php:1157
+#: modules/calendar/calendar.php:1337
 msgid "Post restored from the Trash."
 msgid_plural "%d posts restored from the Trash."
 msgstr[0] "휴지통에서 복원된 게시물입니다."
 
-#: modules/calendar/calendar.php:1189
+#: modules/calendar/calendar.php:1369
 msgid "Initializing the calendar. Please wait..."
 msgstr "달력을 초기화하고 있습니다. 잠시만 기다려 주세요..."
 
-#: modules/calendar/calendar.php:1193
+#: modules/calendar/calendar.php:1373
 msgid ""
 "It seems like it is taking too long. Please, try reloading the page again "
 "and check the browser console looking for errors."
 msgstr "시간이 너무 오래 걸리는 것 같습니다. 페이지를 다시 불러온 다음, 브라우저 콘솔에서 오류가 있는지 확인해 주세요."
 
-#: modules/calendar/calendar.php:1837
+#: modules/calendar/calendar.php:2089
 msgid ""
 "The selected user doesn't have enough permissions to be set as the post "
 "author."
 msgstr "선택한 사용자는 게시물 작성자로 지정될 수 있는 충분한 권한이 없습니다."
+
+#: modules/calendar/calendar.php:2098
+msgid "You do not have permission to set another user as the post author."
+msgstr "다른 사용자를 게시물 작성자로 지정할 권한이 없습니다."
 
 #: modules/calendar/library/calendar-methods.php:87
 msgid "Post types to show"
@@ -440,418 +1761,405 @@ msgstr "게시물 제목을 항상 전체로 표시하기"
 msgid "At least one post type must be selected"
 msgstr "게시물 유형을 하나 이상 선택해야 합니다."
 
-#: modules/calendar/library/calendar-methods.php:294
+#: modules/calendar/library/calendar-methods.php:281
 msgid "edit"
 msgstr "편집"
 
-#: modules/calendar/library/calendar-methods.php:308
-#, php-format
+#: modules/calendar/library/calendar-methods.php:295
 msgid ""
 "For Revisions integration on the Content Calendar, Overview and Content "
 "Board, please update %sPublishPress Revisions Pro%s."
-msgstr "콘텐츠 캘린더, 개요 및 콘텐츠 보드에서 수정 내역 통합 기능을 사용하려면 %sPublishPress Revisions Pro%s를 업데이트해 주세요."
+msgstr ""
+"콘텐츠 캘린더, 개요 및 콘텐츠 보드에서 수정 내역 통합 기능을 사용하려면 %sPublishPress Revisions Pro%s를 "
+"업데이트해 주세요."
 
-#: modules/calendar/library/calendar-methods.php:309
-#, php-format
+#: modules/calendar/library/calendar-methods.php:296
 msgid ""
 "For Revisions integration on the Content Calendar, Overview and Content "
 "Board, please update %sPublishPress Revisions%s."
-msgstr "콘텐츠 캘린더, 개요 및 콘텐츠 보드에서 수정 내역 기능을 통합하려면 %sPublishPress Revisions%s를 업데이트해 주세요."
+msgstr ""
+"콘텐츠 캘린더, 개요 및 콘텐츠 보드에서 수정 내역 기능을 통합하려면 %sPublishPress Revisions%s를 업데이트해 "
+"주세요."
 
-#: modules/calendar/library/calendar-methods.php:326
-#, php-format
+#: modules/calendar/library/calendar-methods.php:313
 msgid ""
 "To refine your workflow with custom Post Statuses, install the "
 "%sPublishPress Statuses%s plugin."
 msgstr "사용자 정의 게시물 상태를 통해 워크플로를 개선하려면 %sPublishPress Statuses%s 플러그인을 설치하세요."
 
-#: modules/calendar/library/calendar-methods.php:340
-#, php-format
+#: modules/calendar/library/calendar-methods.php:327
 msgid "For custom Revision Statuses, upgrade to %sPublishPress Statuses Pro%s."
 msgstr "사용자 정의 수정 상태를 사용하려면 %sPublishPress Statuses Pro%s로 업그레이드하세요."
 
-#: modules/calendar/library/calendar-methods.php:423
+#: modules/calendar/library/calendar-methods.php:410
 msgid "Publishing Time"
 msgstr "게시 시간"
 
-#: modules/calendar/library/calendar-methods.php:479
+#: modules/calendar/library/calendar-methods.php:466
 msgid "All posts"
 msgstr "모든 게시물"
 
-#: modules/calendar/library/calendar-methods.php:527
-#: modules/dashboard/dashboard.php:368
-#: modules/dashboard/dashboard.php:391
-#: modules/dashboard/dashboard.php:425
+#: modules/calendar/library/calendar-methods.php:514
+#: modules/dashboard/dashboard.php:370
+#: modules/dashboard/dashboard.php:393
+#: modules/dashboard/dashboard.php:427
 msgid "Disabled"
 msgstr "비활성화됨"
 
-#: modules/calendar/library/calendar-methods.php:528
-#: modules/dashboard/dashboard.php:369
-#: modules/dashboard/dashboard.php:392
-#: modules/dashboard/dashboard.php:426
+#: modules/calendar/library/calendar-methods.php:515
+#: modules/dashboard/dashboard.php:371
+#: modules/dashboard/dashboard.php:394
+#: modules/dashboard/dashboard.php:428
 msgid "Enabled"
 msgstr "활성화됨"
 
-#: modules/calendar/library/calendar-methods.php:546
-msgid "Regenerate calendar feed secret"
-msgstr "캘린더 피드 비밀 재생성"
+#: modules/calendar/library/calendar-methods.php:533
+msgid "Revoke all calendar feed tokens"
+msgstr "모든 캘린더 피드 토큰 취소"
 
-#: modules/calendar/library/calendar-methods.php:788
+#: modules/calendar/library/calendar-methods.php:677
+msgid "You cannot rotate the feed key."
+msgstr "피드 키를 교체할 수 없습니다."
+
+#: modules/calendar/library/calendar-methods.php:834
 msgid "Invalid input"
 msgstr "잘못된 입력"
 
-#: modules/calendar/library/calendar-methods.php:794
+#: modules/calendar/library/calendar-methods.php:852
 msgid "Post not found"
 msgstr "게시물을 찾을 수 없습니다."
 
-#: modules/calendar/library/calendar-methods.php:799
-msgid "No enough permissions"
-msgstr "권한이 충분하지 않습니다"
+#: modules/calendar/library/calendar-methods.php:855
+msgid "Not enough permissions"
+msgstr "권한이 부족합니다"
 
-#: modules/calendar/library/calendar-methods.php:808
+#: modules/calendar/library/calendar-methods.php:858
+#: modules/calendar/library/calendar-methods.php:864
 msgid "Invalid date"
 msgstr "날짜가 잘못되었습니다."
 
-#: modules/calendar/library/calendar-methods.php:853
-#: modules/content-board/content-board.php:421
-#: modules/content-board/library/content-board-utilities.php:244
-#: modules/content-board/library/content-board-utilities.php:1159
-#: modules/content-overview/content-overview.php:430
-#: modules/content-overview/library/content-overview-utilities.php:485
-msgid "Title"
-msgstr "제목"
-
-#: modules/calendar/library/calendar-methods.php:864
+#: modules/calendar/library/calendar-methods.php:904
 msgid "Publish Time"
 msgstr "게시 시간"
 
-#: modules/calendar/library/calendar-methods.php:885
-#: modules/content-board/library/content-board-utilities.php:1190
-#: modules/content-overview/library/content-overview-utilities.php:516
-msgid "Categories"
-msgstr "카테고리"
-
-#: modules/calendar/library/calendar-methods.php:894
-#: modules/content-board/library/content-board-utilities.php:1199
+#: modules/calendar/library/calendar-methods.php:934
+#: modules/content-board/library/content-board-utilities.php:1201
 #: modules/content-overview/library/content-overview-utilities.php:525
 msgid "Tags"
 msgstr "태그"
 
-#: modules/calendar/library/calendar-methods.php:902
-#: modules/content-board/library/content-board-utilities.php:1207
-#: modules/content-overview/library/content-overview-utilities.php:533
-#: modules/improved-notifications/improved-notifications.php:1337
-#: views/workflow_help.html.php:2
-msgid "Content"
-msgstr "내용"
-
-#: modules/calendar/library/calendar-methods.php:1001
+#: modules/calendar/library/calendar-methods.php:1041
 msgid "Publish on"
 msgstr "게시일:"
 
-#: modules/calendar/library/calendar-methods.php:1200
-#: modules/calendar/library/calendar-methods.php:1249
+#: modules/calendar/library/calendar-methods.php:1240
+#: modules/calendar/library/calendar-methods.php:1289
 #: modules/notifications-log/notifications-log.php:213
 msgid "Loading..."
 msgstr "로딩 중..."
 
-#: modules/calendar/library/calendar-methods.php:1201
+#: modules/calendar/library/calendar-methods.php:1241
 msgid "Loading item..."
 msgstr "항목 불러오는 중..."
 
-#: modules/calendar/library/calendar-methods.php:1202
+#: modules/calendar/library/calendar-methods.php:1242
 msgid "Click to add"
 msgstr "클릭하여 추가하기"
 
-#: modules/calendar/library/calendar-methods.php:1203
+#: modules/calendar/library/calendar-methods.php:1243
 msgid "Moving the item..."
 msgstr "항목을 이동 중입니다..."
 
-#: modules/calendar/library/calendar-methods.php:1204
-#, php-format
+#: modules/calendar/library/calendar-methods.php:1244
 msgid "Hide the %s last items"
 msgstr "%s개의 마지막 항목을 숨기기"
 
-#: modules/calendar/library/calendar-methods.php:1205
-#, php-format
+#: modules/calendar/library/calendar-methods.php:1245
 msgid "Show %s more"
 msgstr "%s 더 보기"
 
-#: modules/calendar/library/calendar-methods.php:1206
-#: modules/calendar/library/calendar-methods.php:1716
+#: modules/calendar/library/calendar-methods.php:1246
+#: modules/calendar/library/calendar-methods.php:1765
 msgid "Untitled"
 msgstr "제목 없음"
 
-#: modules/calendar/library/calendar-methods.php:1207
+#: modules/calendar/library/calendar-methods.php:1247
 msgid "Refresh"
 msgstr "새로 고침"
 
-#: modules/calendar/library/calendar-methods.php:1208
+#: modules/calendar/library/calendar-methods.php:1248
 msgid "Previous page"
 msgstr "이전 페이지"
 
-#: modules/calendar/library/calendar-methods.php:1209
+#: modules/calendar/library/calendar-methods.php:1249
 msgid "Previous week"
 msgstr "지난 주"
 
-#: modules/calendar/library/calendar-methods.php:1210
+#: modules/calendar/library/calendar-methods.php:1250
 msgid "Next week"
 msgstr "다음 주"
 
-#: modules/calendar/library/calendar-methods.php:1211
+#: modules/calendar/library/calendar-methods.php:1251
 msgid "Next page"
 msgstr "다음 페이지"
 
-#: modules/calendar/library/calendar-methods.php:1212
+#: modules/calendar/library/calendar-methods.php:1252
 #: modules/calendar/library/calendar-utilities.php:477
 #: modules/calendar/library/calendar-utilities.php:507
+#: modules/calendar/library/calendar-utilities.php:541
 msgid "Close"
 msgstr "닫기"
 
-#: modules/calendar/library/calendar-methods.php:1213
+#: modules/calendar/library/calendar-methods.php:1253
+#: modules/editorial-comments/lib/editorial-comments.js:347
 msgid "Save"
 msgstr "저장"
 
-#: modules/calendar/library/calendar-methods.php:1214
+#: modules/calendar/library/calendar-methods.php:1254
 msgid "Saving..."
 msgstr "저장 중..."
 
-#: modules/calendar/library/calendar-methods.php:1215
+#: modules/calendar/library/calendar-methods.php:1255
 msgid "Save and edit"
 msgstr "저장 및 편집"
 
-#: modules/calendar/library/calendar-methods.php:1216
-#, php-format
+#: modules/calendar/library/calendar-methods.php:1256
 msgid "Add content for %s"
 msgstr "%s에 대한 내용을 추가하세요"
 
-#: modules/calendar/library/calendar-methods.php:1217
+#: modules/calendar/library/calendar-methods.php:1257
 msgid "Post type not found"
 msgstr "해당 게시물 유형을 찾을 수 없습니다."
 
-#: modules/calendar/library/calendar-methods.php:1218
+#: modules/calendar/library/calendar-methods.php:1258
 msgid "Post type:"
 msgstr "게시물 유형:"
 
-#: modules/calendar/library/calendar-methods.php:1219
-#: modules/content-board/library/content-board-utilities.php:1130
+#: modules/calendar/library/calendar-methods.php:1259
+#: modules/content-board/library/content-board-utilities.php:1132
 #: modules/content-overview/library/content-overview-utilities.php:456
 msgid "Please, wait! Loading the form fields..."
 msgstr "잠시만 기다려 주세요! 양식 입력란을 불러오는 중입니다..."
 
-#: modules/calendar/library/calendar-methods.php:1220
+#: modules/calendar/library/calendar-methods.php:1260
 msgid "Sun"
 msgstr "일"
 
-#: modules/calendar/library/calendar-methods.php:1221
+#: modules/calendar/library/calendar-methods.php:1261
 msgid "Mon"
 msgstr "월"
 
-#: modules/calendar/library/calendar-methods.php:1222
+#: modules/calendar/library/calendar-methods.php:1262
 msgid "Tue"
 msgstr "화"
 
-#: modules/calendar/library/calendar-methods.php:1223
+#: modules/calendar/library/calendar-methods.php:1263
 msgid "Wed"
 msgstr "수"
 
-#: modules/calendar/library/calendar-methods.php:1224
+#: modules/calendar/library/calendar-methods.php:1264
 msgid "Thu"
 msgstr "목"
 
-#: modules/calendar/library/calendar-methods.php:1225
+#: modules/calendar/library/calendar-methods.php:1265
 msgid "Fri"
 msgstr "금"
 
-#: modules/calendar/library/calendar-methods.php:1226
+#: modules/calendar/library/calendar-methods.php:1266
 msgid "Sat"
 msgstr "토"
 
-#: modules/calendar/library/calendar-methods.php:1227
+#: modules/calendar/library/calendar-methods.php:1267
 msgid "Jan"
 msgstr "1월"
 
-#: modules/calendar/library/calendar-methods.php:1228
+#: modules/calendar/library/calendar-methods.php:1268
 msgid "Feb"
 msgstr "2월"
 
-#: modules/calendar/library/calendar-methods.php:1229
+#: modules/calendar/library/calendar-methods.php:1269
 msgid "Mar"
 msgstr "3월"
 
-#: modules/calendar/library/calendar-methods.php:1230
+#: modules/calendar/library/calendar-methods.php:1270
 msgid "Apr"
 msgstr "4월"
 
-#: modules/calendar/library/calendar-methods.php:1231
+#: modules/calendar/library/calendar-methods.php:1271
 msgid "May"
 msgstr "5월"
 
-#: modules/calendar/library/calendar-methods.php:1232
+#: modules/calendar/library/calendar-methods.php:1272
 msgid "Jun"
 msgstr "6월"
 
-#: modules/calendar/library/calendar-methods.php:1233
+#: modules/calendar/library/calendar-methods.php:1273
 msgid "Jul"
 msgstr "7월"
 
-#: modules/calendar/library/calendar-methods.php:1234
+#: modules/calendar/library/calendar-methods.php:1274
 msgid "Aug"
 msgstr "8월"
 
-#: modules/calendar/library/calendar-methods.php:1235
+#: modules/calendar/library/calendar-methods.php:1275
 msgid "Sep"
 msgstr "9월"
 
-#: modules/calendar/library/calendar-methods.php:1236
+#: modules/calendar/library/calendar-methods.php:1276
 msgid "Oct"
 msgstr "10월"
 
-#: modules/calendar/library/calendar-methods.php:1237
+#: modules/calendar/library/calendar-methods.php:1277
 msgid "Nov"
 msgstr "11월"
 
-#: modules/calendar/library/calendar-methods.php:1238
+#: modules/calendar/library/calendar-methods.php:1278
 msgid "Dec"
 msgstr "12월"
 
-#: modules/calendar/library/calendar-methods.php:1239
+#: modules/calendar/library/calendar-methods.php:1279
 #: modules/calendar/library/calendar-utilities.php:51
-#: modules/content-board/library/content-board-utilities.php:598
+#: modules/content-board/library/content-board-utilities.php:600
 #: modules/content-overview/library/content-overview-utilities.php:707
 msgid "All statuses"
 msgstr "모든 상태"
 
-#: modules/calendar/library/calendar-methods.php:1240
+#: modules/calendar/library/calendar-methods.php:1280
 msgid "All categories"
 msgstr "모든 카테고리"
 
-#: modules/calendar/library/calendar-methods.php:1241
+#: modules/calendar/library/calendar-methods.php:1281
 msgid "All tags"
 msgstr "모든 태그"
 
-#: modules/calendar/library/calendar-methods.php:1242
+#: modules/calendar/library/calendar-methods.php:1282
 #: modules/calendar/library/calendar-utilities.php:117
 #: modules/calendar/library/calendar-utilities.php:120
-#: modules/content-board/library/content-board-utilities.php:649
-#: modules/content-board/library/content-board-utilities.php:652
+#: modules/content-board/library/content-board-utilities.php:651
+#: modules/content-board/library/content-board-utilities.php:654
 #: modules/content-overview/library/content-overview-utilities.php:771
 #: modules/content-overview/library/content-overview-utilities.php:774
 msgid "All authors"
 msgstr "모든 저자"
 
-#: modules/calendar/library/calendar-methods.php:1243
+#: modules/calendar/library/calendar-methods.php:1283
 msgid "All types"
 msgstr "모든 유형"
 
-#: modules/calendar/library/calendar-methods.php:1244
-#: modules/calendar/library/calendar-utilities.php:513
-#, php-format
+#: modules/calendar/library/calendar-methods.php:1284
+#: modules/calendar/library/calendar-utilities.php:512
+#: modules/calendar/lib/async-calendar/js/FilterBar.jsx:37
 msgid "%d week"
 msgid_plural "%d weeks"
 msgstr[0] "%d 주"
 
-#: modules/calendar/library/calendar-methods.php:1245
-#, php-format
+#: modules/calendar/library/calendar-methods.php:1285
 msgid "%d weeks"
 msgstr "%d 주"
 
-#: modules/calendar/library/calendar-methods.php:1246
+#: modules/calendar/library/calendar-methods.php:1286
 msgid "Today"
 msgstr "오늘"
 
-#: modules/calendar/library/calendar-methods.php:1247
+#: modules/calendar/library/calendar-methods.php:1287
 msgid "No terms"
 msgstr "용어 없음"
 
-#: modules/calendar/library/calendar-methods.php:1248
-#: modules/content-board/content-board.php:1268
-#: modules/content-overview/content-overview.php:1240
+#: modules/calendar/library/calendar-methods.php:1288
+#: modules/content-board/content-board.php:1277
+#: modules/content-overview/content-overview.php:1272
 msgid "No results found"
 msgstr "결과가 없습니다."
 
-#: modules/calendar/library/calendar-methods.php:1250
-#: modules/content-board/content-board.php:1288
-#: modules/content-overview/content-overview.php:855
-#: modules/content-overview/content-overview.php:931
-#: modules/content-overview/content-overview.php:1265
+#: modules/calendar/library/calendar-methods.php:1290
+#: modules/content-board/content-board.php:1297
+#: modules/content-overview/content-overview.php:881
+#: modules/content-overview/content-overview.php:957
+#: modules/content-overview/content-overview.php:1297
 msgid "Post Date"
 msgstr "게시일"
 
-#: modules/calendar/library/calendar-methods.php:1251
-#: modules/calendar/library/calendar-utilities.php:1097
-#: modules/content-board/content-board.php:1183
-#: modules/content-board/content-board.php:1289
-#: modules/content-overview/content-overview.php:1266
-#: modules/content-overview/content-overview.php:1749
-#: modules/editorial-comments/editorial-comments.php:644
-#: modules/editorial-metadata/library/editorial-metadata-list-table.php:159
+#: modules/calendar/library/calendar-methods.php:1291
+#: modules/calendar/library/calendar-utilities.php:1096
+#: modules/content-board/content-board.php:1192
+#: modules/content-board/content-board.php:1298
+#: modules/content-overview/content-overview.php:1298
+#: modules/content-overview/content-overview.php:1782
+#: modules/editorial-comments/editorial-comments.php:647
+#: modules/editorial-metadata/library/editorial-metadata-list-table.php:157
 msgid "Edit"
 msgstr "편집"
 
-#: modules/calendar/library/calendar-methods.php:1253
-#: modules/calendar/library/calendar-utilities.php:1114
-#: modules/content-board/content-board.php:1224
-#: modules/content-board/content-board.php:1291
-#: modules/content-overview/content-overview.php:1268
-#: modules/content-overview/content-overview.php:1790
+#: modules/calendar/library/calendar-methods.php:1293
+#: modules/calendar/library/calendar-utilities.php:1113
+#: modules/content-board/content-board.php:1233
+#: modules/content-board/content-board.php:1300
+#: modules/content-overview/content-overview.php:1300
+#: modules/content-overview/content-overview.php:1823
 msgid "Preview"
 msgstr "미리 보기"
 
-#: modules/calendar/library/calendar-methods.php:1254
-#: modules/calendar/library/calendar-utilities.php:1111
-#: modules/content-board/content-board.php:1211
-#: modules/content-board/content-board.php:1292
-#: modules/content-overview/content-overview.php:1269
-#: modules/content-overview/content-overview.php:1777
+#: modules/calendar/library/calendar-methods.php:1294
+#: modules/calendar/library/calendar-utilities.php:1110
+#: modules/content-board/content-board.php:1220
+#: modules/content-board/content-board.php:1301
+#: modules/content-overview/content-overview.php:1301
+#: modules/content-overview/content-overview.php:1810
 msgid "View"
 msgstr "보기"
 
-#: modules/calendar/library/calendar-methods.php:1255
-#: modules/content-board/content-board.php:1293
-#: modules/content-overview/content-overview.php:1270
+#: modules/calendar/library/calendar-methods.php:1295
+#: modules/content-board/content-board.php:1302
+#: modules/content-overview/content-overview.php:1302
 msgid "Previous Post"
 msgstr "이전 게시물"
 
-#: modules/calendar/library/calendar-methods.php:1256
-#: modules/content-board/content-board.php:1294
-#: modules/content-overview/content-overview.php:1271
+#: modules/calendar/library/calendar-methods.php:1296
+#: modules/content-board/content-board.php:1303
+#: modules/content-overview/content-overview.php:1303
 msgid "Next Post"
 msgstr "다음 글"
 
-#: modules/calendar/library/calendar-methods.php:1258
-#: modules/content-board/content-board.php:1296
-#: modules/content-overview/content-overview.php:1273
+#: modules/calendar/library/calendar-methods.php:1298
+#: modules/content-board/content-board.php:1305
+#: modules/content-overview/content-overview.php:1305
 msgid "Save Changes"
 msgstr "변경 사항 저장"
 
-#: modules/calendar/library/calendar-methods.php:1259
-#: modules/content-board/content-board.php:1297
-#: modules/content-overview/content-overview.php:1274
+#: modules/calendar/library/calendar-methods.php:1299
+#: modules/content-board/content-board.php:1306
+#: modules/content-overview/content-overview.php:1306
 msgid "Taxonomy not set."
 msgstr "분류가 설정되지 않았습니다."
 
-#: modules/calendar/library/calendar-methods.php:1699
+#: modules/calendar/library/calendar-methods.php:1740
 msgid "No date supplied."
 msgstr "날짜가 명시되지 않았습니다."
 
-#: modules/calendar/library/calendar-methods.php:1710
+#: modules/calendar/library/calendar-methods.php:1751
+#: modules/calendar/library/calendar-methods.php:1759
 msgid "The selected post type is not enabled for the calendar."
 msgstr "선택한 게시물 유형은 캘린더에서 사용이 활성화되어 있지 않습니다."
 
-#: modules/calendar/library/calendar-methods.php:1740
+#: modules/calendar/library/calendar-methods.php:1789
 msgid "Invalid Status supplied."
 msgstr "입력된 상태가 유효하지 않습니다."
 
-#: modules/calendar/library/calendar-methods.php:1764
+#: modules/calendar/library/calendar-methods.php:1793
+#: modules/content-board/library/content-board-methods.php:177
+#: modules/content-overview/content-overview.php:724
+msgid "You do not have permission to create a post with the selected status."
+msgstr "선택한 상태로 게시물을 만들 권한이 없습니다."
+
+#: modules/calendar/library/calendar-methods.php:1817
 msgid "Invalid Publish Date supplied."
 msgstr "지정된 게시 날짜가 유효하지 않습니다."
 
-#: modules/calendar/library/calendar-methods.php:1833
+#: modules/calendar/library/calendar-methods.php:1889
 msgid "Post created successfully"
 msgstr "게시물이 성공적으로 작성되었습니다."
 
-#: modules/calendar/library/calendar-methods.php:1840
+#: modules/calendar/library/calendar-methods.php:1896
 msgid "Post could not be created"
 msgstr "게시물을 작성할 수 없습니다."
 
@@ -862,25 +2170,24 @@ msgstr "(모두 숨기기)"
 
 #: modules/calendar/library/calendar-utilities.php:90
 #: modules/calendar/library/calendar-utilities.php:93
-#: modules/content-board/library/content-board-utilities.php:624
-#: modules/content-board/library/content-board-utilities.php:627
+#: modules/content-board/library/content-board-utilities.php:626
+#: modules/content-board/library/content-board-utilities.php:629
 #: modules/content-overview/library/content-overview-utilities.php:746
 #: modules/content-overview/library/content-overview-utilities.php:749
-#, php-format
 msgid "All %s"
 msgstr "모든 %s"
 
 #: modules/calendar/library/calendar-utilities.php:150
-#: modules/content-board/library/content-board-utilities.php:681
+#: modules/content-board/library/content-board-utilities.php:683
 #: modules/content-overview/library/content-overview-utilities.php:803
 msgid "All post types"
 msgstr "모든 게시물 유형"
 
 #: modules/calendar/library/calendar-utilities.php:169
 #: modules/calendar/library/calendar-utilities.php:485
-#: modules/content-board/library/content-board-utilities.php:97
-#: modules/content-board/library/content-board-utilities.php:700
-#: modules/content-overview/library/content-overview-methods.php:322
+#: modules/content-board/library/content-board-utilities.php:101
+#: modules/content-board/library/content-board-utilities.php:702
+#: modules/content-overview/library/content-overview-methods.php:326
 #: modules/content-overview/library/content-overview-utilities.php:822
 msgid "Search box"
 msgstr "검색창"
@@ -889,13 +2196,13 @@ msgstr "검색창"
 #: modules/calendar/library/calendar-utilities.php:309
 #: modules/calendar/library/calendar-utilities.php:347
 #: modules/calendar/library/calendar-utilities.php:433
-#: modules/content-board/content-board.php:1064
-#: modules/content-board/library/content-board-utilities.php:548
-#: modules/content-board/library/content-board-utilities.php:558
-#: modules/content-board/library/content-board-utilities.php:729
-#: modules/content-board/library/content-board-utilities.php:840
-#: modules/content-board/library/content-board-utilities.php:878
-#: modules/content-board/library/content-board-utilities.php:958
+#: modules/content-board/content-board.php:1073
+#: modules/content-board/library/content-board-utilities.php:550
+#: modules/content-board/library/content-board-utilities.php:560
+#: modules/content-board/library/content-board-utilities.php:731
+#: modules/content-board/library/content-board-utilities.php:842
+#: modules/content-board/library/content-board-utilities.php:880
+#: modules/content-board/library/content-board-utilities.php:960
 #: modules/content-overview/library/content-overview-utilities.php:653
 #: modules/content-overview/library/content-overview-utilities.php:663
 #: modules/content-overview/library/content-overview-utilities.php:851
@@ -906,57 +2213,57 @@ msgid "Apply"
 msgstr "적용"
 
 #: modules/calendar/library/calendar-utilities.php:211
-#: modules/content-board/library/content-board-utilities.php:742
+#: modules/content-board/library/content-board-utilities.php:744
 #: modules/content-overview/library/content-overview-utilities.php:864
 msgid "Select option..."
 msgstr "옵션을 선택하세요..."
 
 #: modules/calendar/library/calendar-utilities.php:245
 #: modules/calendar/library/calendar-utilities.php:279
-#: modules/content-board/library/content-board-utilities.php:112
-#: modules/content-board/library/content-board-utilities.php:776
-#: modules/content-board/library/content-board-utilities.php:810
-#: modules/content-overview/library/content-overview-methods.php:337
+#: modules/content-board/library/content-board-utilities.php:116
+#: modules/content-board/library/content-board-utilities.php:778
+#: modules/content-board/library/content-board-utilities.php:812
+#: modules/content-overview/library/content-overview-methods.php:341
 #: modules/content-overview/library/content-overview-utilities.php:898
 #: modules/content-overview/library/content-overview-utilities.php:932
 msgid "to"
 msgstr "수신"
 
 #: modules/calendar/library/calendar-utilities.php:329
-#: modules/content-board/library/content-board-utilities.php:860
+#: modules/content-board/library/content-board-utilities.php:862
 #: modules/content-overview/library/content-overview-utilities.php:982
 msgid "Checked"
 msgstr "확인됨"
 
 #: modules/calendar/library/calendar-utilities.php:370
-#: modules/content-board/library/content-board-utilities.php:895
+#: modules/content-board/library/content-board-utilities.php:897
 #: modules/content-overview/library/content-overview-utilities.php:1023
 msgid "All status"
 msgstr "모든 상태"
 
 #: modules/calendar/library/calendar-utilities.php:373
-#: modules/content-board/library/content-board-utilities.php:898
+#: modules/content-board/library/content-board-utilities.php:900
 #: modules/content-overview/library/content-overview-utilities.php:1026
 msgid "Passed"
 msgstr "통과됨"
 
 #: modules/calendar/library/calendar-utilities.php:374
-#: modules/content-board/library/content-board-utilities.php:899
+#: modules/content-board/library/content-board-utilities.php:901
 #: modules/content-overview/library/content-overview-utilities.php:1027
-#: modules/notifications-log/library/NotificationsLogTable.php:284
-#: modules/notifications-log/library/NotificationsLogTable.php:300
+#: modules/notifications-log/library/NotificationsLogTable.php:291
+#: modules/notifications-log/library/NotificationsLogTable.php:307
 msgid "Failed"
 msgstr "실패함"
 
 #: modules/calendar/library/calendar-utilities.php:473
-#: modules/content-board/library/content-board-utilities.php:42
-#: modules/content-overview/library/content-overview-methods.php:267
+#: modules/content-board/library/content-board-utilities.php:43
+#: modules/content-overview/library/content-overview-methods.php:268
 msgid "Customize Filters"
 msgstr "필터 사용자 지정"
 
 #: modules/calendar/library/calendar-utilities.php:485
-#: modules/content-board/library/content-board-utilities.php:97
-#: modules/content-overview/library/content-overview-methods.php:322
+#: modules/content-board/library/content-board-utilities.php:101
+#: modules/content-overview/library/content-overview-methods.php:326
 msgid "Search content"
 msgstr "콘텐츠 검색"
 
@@ -966,520 +2273,510 @@ msgid "Period"
 msgstr "기간"
 
 #: modules/calendar/library/calendar-utilities.php:503
-#, php-format
 msgid "%1s weeks"
 msgstr "%1s 주"
 
-#: modules/calendar/library/calendar-utilities.php:553
-#: modules/content-board/library/content-board-utilities.php:152
-#: modules/content-overview/library/content-overview-methods.php:377
+#: modules/calendar/library/calendar-utilities.php:552
+#: modules/content-board/library/content-board-utilities.php:156
+#: modules/content-overview/library/content-overview-methods.php:381
 msgid "Reset Filters"
 msgstr "필터 초기화"
 
-#: modules/calendar/library/calendar-utilities.php:554
-#: modules/content-board/library/content-board-utilities.php:153
-#: modules/content-board/library/content-board-utilities.php:551
-#: modules/content-overview/library/content-overview-methods.php:378
+#: modules/calendar/library/calendar-utilities.php:553
+#: modules/content-board/library/content-board-utilities.php:157
+#: modules/content-board/library/content-board-utilities.php:553
+#: modules/content-overview/library/content-overview-methods.php:382
 #: modules/content-overview/library/content-overview-utilities.php:656
 msgid "Reset"
 msgstr "초기화"
 
-#: modules/calendar/library/calendar-utilities.php:582
-#: modules/content-board/library/content-board-utilities.php:363
+#: modules/calendar/library/calendar-utilities.php:581
+#: modules/content-board/library/content-board-utilities.php:365
 #: modules/content-overview/library/content-overview-utilities.php:171
 msgid "Enable Filters"
 msgstr "필터 활성화"
 
-#: modules/calendar/library/calendar-utilities.php:583
-#: modules/content-board/library/content-board-utilities.php:364
+#: modules/calendar/library/calendar-utilities.php:582
+#: modules/content-board/library/content-board-utilities.php:366
 #: modules/content-overview/library/content-overview-utilities.php:172
 msgid "Reorder Filters"
 msgstr "필터 정렬 순서 변경"
 
-#: modules/calendar/library/calendar-utilities.php:588
+#: modules/calendar/library/calendar-utilities.php:587
 msgid "Enable or Disable Content calendar filter."
 msgstr "콘텐츠 캘린더 필터를 활성화하거나 비활성화합니다."
 
-#: modules/calendar/library/calendar-utilities.php:601
-#: modules/content-board/library/content-board-utilities.php:236
-#: modules/content-board/library/content-board-utilities.php:253
-#: modules/content-board/library/content-board-utilities.php:382
+#: modules/calendar/library/calendar-utilities.php:600
+#: modules/content-board/library/content-board-utilities.php:238
+#: modules/content-board/library/content-board-utilities.php:255
+#: modules/content-board/library/content-board-utilities.php:384
 #: modules/content-overview/library/content-overview-utilities.php:44
 #: modules/content-overview/library/content-overview-utilities.php:190
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:68
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:75
 msgid "Add New"
 msgstr "새 항목 추가"
 
-#: modules/calendar/library/calendar-utilities.php:609
-#: modules/content-board/library/content-board-utilities.php:390
+#: modules/calendar/library/calendar-utilities.php:608
+#: modules/content-board/library/content-board-utilities.php:392
 #: modules/content-overview/library/content-overview-utilities.php:198
 msgid "Filter Title"
 msgstr "제목 필터"
 
-#: modules/calendar/library/calendar-utilities.php:613
-#: modules/content-board/library/content-board-utilities.php:248
+#: modules/calendar/library/calendar-utilities.php:612
+#: modules/content-board/library/content-board-utilities.php:250
 #: modules/content-overview/library/content-overview-utilities.php:56
 msgid "Search Metakey"
 msgstr "메타키 검색"
 
-#: modules/calendar/library/calendar-utilities.php:618
-#: modules/content-board/library/content-board-utilities.php:399
+#: modules/calendar/library/calendar-utilities.php:617
+#: modules/content-board/library/content-board-utilities.php:401
 #: modules/content-overview/library/content-overview-utilities.php:207
 msgid "Add Filter"
 msgstr "필터 추가"
 
-#: modules/calendar/library/calendar-utilities.php:661
-#: modules/content-board/library/content-board-utilities.php:442
+#: modules/calendar/library/calendar-utilities.php:660
+#: modules/content-board/library/content-board-utilities.php:444
 #: modules/content-overview/library/content-overview-utilities.php:250
 msgid "Drag to change enabled filters order."
 msgstr "드래그하여 활성화된 필터의 순서를 변경하세요."
 
-#: modules/calendar/library/calendar-utilities.php:702
-#: modules/content-board/library/content-board-utilities.php:71
-#: modules/content-board/library/content-board-utilities.php:337
-#: modules/content-board/library/content-board-utilities.php:483
-#: modules/content-overview/library/content-overview-methods.php:296
+#: modules/calendar/library/calendar-utilities.php:701
+#: modules/content-board/library/content-board-utilities.php:74
+#: modules/content-board/library/content-board-utilities.php:339
+#: modules/content-board/library/content-board-utilities.php:485
+#: modules/content-overview/library/content-overview-methods.php:299
 #: modules/content-overview/library/content-overview-utilities.php:145
 #: modules/content-overview/library/content-overview-utilities.php:291
 msgid "Apply Changes"
 msgstr "변경 사항 적용"
 
-#: modules/calendar/library/calendar-utilities.php:1059, fuzzy
-msgid "ID"
-msgstr "ID"
-
-#: modules/calendar/library/calendar-utilities.php:1064
-#: modules/content-board/library/content-board-utilities.php:116
-#: modules/content-overview/library/content-overview-methods.php:341
-#: modules/editorial-metadata/editorial-metadata.php:290
-#: modules/notifications-log/library/NotificationsLogTable.php:503
-msgid "Date"
-msgstr "날짜"
-
-#: modules/calendar/library/calendar-utilities.php:1080
-msgid "Category"
-msgid_plural "Categories"
-msgstr[0] "카테고리"
-
-#: modules/calendar/library/calendar-utilities.php:1085
+#: modules/calendar/library/calendar-utilities.php:1084
 msgid "Tag"
 msgid_plural "Tags"
 msgstr[0] "태그"
 
-#: modules/calendar/library/calendar-utilities.php:1181
-#: modules/content-board/content-board.php:802
-#: modules/content-overview/content-overview.php:985
+#: modules/calendar/library/calendar-utilities.php:1180
+#: modules/content-board/content-board.php:805
+#: modules/content-overview/content-overview.php:1011
 msgid "Custom filters"
 msgstr "사용자 지정 필터"
 
-#: modules/calendar/library/calendar-utilities.php:1182
-#: modules/content-board/content-board.php:803
-#: modules/content-overview/content-overview.php:986
+#: modules/calendar/library/calendar-utilities.php:1181
+#: modules/content-board/content-board.php:806
+#: modules/content-overview/content-overview.php:1012
 msgid "Click the \"Add New\" button to create new filters."
 msgstr "\"새로 추가\" 버튼을 클릭하여 새로운 필터를 생성하세요."
 
-#: modules/calendar/library/calendar-utilities.php:1199
-#: modules/content-board/content-board.php:809
-#: modules/content-overview/content-overview.php:1003
+#: modules/calendar/library/calendar-utilities.php:1198
+#: modules/content-board/content-board.php:812
+#: modules/content-overview/content-overview.php:1029
 msgid "Inbuilt filters"
 msgstr "내장 필터"
 
-#: modules/calendar/library/calendar-utilities.php:1206
-#: modules/content-board/content-board.php:760
-#: modules/content-board/content-board.php:820
-#: modules/content-overview/content-overview.php:943
-#: modules/content-overview/content-overview.php:1010
+#: modules/calendar/library/calendar-utilities.php:1205
+#: modules/content-board/content-board.php:763
+#: modules/content-board/content-board.php:823
+#: modules/content-overview/content-overview.php:969
+#: modules/content-overview/content-overview.php:1036
 #: modules/editorial-metadata/editorial-metadata.php:95
-#: modules/editorial-metadata/editorial-metadata.php:511
-#: modules/editorial-metadata/editorial-metadata.php:1720
-#: modules/editorial-metadata/editorial-metadata.php:1721
+#: modules/editorial-metadata/editorial-metadata.php:508
+#: modules/editorial-metadata/editorial-metadata.php:1734
+#: modules/editorial-metadata/editorial-metadata.php:1735
 msgid "Editorial Fields"
 msgstr "편집 필드"
 
-#: modules/calendar/library/calendar-utilities.php:1207
-#: modules/content-board/content-board.php:761
-#: modules/content-board/content-board.php:821
-#: modules/content-overview/content-overview.php:944
-#: modules/content-overview/content-overview.php:1011
+#: modules/calendar/library/calendar-utilities.php:1206
+#: modules/content-board/content-board.php:764
+#: modules/content-board/content-board.php:824
+#: modules/content-overview/content-overview.php:970
+#: modules/content-overview/content-overview.php:1037
 msgid "You do not have any editorial fields enabled"
 msgstr "편집 필드가 하나도 활성화되어 있지 않습니다."
 
 #: modules/calendar/library/calendar-utilities.php:1213
-#: modules/content-board/content-board.php:767
-#: modules/content-board/content-board.php:827
-#: modules/content-overview/content-overview.php:950
-#: modules/content-overview/content-overview.php:1017
-msgid "Taxonomies"
-msgstr "분류 체계"
-
-#: modules/calendar/library/calendar-utilities.php:1214
-#: modules/content-board/content-board.php:768
-#: modules/content-board/content-board.php:828
-#: modules/content-overview/content-overview.php:951
-#: modules/content-overview/content-overview.php:1018
+#: modules/content-board/content-board.php:771
+#: modules/content-board/content-board.php:831
+#: modules/content-overview/content-overview.php:977
+#: modules/content-overview/content-overview.php:1044
 msgid "You do not have any public taxonomies"
 msgstr "공개 분류 체계가 없습니다."
 
-#: modules/calendar/library/calendar-utilities.php:1236
-#: modules/calendar/library/calendar-utilities.php:1326
+#: modules/calendar/library/calendar-utilities.php:1235
+#: modules/calendar/library/calendar-utilities.php:1345
 msgid "Subscribe in iCal or Google Calendar"
 msgstr "iCal 또는 Google 캘린더에서 구독하기"
 
-#: modules/calendar/library/calendar-utilities.php:1241
+#: modules/calendar/library/calendar-utilities.php:1240
 msgid "Start date"
 msgstr "시작일"
 
-#: modules/calendar/library/calendar-utilities.php:1245
+#: modules/calendar/library/calendar-utilities.php:1244
 msgid "Current week"
 msgstr "이번 주"
 
-#: modules/calendar/library/calendar-utilities.php:1247
+#: modules/calendar/library/calendar-utilities.php:1246
 msgid "One month ago"
 msgstr "한 달 전"
 
-#: modules/calendar/library/calendar-utilities.php:1249
+#: modules/calendar/library/calendar-utilities.php:1248
 msgid "Two months ago"
 msgstr "두 달 전"
 
-#: modules/calendar/library/calendar-utilities.php:1251
+#: modules/calendar/library/calendar-utilities.php:1250
 msgid "Three months ago"
 msgstr "3개월 전"
 
-#: modules/calendar/library/calendar-utilities.php:1253
+#: modules/calendar/library/calendar-utilities.php:1252
 msgid "Four months ago"
 msgstr "4개월 전"
 
-#: modules/calendar/library/calendar-utilities.php:1255
+#: modules/calendar/library/calendar-utilities.php:1254
 msgid "Five months ago"
 msgstr "5개월 전"
 
-#: modules/calendar/library/calendar-utilities.php:1257
+#: modules/calendar/library/calendar-utilities.php:1256
 msgid "Six months ago"
 msgstr "6개월 전"
 
-#: modules/calendar/library/calendar-utilities.php:1263
+#: modules/calendar/library/calendar-utilities.php:1262
 msgid "End date"
 msgstr "종료일"
 
-#: modules/calendar/library/calendar-utilities.php:1268
+#: modules/calendar/library/calendar-utilities.php:1267
 msgid "One week"
 msgstr "일주일"
 
-#: modules/calendar/library/calendar-utilities.php:1270
+#: modules/calendar/library/calendar-utilities.php:1269
 msgid "Two weeks"
 msgstr "2주"
 
-#: modules/calendar/library/calendar-utilities.php:1272
+#: modules/calendar/library/calendar-utilities.php:1271
 msgid "Three weeks"
 msgstr "3주"
 
-#: modules/calendar/library/calendar-utilities.php:1274
+#: modules/calendar/library/calendar-utilities.php:1273
 msgid "Four weeks"
 msgstr "4주"
 
-#: modules/calendar/library/calendar-utilities.php:1278
-#: modules/content-board/content-board.php:1044
+#: modules/calendar/library/calendar-utilities.php:1277
+#: modules/content-board/content-board.php:1053
 msgid "Months"
 msgstr "월"
 
-#: modules/calendar/library/calendar-utilities.php:1280
+#: modules/calendar/library/calendar-utilities.php:1279
 msgid "One month"
 msgstr "한 달"
 
-#: modules/calendar/library/calendar-utilities.php:1283
+#: modules/calendar/library/calendar-utilities.php:1282
 msgid "Two months"
 msgstr "두 달"
 
-#: modules/calendar/library/calendar-utilities.php:1285
+#: modules/calendar/library/calendar-utilities.php:1284
 msgid "Three months"
 msgstr "3개월"
 
-#: modules/calendar/library/calendar-utilities.php:1287
+#: modules/calendar/library/calendar-utilities.php:1286
 msgid "Four months"
 msgstr "4개월"
 
-#: modules/calendar/library/calendar-utilities.php:1289
+#: modules/calendar/library/calendar-utilities.php:1288
 msgid "Five months"
 msgstr "5개월"
 
-#: modules/calendar/library/calendar-utilities.php:1291
+#: modules/calendar/library/calendar-utilities.php:1290
 msgid "Six months"
 msgstr "6개월"
 
-#: modules/calendar/library/calendar-utilities.php:1293
+#: modules/calendar/library/calendar-utilities.php:1292
 msgid "Seven months"
 msgstr "7개월"
 
-#: modules/calendar/library/calendar-utilities.php:1295
+#: modules/calendar/library/calendar-utilities.php:1294
 msgid "Eight months"
 msgstr "8개월"
 
-#: modules/calendar/library/calendar-utilities.php:1297
+#: modules/calendar/library/calendar-utilities.php:1296
 msgid "Nine months"
 msgstr "9개월"
 
-#: modules/calendar/library/calendar-utilities.php:1299
+#: modules/calendar/library/calendar-utilities.php:1298
 msgid "Ten months"
 msgstr "10개월"
 
-#: modules/calendar/library/calendar-utilities.php:1301
+#: modules/calendar/library/calendar-utilities.php:1300
 msgid "Eleven months"
 msgstr "11개월"
 
-#: modules/calendar/library/calendar-utilities.php:1303
+#: modules/calendar/library/calendar-utilities.php:1302
 msgid "Twelve months"
 msgstr "12개월"
 
-#: modules/calendar/library/calendar-utilities.php:1315
+#: modules/calendar/library/calendar-utilities.php:1314
 msgid "Download .ics file"
 msgstr ".ics 파일 다운로드"
 
-#: modules/calendar/library/calendar-utilities.php:1322
+#: modules/calendar/library/calendar-utilities.php:1321
 msgid "Copy to the clipboard"
 msgstr "클립보드에 복사"
 
-#: modules/calendar/library/calendar-utilities.php:1328
+#: modules/calendar/library/calendar-utilities.php:1338
+msgid "Revoke this subscription link"
+msgstr "이 구독 링크 취소"
+
+#: modules/calendar/library/calendar-utilities.php:1347
 msgid "Click here to subscribe in iCal or Google Calendar"
 msgstr "iCal 또는 Google 캘린더에 구독하려면 여기를 클릭하세요."
 
-#: modules/content-board/content-board.php:142
-#: modules/content-board/content-board.php:379
-#: modules/content-board/content-board.php:396
-#: modules/content-board/content-board.php:397
+#: modules/content-board/content-board.php:144
+#: modules/content-board/content-board.php:381
+#: modules/content-board/content-board.php:398
+#: modules/content-board/content-board.php:399
 msgid "Content Board"
 msgstr "콘텐츠 게시판"
 
-#: modules/content-board/content-board.php:743
+#: modules/content-board/content-board.php:746
 msgid "Custom Items"
 msgstr "맞춤형 상품"
 
-#: modules/content-board/content-board.php:744
+#: modules/content-board/content-board.php:747
 msgid "Click the \"Add New\" button to create new card data."
 msgstr "\"새로 추가\" 버튼을 클릭하여 새로운 카드 정보를 생성하세요."
 
-#: modules/content-board/content-board.php:750
+#: modules/content-board/content-board.php:753
 msgid "Inbuilt Card Data"
 msgstr "내장 카드 데이터"
 
-#: modules/content-board/content-board.php:847
-#: modules/content-board/library/content-board-methods.php:39
-#: modules/content-board/library/content-board-methods.php:107
-#: modules/content-overview/content-overview.php:1037
+#: modules/content-board/content-board.php:850
+#: modules/content-board/content-board.php:856
+#: modules/content-board/library/content-board-methods.php:79
+#: modules/content-overview/content-overview.php:1063
+#: modules/content-overview/content-overview.php:1069
 msgid "An error occured"
 msgstr "오류가 발생했습니다."
 
-#: modules/content-board/content-board.php:851
-#: modules/content-board/library/content-board-methods.php:43
-#: modules/content-board/library/content-board-methods.php:111
-#: modules/content-overview/content-overview.php:1041
+#: modules/content-board/content-board.php:854
+#: modules/content-board/library/content-board-methods.php:38
+#: modules/content-board/library/content-board-methods.php:83
+#: modules/content-overview/content-overview.php:1067
 msgid "Error validating nonce. Please reload this page and try again."
 msgstr "논스 유효성 검사 오류가 발생했습니다. 이 페이지를 새로고침한 후 다시 시도해 주세요."
 
-#: modules/content-board/content-board.php:853
-#: modules/content-board/library/content-board-methods.php:45
-#: modules/content-board/library/content-board-methods.php:115
-#: modules/content-overview/content-overview.php:1043
+#: modules/content-board/content-board.php:858
+#: modules/content-board/library/content-board-methods.php:87
+#: modules/content-overview/content-overview.php:1071
 msgid "Invalid form request."
 msgstr "양식 요청이 유효하지 않습니다."
 
-#: modules/content-board/content-board.php:1026
+#: modules/content-board/content-board.php:1035
 msgid "Move posts here to change their status"
 msgstr "게시물의 상태를 변경하려면 게시물을 여기로 이동하세요"
 
-#: modules/content-board/content-board.php:1029
+#: modules/content-board/content-board.php:1038
 msgid "You do not have permission to move post to this status"
 msgstr "이 게시물을 해당 상태로 이동할 권한이 없습니다."
 
-#: modules/content-board/content-board.php:1042
+#: modules/content-board/content-board.php:1051
 msgid "Days"
 msgstr "일"
 
-#: modules/content-board/content-board.php:1045
+#: modules/content-board/content-board.php:1054
 msgid "Years"
 msgstr "년"
 
-#: modules/content-board/content-board.php:1054
-#: modules/content-board/content-board.php:1071
+#: modules/content-board/content-board.php:1063
+#: modules/content-board/content-board.php:1080
 msgid "Default Date"
 msgstr "기본 날짜"
 
-#: modules/content-board/content-board.php:1061
+#: modules/content-board/content-board.php:1070
 msgid ""
 "This is the default publish date from today for posts moving to the "
 "Scheduled status."
 msgstr "이는 ‘예정’ 상태로 전환되는 게시물의 경우, 오늘을 기준으로 설정된 기본 게시 날짜입니다."
 
-#: modules/content-board/content-board.php:1105
-#: modules/content-board/content-board.php:1247
+#: modules/content-board/content-board.php:1114
+#: modules/content-board/content-board.php:1256
 msgid "Only editable posts will be moveable."
 msgstr "편집 가능한 게시물만 이동할 수 있습니다."
 
-#: modules/content-board/content-board.php:1179
-#: modules/content-overview/content-overview.php:1745
-#: modules/dashboard/dashboard.php:299
+#: modules/content-board/content-board.php:1188
+#: modules/content-overview/content-overview.php:1778
+#: modules/dashboard/dashboard.php:301
 msgid "Edit this post"
 msgstr "이 게시물 수정하기"
 
-#: modules/content-board/content-board.php:1191
-#: modules/content-overview/content-overview.php:1757
+#: modules/content-board/content-board.php:1200
+#: modules/content-overview/content-overview.php:1790
 msgid "Move this item to the Trash"
 msgstr "이 항목을 휴지통으로 이동"
 
-#: modules/content-board/content-board.php:1205
-#: modules/content-overview/content-overview.php:1771
-#, php-format
+#: modules/content-board/content-board.php:1214
+#: modules/content-overview/content-overview.php:1804
 msgid "View &#8220;%s&#8221;"
 msgstr "'%s' 보기"
 
-#: modules/content-board/content-board.php:1221
-#: modules/content-overview/content-overview.php:1787
-#, php-format
+#: modules/content-board/content-board.php:1230
+#: modules/content-overview/content-overview.php:1820
 msgid "Preview &#8220;%s&#8221;"
 msgstr "“%s” 미리 보기"
 
-#: modules/content-board/content-board.php:1273
-#: modules/content-overview/content-overview.php:1245
+#: modules/content-board/content-board.php:1282
+#: modules/content-overview/content-overview.php:1277
 msgid "There are no posts in the range or filter specified."
 msgstr "지정된 범위나 필터 조건에 해당하는 게시물이 없습니다."
 
-#: modules/content-board/content-board.php:1605
-#: modules/content-overview/content-overview.php:1625
+#: modules/content-board/content-board.php:1615
+#: modules/content-overview/content-overview.php:1658
 msgid "None"
 msgstr "없음"
 
-#: modules/content-board/library/content-board-methods.php:53
-msgid "Error fetching post data."
-msgstr "게시물 데이터를 가져오는 중 오류가 발생했습니다."
-
-#: modules/content-board/library/content-board-methods.php:63
-msgid "You do not have permission to edit selected post."
-msgstr "선택한 게시물을 편집할 권한이 없습니다."
-
-#: modules/content-board/library/content-board-methods.php:65
-msgid "You do not have permission to move post to selected post status."
-msgstr "선택한 게시물 상태로 게시물을 이동할 권한이 없습니다."
-
-#: modules/content-board/library/content-board-methods.php:95
-#: modules/content-board/library/content-board-methods.php:125
+#: modules/content-board/library/content-board-methods.php:43
+#: modules/content-board/library/content-board-methods.php:97
 msgid "Changes saved!"
 msgstr "변경 사항이 저장되었습니다!"
 
-#: modules/content-board/library/content-board-methods.php:113
+#: modules/content-board/library/content-board-methods.php:49
+msgid "You cannot edit this content."
+msgstr "이 콘텐츠를 편집할 수 없습니다."
+
+#: modules/content-board/library/content-board-methods.php:54
+msgid "Use an authorized status and valid schedule period."
+msgstr "승인된 상태와 유효한 예약 기간을 사용하세요."
+
+#: modules/content-board/library/content-board-methods.php:58
+msgid "Post type unavailable."
+msgstr "post type을 사용할 수 없습니다."
+
+#: modules/content-board/library/content-board-methods.php:59
+msgid "You cannot publish this content."
+msgstr "이 콘텐츠를 게시할 수 없습니다."
+
+#: modules/content-board/library/content-board-methods.php:85
 msgid "You do not have permission to update schedule settings."
 msgstr "일정 설정을 업데이트할 권한이 없습니다."
 
+#: modules/content-board/library/content-board-methods.php:114
+#: modules/content-board/library/content-board-methods.php:133
 #: modules/content-board/library/content-board-methods.php:152
+#: modules/content-overview/content-overview.php:661
+#: modules/content-overview/content-overview.php:680
+#: modules/content-overview/content-overview.php:699
+msgid "You do not have permission to update these settings."
+msgstr "이 설정을 업데이트할 권한이 없습니다."
+
+#: modules/content-board/library/content-board-methods.php:128
 msgid "Card Data updated successfully."
 msgstr "카드 정보가 성공적으로 업데이트되었습니다."
 
-#: modules/content-board/library/content-board-methods.php:174
-#: modules/content-overview/content-overview.php:692
+#: modules/content-board/library/content-board-methods.php:160
+#: modules/content-overview/content-overview.php:707
 msgid "Settings updated successfully."
 msgstr "설정이 성공적으로 업데이트되었습니다."
 
-#: modules/content-board/library/content-board-methods.php:252
-#: modules/content-overview/content-overview.php:770
-#, php-format
+#: modules/content-board/library/content-board-methods.php:246
+#: modules/content-overview/content-overview.php:793
 msgid "%s created successfully. <a href=\"%s\" target=\"_blank\">Edit %s</a>"
 msgstr "%s가 성공적으로 생성되었습니다. <a href=\"%s\" target=\"_blank\">%s 편집하기</a>"
 
-#: modules/content-board/library/content-board-methods.php:255
-#: modules/content-overview/content-overview.php:773
-#, php-format
+#: modules/content-board/library/content-board-methods.php:249
+#: modules/content-overview/content-overview.php:796
 msgid "%s could not be created"
 msgstr "%s를 생성할 수 없습니다."
 
-#: modules/content-board/library/content-board-methods.php:260
-#: modules/content-overview/content-overview.php:778
-#, php-format
+#: modules/content-board/library/content-board-methods.php:255
+#: modules/content-overview/content-overview.php:802
+msgid "post"
+msgstr "게시물"
+
+#: modules/content-board/library/content-board-methods.php:257
+#: modules/content-overview/content-overview.php:804
 msgid "You do not have permission to add new %s"
 msgstr "%s를 새로 추가할 권한이 없습니다."
 
-#: modules/content-board/library/content-board-methods.php:439
+#: modules/content-board/library/content-board-methods.php:436
 #: modules/content-overview/library/content-overview-methods.php:160
 msgid "Post types to show:"
 msgstr "표시할 게시물 유형:"
 
-#: modules/content-board/library/content-board-utilities.php:32
+#: modules/content-board/library/content-board-utilities.php:33
 msgid "Customize Card Data"
 msgstr "카드 정보 사용자 지정"
 
-#: modules/content-board/library/content-board-utilities.php:51
-#: modules/content-overview/library/content-overview-methods.php:276
+#: modules/content-board/library/content-board-utilities.php:53
+#: modules/content-overview/library/content-overview-methods.php:278
 msgid "Print"
 msgstr "인쇄"
 
-#: modules/content-board/library/content-board-utilities.php:63
-#: modules/content-overview/library/content-overview-methods.php:288
+#: modules/content-board/library/content-board-utilities.php:66
+#: modules/content-overview/library/content-overview-methods.php:291
 msgid "Maximum number of posts to display"
 msgstr "표시할 게시물 최대 개수"
 
-#: modules/content-board/library/content-board-utilities.php:84
-#: modules/content-overview/library/content-overview-methods.php:309
+#: modules/content-board/library/content-board-utilities.php:88
+#: modules/content-overview/library/content-overview-methods.php:313
 msgid "New Post"
 msgstr "새 게시물"
 
-#: modules/content-board/library/content-board-utilities.php:217
+#: modules/content-board/library/content-board-utilities.php:219
 msgid "Enable or Disable"
 msgstr "활성화 또는 비활성화"
 
-#: modules/content-board/library/content-board-utilities.php:218
+#: modules/content-board/library/content-board-utilities.php:220
 msgid "Reorder"
 msgstr "재주문"
 
-#: modules/content-board/library/content-board-utilities.php:223
+#: modules/content-board/library/content-board-utilities.php:225
 msgid "Enable or Disable Content Board Card Data."
 msgstr "콘텐츠 보드 카드 데이터 활성화 또는 비활성화."
 
-#: modules/content-board/library/content-board-utilities.php:296
+#: modules/content-board/library/content-board-utilities.php:298
 msgid "Drag to change enabled card data order."
 msgstr "드래그하여 활성화된 카드 데이터의 순서를 변경하세요."
 
-#: modules/content-board/library/content-board-utilities.php:369
+#: modules/content-board/library/content-board-utilities.php:371
 msgid "Enable or Disable Content Board filter."
 msgstr "콘텐츠 보드 필터를 활성화하거나 비활성화합니다."
 
-#: modules/content-board/library/content-board-utilities.php:394
+#: modules/content-board/library/content-board-utilities.php:396
 #: modules/content-overview/library/content-overview-utilities.php:202
 msgid "Select Metakey"
 msgstr "메타키 선택"
 
-#: modules/content-board/library/content-board-utilities.php:509
+#: modules/content-board/library/content-board-utilities.php:511
 #: modules/content-overview/library/content-overview-utilities.php:614
 msgid "Show content from"
 msgstr "다음의 내용을 표시"
 
-#: modules/content-board/library/content-board-utilities.php:554
+#: modules/content-board/library/content-board-utilities.php:556
 #: modules/content-overview/library/content-overview-utilities.php:659
-#: modules/editorial-comments/editorial-comments.php:588
-#: modules/editorial-comments/editorial-comments.php:590
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:425
+#: modules/editorial-comments/editorial-comments.php:591
+#: modules/editorial-comments/editorial-comments.php:593
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:432
+#: modules/editorial-comments/lib/editorial-comments.js:348
 msgid "Cancel"
 msgstr "취소"
 
-#: modules/content-board/library/content-board-utilities.php:555
+#: modules/content-board/library/content-board-utilities.php:557
 #: modules/content-overview/library/content-overview-utilities.php:660
 msgid "Change"
 msgstr "변경"
 
-#: modules/content-board/library/content-board-utilities.php:987
+#: modules/content-board/library/content-board-utilities.php:989
 #: modules/content-overview/library/content-overview-utilities.php:314
-#, php-format
 msgid "Add New %s"
 msgstr "새 %s 추가"
 
-#: modules/content-board/library/content-board-utilities.php:1121
+#: modules/content-board/library/content-board-utilities.php:1123
 #: modules/content-overview/library/content-overview-utilities.php:447
-#, php-format
 msgid "Create %s"
 msgstr "%s 생성"
 
-#: modules/content-board/library/content-board-utilities.php:1123
+#: modules/content-board/library/content-board-utilities.php:1125
 #: modules/content-overview/library/content-overview-utilities.php:449
 msgid "Submit"
 msgstr "제출"
 
-#: modules/content-board/library/content-board-utilities.php:1171
+#: modules/content-board/library/content-board-utilities.php:1173
 #: modules/content-overview/library/content-overview-utilities.php:497
 msgid "Publish Date"
 msgstr "게시일"
@@ -1491,24 +2788,24 @@ msgstr "게시일"
 msgid "Content Overview"
 msgstr "내용 개요"
 
-#: modules/content-overview/content-overview.php:670
+#: modules/content-overview/content-overview.php:675
 msgid "Column updated successfully."
 msgstr "칼럼이 성공적으로 업데이트되었습니다."
 
-#: modules/content-overview/content-overview.php:856
-#: modules/content-overview/content-overview.php:932
+#: modules/content-overview/content-overview.php:882
+#: modules/content-overview/content-overview.php:958
 msgid "Last Modified"
 msgstr "최종 수정일"
 
-#: modules/content-overview/content-overview.php:916
+#: modules/content-overview/content-overview.php:942
 msgid "Custom Columns"
 msgstr "사용자 정의 열"
 
-#: modules/content-overview/content-overview.php:917
+#: modules/content-overview/content-overview.php:943
 msgid "Click the \"Add New\" button to create new columns."
 msgstr "\"새로 추가\" 버튼을 클릭하여 새 열을 생성하세요."
 
-#: modules/content-overview/content-overview.php:936
+#: modules/content-overview/content-overview.php:962
 msgid "Inbuilt Columns"
 msgstr "내장 열"
 
@@ -1522,7 +2819,7 @@ msgid "Item restored from the Trash."
 msgid_plural "%d items restored from the Trash."
 msgstr[0] "항목이 휴지통에서 복원되었습니다."
 
-#: modules/content-overview/library/content-overview-methods.php:257
+#: modules/content-overview/library/content-overview-methods.php:258
 msgid "Customize Columns"
 msgstr "열 사용자 지정"
 
@@ -1567,32 +2864,32 @@ msgid "Unpublished Content"
 msgstr "미공개 콘텐츠"
 
 #: modules/dashboard/dashboard.php:174
-#: modules/dashboard/dashboard.php:353
+#: modules/dashboard/dashboard.php:355
 msgid "Notepad"
 msgstr "메모장"
 
 #: modules/dashboard/dashboard.php:183
-#: modules/dashboard/dashboard.php:346
+#: modules/dashboard/dashboard.php:348
 msgid "My Content Notifications"
 msgstr "내 콘텐츠 알림"
 
-#: modules/dashboard/dashboard.php:211
+#: modules/dashboard/dashboard.php:222
 msgid "Posts at a Glance"
 msgstr "게시물 한눈에 보기"
 
-#: modules/dashboard/dashboard.php:305
+#: modules/dashboard/dashboard.php:307
 msgid "This post was last updated on "
 msgstr "이 게시물은 다음 날짜에 마지막으로 업데이트되었습니다. "
 
-#: modules/dashboard/dashboard.php:316
+#: modules/dashboard/dashboard.php:318
 msgid "Sorry! You're not subscribed to any posts!"
 msgstr "죄송합니다! 현재 구독 중인 게시물이 없습니다!"
 
-#: modules/dashboard/dashboard.php:339
+#: modules/dashboard/dashboard.php:341
 msgid "Post Status Widget"
 msgstr "게시물 상태 위젯"
 
-#: modules/dashboard/dashboard.php:410
+#: modules/dashboard/dashboard.php:412
 msgid "The notifications module will need to be enabled for this widget to display."
 msgstr "이 위젯이 표시되려면 알림 모듈이 활성화되어 있어야 합니다."
 
@@ -1600,17 +2897,24 @@ msgstr "이 위젯이 표시되려면 알림 모듈이 활성화되어 있어야
 msgid "Dashboard Note"
 msgstr "대시보드 참고 사항"
 
-#: modules/dashboard/widgets/dashboard-notepad.php:140
-#, php-format
+#: modules/dashboard/widgets/dashboard-notepad.php:108
+msgid "You cannot update the dashboard note."
+msgstr "dashboard 메모를 업데이트할 수 없습니다."
+
+#: modules/dashboard/widgets/dashboard-notepad.php:112
+msgid "You cannot update this dashboard note."
+msgstr "이 dashboard 메모를 업데이트할 수 없습니다."
+
+#: modules/dashboard/widgets/dashboard-notepad.php:132
 msgid "%1$s last updated on %2$s"
 msgstr "%1$s는 %2$s에 마지막으로 업데이트되었습니다."
 
-#: modules/dashboard/widgets/dashboard-notepad.php:160
-#: modules/dashboard/widgets/dashboard-notepad.php:176, fuzzy
+#: modules/dashboard/widgets/dashboard-notepad.php:152
+#: modules/dashboard/widgets/dashboard-notepad.php:168
 msgid "Dashboard note"
 msgstr "대시보드 참고 사항"
 
-#: modules/dashboard/widgets/dashboard-notepad.php:169
+#: modules/dashboard/widgets/dashboard-notepad.php:161
 msgid "Update Note"
 msgstr "업데이트 참고 사항"
 
@@ -1678,18 +2982,18 @@ msgstr "PublishPress와 관련하여 오류가 발생하거나 정보가 필요�
 msgid "Click to delete the log file. Be careful, this operation can not be undone. "
 msgstr "로그 파일을 삭제하려면 클릭하세요. 주의하세요. 이 작업은 되돌릴 수 없습니다. "
 
-#: modules/debug/debug.php:358
+#: modules/debug/debug.php:371
 msgid "Action nonce not found."
 msgstr "액션 논스를 찾을 수 없습니다."
 
-#: modules/debug/debug.php:365
+#: modules/debug/debug.php:378
 msgid "Invalid action nonce."
 msgstr "무효한 작업 논스입니다."
 
 #: modules/editorial-comments/editorial-comments.php:63
 #: modules/editorial-comments/editorial-comments.php:235
 #: modules/editorial-comments/editorial-comments.php:236
-#: modules/editorial-comments/editorial-comments.php:469
+#: modules/editorial-comments/editorial-comments.php:472
 msgid "Editorial Comments"
 msgstr "편집자 주"
 
@@ -1707,7 +3011,11 @@ msgid ""
 "in progress will also have the ability to comment on it. If you have "
 "notifications enabled, those following the post will receive an email every "
 "time a comment is left.</p>"
-msgstr "<p>편집자 코멘트는 과도한 이메일 양을 줄여주고, 대화의 초점을 가장 중요한 부분인 콘텐츠에 집중할 수 있게 해줍니다. 블로그 게시물 하단에 있는 것과 유사한 관리자 화면의 스레드형 댓글 기능을 통해, 작가와 편집자는 게시 전 변경이 필요한 사항에 대해 비공개로 피드백을 남기고 논의할 수 있습니다.</p><p>작성 중인 기사를 볼 수 있는 권한이 있는 사람이라면 누구나 해당 기사에 댓글을 달 수 있습니다. 알림 기능을 활성화해 둔 경우, 해당 게시물을 팔로우하는 사람들은 댓글이 달릴 때마다 이메일을 받게 됩니다.</p>"
+msgstr ""
+"<p>편집자 코멘트는 과도한 이메일 양을 줄여주고, 대화의 초점을 가장 중요한 부분인 콘텐츠에 집중할 수 있게 해줍니다. 블로그 게시물 "
+"하단에 있는 것과 유사한 관리자 화면의 스레드형 댓글 기능을 통해, 작가와 편집자는 게시 전 변경이 필요한 사항에 대해 비공개로 "
+"피드백을 남기고 논의할 수 있습니다.</p><p>작성 중인 기사를 볼 수 있는 권한이 있는 사람이라면 누구나 해당 기사에 댓글을 달 수 "
+"있습니다. 알림 기능을 활성화해 둔 경우, 해당 게시물을 팔로우하는 사람들은 댓글이 달릴 때마다 이메일을 받게 됩니다.</p>"
 
 #: modules/editorial-comments/editorial-comments.php:88
 msgid ""
@@ -1716,27 +3024,30 @@ msgid ""
 "Comments Documentation</a></p><p><a "
 "href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
 "Github</a></p>"
-msgstr "<p><strong>자세한 정보:</strong></p><p><a href=\"https://publishpress.com/features/editorial-comments/\">편집자 코멘트 문서</a></p><p><a href=\"https://github.com/ostraining/PublishPress\">GitHub의 PublishPress</a></p>"
+msgstr ""
+"<p><strong>자세한 정보:</strong></p><p><a "
+"href=\"https://publishpress.com/features/editorial-comments/\">편집자 코멘트 "
+"문서</a></p><p><a href=\"https://github.com/ostraining/PublishPress\">GitHub의 "
+"PublishPress</a></p>"
 
 #: modules/editorial-comments/editorial-comments.php:205
-#: modules/editorial-comments/editorial-comments.php:733
+#: modules/editorial-comments/editorial-comments.php:736
 msgid "Remove"
 msgstr "제거"
 
 #: modules/editorial-comments/editorial-comments.php:206
-#: modules/editorial-comments/library/EditorialCommentsTable.php:182
+#: modules/editorial-comments/library/EditorialCommentsTable.php:180
 #: modules/notifications-log/notifications-log.php:207
 msgid "All Posts"
 msgstr "모든 게시물"
 
 #: modules/editorial-comments/editorial-comments.php:207
-#: modules/editorial-comments/library/EditorialCommentsTable.php:198
+#: modules/editorial-comments/library/EditorialCommentsTable.php:196
 msgid "All Users"
 msgstr "모든 사용자"
 
 #: modules/editorial-comments/editorial-comments.php:276
 #. translators: %s: search keywords
-#, php-format
 msgid "Search results for &#8220;%s&#8221;"
 msgstr "“%s”에 대한 검색 결과"
 
@@ -1744,152 +3055,169 @@ msgstr "“%s”에 대한 검색 결과"
 msgid "Search Comments"
 msgstr "댓글 검색"
 
-#: modules/editorial-comments/editorial-comments.php:544
+#: modules/editorial-comments/editorial-comments.php:547
 msgid ""
 "You can add editorial comments to a post once you've saved it for the first "
 "time."
 msgstr "게시물을 처음 저장한 후에는 해당 게시물에 편집자 주석을 추가할 수 있습니다."
 
-#: modules/editorial-comments/editorial-comments.php:564
-#: modules/editorial-comments/editorial-comments.php:568
+#: modules/editorial-comments/editorial-comments.php:567
+#: modules/editorial-comments/editorial-comments.php:571
 msgid "Add an editorial comment"
 msgstr "편집자 주 추가하기"
 
-#: modules/editorial-comments/editorial-comments.php:573
-#: modules/editorial-comments/editorial-comments.php:574
+#: modules/editorial-comments/editorial-comments.php:576
+#: modules/editorial-comments/editorial-comments.php:577
 msgid "Attach file"
 msgstr "파일 첨부"
 
-#: modules/editorial-comments/editorial-comments.php:584
-#: modules/editorial-comments/editorial-comments.php:586
+#: modules/editorial-comments/editorial-comments.php:587
+#: modules/editorial-comments/editorial-comments.php:589
 msgid "Add Comment"
 msgstr "댓글 달기"
 
-#: modules/editorial-comments/editorial-comments.php:632
+#: modules/editorial-comments/editorial-comments.php:635
 msgid "Reply to this comment"
 msgstr "이 댓글에 답글 달기"
 
-#: modules/editorial-comments/editorial-comments.php:635
+#: modules/editorial-comments/editorial-comments.php:638
 msgid "Reply"
 msgstr "답글"
 
-#: modules/editorial-comments/editorial-comments.php:655
-#: modules/editorial-comments/library/EditorialCommentsTable.php:436
-#: modules/editorial-metadata/library/editorial-metadata-list-table.php:161
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:303
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:333
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:614
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:644
-#: modules/notifications-log/library/NotificationsLogTable.php:383
-#: modules/notifications-log/library/NotificationsLogTable.php:414
+#: modules/editorial-comments/editorial-comments.php:658
+#: modules/editorial-comments/library/EditorialCommentsTable.php:432
+#: modules/editorial-metadata/library/editorial-metadata-list-table.php:159
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:310
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:340
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:621
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:651
+#: modules/notifications-log/library/NotificationsLogTable.php:390
+#: modules/notifications-log/library/NotificationsLogTable.php:421
 msgid "Delete"
 msgstr "삭제"
 
-#: modules/editorial-comments/editorial-comments.php:700
-#, php-format
+#: modules/editorial-comments/editorial-comments.php:703
 msgid "said on %1$s at %2$s"
 msgstr "%1$s에 %2$s에서 언급됨"
 
-#: modules/editorial-comments/editorial-comments.php:761
+#: modules/editorial-comments/editorial-comments.php:764
+#: modules/editorial-comments/editorial-comments.php:767
+msgid "You cannot edit this editorial comment."
+msgstr "이 편집자 댓글을 수정할 수 없습니다."
+
+#: modules/editorial-comments/editorial-comments.php:771
+#: modules/editorial-comments/editorial-comments.php:778
+msgid "Comment changes are not authorized."
+msgstr "댓글을 변경할 권한이 없습니다."
+
+#: modules/editorial-comments/editorial-comments.php:780
+msgid "Comment could not be saved."
+msgstr "댓글을 저장할 수 없습니다."
+
+#: modules/editorial-comments/editorial-comments.php:805
+msgid "You cannot delete this editorial comment."
+msgstr "이 편집자 댓글을 삭제할 수 없습니다."
+
+#: modules/editorial-comments/editorial-comments.php:824
 msgid ""
 "Nonce check failed. Please ensure you're supposed to be adding editorial "
 "comments."
 msgstr "논스 확인에 실패했습니다. 편집자 주석을 추가해야 하는 상황인지 다시 한 번 확인해 주세요."
 
-#: modules/editorial-comments/editorial-comments.php:769
-#: modules/editorial-comments/editorial-comments.php:910
-#: modules/editorial-comments/editorial-comments.php:1042
-#: modules/editorial-comments/editorial-comments.php:1158
+#: modules/editorial-comments/editorial-comments.php:832
+#: modules/editorial-comments/editorial-comments.php:962
+#: modules/editorial-comments/editorial-comments.php:1087
+#: modules/editorial-comments/editorial-comments.php:1198
 msgid "Invalid comment data"
 msgstr "잘못된 댓글 데이터"
 
-#: modules/editorial-comments/editorial-comments.php:782
+#: modules/editorial-comments/editorial-comments.php:845
 msgid ""
 "Sorry, you don't have the privileges to add editorial comments. Please talk "
 "to your Administrator."
 msgstr "죄송합니다. 편집자 주석을 추가할 권한이 없습니다. 관리자에게 문의해 주십시오."
 
-#: modules/editorial-comments/editorial-comments.php:792
-#: modules/editorial-comments/editorial-comments.php:956
+#: modules/editorial-comments/editorial-comments.php:855
+#: modules/editorial-comments/editorial-comments.php:1008
 msgid "Please enter a comment."
 msgstr "의견을 입력해 주세요."
 
-#: modules/editorial-comments/editorial-comments.php:879
-#: modules/editorial-comments/editorial-comments.php:1009
-#: modules/editorial-comments/editorial-comments.php:1119
-#: modules/editorial-comments/editorial-comments.php:1203
+#: modules/editorial-comments/editorial-comments.php:931
+#: modules/editorial-comments/editorial-comments.php:1054
+#: modules/editorial-comments/editorial-comments.php:1159
+#: modules/editorial-comments/editorial-comments.php:1243
 msgid "There was a problem of some sort. Try again or contact your administrator."
 msgstr "무언가 문제가 발생한 것 같습니다. 다시 시도하거나 관리자에게 문의해 주세요."
 
-#: modules/editorial-comments/editorial-comments.php:899
-#: modules/editorial-comments/editorial-comments.php:1031
-#: modules/editorial-comments/editorial-comments.php:1148
+#: modules/editorial-comments/editorial-comments.php:951
+#: modules/editorial-comments/editorial-comments.php:1076
+#: modules/editorial-comments/editorial-comments.php:1188
 msgid ""
 "Nonce check failed. Please ensure you're supposed to be editing editorial "
 "comments."
 msgstr "논스 확인에 실패했습니다. 편집자 주석을 편집해야 하는 권한이 있는지 확인해 주세요."
 
-#: modules/editorial-comments/editorial-comments.php:925
-#: modules/editorial-comments/editorial-comments.php:1057
+#: modules/editorial-comments/editorial-comments.php:977
+#: modules/editorial-comments/editorial-comments.php:1102
 msgid ""
 "Sorry, you don't have the privileges to edit editorial comments. Please "
 "talk to your Administrator."
 msgstr "죄송합니다. 편집자 코멘트를 수정할 권한이 없습니다. 관리자에게 문의해 주시기 바랍니다."
 
-#: modules/editorial-comments/editorial-comments.php:943
+#: modules/editorial-comments/editorial-comments.php:995
 msgid ""
 "Sorry, you don't have the privileges to edit this editorial comment. Please "
 "talk to your Administrator."
 msgstr "죄송합니다. 이 편집자 코멘트를 수정할 권한이 없습니다. 관리자에게 문의해 주십시오."
 
-#: modules/editorial-comments/editorial-comments.php:1073
-#: modules/editorial-comments/editorial-comments.php:1177
+#: modules/editorial-comments/editorial-comments.php:1118
+#: modules/editorial-comments/editorial-comments.php:1217
 msgid ""
 "Sorry, you don't have the privileges to delete this editorial comment. "
 "Please talk to your Administrator."
 msgstr "죄송합니다. 이 편집자 코멘트를 삭제할 권한이 없습니다. 관리자에게 문의해 주십시오."
 
-#: modules/editorial-comments/editorial-comments.php:1094
+#: modules/editorial-comments/editorial-comments.php:1139
 msgid "Sorry, you can't delete this editorial comment because it has some replies."
 msgstr "죄송합니다. 이 편집자 코멘트에는 답글이 달려 있어 삭제할 수 없습니다."
 
-#: modules/editorial-comments/editorial-comments.php:1195
+#: modules/editorial-comments/editorial-comments.php:1229
+msgid "The editorial comment could not be deleted."
+msgstr "편집자 댓글을 삭제할 수 없습니다."
+
+#: modules/editorial-comments/editorial-comments.php:1235
 msgid "Comment deleted successfully."
 msgstr "댓글이 성공적으로 삭제되었습니다."
 
-#: modules/editorial-comments/editorial-comments.php:1246
+#: modules/editorial-comments/editorial-comments.php:1286
 msgid "Enable for these post types:"
 msgstr "다음 게시물 유형에 대해 활성화:"
 
-#: modules/editorial-comments/editorial-comments.php:1253
+#: modules/editorial-comments/editorial-comments.php:1293
 msgid "Comment author name field:"
 msgstr "댓글 작성자 이름 입력란:"
 
-#: modules/editorial-comments/editorial-comments.php:1278
+#: modules/editorial-comments/editorial-comments.php:1318
 msgid "Nickname"
 msgstr "별명"
 
-#: modules/editorial-comments/editorial-comments.php:1279
+#: modules/editorial-comments/editorial-comments.php:1319
 msgid "Username"
 msgstr "사용자 이름"
 
-#: modules/editorial-comments/editorial-comments.php:1280
+#: modules/editorial-comments/editorial-comments.php:1320
 msgid "Display Name"
 msgstr "표시 이름"
 
-#: modules/editorial-comments/editorial-comments.php:1281
+#: modules/editorial-comments/editorial-comments.php:1321
 msgid "First Name"
 msgstr "이름"
 
-#: modules/editorial-comments/editorial-comments.php:1282
+#: modules/editorial-comments/editorial-comments.php:1322
 msgid "Last Name"
 msgstr "성"
 
-#: modules/editorial-comments/editorial-comments.php:1283
-msgid "Email"
-msgstr "이메일"
-
-#: modules/editorial-comments/editorial-comments.php:1284
+#: modules/editorial-comments/editorial-comments.php:1324
 msgid "User Url"
 msgstr "사용자 URL"
 
@@ -1897,37 +3225,36 @@ msgstr "사용자 URL"
 msgid "No editorial comments."
 msgstr "편집상의 의견은 없습니다."
 
-#: modules/editorial-comments/library/EditorialCommentsTable.php:180
-#: modules/notifications-log/library/NotificationsLogTable.php:576
+#: modules/editorial-comments/library/EditorialCommentsTable.php:178
+#: modules/notifications-log/library/NotificationsLogTable.php:583
 msgid "Filter by post"
 msgstr "게시물별로 필터링"
 
-#: modules/editorial-comments/library/EditorialCommentsTable.php:196
+#: modules/editorial-comments/library/EditorialCommentsTable.php:194
 msgid "Filter by user"
 msgstr "사용자별로 필터링"
 
-#: modules/editorial-comments/library/EditorialCommentsTable.php:212
-#: modules/notifications-log/library/NotificationsLogTable.php:666
+#: modules/editorial-comments/library/EditorialCommentsTable.php:208
+#: modules/notifications-log/library/NotificationsLogTable.php:673
 msgid "Filter"
 msgstr "필터"
 
-#: modules/editorial-comments/library/EditorialCommentsTable.php:231
+#: modules/editorial-comments/library/EditorialCommentsTable.php:227
 msgid "Comment"
 msgstr "댓글"
 
-#: modules/editorial-comments/library/EditorialCommentsTable.php:233
+#: modules/editorial-comments/library/EditorialCommentsTable.php:229
 msgid "Post"
 msgstr "게시물"
 
-#: modules/editorial-comments/library/EditorialCommentsTable.php:235
+#: modules/editorial-comments/library/EditorialCommentsTable.php:231
 msgid "Submitted on"
 msgstr "제출일:"
 
-#: modules/editorial-comments/library/EditorialCommentsTable.php:338
+#: modules/editorial-comments/library/EditorialCommentsTable.php:334
 #: modules/editorial-metadata/input-handlers/editorial-metadata-input-date-handler.php:201
-#: modules/notifications/notifications.php:2014
+#: modules/notifications/notifications.php:2075
 #. translators: 1: Comment date, 2: Comment time.
-#, php-format
 msgid "%1$s at %2$s"
 msgstr "%1$s에서 %2$s"
 
@@ -1965,7 +3292,11 @@ msgid ""
 "overview. Make an editorial fields item visible to have it appear to the "
 "rest of your team. Keep it hidden to restrict the information between the "
 "writer and their editor.</p>"
-msgstr "<p>편집 필드를 사용하여 콘텐츠와 관련된 중요한 세부 정보를 관리하세요. 이 기능을 사용하면 날짜, 텍스트, 숫자 등의 필드를 원하는 만큼 생성한 다음, 연락처 정보나 인터뷰 장소와 같은 정보를 저장하는 데 활용할 수 있습니다.</p><p>필드를 설정하면, 편집 필드는 캘린더와 콘텐츠 개요 모두와 연동됩니다. 편집 필드 항목을 ‘표시’로 설정하면 팀원 모두가 볼 수 있습니다. ‘숨김’으로 설정하면 작성자와 편집자 간에만 정보를 공유할 수 있습니다.</p>"
+msgstr ""
+"<p>편집 필드를 사용하여 콘텐츠와 관련된 중요한 세부 정보를 관리하세요. 이 기능을 사용하면 날짜, 텍스트, 숫자 등의 필드를 원하는 "
+"만큼 생성한 다음, 연락처 정보나 인터뷰 장소와 같은 정보를 저장하는 데 활용할 수 있습니다.</p><p>필드를 설정하면, 편집 필드는 "
+"캘린더와 콘텐츠 개요 모두와 연동됩니다. 편집 필드 항목을 ‘표시’로 설정하면 팀원 모두가 볼 수 있습니다. ‘숨김’으로 설정하면 "
+"작성자와 편집자 간에만 정보를 공유할 수 있습니다.</p>"
 
 #: modules/editorial-metadata/editorial-metadata.php:125
 msgid ""
@@ -1974,7 +3305,11 @@ msgid ""
 "Fields Documentation</a></p><p><a "
 "href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
 "Github</a></p>"
-msgstr "<p><strong>자세한 정보:</strong></p><p><a href=\"https://publishpress.com/features/editorial-metadata/\">편집 분야 문서</a></p><p><a href=\"https://github.com/ostraining/PublishPress\">GitHub의 PublishPress</a></p>"
+msgstr ""
+"<p><strong>자세한 정보:</strong></p><p><a "
+"href=\"https://publishpress.com/features/editorial-metadata/\">편집 분야 "
+"문서</a></p><p><a href=\"https://github.com/ostraining/PublishPress\">GitHub의 "
+"PublishPress</a></p>"
 
 #: modules/editorial-metadata/editorial-metadata.php:212
 msgid "First Draft Date"
@@ -2020,139 +3355,146 @@ msgstr "텍스트"
 msgid "User"
 msgstr "사용자"
 
-#: modules/editorial-metadata/editorial-metadata.php:372
+#: modules/editorial-metadata/editorial-metadata.php:369
 msgid ""
 "Are you sure you want to delete this term? Any metadata for this term will "
 "remain but will not be visible unless this term is re-added."
 msgstr "이 용어를 정말 삭제하시겠습니까? 이 용어에 대한 메타데이터는 그대로 유지되지만, 해당 용어를 다시 추가하지 않는 한 표시되지 않습니다."
 
-#: modules/editorial-metadata/editorial-metadata.php:453
+#: modules/editorial-metadata/editorial-metadata.php:450
 msgid "Search Editorial Fields"
 msgstr "편집 분야 검색"
 
-#: modules/editorial-metadata/editorial-metadata.php:454
+#: modules/editorial-metadata/editorial-metadata.php:451
 msgid "Popular Editorial Fields"
 msgstr "인기 있는 편집 분야"
 
-#: modules/editorial-metadata/editorial-metadata.php:455
+#: modules/editorial-metadata/editorial-metadata.php:452
 msgid "All Editorial Fields"
 msgstr "모든 편집 분야"
 
-#: modules/editorial-metadata/editorial-metadata.php:456
+#: modules/editorial-metadata/editorial-metadata.php:453
 msgid "Edit Editorial Fields"
 msgstr "편집 필드 수정"
 
-#: modules/editorial-metadata/editorial-metadata.php:457
+#: modules/editorial-metadata/editorial-metadata.php:454
 msgid "Update Editorial Fields"
 msgstr "편집 필드 업데이트"
 
-#: modules/editorial-metadata/editorial-metadata.php:458
+#: modules/editorial-metadata/editorial-metadata.php:455
 msgid "Add New Editorial Fields"
 msgstr "새로운 편집 필드 추가"
 
-#: modules/editorial-metadata/editorial-metadata.php:459
+#: modules/editorial-metadata/editorial-metadata.php:456
 msgid "New Editorial Fields"
 msgstr "새로운 편집 분야"
 
-#: modules/editorial-metadata/editorial-metadata.php:549
+#: modules/editorial-metadata/editorial-metadata.php:546
 msgid "No editorial fields available."
 msgstr "사용 가능한 편집 필드가 없습니다."
 
-#: modules/editorial-metadata/editorial-metadata.php:551
-#, php-format
+#: modules/editorial-metadata/editorial-metadata.php:548
 msgid " <a href=\"%s\">Add fields to get started</a>."
 msgstr " <a href=\"%s\">시작하려면 필드를 추가하세요</a>."
 
-#: modules/editorial-metadata/editorial-metadata.php:553
+#: modules/editorial-metadata/editorial-metadata.php:550
 msgid ""
 " Encourage your site administrator to configure your editorial workflow by "
 "adding editorial fields."
 msgstr " 사이트 관리자에게 편집 필드를 추가하여 편집 워크플로를 구성하도록 권장하십시오."
 
-#: modules/editorial-metadata/editorial-metadata.php:1244
-#: modules/editorial-metadata/editorial-metadata.php:1401
+#: modules/editorial-metadata/editorial-metadata.php:1251
+#: modules/editorial-metadata/editorial-metadata.php:1408
 msgid "All options value and labels are required."
 msgstr "모든 옵션의 값과 레이블은 필수 입력 항목입니다."
 
-#: modules/editorial-metadata/editorial-metadata.php:1253
+#: modules/editorial-metadata/editorial-metadata.php:1260
 msgid "Please enter a name for the editorial fields."
 msgstr "편집 필드의 이름을 입력해 주세요."
 
-#: modules/editorial-metadata/editorial-metadata.php:1260
+#: modules/editorial-metadata/editorial-metadata.php:1267
 msgid "Please enter a slug for the editorial fields."
 msgstr "편집 필드에 사용할 슬러그를 입력해 주세요."
 
-#: modules/editorial-metadata/editorial-metadata.php:1266
+#: modules/editorial-metadata/editorial-metadata.php:1273
 msgid "Name conflicts with existing term. Please choose another."
 msgstr "이름이 기존 용어와 중복됩니다. 다른 이름을 선택해 주세요."
 
-#: modules/editorial-metadata/editorial-metadata.php:1273
-#: modules/editorial-metadata/editorial-metadata.php:1433
+#: modules/editorial-metadata/editorial-metadata.php:1280
+#: modules/editorial-metadata/editorial-metadata.php:1440
 msgid "Name already in use. Please choose another."
 msgstr "이 이름은 이미 사용 중입니다. 다른 이름을 선택해 주세요."
 
-#: modules/editorial-metadata/editorial-metadata.php:1277
+#: modules/editorial-metadata/editorial-metadata.php:1284
 msgid "Slug already in use. Please choose another."
 msgstr "이 슬러그는 이미 사용 중입니다. 다른 것을 선택해 주세요."
 
-#: modules/editorial-metadata/editorial-metadata.php:1283
 #: modules/editorial-metadata/editorial-metadata.php:1290
-#: modules/editorial-metadata/editorial-metadata.php:1446
+#: modules/editorial-metadata/editorial-metadata.php:1297
+#: modules/editorial-metadata/editorial-metadata.php:1453
 msgid "Name cannot exceed 200 characters. Please try a shorter name."
 msgstr "이름은 200자 이내여야 합니다. 더 짧은 이름을 입력해 주세요."
 
-#: modules/editorial-metadata/editorial-metadata.php:1300
+#: modules/editorial-metadata/editorial-metadata.php:1307
 msgid "Please select a valid metadata type."
 msgstr "유효한 메타데이터 유형을 선택해 주십시오."
 
-#: modules/editorial-metadata/editorial-metadata.php:1332
+#: modules/editorial-metadata/editorial-metadata.php:1339
 msgid "Error adding term."
 msgstr "항목 추가 중 오류가 발생했습니다."
 
-#: modules/editorial-metadata/editorial-metadata.php:1410
+#: modules/editorial-metadata/editorial-metadata.php:1417
 msgid "Please enter a name for the editorial fields"
 msgstr "편집 필드의 이름을 입력해 주세요"
 
-#: modules/editorial-metadata/editorial-metadata.php:1415
+#: modules/editorial-metadata/editorial-metadata.php:1422
 msgid "Please enter a valid, non-numeric name for the editorial fields."
 msgstr "편집 필드에 숫자가 포함되지 않은 유효한 이름을 입력해 주십시오."
 
-#: modules/editorial-metadata/editorial-metadata.php:1424
+#: modules/editorial-metadata/editorial-metadata.php:1431
 msgid "Metadata name conflicts with existing term. Please choose another."
 msgstr "메타데이터 이름이 기존 용어와 중복됩니다. 다른 이름을 선택해 주세요."
 
-#: modules/editorial-metadata/editorial-metadata.php:1438
+#: modules/editorial-metadata/editorial-metadata.php:1445
 msgid "Name conflicts with slug for another term. Please choose something else."
 msgstr "이름이 다른 용어의 슬러그와 중복됩니다. 다른 이름을 선택해 주세요."
 
-#: modules/editorial-metadata/editorial-metadata.php:1482
-#: modules/editorial-metadata/editorial-metadata.php:1525
+#: modules/editorial-metadata/editorial-metadata.php:1489
+#: modules/editorial-metadata/editorial-metadata.php:1532
 msgid "Error updating term."
 msgstr "기간 업데이트 중 오류가 발생했습니다."
 
-#: modules/editorial-metadata/editorial-metadata.php:1550
+#: modules/editorial-metadata/editorial-metadata.php:1548
+msgid "You cannot reorder editorial fields."
+msgstr "편집자 필드의 순서를 변경할 수 없습니다."
+
+#: modules/editorial-metadata/editorial-metadata.php:1553
+msgid "Some field positions could not be confirmed."
+msgstr "일부 필드 위치를 확인할 수 없습니다."
+
+#: modules/editorial-metadata/editorial-metadata.php:1570
 msgid "Terms not set."
 msgstr "조건이 설정되지 않았습니다."
 
-#: modules/editorial-metadata/editorial-metadata.php:1591
+#: modules/editorial-metadata/editorial-metadata.php:1605
 msgid "Error deleting term."
 msgstr "용어 삭제 중 오류가 발생했습니다."
 
-#: modules/editorial-metadata/editorial-metadata.php:1638
+#: modules/editorial-metadata/editorial-metadata.php:1652
 msgid "Register editorial fields for these post types:"
 msgstr "다음 게시물 유형에 대해 편집 필드를 등록하십시오:"
 
 #: modules/editorial-metadata/input-handlers/editorial-metadata-input-checkbox-handler.php:109
 #: modules/editorial-metadata/input-handlers/editorial-metadata-input-checkbox-handler.php:143
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:350
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:659
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:357
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:666
 msgid "No"
 msgstr "아니요"
 
 #: modules/editorial-metadata/input-handlers/editorial-metadata-input-checkbox-handler.php:110
 #: modules/editorial-metadata/input-handlers/editorial-metadata-input-checkbox-handler.php:142
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:351
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:660
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:358
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:667
 msgid "Yes"
 msgstr "예"
 
@@ -2167,12 +3509,10 @@ msgid "Not set"
 msgstr "설정되지 않음"
 
 #: modules/editorial-metadata/input-handlers/editorial-metadata-input-location-handler.php:82
-#, php-format
 msgid "View &#8220;%s&#8221; on Google Maps"
 msgstr "Google 지도에서 “%s” 보기"
 
 #: modules/editorial-metadata/input-handlers/editorial-metadata-input-select-handler.php:255
-#, php-format
 msgid "-- Select %s --"
 msgstr "-- %s 선택 --"
 
@@ -2185,192 +3525,192 @@ msgid "Position"
 msgstr "직책"
 
 #: modules/editorial-metadata/library/editorial-metadata-list-table.php:45
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:443
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:450
 msgid "Name"
 msgstr "이름"
-
-#: modules/editorial-metadata/library/editorial-metadata-list-table.php:46
-msgid "Post Types"
-msgstr "게시물 유형"
 
 #: modules/editorial-metadata/library/editorial-metadata-list-table.php:47
 msgid "Field Type"
 msgstr "필드 유형"
 
 #: modules/editorial-metadata/library/editorial-metadata-list-table.php:48
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:176
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:474
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:183
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:481
 msgid "Description"
 msgstr "설명"
 
-#: modules/editorial-metadata/library/editorial-metadata-list-table.php:135
+#: modules/editorial-metadata/library/editorial-metadata-list-table.php:133
 msgid "No editorial fields found."
 msgstr "편집 필드가 발견되지 않았습니다."
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:158
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:452
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:62
+msgid "Invalid request."
+msgstr "잘못된 요청입니다."
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:165
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:459
 msgid "The name is for labeling the editorial fields."
 msgstr "이 이름은 편집 필드에 레이블을 지정하기 위한 것입니다."
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:163
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:457
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:170
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:464
 msgid "Slug"
 msgstr "슬러그"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:168
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:175
 msgid "The slug cannot be changed once the term has been created."
 msgstr "용어가 생성된 후에는 슬러그를 변경할 수 없습니다."
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:184
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:191
 msgid ""
 "The description can be used to communicate with your team about what the "
 "field is for."
 msgstr "이 설명을 통해 해당 필드의 용도에 대해 팀원들과 소통할 수 있습니다."
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:193
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:491
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:200
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:498
 msgid "Type"
 msgstr "유형"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:198
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:205
 msgid "The field type cannot be changed once created."
 msgstr "필드 유형은 일단 생성되면 변경할 수 없습니다."
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:204
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:516
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:211
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:523
 msgid "User role"
 msgstr "사용자 역할"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:211
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:523
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:218
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:530
 msgid "Select roles..."
 msgstr "역할 선택..."
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:223
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:537
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:230
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:544
 msgid ""
 "Filter the list of users in the editorial meta to users in the selected "
 "roles."
 msgstr "편집 메타의 사용자 목록을 선택한 역할에 속한 사용자로 필터링합니다."
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:229
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:542
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:236
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:549
 msgid "Select Type"
 msgstr "유형 선택"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:233
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:545
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:240
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:552
 msgid "Single Select"
 msgstr "단일 선택"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:234
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:546
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:241
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:553
 msgid "Multiple Select"
 msgstr "여러 개 선택"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:251
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:566
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:258
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:573
 msgid "Indicate the select type."
 msgstr "선택 유형을 지정하십시오."
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:258
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:571
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:265
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:578
 msgid "Dropdown Option"
 msgstr "드롭다운 옵션"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:263
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:574
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:270
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:581
 msgid ""
 "Enter the dropdown option value and label. You can move options to change "
 "their order."
 msgstr "드롭다운 옵션의 값과 레이블을 입력하세요. 옵션을 이동하여 순서를 변경할 수 있습니다."
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:285
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:316
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:596
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:627
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:292
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:323
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:603
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:634
 msgid "Meta Value"
 msgstr "메타 가치"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:291
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:322
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:602
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:633
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:298
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:329
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:609
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:640
 msgid "Display Label"
 msgstr "라벨 표시"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:300
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:330
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:611
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:641
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:307
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:337
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:618
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:648
 msgid "Default option"
 msgstr "기본 옵션"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:303
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:333
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:614
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:644
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:310
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:340
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:621
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:651
 msgid "Delete option"
 msgstr "삭제 옵션"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:338
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:649
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:345
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:656
 msgid "Add Another Option"
 msgstr "다른 옵션 추가하기"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:346
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:656
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:353
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:663
 msgid "Show on Content Calendar and Overview form"
 msgstr "콘텐츠 캘린더 및 개요 양식에 표시"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:361
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:674
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:368
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:681
 msgid ""
 "If enabled, this field will be available when adding new posts on the "
 "Content Calendar and Overview screen."
 msgstr "이 기능을 활성화하면 콘텐츠 캘린더 및 개요 화면에서 새 게시물을 추가할 때 이 필드를 사용할 수 있습니다."
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:370
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:682
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:377
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:689
 msgid "Add to post types"
 msgstr "게시물 유형에 추가"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:375
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:686
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:382
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:693
 msgid "This field will be available for these post types."
 msgstr "이 필드는 다음 게시물 유형에서 사용할 수 있습니다."
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:394
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:704
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:401
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:711
 msgid "Show on Post Types screen"
 msgstr "‘게시물 유형’ 화면에 표시"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:399
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:708
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:406
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:715
 msgid "This field will be viewable on the overview screens for these post types."
 msgstr "이 필드는 해당 게시물 유형의 개요 화면에서 확인할 수 있습니다."
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:422
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:429
 msgid "Update Editorial fields term"
 msgstr "편집 필드 용어 업데이트"
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:466
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:473
 msgid ""
 "The \"slug\" is the URL-friendly version of the name. It is usually all "
 "lowercase and contains only letters, numbers, and hyphens."
 msgstr "\"슬러그\"는 이름의 URL 친화적인 버전입니다. 일반적으로 모두 소문자로 표기되며, 알파벳, 숫자, 하이픈만 포함됩니다."
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:483
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:490
 msgid ""
 "The description can be used to communicate with your team about what the "
 "metadata is for."
 msgstr "이 설명을 통해 메타데이터의 용도에 대해 팀원들과 소통할 수 있습니다."
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:511
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:518
 msgid "Indicate the type of editorial fields."
 msgstr "편집 필드의 유형을 명시하십시오."
 
-#: modules/editorial-metadata/library/editorial-metadata-utilities.php:730
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:737
 msgid "Add New Editorial fields term"
 msgstr "새로운 편집 필드 용어 추가"
 
@@ -2380,6 +3720,38 @@ msgid ""
 "use PublishPress Planner, please complete Edit Flow data migration and then "
 "deactivate Edit Flow."
 msgstr "Edit Flow는 PublishPress Planner와 함께 사용해서는 안 됩니다. PublishPress Planner를 사용하려면 Edit Flow 데이터 마이그레이션을 완료한 후 Edit Flow를 비활성화해 주십시오."
+
+#: modules/efmigration/efmigration.php:372
+msgid "You cannot migrate Planner data."
+msgstr "Planner 데이터를 마이그레이션할 수 없습니다."
+
+#: modules/efmigration/efmigration.php:374
+msgid "Unknown migration step."
+msgstr "알 수 없는 마이그레이션 단계입니다."
+
+#: modules/efmigration/efmigration.php:376
+msgid "Editorial metadata migration is disabled by site configuration."
+msgstr "사이트 설정에서 편집 메타데이터 마이그레이션이 비활성화되어 있습니다."
+
+#: modules/efmigration/efmigration.php:381
+msgid "Invalid legacy module options."
+msgstr "잘못된 레거시 모듈 옵션입니다."
+
+#: modules/efmigration/efmigration.php:433
+msgid "Some module options could not be confirmed."
+msgstr "일부 모듈 옵션을 확인할 수 없습니다."
+
+#: modules/efmigration/efmigration.php:453
+msgid "Some user preferences could not be confirmed."
+msgstr "일부 사용자 기본 설정을 확인할 수 없습니다."
+
+#: modules/efmigration/efmigration.php:559
+msgid "Term migration failed."
+msgstr "용어 마이그레이션에 실패했습니다."
+
+#: modules/efmigration/efmigration.php:577
+msgid "Post metadata migration failed."
+msgstr "게시물 메타데이터 마이그레이션에 실패했습니다."
 
 #: modules/improved-notifications/improved-notifications.php:102
 msgid "Advanced Notifications"
@@ -2409,47 +3781,49 @@ msgstr "새 게시물이 게시되었습니다"
 msgid "Notify on editorial comments"
 msgstr "편집자 의견 알림"
 
-#: modules/improved-notifications/improved-notifications.php:607
+#: modules/improved-notifications/improved-notifications.php:612
 msgid "minutes"
 msgstr "분"
 
-#: modules/improved-notifications/improved-notifications.php:611
+#: modules/improved-notifications/improved-notifications.php:616
 msgid ""
 "This will prevent too many notifications being sent for the same or similar "
 "events. Set this to a higher number if you are receiving duplicate emails."
-msgstr "이렇게 하면 동일하거나 유사한 이벤트에 대해 너무 많은 알림이 전송되는 것을 방지할 수 있습니다. 중복된 이메일을 받고 있다면 이 값을 더 큰 숫자로 설정하세요."
+msgstr ""
+"이렇게 하면 동일하거나 유사한 이벤트에 대해 너무 많은 알림이 전송되는 것을 방지할 수 있습니다. 중복된 이메일을 받고 있다면 이 값을 "
+"더 큰 숫자로 설정하세요."
 
-#: modules/improved-notifications/improved-notifications.php:657
-#: modules/improved-notifications/improved-notifications.php:1514
+#: modules/improved-notifications/improved-notifications.php:662
+#: modules/improved-notifications/improved-notifications.php:1513
 #: views/user_profile_notification_channels.html.php:1
 msgid "Editorial Notifications"
 msgstr "편집 관련 공지"
 
-#: modules/improved-notifications/improved-notifications.php:658
-#: modules/improved-notifications/improved-notifications.php:1515
+#: modules/improved-notifications/improved-notifications.php:663
+#: modules/improved-notifications/improved-notifications.php:1514
 #: views/user_profile_notification_channels.html.php:6
 msgid "Choose the channels where each workflow will send notifications to:"
 msgstr "각 워크플로우가 알림을 보낼 채널을 선택하십시오:"
 
-#: modules/improved-notifications/improved-notifications.php:662
-#: modules/improved-notifications/improved-notifications.php:1502
-#: modules/improved-notifications/improved-notifications.php:1519
+#: modules/improved-notifications/improved-notifications.php:667
+#: modules/improved-notifications/improved-notifications.php:1501
+#: modules/improved-notifications/improved-notifications.php:1518
 msgid "Muted"
 msgstr "뮤트 됨"
 
-#: modules/improved-notifications/improved-notifications.php:663
-#: modules/improved-notifications/improved-notifications.php:1520
+#: modules/improved-notifications/improved-notifications.php:668
+#: modules/improved-notifications/improved-notifications.php:1519
 #: views/user_profile_notification_channels.html.php:14
 msgid "Workflows"
 msgstr "워크플로우"
 
-#: modules/improved-notifications/improved-notifications.php:664
-#: modules/improved-notifications/improved-notifications.php:1521
+#: modules/improved-notifications/improved-notifications.php:669
+#: modules/improved-notifications/improved-notifications.php:1520
 #: views/user_profile_notification_channels.html.php:15
 msgid "Channels"
 msgstr "채널"
 
-#: modules/improved-notifications/improved-notifications.php:1104
+#: modules/improved-notifications/improved-notifications.php:1103
 #: modules/notifications-log/notifications-log.php:75
 #: modules/notifications-log/notifications-log.php:266
 #: modules/notifications-log/notifications-log.php:492
@@ -2457,94 +3831,94 @@ msgstr "채널"
 msgid "Notifications Log"
 msgstr "알림 로그"
 
-#: modules/improved-notifications/improved-notifications.php:1138
+#: modules/improved-notifications/improved-notifications.php:1137
 msgid "Workflow Settings"
 msgstr "워크플로 설정"
 
-#: modules/improved-notifications/improved-notifications.php:1148
+#: modules/improved-notifications/improved-notifications.php:1147
 #: views/settings_notification_channels.html.php:5
 #: views/user_profile_notification_channels.html.php:16
 msgid "Options"
 msgstr "옵션"
 
-#: modules/improved-notifications/improved-notifications.php:1158
+#: modules/improved-notifications/improved-notifications.php:1157
 msgid "Help"
 msgstr "도움말"
 
-#: modules/improved-notifications/improved-notifications.php:1179
-#: modules/notifications-log/library/NotificationsLogTable.php:504
-msgid "When to notify?"
-msgstr "언제 통보해야 할까요?"
-
-#: modules/improved-notifications/improved-notifications.php:1189
-#: modules/notifications-log/library/NotificationsLogTable.php:505
+#: modules/improved-notifications/improved-notifications.php:1188
+#: modules/notifications-log/library/NotificationsLogTable.php:512
 msgid "For which content?"
 msgstr "어떤 콘텐츠를 위한 것입니까?"
 
-#: modules/improved-notifications/improved-notifications.php:1199
-#: modules/notifications-log/library/NotificationsLogTable.php:506
-msgid "Who to notify?"
-msgstr "누구에게 알려야 할까요?"
-
-#: modules/improved-notifications/improved-notifications.php:1209
+#: modules/improved-notifications/improved-notifications.php:1208
 msgid "What to say?"
 msgstr "뭐라고 말해야 할까요?"
 
-#: modules/improved-notifications/improved-notifications.php:1329
+#: modules/improved-notifications/improved-notifications.php:1328
 msgid "Select at least one option for each section."
 msgstr "각 섹션마다 적어도 하나의 항목을 선택하십시오."
 
-#: modules/improved-notifications/improved-notifications.php:1333
+#: modules/improved-notifications/improved-notifications.php:1332
 msgid ""
 "You can add dynamic information to the Subject or Body text using the "
 "following shortcodes:"
 msgstr "다음 숏코드를 사용하여 제목이나 본문 텍스트에 동적 정보를 추가할 수 있습니다:"
 
-#: modules/improved-notifications/improved-notifications.php:1338
+#: modules/improved-notifications/improved-notifications.php:1337
 msgid "Editorial Comment"
 msgstr "편집자 주"
 
-#: modules/improved-notifications/improved-notifications.php:1339
+#: modules/improved-notifications/improved-notifications.php:1338
 msgid "User making changes or comments"
 msgstr "변경 사항이나 의견을 남기는 사용자"
 
-#: modules/improved-notifications/improved-notifications.php:1340
+#: modules/improved-notifications/improved-notifications.php:1339
 msgid "Workflow"
 msgstr "워크플로우"
 
-#: modules/improved-notifications/improved-notifications.php:1341
+#: modules/improved-notifications/improved-notifications.php:1340
 msgid "Format"
 msgstr "형식"
 
-#: modules/improved-notifications/improved-notifications.php:1342
+#: modules/improved-notifications/improved-notifications.php:1341
 msgid "Receiver"
 msgstr "수신기"
 
-#: modules/improved-notifications/improved-notifications.php:1343
+#: modules/improved-notifications/improved-notifications.php:1342
 msgid "shortcode"
 msgstr "단축코드"
 
-#: modules/improved-notifications/improved-notifications.php:1344
+#: modules/improved-notifications/improved-notifications.php:1343
 msgid "field"
 msgstr "필드"
 
-#: modules/improved-notifications/improved-notifications.php:1345
+#: modules/improved-notifications/improved-notifications.php:1344
 msgid ""
 "On each shortcode, you can select one or more fields. If more than one, "
 "they will be displayed separated by \", \"."
 msgstr "각 숏코드에서 하나 이상의 필드를 선택할 수 있습니다. 두 개 이상 선택할 경우, 필드들은 “, ”로 구분되어 표시됩니다."
 
-#: modules/improved-notifications/improved-notifications.php:1349
+#: modules/improved-notifications/improved-notifications.php:1348
 msgid "Available fields"
 msgstr "사용 가능한 필드"
 
-#: modules/improved-notifications/improved-notifications.php:1350
+#: modules/improved-notifications/improved-notifications.php:1349
 msgid "Meta fields"
 msgstr "메타 필드"
 
-#: modules/improved-notifications/improved-notifications.php:1351
+#: modules/improved-notifications/improved-notifications.php:1350
 msgid "Click here to read more about shortcode options..."
 msgstr "숏코드 옵션에 대해 더 자세히 알아보려면 여기를 클릭하세요..."
+
+#: modules/improved-notifications/improved-notifications.php:1643
+msgid "You cannot change these notification preferences."
+msgstr "이 알림 기본 설정은 변경할 수 없습니다."
+
+#: modules/improved-notifications/improved-notifications.php:1649
+msgid ""
+"Some channel changes could not be confirmed. Read preferences before "
+"retrying."
+msgstr "일부 채널 변경 사항을 확인할 수 없습니다. 다시 시도하기 전에 기본 설정을 읽어 주세요."
 
 #: modules/modules-settings/modules-settings.php:50
 msgid "Features"
@@ -2575,134 +3949,128 @@ msgid "The parent log was deleted or probably rescheduled"
 msgstr "상위 로그가 삭제되었거나, 아마도 일정이 재조정된 것으로 보입니다."
 
 #: modules/notifications-log/library/NotificationsLogTable.php:116
-#, php-format
 msgid "Workflow: %s"
 msgstr "워크플로우: %s"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:128
-#, php-format
 msgid "User: %s (%d)"
 msgstr "사용자: %s (%d)"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:157
-#: modules/notifications-log/library/NotificationsLogTable.php:568
+#: modules/notifications-log/library/NotificationsLogTable.php:575
 msgid "Deleted post"
 msgstr "삭제된 게시물"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:163
-#, php-format
 msgid "Post type: %s"
 msgstr "게시물 유형: %s"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:167
-#, php-format
 msgid "Post ID: %d"
 msgstr "게시물 ID: %d"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:170
-#, php-format
 msgid "Blog ID: %d"
 msgstr "블로그 ID: %d"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:240
-#, php-format
+#: modules/notifications-log/library/NotificationsLogTable.php:247
 msgid "Scheduled for %d receivers. Click here to display them."
 msgstr "%d명의 수신자에게 전송될 예정입니다. 수신자 목록을 보려면 여기를 클릭하세요."
 
-#: modules/notifications-log/library/NotificationsLogTable.php:268
+#: modules/notifications-log/library/NotificationsLogTable.php:275
 msgid " Scheduled, but late"
 msgstr " 예정되어 있었지만 늦음"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:270
+#: modules/notifications-log/library/NotificationsLogTable.php:277
 msgid " Scheduled"
 msgstr " 예정"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:289
-#: modules/notifications-log/library/NotificationsLogTable.php:540
+#: modules/notifications-log/library/NotificationsLogTable.php:296
+#: modules/notifications-log/library/NotificationsLogTable.php:547
 msgid "Error"
 msgstr "오류"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:290
+#: modules/notifications-log/library/NotificationsLogTable.php:297
 msgid "The notification was set as \"Scheduled\" but the cron task is not found"
 msgstr "알림이 “예약됨”으로 설정되어 있지만 크론 작업이 발견되지 않습니다."
 
-#: modules/notifications-log/library/NotificationsLogTable.php:295
+#: modules/notifications-log/library/NotificationsLogTable.php:302
 msgid "Sent"
 msgstr "전송됨"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:298
-#: modules/notifications-log/library/NotificationsLogTable.php:532
+#: modules/notifications-log/library/NotificationsLogTable.php:305
+#: modules/notifications-log/library/NotificationsLogTable.php:539
 msgid "Skipped"
 msgstr "건너뜀"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:311
+#: modules/notifications-log/library/NotificationsLogTable.php:318
 msgid "asynchronous"
 msgstr "비동기"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:311
+#: modules/notifications-log/library/NotificationsLogTable.php:318
 msgid "synchronous"
 msgstr "동기식"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:368
-#: modules/notifications-log/library/NotificationsLogTable.php:413
+#: modules/notifications-log/library/NotificationsLogTable.php:375
+#: modules/notifications-log/library/NotificationsLogTable.php:420
 msgid "Reschedule"
 msgstr "일정 변경"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:390
+#: modules/notifications-log/library/NotificationsLogTable.php:397
 msgid "Blog: "
 msgstr "블로그: "
 
-#: modules/notifications-log/library/NotificationsLogTable.php:415
+#: modules/notifications-log/library/NotificationsLogTable.php:422
 msgid "Delete All"
 msgstr "모두 삭제"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:524
+#: modules/notifications-log/library/NotificationsLogTable.php:531
 msgid "All"
 msgstr "전체"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:528
+#: modules/notifications-log/library/NotificationsLogTable.php:535
 msgid "Success"
 msgstr "성공"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:587
+#: modules/notifications-log/library/NotificationsLogTable.php:594
 msgid "Deleted workflow"
 msgstr "삭제된 워크플로우"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:595
+#: modules/notifications-log/library/NotificationsLogTable.php:602
 msgid "Filter by workflow"
 msgstr "워크플로우별로 필터링"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:602
+#: modules/notifications-log/library/NotificationsLogTable.php:609
 msgid "Filter by event"
 msgstr "이벤트별로 필터링하기"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:606
+#: modules/notifications-log/library/NotificationsLogTable.php:613
 msgid "All events"
 msgstr "모든 행사"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:620
+#: modules/notifications-log/library/NotificationsLogTable.php:627
 msgid "Filter by channel"
 msgstr "채널별로 필터링하기"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:624
+#: modules/notifications-log/library/NotificationsLogTable.php:631
 msgid "All channels"
 msgstr "모든 채널"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:641
-#: modules/notifications-log/library/NotificationsLogTable.php:644
+#: modules/notifications-log/library/NotificationsLogTable.php:648
+#: modules/notifications-log/library/NotificationsLogTable.php:651
 msgid "From date"
 msgstr "시작일"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:648
-#: modules/notifications-log/library/NotificationsLogTable.php:651
+#: modules/notifications-log/library/NotificationsLogTable.php:655
+#: modules/notifications-log/library/NotificationsLogTable.php:658
 msgid "To date"
 msgstr "현재까지"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:659
+#: modules/notifications-log/library/NotificationsLogTable.php:666
 msgid "Filter by receiver"
 msgstr "수신자별로 필터링"
 
-#: modules/notifications-log/library/NotificationsLogTable.php:660
+#: modules/notifications-log/library/NotificationsLogTable.php:667
 msgid "All Receivers"
 msgstr "모든 수신기"
 
@@ -2723,13 +4091,12 @@ msgid "All Statuses"
 msgstr "모든 상태"
 
 #: modules/notifications-log/notifications-log.php:212
-#: publishpress.php:1441
-#: publishpress.php:1446
+#: publishpress.php:146
+#: publishpress.php:151
 msgid "Notification"
 msgstr "알림"
 
 #: modules/notifications-log/notifications-log.php:275
-#, php-format
 msgid "%s notification found."
 msgid_plural "%s notifications found."
 msgstr[0] "%s개의 알림이 발견되었습니다."
@@ -2739,7 +4106,6 @@ msgid "No notifications found."
 msgstr "알림을 찾을 수 없습니다."
 
 #: modules/notifications-log/notifications-log.php:445
-#, php-format
 msgid ""
 "This notification is very similar to another one sent less than %d minutes "
 "ago for the same receiver"
@@ -2760,289 +4126,281 @@ msgid ""
 msgstr "이 메시지는 예약된 메시지의 미리보기입니다. 알림이 전송되기 전까지는 내용이 변경될 수 있습니다."
 
 #: modules/notifications/notifications.php:75
-#: modules/notifications/notifications.php:571
-#: publishpress.php:1440
-#: publishpress.php:1445
+#: modules/notifications/notifications.php:572
+#: publishpress.php:145
+#: publishpress.php:150
 msgid "Notifications"
 msgstr "알림"
 
-#: modules/notifications/notifications.php:97
+#: modules/notifications/notifications.php:98
 msgid ""
 "<p>Notifications ensure you keep up to date with progress your most "
 "important content. Users can be subscribed to notifications on a post one "
 "by one or by selecting roles.</p><p>When enabled, notifications can be sent "
 "when a post changes status or an editorial comment is left by a writer or "
 "an editor.</p>"
-msgstr "<p>알림 기능을 통해 가장 중요한 콘텐츠의 진행 상황을 실시간으로 확인할 수 있습니다. 사용자는 게시물에 대한 알림을 개별적으로 또는 역할을 선택하여 구독할 수 있습니다.</p><p>이 기능을 활성화하면 게시물의 상태가 변경되거나 작성자나 편집자가 편집 코멘트를 남길 때 알림이 전송됩니다.</p>"
+msgstr ""
+"<p>알림 기능을 통해 가장 중요한 콘텐츠의 진행 상황을 실시간으로 확인할 수 있습니다. 사용자는 게시물에 대한 알림을 개별적으로 또는 "
+"역할을 선택하여 구독할 수 있습니다.</p><p>이 기능을 활성화하면 게시물의 상태가 변경되거나 작성자나 편집자가 편집 코멘트를 남길 "
+"때 알림이 전송됩니다.</p>"
 
-#: modules/notifications/notifications.php:102
+#: modules/notifications/notifications.php:103
 msgid ""
 "<p><strong>For more information:</strong></p><p><a "
 "href=\"https://publishpress.com/features/notifications/\">Notifications "
 "Documentation</a></p><p><a "
 "href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
 "Github</a></p>"
-msgstr "<p><strong>자세한 정보:</strong></p><p><a href=\"https://publishpress.com/features/notifications/\">알림 관련 문서</a></p><p><a href=\"https://github.com/ostraining/PublishPress\">GitHub의 PublishPress</a></p>"
+msgstr ""
+"<p><strong>자세한 정보:</strong></p><p><a "
+"href=\"https://publishpress.com/features/notifications/\">알림 관련 "
+"문서</a></p><p><a href=\"https://github.com/ostraining/PublishPress\">GitHub의 "
+"PublishPress</a></p>"
 
-#: modules/notifications/notifications.php:302
-#: modules/notifications/notifications.php:305
+#: modules/notifications/notifications.php:303
+#: modules/notifications/notifications.php:306
 msgid "Notify User"
 msgstr "사용자에게 알림 보내기"
 
-#: modules/notifications/notifications.php:304
+#: modules/notifications/notifications.php:305
 msgid "Notify Users"
 msgstr "사용자에게 알리기"
 
-#: modules/notifications/notifications.php:317
-#: modules/notifications/notifications.php:320
+#: modules/notifications/notifications.php:318
+#: modules/notifications/notifications.php:321
 msgid "Notify Role"
 msgstr "알림 대상 역할"
 
-#: modules/notifications/notifications.php:319
+#: modules/notifications/notifications.php:320
 msgid "Notify Roles"
 msgstr "알림 대상 역할"
 
-#: modules/notifications/notifications.php:333
-#: modules/notifications/notifications.php:336
+#: modules/notifications/notifications.php:334
+#: modules/notifications/notifications.php:337
 msgid "Notification Group"
 msgstr "알림 그룹"
 
-#: modules/notifications/notifications.php:335
+#: modules/notifications/notifications.php:336
 msgid "Notification Groups"
 msgstr "알림 그룹"
 
-#: modules/notifications/notifications.php:349
-#: modules/notifications/notifications.php:352
+#: modules/notifications/notifications.php:350
+#: modules/notifications/notifications.php:353
 msgid "Notify Email"
 msgstr "알림 이메일"
 
-#: modules/notifications/notifications.php:351
+#: modules/notifications/notifications.php:352
 msgid "Notify Emails"
 msgstr "알림 이메일"
 
-#: modules/notifications/notifications.php:529
-#: modules/notifications/notifications.php:980
+#: modules/notifications/notifications.php:530
+#: modules/notifications/notifications.php:981
 msgid "Click to stop being notified on updates for this post"
 msgstr "이 게시물의 업데이트 알림을 중지하려면 클릭하세요"
 
-#: modules/notifications/notifications.php:530
-#: modules/notifications/notifications.php:979
+#: modules/notifications/notifications.php:531
+#: modules/notifications/notifications.php:980
 msgid "Stop notifying me"
 msgstr "알림 보내지 마세요"
 
-#: modules/notifications/notifications.php:533
-#: modules/notifications/notifications.php:986
+#: modules/notifications/notifications.php:534
+#: modules/notifications/notifications.php:987
 msgid "Click to start being notified on updates for this post"
 msgstr "이 게시물의 업데이트 알림을 받으려면 클릭하세요"
 
-#: modules/notifications/notifications.php:534
-#: modules/notifications/notifications.php:985
+#: modules/notifications/notifications.php:535
+#: modules/notifications/notifications.php:986
 msgid "Notify me"
 msgstr "알림 받기"
 
-#: modules/notifications/notifications.php:639
+#: modules/notifications/notifications.php:640
 msgid ""
 "Enter users, roles, or email addresses that should receive notifications "
 "for this post."
 msgstr "이 게시물에 대한 알림을 받을 사용자, 역할 또는 이메일 주소를 입력하세요."
 
-#: modules/notifications/notifications.php:643
+#: modules/notifications/notifications.php:644
 msgid "Show active notifications"
 msgstr "활성 알림 표시"
 
-#: modules/notifications/notifications.php:682
+#: modules/notifications/notifications.php:683
 msgid ""
 "This won't have any effect unless you have at least one workflow targeting "
 "the \"Users who selected \"Notify me\" for the content\" option."
 msgstr "“해당 콘텐츠에 대해 ‘알림 받기’를 선택한 사용자” 옵션을 대상으로 하는 워크플로가 적어도 하나 이상 있어야만 이 설정이 적용됩니다."
 
-#: modules/notifications/notifications.php:696
+#: modules/notifications/notifications.php:697
 msgid "Active Notifications"
 msgstr "알림 활성화"
 
-#: modules/notifications/notifications.php:724
+#: modules/notifications/notifications.php:725
 msgid "Workflow has users enrolled"
 msgstr "워크플로우에 사용자가 등록되어 있습니다"
 
-#: modules/notifications/notifications.php:731
-#, php-format
+#: modules/notifications/notifications.php:732
 msgid "No active notifications found for this %s."
 msgstr "이 %s에 대해 활성 알림이 없습니다."
 
-#: modules/notifications/notifications.php:1094
-#, php-format
+#: modules/notifications/notifications.php:1095
 msgid "You are receiving this email because you are subscribed to \"%s\"."
 msgstr "이 이메일을 받으신 이유는 “%s”를 구독하고 계시기 때문입니다."
 
-#: modules/notifications/notifications.php:1099
-#, php-format
+#: modules/notifications/notifications.php:1100
 msgid "This email was sent %s."
 msgstr "이 이메일은 %s에 발송되었습니다."
 
-#: modules/notifications/notifications.php:1755
+#: modules/notifications/notifications.php:1770
 msgid "Show the \"Notify me\" and \"Stop notifying me\" links for these post types:"
 msgstr "다음 게시물 유형에 대해 “알림 받기” 및 “알림 중지” 링크를 표시합니다:"
 
-#: modules/notifications/notifications.php:1763
+#: modules/notifications/notifications.php:1778
 msgid "Email from:"
 msgstr "보낸 사람:"
 
-#: modules/notifications/notifications.php:1771
+#: modules/notifications/notifications.php:1786
 msgid "Always notify the author of the content:"
 msgstr "항상 해당 콘텐츠의 작성자에게 알려야 합니다:"
 
-#: modules/notifications/notifications.php:1779
+#: modules/notifications/notifications.php:1794
 msgid "Always notify users who have edited the content:"
 msgstr "콘텐츠를 편집한 사용자에게는 항상 알림을 보내야 합니다:"
 
-#: modules/notifications/notifications.php:1787
+#: modules/notifications/notifications.php:1802
 msgid "Blacklisted taxonomies for Notifications"
 msgstr "알림에 대한 차단된 분류 체계"
 
-#: modules/notifications/notifications.php:1901, fuzzy
+#: modules/notifications/notifications.php:1810
+msgid "Allowed post meta keys for the meta shortcode:"
+msgstr "메타 shortcode에 허용되는 게시물 메타 키:"
+
+#: modules/notifications/notifications.php:1924
 msgid "slug1,slug2"
 msgstr "slug1, slug2"
 
-#: modules/notifications/notifications.php:1907
+#: modules/notifications/notifications.php:1930
 msgid ""
 "Add a list of taxonomy-slugs separated by comma that should not be loaded "
 "by the Taxonomy content filter when adding a new Notification Workflow."
 msgstr "새 알림 워크플로를 추가할 때 ‘Taxonomy’ 콘텐츠 필터가 불러오지 않아야 할 분류 슬러그 목록을 쉼표로 구분하여 추가합니다."
 
-#: modules/notifications/notifications.php:2043
+#: modules/notifications/notifications.php:1963
+msgid ""
+"Enter exact meta keys, separated by commas or line breaks. Use a key in "
+"[psppno_post meta:key]. Planner editorial metadata is already allowed. A "
+"key that is not in this list stays blank."
+msgstr ""
+"정확한 메타 키를 쉼표나 줄바꿈으로 구분해 입력하세요. [psppno_post meta:key]에서 키를 사용하세요. Planner "
+"편집 메타데이터는 이미 허용되어 있습니다. 이 목록에 없는 키는 비워 둡니다."
+
+#: modules/notifications/notifications.php:2104
 msgid "WordPress Scheduler"
 msgstr "워드프레스 스케줄러"
 
-#: modules/notifications/notifications.php:2052
-#, php-format
+#: modules/notifications/notifications.php:2113
 msgid "[%1$s] New %2$s Created: \"%3$s\""
 msgstr "[%1$s] 새로운 %2$s 생성됨: \"%3$s\""
 
-#: modules/notifications/notifications.php:2059
-#, php-format
+#: modules/notifications/notifications.php:2120
 msgid "A new %1$s (#%2$s \"%3$s\" ) was created by %4$s %5$s"
 msgstr "%4$s %5$s에 의해 새로운 %1$s (#%2$s \"%3$s\" )가 생성되었습니다."
 
-#: modules/notifications/notifications.php:2069
-#, php-format
+#: modules/notifications/notifications.php:2130
 msgid "[%1$s] %2$s Trashed: \"%3$s\""
 msgstr "[%1$s] %2$s가 휴지통으로 이동되었습니다: \"%3$s\""
 
-#: modules/notifications/notifications.php:2076
-#, php-format
+#: modules/notifications/notifications.php:2137
 msgid "%1$s #%2$s \"%3$s\" was moved to the trash by %4$s %5$s"
 msgstr "%1$s #%2$s \"%3$s\"가 %4$s %5$s에 의해 휴지통으로 이동되었습니다."
 
-#: modules/notifications/notifications.php:2086
-#, php-format
+#: modules/notifications/notifications.php:2147
 msgid "[%1$s] %2$s Restored (from Trash ): \"%3$s\""
 msgstr "[%1$s] %2$s가 (휴지통에서) 복원되었습니다: \"%3$s\""
 
-#: modules/notifications/notifications.php:2093
-#, php-format
+#: modules/notifications/notifications.php:2154
 msgid "%1$s #%2$s \"%3$s\" was restored from trash by %4$s %5$s"
 msgstr "%1$s #%2$s \"%3$s\"가 %4$s %5$s에 의해 휴지통에서 복원되었습니다."
 
-#: modules/notifications/notifications.php:2116
-#, php-format
+#: modules/notifications/notifications.php:2177
 msgid "[%1$s] %2$s Published: \"%3$s\""
 msgstr "[%1$s] %2$s 게시일: \"%3$s\""
 
-#: modules/notifications/notifications.php:2123
-#, php-format
+#: modules/notifications/notifications.php:2184
 msgid "%1$s #%2$s \"%3$s\" was published by %4$s %5$s"
 msgstr "%1$s #%2$s \"%3$s\"는 %4$s %5$s에서 발행되었습니다."
 
-#: modules/notifications/notifications.php:2133
-#, php-format
+#: modules/notifications/notifications.php:2194
 msgid "[%1$s] %2$s Unpublished: \"%3$s\""
 msgstr "[%1$s] %2$s 미게시: \"%3$s\""
 
-#: modules/notifications/notifications.php:2140
-#, php-format
+#: modules/notifications/notifications.php:2201
 msgid "%1$s #%2$s \"%3$s\" was unpublished by %4$s %5$s"
 msgstr "%1$s #%2$s \"%3$s\"는 %4$s %5$s에 의해 게시 취소되었습니다."
 
-#: modules/notifications/notifications.php:2150
-#, php-format
+#: modules/notifications/notifications.php:2211
 msgid "[%1$s] %2$s Status Changed for \"%3$s\""
 msgstr "[%1$s] \"%3$s\"의 상태가 변경되었습니다. %2$s"
 
-#: modules/notifications/notifications.php:2157
-#, php-format
+#: modules/notifications/notifications.php:2218
 msgid "Status was changed for %1$s #%2$s \"%3$s\" by %4$s %5$s"
 msgstr "%1$s #%2$s \"%3$s\"의 상태가 %4$s %5$s에 의해 변경되었습니다."
 
-#: modules/notifications/notifications.php:2168
-#, php-format
+#: modules/notifications/notifications.php:2229
 msgid "This action was taken on %1$s at %2$s %3$s"
 msgstr "이 조치는 %1$s의 %2$s %3$s에 이루어졌습니다."
 
-#: modules/notifications/notifications.php:2181
-#, fuzzy, php-format
+#: modules/notifications/notifications.php:2242, fuzzy
 msgid "%1$s => %2$s"
 msgstr "%1$s => %2$s"
 
-#: modules/notifications/notifications.php:2189
-#, php-format
+#: modules/notifications/notifications.php:2250
 msgid "== %s Details =="
 msgstr "== %s 상세 정보 =="
 
-#: modules/notifications/notifications.php:2190
-#, php-format
+#: modules/notifications/notifications.php:2251
 msgid "Title: %s"
 msgstr "제목: %s"
 
-#: modules/notifications/notifications.php:2194
-#, php-format
+#: modules/notifications/notifications.php:2255
 msgid "Author: %1$s (%2$s )"
 msgstr "작성자: %1$s (%2$s )"
 
-#: modules/notifications/notifications.php:2208
-#: modules/notifications/notifications.php:2261
+#: modules/notifications/notifications.php:2269
+#: modules/notifications/notifications.php:2322
 msgid "== Actions =="
 msgstr "== 조치 =="
 
-#: modules/notifications/notifications.php:2210
-#: modules/notifications/notifications.php:2267
-#, php-format
+#: modules/notifications/notifications.php:2271
+#: modules/notifications/notifications.php:2328
 msgid "Add editorial comment: %s"
 msgstr "편집자 코멘트 추가: %s"
 
-#: modules/notifications/notifications.php:2213
-#: modules/notifications/notifications.php:2270
-#, php-format
+#: modules/notifications/notifications.php:2274
+#: modules/notifications/notifications.php:2331
 msgid "Edit: %s"
 msgstr "수정: %s"
 
-#: modules/notifications/notifications.php:2214
-#: modules/notifications/notifications.php:2271
-#, php-format
+#: modules/notifications/notifications.php:2275
+#: modules/notifications/notifications.php:2332
 msgid "View: %s"
 msgstr "보기: %s"
 
-#: modules/notifications/notifications.php:2225
-#, php-format
+#: modules/notifications/notifications.php:2286
 msgid "[%1$s] New Editorial Comment: \"%2$s\""
 msgstr "[%1$s] 새로운 편집자 코멘트: \"%2$s\""
 
-#: modules/notifications/notifications.php:2232
-#, php-format
+#: modules/notifications/notifications.php:2293
 msgid "A new editorial comment was added to %3$s #%1$s \"%2$s\""
 msgstr "%3$s #%1$s의 “%2$s”에 새로운 편집자 코멘트가 추가되었습니다."
 
-#: modules/notifications/notifications.php:2239
-#, php-format
+#: modules/notifications/notifications.php:2300
 msgid "%1$s (%2$s ) said on %3$s at %4$s:"
 msgstr "%1$s (%2$s ) 님이 %3$s 에 %4$s 에 다음과 같이 말했습니다:"
 
-#: modules/notifications/notifications.php:2263
-#, php-format
+#: modules/notifications/notifications.php:2324
 msgid "Reply: %s"
 msgstr "답변: %s"
 
-#: modules/notifications/notifications.php:2274
-#, php-format
+#: modules/notifications/notifications.php:2335
 msgid "You can see all editorial comments on this %s here: "
 msgstr "이 %s에 대한 모든 편집자 코멘트는 여기에서 확인하실 수 있습니다: "
 
@@ -3062,30 +4420,23 @@ msgstr "PublishPress 설정"
 msgid "Settings"
 msgstr "설정"
 
-#: modules/settings/settings.php:266, fuzzy
+#: modules/settings/settings.php:272
 msgid "PublishPress Planner"
-msgstr "PublishPress 플래너"
+msgstr "PublishPress Planner"
 
-#: modules/settings/settings.php:269
-#, php-format
+#: modules/settings/settings.php:275
 msgid "If you like %s please leave us a %s rating. Thank you!"
 msgstr "%s가 마음에 드신다면 %s 평점을 남겨 주세요. 감사합니다!"
 
-#: modules/settings/settings.php:289
+#: modules/settings/settings.php:295
 msgid "There are no PublishPress modules registered"
 msgstr "등록된 PublishPress 모듈이 없습니다."
 
-#: modules/settings/settings.php:380
-#, php-format
+#: modules/settings/settings.php:386
 msgid ""
 "Disabled because add_post_type_support('%1$s', '%2$s') is included in a "
 "loaded file."
 msgstr "로드된 파일에 add_post_type_support('%1$s', '%2$s')가 포함되어 있으므로 비활성화되었습니다."
-
-#: modules/settings/settings.php:404
-#: publishpress.php:689
-msgid "Cheatin&#8217; uh?"
-msgstr "바람 피우는 거야?"
 
 #: modules/settings/views/footer-base.html.php:21
 msgid "About"
@@ -3115,51 +4466,31 @@ msgstr "이벤트 캘린더 연동"
 msgid "Integrate with the The Events Calendar plugin"
 msgstr "The Events Calendar 플러그인과 연동하기"
 
-#: publishpress.php:604
-msgid "Planner"
-msgstr "플래너"
-
-#: publishpress.php:685
-msgid "Configure"
-msgstr "구성"
-
-#: publishpress.php:688
-msgid "Please correct your form errors below and try again."
-msgstr "아래의 양식 오류를 수정하신 후 다시 시도해 주세요."
-
-#: publishpress.php:690
-msgid "You do not have necessary permissions to complete this action."
-msgstr "이 작업을 완료하는 데 필요한 권한이 없습니다."
-
-#: publishpress.php:694
-msgid "Post does not exist"
-msgstr "해당 게시물이 없습니다."
-
-#: publishpress.php:1442
+#: publishpress.php:147
 msgid "Add New Notification"
 msgstr "새 알림 추가"
 
-#: publishpress.php:1443
+#: publishpress.php:148
 msgid "Edit Notification"
 msgstr "알림 편집"
 
-#: publishpress.php:1444
+#: publishpress.php:149
 msgid "Search Notifications"
 msgstr "검색 알림"
 
-#: publishpress.php:1447
-#: publishpress.php:1448
+#: publishpress.php:152
+#: publishpress.php:153
 msgid "No notification found"
 msgstr "알림이 없습니다."
 
-#: publishpress.php:1489
+#: publishpress.php:194
 msgid ""
 "PublishPress Planner tried to load multiple times. Please, deactivate and "
 "remove other instances of PublishPress, specially if you are using "
 "PublishPress Pro."
 msgstr "PublishPress Planner가 여러 번 로드되려고 했습니다. 특히 PublishPress Pro를 사용 중이라면, 다른 PublishPress 인스턴스를 비활성화하고 제거해 주십시오."
 
-#: publishpress.php:1497
+#: publishpress.php:202
 msgid "Warning"
 msgstr "경고"
 
@@ -3167,19 +4498,45 @@ msgstr "경고"
 msgid "Read more about notification workflows"
 msgstr "알림 워크플로에 대해 자세히 알아보기"
 
-#: modules/content-board/library/content-board-utilities.php:538
-#: modules/content-overview/library/content-overview-utilities.php:643
-#, php-format
+#: modules/editorial-comments/lib/editorial-comments.js:203
+#: modules/editorial-comments/lib/editorial-comments.js:369
+msgid "Please enter a comment"
+msgstr "댓글을 입력해 주세요"
+
+#: modules/editorial-comments/lib/editorial-comments.js:375
+msgid "Sending content..."
+msgstr "콘텐츠를 보내는 중..."
+
+#: modules/editorial-comments/lib/editorial-comments.js:432
+msgid ""
+"This comment can't be deleted because it has one or more replies. Before "
+"deleting it make sure to delete all the replies first."
+msgstr "답글이 하나 이상 있으므로 이 댓글을 삭제할 수 없습니다. 삭제하기 전에 모든 답글을 먼저 삭제하세요."
+
+#: modules/editorial-comments/lib/editorial-comments.js:436
+msgid "Are you sure you want to delete this comment?"
+msgstr "이 댓글을 삭제하시겠습니까?"
+
+#: modules/notifications-log/assets/js/admin.js:73
+msgid "for"
+msgstr "대상"
+
+#: modules/notifications-log/assets/js/admin.js:73
+msgid "by"
+msgstr "작성자"
+
+#: modules/content-board/library/content-board-utilities.php:540
+#: modules/content-overview/library/content-overview-utilities.php:643, fuzzy
 msgctxt "%1$s = start date, %2$s = end date"
 msgid " %1$s <div class=\"input-divider\">to</div> %2$s"
 msgstr " %1$s <div class=\"input-divider\">to</div> %2$s"
 
-#: modules/editorial-metadata/editorial-metadata.php:451
+#: modules/editorial-metadata/editorial-metadata.php:448
 msgctxt "taxonomy general name"
 msgid "Editorial Field"
 msgstr "편집 필드"
 
-#: modules/editorial-metadata/editorial-metadata.php:452
+#: modules/editorial-metadata/editorial-metadata.php:449
 msgctxt "taxonomy singular name"
 msgid "Editorial Field"
 msgstr "편집 필드"
