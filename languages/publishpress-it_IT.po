@@ -34,10 +34,7 @@ msgstr "https://publishpress.com/"
 msgid ""
 "PublishPress Planner helps you plan and publish content inside WordPress. "
 "Features include a content calendar, kanban board, and notifications."
-msgstr ""
-"PublishPress Planner ti aiuta a programmare e pubblicare i contenuti in "
-"WordPress. Le sue caratteristiche includono un calendario dei contenuti, "
-"una bacheca kanban e notifiche."
+msgstr "PublishPress Planner ti aiuta a programmare e pubblicare i contenuti in WordPress. Le sue caratteristiche includono un calendario dei contenuti, una bacheca kanban e notifiche."
 
 #: publishpress.php
 #: modules/calendar/library/calendar-utilities.php:1234
@@ -204,9 +201,7 @@ msgstr "Accesso negato"
 msgid ""
 "You're using PublishPress Planner Free. The Pro version has more features "
 "and support. %sUpgrade to Pro%s"
-msgstr ""
-"Stai usando la versione gratuita di PublishPress Planner. La versione Pro "
-"ha più funzionalità e un supporto migliore. %sAggiorna a Pro%s"
+msgstr "Stai usando la versione gratuita di PublishPress Planner. La versione Pro ha più funzionalità e un supporto migliore. %sAggiorna a Pro%s"
 
 #: includes.php:161
 msgid "Upgrade to Pro"
@@ -245,9 +240,7 @@ msgstr "Si è verificato un errore nell'aggiornamento dell'articolo. Prova ancor
 msgid ""
 "Updating the post date dynamically doesn't work for published content. "
 "Please <a href='%s'>edit the post</a>."
-msgstr ""
-"L'aggiornamento dinamico della data di pubblicazione non funziona per i "
-"contenuti pubblicati. Dovresti <a href='%s'>modificare l'articolo</a>."
+msgstr "L'aggiornamento dinamico della data di pubblicazione non funziona per i contenuti pubblicati. Dovresti <a href='%s'>modificare l'articolo</a>."
 
 #: modules/calendar/calendar.php:263
 msgid ""
@@ -269,11 +262,7 @@ msgid ""
 "<p>The calendar is a convenient week-by-week or month-by-month view into "
 "your content. Quickly see which stories are on track to being published on "
 "time, and which will need extra effort.</p>"
-msgstr ""
-"<p>Il calendario è una comoda visualizzazione settimana per settimana o "
-"mese per mese dei tuoi contenuti. Scopri rapidamente quali storie sono "
-"sulla buona strada per essere pubblicate in tempo e quali richiederanno uno "
-"sforzo extra.</p>"
+msgstr "<p>Il calendario è una comoda visualizzazione settimana per settimana o mese per mese dei tuoi contenuti. Scopri rapidamente quali storie sono sulla buona strada per essere pubblicate in tempo e quali richiederanno uno sforzo extra.</p>"
 
 #: modules/calendar/calendar.php:277
 msgid ""
@@ -282,12 +271,7 @@ msgid ""
 "Documentation</a></p><p><a "
 "href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
 "Github</a></p>"
-msgstr ""
-"<p><strong>Per maggiori informazioni:</strong></p><p><a "
-"href=\"https://publishpress.com/features/calendar/\">Documentazione "
-"calendario </a></p><p><a "
-"href=\"https://github.com/ostraining/PublishPress\">PublishPress su "
-"Github</a></p>"
+msgstr "<p><strong>Per maggiori informazioni:</strong></p><p><a href=\"https://publishpress.com/features/calendar/\">Documentazione calendario </a></p><p><a href=\"https://github.com/ostraining/PublishPress\">PublishPress su Github</a></p>"
 
 #: modules/calendar/calendar.php:746
 #: modules/calendar/library/calendar-utilities.php:1266
@@ -409,17 +393,13 @@ msgstr "Inizializzando il calendario. Attendi…"
 msgid ""
 "It seems like it is taking too long. Please, try reloading the page again "
 "and check the browser console looking for errors."
-msgstr ""
-"Sta impiegando troppo tempo. Prova a ricaricare di nuovo la pagina e "
-"controlla la console del browser alla ricerca di errori."
+msgstr "Sta impiegando troppo tempo. Prova a ricaricare di nuovo la pagina e controlla la console del browser alla ricerca di errori."
 
 #: modules/calendar/calendar.php:1837
 msgid ""
 "The selected user doesn't have enough permissions to be set as the post "
 "author."
-msgstr ""
-"L'utente selezionato non dispone di autorizzazioni sufficienti per essere "
-"impostato come autore dell'articolo."
+msgstr "L'utente selezionato non dispone di autorizzazioni sufficienti per essere impostato come autore dell'articolo."
 
 #: modules/calendar/library/calendar-methods.php:87
 msgid "Post types to show"
@@ -451,9 +431,7 @@ msgstr "Ora di pubblicazione predefinita per gli elementi creati nel calendario"
 
 #: modules/calendar/library/calendar-methods.php:143
 msgid "Field used for sorting the calendar items in a day cell"
-msgstr ""
-"Campo utilizzato per ordinare gli elementi del calendario in una cella del "
-"giorno"
+msgstr "Campo utilizzato per ordinare gli elementi del calendario in una cella del giorno"
 
 #: modules/calendar/library/calendar-methods.php:151
 msgid "Max visible posts per date"
@@ -476,36 +454,26 @@ msgstr "modifica"
 msgid ""
 "For Revisions integration on the Content Calendar, Overview and Content "
 "Board, please update %sPublishPress Revisions Pro%s."
-msgstr ""
-"Per l'integrazione delle revisioni nel calendario dei contenuti, nella "
-"panoramica e nella bacheca dei contenuti, aggiorna %sPublishPress Revisions "
-"Pro%s."
+msgstr "Per l'integrazione delle revisioni nel calendario dei contenuti, nella panoramica e nella bacheca dei contenuti, aggiorna %sPublishPress Revisions Pro%s."
 
 #: modules/calendar/library/calendar-methods.php:309
 #, php-format
 msgid ""
 "For Revisions integration on the Content Calendar, Overview and Content "
 "Board, please update %sPublishPress Revisions%s."
-msgstr ""
-"Per l'integrazione delle revisioni nel calendario dei contenuti, nella "
-"panoramica e nella bacheca dei contenuti, aggiorna %sPublishPress "
-"Revisions%s."
+msgstr "Per l'integrazione delle revisioni nel calendario dei contenuti, nella panoramica e nella bacheca dei contenuti, aggiorna %sPublishPress Revisions%s."
 
 #: modules/calendar/library/calendar-methods.php:326
 #, php-format
 msgid ""
 "To refine your workflow with custom Post Statuses, install the "
 "%sPublishPress Statuses%s plugin."
-msgstr ""
-"Per perfezionare il flusso di lavoro con gli stati personalizzati degli "
-"articoli, installare il plugin %sPublishPress Statuses%s."
+msgstr "Per perfezionare il flusso di lavoro con gli stati personalizzati degli articoli, installare il plugin %sPublishPress Statuses%s."
 
 #: modules/calendar/library/calendar-methods.php:340
 #, php-format
 msgid "For custom Revision Statuses, upgrade to %sPublishPress Statuses Pro%s."
-msgstr ""
-"Per gli stati di revisione personalizzati, aggiorna a %sPublishPress "
-"Statuses Pro%s."
+msgstr "Per gli stati di revisione personalizzati, aggiorna a %sPublishPress Statuses Pro%s."
 
 #: modules/calendar/library/calendar-methods.php:423
 msgid "Publishing Time"
@@ -1347,9 +1315,7 @@ msgstr "Data predefinita"
 msgid ""
 "This is the default publish date from today for posts moving to the "
 "Scheduled status."
-msgstr ""
-"Questa è la data predefinita da oggi per gli articoli che vengono spostati "
-"allo stato \"Programmato\"."
+msgstr "Questa è la data predefinita da oggi per gli articoli che vengono spostati allo stato \"Programmato\"."
 
 #: modules/content-board/content-board.php:1105
 #: modules/content-board/content-board.php:1247
@@ -1638,9 +1604,7 @@ msgstr "Widget stato articolo"
 
 #: modules/dashboard/dashboard.php:410
 msgid "The notifications module will need to be enabled for this widget to display."
-msgstr ""
-"Il modulo delle notifiche dovrà essere abilitato per visualizzare questo "
-"widget."
+msgstr "Il modulo delle notifiche dovrà essere abilitato per visualizzare questo widget."
 
 #: modules/dashboard/widgets/dashboard-notepad.php:50
 msgid "Dashboard Note"
@@ -1718,15 +1682,11 @@ msgstr "File di registro non trovato."
 msgid ""
 "If you see any error or look for information regarding PublishPress, please "
 "don't hesitate to contact the support team. E-mail us:"
-msgstr ""
-"Se vedi un errore o cerchi informazioni su PublishPress, non esitare a "
-"contattare il team di supporto. Mandaci una email:"
+msgstr "Se vedi un errore o cerchi informazioni su PublishPress, non esitare a contattare il team di supporto. Mandaci una email:"
 
 #: modules/debug/debug.php:308
 msgid "Click to delete the log file. Be careful, this operation can not be undone. "
-msgstr ""
-"Fare clic per eliminare il file di registro. Attenzione, questa operazione "
-"non può essere annullata. "
+msgstr "Fare clic per eliminare il file di registro. Attenzione, questa operazione non può essere annullata. "
 
 #: modules/debug/debug.php:358
 msgid "Action nonce not found."
@@ -1757,16 +1717,7 @@ msgid ""
 "in progress will also have the ability to comment on it. If you have "
 "notifications enabled, those following the post will receive an email every "
 "time a comment is left.</p>"
-msgstr ""
-"<p>I commenti editoriali ti aiutano a ridurre il sovraccarico di email e a "
-"mantenere la conversazione pertinente a ciò che conta: i tuoi contenuti. I "
-"commenti in thread nell'amministratore, simili a quelli che trovi alla fine "
-"di un post sul blog, consentono a scrittori ed editori di lasciare un "
-"feedback privato e discutere di ciò che deve essere modificato prima della "
-"pubblicazione.</p><p>Chiunque abbia accesso per visualizzare la storia in "
-"corso avrà anche la possibilità di commentarla. Se hai le notifiche "
-"abilitate, chi segue l'articolo riceverà un'email ogni volta che viene "
-"lasciato un commento.</p>"
+msgstr "<p>I commenti editoriali ti aiutano a ridurre il sovraccarico di email e a mantenere la conversazione pertinente a ciò che conta: i tuoi contenuti. I commenti in thread nell'amministratore, simili a quelli che trovi alla fine di un post sul blog, consentono a scrittori ed editori di lasciare un feedback privato e discutere di ciò che deve essere modificato prima della pubblicazione.</p><p>Chiunque abbia accesso per visualizzare la storia in corso avrà anche la possibilità di commentarla. Se hai le notifiche abilitate, chi segue l'articolo riceverà un'email ogni volta che viene lasciato un commento.</p>"
 
 #: modules/editorial-comments/editorial-comments.php:88
 msgid ""
@@ -1775,12 +1726,7 @@ msgid ""
 "Comments Documentation</a></p><p><a "
 "href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
 "Github</a></p>"
-msgstr ""
-"<p><strong>Per maggiori informazioni vedi:</strong></p><p><a "
-"href=\"https://publishpress.com/features/editorial-comments/\""
-">Documentazione Commenti Editoriali</a></p><p><a "
-"href=\"https://github.com/ostraining/PublishPress\">PublishPress su "
-"Github</a></p>"
+msgstr "<p><strong>Per maggiori informazioni vedi:</strong></p><p><a href=\"https://publishpress.com/features/editorial-comments/\">Documentazione Commenti Editoriali</a></p><p><a href=\"https://github.com/ostraining/PublishPress\">PublishPress su Github</a></p>"
 
 #: modules/editorial-comments/editorial-comments.php:205
 #: modules/editorial-comments/editorial-comments.php:733
@@ -1812,9 +1758,7 @@ msgstr "Cerca commenti"
 msgid ""
 "You can add editorial comments to a post once you've saved it for the first "
 "time."
-msgstr ""
-"Puoi aggiungere i commenti editoriali all'articolo soltanto dopo averlo "
-"salvato la prima volta."
+msgstr "Puoi aggiungere i commenti editoriali all'articolo soltanto dopo averlo salvato la prima volta."
 
 #: modules/editorial-comments/editorial-comments.php:564
 #: modules/editorial-comments/editorial-comments.php:568
@@ -1873,9 +1817,7 @@ msgstr "Dati del commento non validi"
 msgid ""
 "Sorry, you don't have the privileges to add editorial comments. Please talk "
 "to your Administrator."
-msgstr ""
-"Spiacenti, non hai i privilegi per aggiungere commenti editoriali. Contatta "
-"l'amministratore."
+msgstr "Spiacenti, non hai i privilegi per aggiungere commenti editoriali. Contatta l'amministratore."
 
 #: modules/editorial-comments/editorial-comments.php:792
 #: modules/editorial-comments/editorial-comments.php:956
@@ -1895,35 +1837,27 @@ msgstr "C'era un problema di qualche tipo. Riprova o contatta il tuo amministrat
 msgid ""
 "Nonce check failed. Please ensure you're supposed to be editing editorial "
 "comments."
-msgstr ""
-"Controllo nonce fallito. Assicurati che tu possa modificare i commenti "
-"editoriali."
+msgstr "Controllo nonce fallito. Assicurati che tu possa modificare i commenti editoriali."
 
 #: modules/editorial-comments/editorial-comments.php:925
 #: modules/editorial-comments/editorial-comments.php:1057
 msgid ""
 "Sorry, you don't have the privileges to edit editorial comments. Please "
 "talk to your Administrator."
-msgstr ""
-"Non hai i privilegi per eliminare i commenti editoriali. Rivolgiti "
-"all'amministratore."
+msgstr "Non hai i privilegi per eliminare i commenti editoriali. Rivolgiti all'amministratore."
 
 #: modules/editorial-comments/editorial-comments.php:943
 msgid ""
 "Sorry, you don't have the privileges to edit this editorial comment. Please "
 "talk to your Administrator."
-msgstr ""
-"Non hai i privilegi per modificare questo commento editoriale. Rivolgiti "
-"all'amministratore."
+msgstr "Non hai i privilegi per modificare questo commento editoriale. Rivolgiti all'amministratore."
 
 #: modules/editorial-comments/editorial-comments.php:1073
 #: modules/editorial-comments/editorial-comments.php:1177
 msgid ""
 "Sorry, you don't have the privileges to delete this editorial comment. "
 "Please talk to your Administrator."
-msgstr ""
-"Non hai i privilegi per eliminare questo commento editoriale. Rivolgiti "
-"all'amministratore."
+msgstr "Non hai i privilegi per eliminare questo commento editoriale. Rivolgiti all'amministratore."
 
 #: modules/editorial-comments/editorial-comments.php:1094
 msgid "Sorry, you can't delete this editorial comment because it has some replies."
@@ -2041,16 +1975,7 @@ msgid ""
 "overview. Make an editorial fields item visible to have it appear to the "
 "rest of your team. Keep it hidden to restrict the information between the "
 "writer and their editor.</p>"
-msgstr ""
-"<p>Tieni traccia dei dettagli importanti sui tuoi contenuti con i campi "
-"editoriali. Questa funzione ti consente di creare tutti i campi data, "
-"testo, numero, ecc. che desideri e quindi utilizzarli per memorizzare "
-"informazioni come i dettagli di contatto o il luogo di un "
-"colloquio.</p><p>Dopo aver impostato i campi, i campi editoriali si "
-"integrano sia con il calendario sia con la panoramica dei contenuti. Rendi "
-"visibile un elemento di campi editoriali per farlo apparire al resto del "
-"tuo team. Tienilo nascosto per limitare le informazioni tra l'autore e il "
-"loro editore.</p>"
+msgstr "<p>Tieni traccia dei dettagli importanti sui tuoi contenuti con i campi editoriali. Questa funzione ti consente di creare tutti i campi data, testo, numero, ecc. che desideri e quindi utilizzarli per memorizzare informazioni come i dettagli di contatto o il luogo di un colloquio.</p><p>Dopo aver impostato i campi, i campi editoriali si integrano sia con il calendario sia con la panoramica dei contenuti. Rendi visibile un elemento di campi editoriali per farlo apparire al resto del tuo team. Tienilo nascosto per limitare le informazioni tra l'autore e il loro editore.</p>"
 
 #: modules/editorial-metadata/editorial-metadata.php:125
 msgid ""
@@ -2059,12 +1984,7 @@ msgid ""
 "Fields Documentation</a></p><p><a "
 "href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
 "Github</a></p>"
-msgstr ""
-"<p><strong>Per maggiori informazioni vedi:</strong></p><p><a "
-"href=\"https://publishpress.com/features/editorial-metadata/\""
-">Documentazione sui campi editoriali</a></p><p><a "
-"href=\"https://github.com/ostraining/PublishPress\">PublishPress su "
-"Github</a></p>"
+msgstr "<p><strong>Per maggiori informazioni vedi:</strong></p><p><a href=\"https://publishpress.com/features/editorial-metadata/\">Documentazione sui campi editoriali</a></p><p><a href=\"https://github.com/ostraining/PublishPress\">PublishPress su Github</a></p>"
 
 #: modules/editorial-metadata/editorial-metadata.php:212
 msgid "First Draft Date"
@@ -2114,10 +2034,7 @@ msgstr "Utente"
 msgid ""
 "Are you sure you want to delete this term? Any metadata for this term will "
 "remain but will not be visible unless this term is re-added."
-msgstr ""
-"Sei sicuro di voler eliminare questo termine? Tutti i campi per questo "
-"termine rimarranno ma non saranno visibili a meno che questo termine non "
-"venga aggiunto di nuovo."
+msgstr "Sei sicuro di voler eliminare questo termine? Tutti i campi per questo termine rimarranno ma non saranno visibili a meno che questo termine non venga aggiunto di nuovo."
 
 #: modules/editorial-metadata/editorial-metadata.php:453
 msgid "Search Editorial Fields"
@@ -2160,9 +2077,7 @@ msgstr " <a href=\"%s\">Aggiungi dei campi per iniziare</a>."
 msgid ""
 " Encourage your site administrator to configure your editorial workflow by "
 "adding editorial fields."
-msgstr ""
-" Incoraggia l'amministratore del tuo sito a configurare il tuo workflow "
-"editoriale aggiungendo campi editoriali."
+msgstr " Incoraggia l'amministratore del tuo sito a configurare il tuo workflow editoriale aggiungendo campi editoriali."
 
 #: modules/editorial-metadata/editorial-metadata.php:1244
 #: modules/editorial-metadata/editorial-metadata.php:1401
@@ -2179,9 +2094,7 @@ msgstr "Inserisci uno slug per i campi editoriali."
 
 #: modules/editorial-metadata/editorial-metadata.php:1266
 msgid "Name conflicts with existing term. Please choose another."
-msgstr ""
-"Questo nome è in conflitto con un termine esistente. Scegline uno "
-"differente."
+msgstr "Questo nome è in conflitto con un termine esistente. Scegline uno differente."
 
 #: modules/editorial-metadata/editorial-metadata.php:1273
 #: modules/editorial-metadata/editorial-metadata.php:1433
@@ -2216,15 +2129,11 @@ msgstr "Inserisci un nome valido e non numerico per i campi editoriali."
 
 #: modules/editorial-metadata/editorial-metadata.php:1424
 msgid "Metadata name conflicts with existing term. Please choose another."
-msgstr ""
-"Il nome del metadato è in conflitto con un termine esistente. Scegli un "
-"altro nome."
+msgstr "Il nome del metadato è in conflitto con un termine esistente. Scegli un altro nome."
 
 #: modules/editorial-metadata/editorial-metadata.php:1438
 msgid "Name conflicts with slug for another term. Please choose something else."
-msgstr ""
-"Questo nome è in conflitto con lo slug di un altro termine. Scegline uno "
-"differente."
+msgstr "Questo nome è in conflitto con lo slug di un altro termine. Scegline uno differente."
 
 #: modules/editorial-metadata/editorial-metadata.php:1482
 #: modules/editorial-metadata/editorial-metadata.php:1525
@@ -2326,9 +2235,7 @@ msgstr "Una volta che il termine è stato creato il suo slug non può essere cam
 msgid ""
 "The description can be used to communicate with your team about what the "
 "field is for."
-msgstr ""
-"La descrizione può essere utilizzata per comunicare con il tuo team a cosa "
-"serve il campo."
+msgstr "La descrizione può essere utilizzata per comunicare con il tuo team a cosa serve il campo."
 
 #: modules/editorial-metadata/library/editorial-metadata-utilities.php:193
 #: modules/editorial-metadata/library/editorial-metadata-utilities.php:491
@@ -2354,9 +2261,7 @@ msgstr "Selezionare i ruoli…"
 msgid ""
 "Filter the list of users in the editorial meta to users in the selected "
 "roles."
-msgstr ""
-"Filtra la lista degli utenti dei meta editoriali per gli utenti dei ruoli "
-"selezionati."
+msgstr "Filtra la lista degli utenti dei meta editoriali per gli utenti dei ruoli selezionati."
 
 #: modules/editorial-metadata/library/editorial-metadata-utilities.php:229
 #: modules/editorial-metadata/library/editorial-metadata-utilities.php:542
@@ -2388,9 +2293,7 @@ msgstr "Opzioni del menu a discesa"
 msgid ""
 "Enter the dropdown option value and label. You can move options to change "
 "their order."
-msgstr ""
-"Inserisci i valori e le etichette delle opzioni del menu a discesa. Puoi "
-"spostare le opzioni per cambiarne l'ordine."
+msgstr "Inserisci i valori e le etichette delle opzioni del menu a discesa. Puoi spostare le opzioni per cambiarne l'ordine."
 
 #: modules/editorial-metadata/library/editorial-metadata-utilities.php:285
 #: modules/editorial-metadata/library/editorial-metadata-utilities.php:316
@@ -2435,10 +2338,7 @@ msgstr "Mostra nel modulo del calendario e della panoramica dei contenuti"
 msgid ""
 "If enabled, this field will be available when adding new posts on the "
 "Content Calendar and Overview screen."
-msgstr ""
-"Se viene abilitato questo campo sarà disponibile quando si aggiungono nuovi "
-"articoli nella schermata del calendario dei contenuti e della panoramica "
-"dei contenuti."
+msgstr "Se viene abilitato questo campo sarà disponibile quando si aggiungono nuovi articoli nella schermata del calendario dei contenuti e della panoramica dei contenuti."
 
 #: modules/editorial-metadata/library/editorial-metadata-utilities.php:370
 #: modules/editorial-metadata/library/editorial-metadata-utilities.php:682
@@ -2458,9 +2358,7 @@ msgstr "Mostra nelle schermate dei tipi di contenuto"
 #: modules/editorial-metadata/library/editorial-metadata-utilities.php:399
 #: modules/editorial-metadata/library/editorial-metadata-utilities.php:708
 msgid "This field will be viewable on the overview screens for these post types."
-msgstr ""
-"Questo campo sarà visibile nelle schermate panoramiche per questo tipi di "
-"contenuto."
+msgstr "Questo campo sarà visibile nelle schermate panoramiche per questo tipi di contenuto."
 
 #: modules/editorial-metadata/library/editorial-metadata-utilities.php:422
 msgid "Update Editorial fields term"
@@ -2470,17 +2368,13 @@ msgstr "Aggiorna termine dei campi editoriali"
 msgid ""
 "The \"slug\" is the URL-friendly version of the name. It is usually all "
 "lowercase and contains only letters, numbers, and hyphens."
-msgstr ""
-"Lo \"slug\" è la versione del nome compatibile con l'URL. Di solito è tutto "
-"minuscolo e contiene solo lettere, numeri e trattini."
+msgstr "Lo \"slug\" è la versione del nome compatibile con l'URL. Di solito è tutto minuscolo e contiene solo lettere, numeri e trattini."
 
 #: modules/editorial-metadata/library/editorial-metadata-utilities.php:483
 msgid ""
 "The description can be used to communicate with your team about what the "
 "metadata is for."
-msgstr ""
-"La descrizione può essere utilizzata per comunicare con il tuo team a cosa "
-"serve questo campo."
+msgstr "La descrizione può essere utilizzata per comunicare con il tuo team a cosa serve questo campo."
 
 #: modules/editorial-metadata/library/editorial-metadata-utilities.php:511
 msgid "Indicate the type of editorial fields."
@@ -2495,10 +2389,7 @@ msgid ""
 "Edit Flow should not be used alongside PublishPress Planner. If you want to "
 "use PublishPress Planner, please complete Edit Flow data migration and then "
 "deactivate Edit Flow."
-msgstr ""
-"Edit Flow non deve essere utilizzato insieme a PublishPress Planner. Se "
-"vuoi usare PublishPress Planner, completa la migrazione dei dati di Edit "
-"Flow e poi disattiva Edit Flow."
+msgstr "Edit Flow non deve essere utilizzato insieme a PublishPress Planner. Se vuoi usare PublishPress Planner, completa la migrazione dei dati di Edit Flow e poi disattiva Edit Flow."
 
 #: modules/improved-notifications/improved-notifications.php:102
 msgid "Advanced Notifications"
@@ -2536,9 +2427,7 @@ msgstr "minuti"
 msgid ""
 "This will prevent too many notifications being sent for the same or similar "
 "events. Set this to a higher number if you are receiving duplicate emails."
-msgstr ""
-"Questo previene che troppe notifiche vengano inviate per lo stesso o per "
-"eventi simili. Impostalo su un numero alto quando ricevi duplicati di email."
+msgstr "Questo previene che troppe notifiche vengano inviate per lo stesso o per eventi simili. Impostalo su un numero alto quando ricevi duplicati di email."
 
 #: modules/improved-notifications/improved-notifications.php:657
 #: modules/improved-notifications/improved-notifications.php:1514
@@ -2619,9 +2508,7 @@ msgstr "Seleziona almeno una opzione per ciascuna selezione."
 msgid ""
 "You can add dynamic information to the Subject or Body text using the "
 "following shortcodes:"
-msgstr ""
-"Puoi aggiungere informazioni dinamiche all'oggetto o al corpo del testo "
-"utilizzando i seguenti shortcode:"
+msgstr "Puoi aggiungere informazioni dinamiche all'oggetto o al corpo del testo utilizzando i seguenti shortcode:"
 
 #: modules/improved-notifications/improved-notifications.php:1338
 msgid "Editorial Comment"
@@ -2655,9 +2542,7 @@ msgstr "campo"
 msgid ""
 "On each shortcode, you can select one or more fields. If more than one, "
 "they will be displayed separated by \", \"."
-msgstr ""
-"Su ogni shortcode, puoi selezionare uno o più campi. Se più di uno, "
-"verranno visualizzati separati da una \", \"."
+msgstr "Su ogni shortcode, puoi selezionare uno o più campi. Se più di uno, verranno visualizzati separati da una \", \"."
 
 #: modules/improved-notifications/improved-notifications.php:1349
 msgid "Available fields"
@@ -2749,9 +2634,7 @@ msgstr "Errore"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:290
 msgid "The notification was set as \"Scheduled\" but the cron task is not found"
-msgstr ""
-"La notifica è stata impostata come \"Pianificata\" ma l'attività cron non è "
-"stata trovata"
+msgstr "La notifica è stata impostata come \"Pianificata\" ma l'attività cron non è stata trovata"
 
 #: modules/notifications-log/library/NotificationsLogTable.php:295
 msgid "Sent"
@@ -2871,9 +2754,7 @@ msgstr "Non sono state trovate notifiche."
 msgid ""
 "This notification is very similar to another one sent less than %d minutes "
 "ago for the same receiver"
-msgstr ""
-"Questa notifica è molto simile a un'altra inviata meno di %d minuti fa allo "
-"stesso destinatario"
+msgstr "Questa notifica è molto simile a un'altra inviata meno di %d minuti fa allo stesso destinatario"
 
 #: modules/notifications-log/notifications-log.php:820
 msgid "Subject:"
@@ -2887,9 +2768,7 @@ msgstr "Contenuto:"
 msgid ""
 "This is a preview of the scheduled message. The content can still change "
 "until the notification is sent."
-msgstr ""
-"Questa è un'anteprima del messaggio pianificato. Il contenuto può ancora "
-"essere modificato fino a quando non viene inviata la notifica."
+msgstr "Questa è un'anteprima del messaggio pianificato. Il contenuto può ancora essere modificato fino a quando non viene inviata la notifica."
 
 #: modules/notifications/notifications.php:75
 #: modules/notifications/notifications.php:571
@@ -2905,13 +2784,7 @@ msgid ""
 "by one or by selecting roles.</p><p>When enabled, notifications can be sent "
 "when a post changes status or an editorial comment is left by a writer or "
 "an editor.</p>"
-msgstr ""
-"<p>Le notifiche ti garantiscono di tenerti aggiornato sui progressi dei "
-"tuoi contenuti più importanti. Gli utenti possono essere iscritti alle "
-"notifiche su un articolo selezionandoli singolarmente oppure selezionando i "
-"ruoli.</p><p>Se abilitato, è possibile inviare notifiche quando un articolo "
-"cambia stato o un commento editoriale viene lasciato da uno scrittore o da "
-"un editore.</p>"
+msgstr "<p>Le notifiche ti garantiscono di tenerti aggiornato sui progressi dei tuoi contenuti più importanti. Gli utenti possono essere iscritti alle notifiche su un articolo selezionandoli singolarmente oppure selezionando i ruoli.</p><p>Se abilitato, è possibile inviare notifiche quando un articolo cambia stato o un commento editoriale viene lasciato da uno scrittore o da un editore.</p>"
 
 #: modules/notifications/notifications.php:102
 msgid ""
@@ -2920,12 +2793,7 @@ msgid ""
 "Documentation</a></p><p><a "
 "href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
 "Github</a></p>"
-msgstr ""
-"<p><strong>Per maggiori informazioni:</strong></p><p><a "
-"href=\"https://publishpress.com/features/notifications/\">Documentazione "
-"sulle notifiche</a></p><p><a "
-"href=\"https://github.com/ostraining/PublishPress\">PublishPress su "
-"Github</a></p>"
+msgstr "<p><strong>Per maggiori informazioni:</strong></p><p><a href=\"https://publishpress.com/features/notifications/\">Documentazione sulle notifiche</a></p><p><a href=\"https://github.com/ostraining/PublishPress\">PublishPress su Github</a></p>"
 
 #: modules/notifications/notifications.php:302
 #: modules/notifications/notifications.php:305
@@ -2966,9 +2834,7 @@ msgstr "Email di notifica"
 #: modules/notifications/notifications.php:529
 #: modules/notifications/notifications.php:980
 msgid "Click to stop being notified on updates for this post"
-msgstr ""
-"Fai clic per non ricevere più notifiche sugli aggiornamenti di questo "
-"articolo"
+msgstr "Fai clic per non ricevere più notifiche sugli aggiornamenti di questo articolo"
 
 #: modules/notifications/notifications.php:530
 #: modules/notifications/notifications.php:979
@@ -2978,9 +2844,7 @@ msgstr "Non avvisarmi più"
 #: modules/notifications/notifications.php:533
 #: modules/notifications/notifications.php:986
 msgid "Click to start being notified on updates for this post"
-msgstr ""
-"Fai clic per iniziare a ricevere notifiche sugli aggiornamenti di questo "
-"articolo"
+msgstr "Fai clic per iniziare a ricevere notifiche sugli aggiornamenti di questo articolo"
 
 #: modules/notifications/notifications.php:534
 #: modules/notifications/notifications.php:985
@@ -2991,9 +2855,7 @@ msgstr "Avvisami"
 msgid ""
 "Enter users, roles, or email addresses that should receive notifications "
 "for this post."
-msgstr ""
-"Inserisci utenti, ruoli o indirizzi email che dovranno ricevere le "
-"notifiche per questo articolo."
+msgstr "Inserisci utenti, ruoli o indirizzi email che dovranno ricevere le notifiche per questo articolo."
 
 #: modules/notifications/notifications.php:643
 msgid "Show active notifications"
@@ -3003,10 +2865,7 @@ msgstr "Mostra le notifiche attive"
 msgid ""
 "This won't have any effect unless you have at least one workflow targeting "
 "the \"Users who selected \"Notify me\" for the content\" option."
-msgstr ""
-"Questo non avrà alcun effetto se non si dispone di almeno un flusso di "
-"lavoro mirato all'opzione “Utenti che hanno selezionato ‘Notificami’ per il "
-"contenuto”."
+msgstr "Questo non avrà alcun effetto se non si dispone di almeno un flusso di lavoro mirato all'opzione “Utenti che hanno selezionato ‘Notificami’ per il contenuto”."
 
 #: modules/notifications/notifications.php:696
 msgid "Active Notifications"
@@ -3059,10 +2918,7 @@ msgstr "slug1,slug2"
 msgid ""
 "Add a list of taxonomy-slugs separated by comma that should not be loaded "
 "by the Taxonomy content filter when adding a new Notification Workflow."
-msgstr ""
-"Aggiungi un elenco di tassonomia-slug separati da virgola che non devono "
-"essere caricati dal filtro del contenuto della tassonomia quando si "
-"aggiunge un nuovo flusso di lavoro di notifica."
+msgstr "Aggiungi un elenco di tassonomia-slug separati da virgola che non devono essere caricati dal filtro del contenuto della tassonomia quando si aggiunge un nuovo flusso di lavoro di notifica."
 
 #: modules/notifications/notifications.php:2043
 msgid "WordPress Scheduler"
@@ -3235,9 +3091,7 @@ msgstr "Non ci sono moduli PublishPress registrati"
 msgid ""
 "Disabled because add_post_type_support('%1$s', '%2$s') is included in a "
 "loaded file."
-msgstr ""
-"Disattivato perché add_post_type_support('%1$s', '%2$s') è incluso in un "
-"file caricato."
+msgstr "Disattivato perché add_post_type_support('%1$s', '%2$s') è incluso in un file caricato."
 
 #: modules/settings/settings.php:404
 #: publishpress.php:689
@@ -3314,10 +3168,7 @@ msgid ""
 "PublishPress Planner tried to load multiple times. Please, deactivate and "
 "remove other instances of PublishPress, specially if you are using "
 "PublishPress Pro."
-msgstr ""
-"PublishPress Planner ha provato a ricaricarsi più volte. Dissattiva e "
-"rimuovi le altre istanze di PublishPress, in special modo se stai "
-"utilizzando PublishPress Pro."
+msgstr "PublishPress Planner ha provato a ricaricarsi più volte. Dissattiva e rimuovi le altre istanze di PublishPress, in special modo se stai utilizzando PublishPress Pro."
 
 #: publishpress.php:1497
 msgid "Warning"

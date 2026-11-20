@@ -39,9 +39,7 @@ msgstr "https://publishpress.com/"
 msgid ""
 "PublishPress Planner helps you plan and publish content inside WordPress. "
 "Features include a content calendar, kanban board, and notifications."
-msgstr ""
-"PublishPress Planner は、WordPress "
-"内でコンテンツを計画して公開するのに役立ちます。機能には、コンテンツカレンダー、かんばんボード、通知が含まれます。"
+msgstr "PublishPress Planner は、WordPress 内でコンテンツを計画して公開するのに役立ちます。機能には、コンテンツカレンダー、かんばんボード、通知が含まれます。"
 
 #: publishpress.php
 #: modules/calendar/library/calendar-utilities.php:1234
@@ -269,9 +267,7 @@ msgid ""
 "<p>The calendar is a convenient week-by-week or month-by-month view into "
 "your content. Quickly see which stories are on track to being published on "
 "time, and which will need extra effort.</p>"
-msgstr ""
-"<p>カレンダーは、週単位または月単位でコンテンツを表示する便利な機能です。どの投稿が予定どおり公開しているか、どの投稿に追加の作業が必要かをすばやく確"
-"認できます。</p>"
+msgstr "<p>カレンダーは、週単位または月単位でコンテンツを表示する便利な機能です。どの投稿が予定どおり公開しているか、どの投稿に追加の作業が必要かをすばやく確認できます。</p>"
 
 #: modules/calendar/calendar.php:277
 msgid ""
@@ -280,11 +276,7 @@ msgid ""
 "Documentation</a></p><p><a "
 "href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
 "Github</a></p>"
-msgstr ""
-"<p><strong>詳細情報:</strong></p> <p><a "
-"href=\"https://publishpress.com/features/calendar/\">カレンダーのドキュメント</a></"
-"p><p><a href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
-"Github</a></p>"
+msgstr "<p><strong>詳細情報:</strong></p> <p><a href=\"https://publishpress.com/features/calendar/\">カレンダーのドキュメント</a></p><p><a href=\"https://github.com/ostraining/PublishPress\">PublishPress on Github</a></p>"
 
 #: modules/calendar/calendar.php:746
 #: modules/calendar/library/calendar-utilities.php:1266
@@ -465,18 +457,14 @@ msgstr "編集"
 msgid ""
 "For Revisions integration on the Content Calendar, Overview and Content "
 "Board, please update %sPublishPress Revisions Pro%s."
-msgstr ""
-"コンテンツカレンダー、概要、コンテンツボードに Revisions を統合するには、%sPublishPress Revisions Pro%s "
-"を更新してください。"
+msgstr "コンテンツカレンダー、概要、コンテンツボードに Revisions を統合するには、%sPublishPress Revisions Pro%s を更新してください。"
 
 #: modules/calendar/library/calendar-methods.php:309
 #, php-format
 msgid ""
 "For Revisions integration on the Content Calendar, Overview and Content "
 "Board, please update %sPublishPress Revisions%s."
-msgstr ""
-"コンテンツカレンダー、概要、コンテンツボードに Revisions を統合するには、%sPublishPress Revisions%s "
-"を更新してください。"
+msgstr "コンテンツカレンダー、概要、コンテンツボードに Revisions を統合するには、%sPublishPress Revisions%s を更新してください。"
 
 #: modules/calendar/library/calendar-methods.php:326
 #, php-format
@@ -1331,9 +1319,7 @@ msgstr "年"
 #: modules/content-board/content-board.php:1054
 #: modules/content-board/content-board.php:1071
 msgid "Default Date"
-msgstr ""
-"デフォルト\n"
-"日付"
+msgstr "デフォルト\n日付"
 
 #: modules/content-board/content-board.php:1061
 msgid ""
@@ -1739,12 +1725,7 @@ msgid ""
 "in progress will also have the ability to comment on it. If you have "
 "notifications enabled, those following the post will receive an email every "
 "time a comment is left.</p>"
-msgstr ""
-"<p>編集コメントを使用すると、過剰な量のメールを減らし、会話の内容を重要なポイント (コンテンツ) "
-"に近づけることができます。管理画面では、ブログの最後に表示されるスレッド形式のコメント機能と同様に、投稿者や編集者が非公開でフィードバックを残したり、公"
-"開前に変更すべき点について話し合ったりすることができます。</"
-"p><p>進行中の投稿を閲覧できるユーザーは、投稿にコメントを付けることもできます。通知を有効化しておくと、コメントが残されるたびに、その投稿をフォロー"
-"しているユーザーにメールが届きます。</p>"
+msgstr "<p>編集コメントを使用すると、過剰な量のメールを減らし、会話の内容を重要なポイント (コンテンツ) に近づけることができます。管理画面では、ブログの最後に表示されるスレッド形式のコメント機能と同様に、投稿者や編集者が非公開でフィードバックを残したり、公開前に変更すべき点について話し合ったりすることができます。</p><p>進行中の投稿を閲覧できるユーザーは、投稿にコメントを付けることもできます。通知を有効化しておくと、コメントが残されるたびに、その投稿をフォローしているユーザーにメールが届きます。</p>"
 
 #: modules/editorial-comments/editorial-comments.php:88
 msgid ""
@@ -1753,12 +1734,7 @@ msgid ""
 "Comments Documentation</a></p><p><a "
 "href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
 "Github</a></p>"
-msgstr ""
-"<p><strong>詳細情報:</strong></p> <p><a "
-"href=\"https://publishpress.com/features/editorial-comments/\""
-">編集コメントのドキュメント</a></p><p><a "
-"href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
-"Github</a></p>"
+msgstr "<p><strong>詳細情報:</strong></p> <p><a href=\"https://publishpress.com/features/editorial-comments/\">編集コメントのドキュメント</a></p><p><a href=\"https://github.com/ostraining/PublishPress\">PublishPress on Github</a></p>"
 
 #: modules/editorial-comments/editorial-comments.php:205
 #: modules/editorial-comments/editorial-comments.php:733
@@ -2009,11 +1985,7 @@ msgid ""
 "overview. Make an editorial fields item visible to have it appear to the "
 "rest of your team. Keep it hidden to restrict the information between the "
 "writer and their editor.</p>"
-msgstr ""
-"<p>編集フィールドでコンテンツの重要な詳細を管理しましょう。この機能では、日付、テキスト、数値などのフィールドを必要な数だけ作成し、連絡先の詳細や面接"
-"の場所などの情報を保存できます。</"
-"p><p>フィールドを設定すると、編集フィールドをカレンダーとコンテンツ概要の両方に組み込みます。編集フィールドの項目を表示することで、チームの他のメン"
-"バーに見えるようになります。投稿者と編集者の間の情報を制限するには、非表示のままにします。</p>"
+msgstr "<p>編集フィールドでコンテンツの重要な詳細を管理しましょう。この機能では、日付、テキスト、数値などのフィールドを必要な数だけ作成し、連絡先の詳細や面接の場所などの情報を保存できます。</p><p>フィールドを設定すると、編集フィールドをカレンダーとコンテンツ概要の両方に組み込みます。編集フィールドの項目を表示することで、チームの他のメンバーに見えるようになります。投稿者と編集者の間の情報を制限するには、非表示のままにします。</p>"
 
 #: modules/editorial-metadata/editorial-metadata.php:125
 msgid ""
@@ -2022,12 +1994,7 @@ msgid ""
 "Fields Documentation</a></p><p><a "
 "href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
 "Github</a></p>"
-msgstr ""
-"<p><strong>詳細情報:</strong></p> <p><a "
-"href=\"https://publishpress.com/features/editorial-metadata/\""
-">編集フィールドのドキュメント</a></p><p><a "
-"href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
-"Github</a></p>"
+msgstr "<p><strong>詳細情報:</strong></p> <p><a href=\"https://publishpress.com/features/editorial-metadata/\">編集フィールドのドキュメント</a></p><p><a href=\"https://github.com/ostraining/PublishPress\">PublishPress on Github</a></p>"
 
 #: modules/editorial-metadata/editorial-metadata.php:212
 msgid "First Draft Date"
@@ -2432,9 +2399,7 @@ msgid ""
 "Edit Flow should not be used alongside PublishPress Planner. If you want to "
 "use PublishPress Planner, please complete Edit Flow data migration and then "
 "deactivate Edit Flow."
-msgstr ""
-"Edit Flow は PublishPress Planner と同時に使用しないでください。PublishPress Planner "
-"を使用したい場合は、Edit Flow のデータ移行を完了し、Edit Flow を停止してください。"
+msgstr "Edit Flow は PublishPress Planner と同時に使用しないでください。PublishPress Planner を使用したい場合は、Edit Flow のデータ移行を完了し、Edit Flow を停止してください。"
 
 #: modules/improved-notifications/improved-notifications.php:102
 msgid "Advanced Notifications"
@@ -2472,9 +2437,7 @@ msgstr "分"
 msgid ""
 "This will prevent too many notifications being sent for the same or similar "
 "events. Set this to a higher number if you are receiving duplicate emails."
-msgstr ""
-"これにより、同じまたは類似したイベントに対して送信する通知が多くなりすぎるのを防ぐことができます。重複した電子メールを受信する場合は、この値を大きく設定"
-"します。"
+msgstr "これにより、同じまたは類似したイベントに対して送信する通知が多くなりすぎるのを防ぐことができます。重複した電子メールを受信する場合は、この値を大きく設定します。"
 
 #: modules/improved-notifications/improved-notifications.php:657
 #: modules/improved-notifications/improved-notifications.php:1514
@@ -2832,9 +2795,7 @@ msgid ""
 "by one or by selecting roles.</p><p>When enabled, notifications can be sent "
 "when a post changes status or an editorial comment is left by a writer or "
 "an editor.</p>"
-msgstr ""
-"<p>通知機能により、あなたは最も重要なコンテンツの進捗状況を常に把握できます。ユーザーは、投稿ごとに、または権限グループを選択して、通知を購読できます"
-"。</p><p>有効化すると、投稿のステータスが変更されたときや、投稿者または編集者によって編集コメントが残されたときに、通知を送信できます。</p>"
+msgstr "<p>通知機能により、あなたは最も重要なコンテンツの進捗状況を常に把握できます。ユーザーは、投稿ごとに、または権限グループを選択して、通知を購読できます。</p><p>有効化すると、投稿のステータスが変更されたときや、投稿者または編集者によって編集コメントが残されたときに、通知を送信できます。</p>"
 
 #: modules/notifications/notifications.php:102
 msgid ""
@@ -2843,11 +2804,7 @@ msgid ""
 "Documentation</a></p><p><a "
 "href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
 "Github</a></p>"
-msgstr ""
-"<p><strong>詳細情報:</strong></p> <p><a "
-"href=\"https://publishpress.com/features/notifications/\">通知のドキュメント</a></"
-"p><p><a href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
-"Github</a></p>"
+msgstr "<p><strong>詳細情報:</strong></p> <p><a href=\"https://publishpress.com/features/notifications/\">通知のドキュメント</a></p><p><a href=\"https://github.com/ostraining/PublishPress\">PublishPress on Github</a></p>"
 
 #: modules/notifications/notifications.php:302
 #: modules/notifications/notifications.php:305
@@ -3222,9 +3179,7 @@ msgid ""
 "PublishPress Planner tried to load multiple times. Please, deactivate and "
 "remove other instances of PublishPress, specially if you are using "
 "PublishPress Pro."
-msgstr ""
-"PublishPress Planner は複数回読み込みを試行しました。特に PublishPress Pro "
-"を使用している場合は、PublishPress の他のインスタンスを無効にして削除してください。"
+msgstr "PublishPress Planner は複数回読み込みを試行しました。特に PublishPress Pro を使用している場合は、PublishPress の他のインスタンスを無効にして削除してください。"
 
 #: publishpress.php:1497
 msgid "Warning"
