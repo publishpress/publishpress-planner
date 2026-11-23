@@ -198,6 +198,9 @@ if (! class_exists('PP_Calendar_Methods')) {
 
             $statuses = PP_Calendar::getPublishTimeStatusChoices();
 
+            // getPublishTimeStatusChoices() returns status arrays when custom statuses exist, plain labels otherwise.
+            $customStatuses = ! empty($statuses) && is_array(reset($statuses));
+
             // Add support to the legacy value for this setting, where "on" means post and page selected.
             if ($this->module->options->show_posts_publish_time === 'on') {
                 $this->module->options->show_posts_publish_time = [
