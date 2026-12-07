@@ -1153,6 +1153,14 @@ msgstr ""
 msgid "Revision Author"
 msgstr ""
 
+#: lib/Notifications/Workflow/Step/Receiver/Revisor.php:38
+msgid "The revisor of the revision"
+msgstr ""
+
+#: lib/Notifications/Workflow/Step/Receiver/Revisor.php:113
+msgid "Revisor"
+msgstr ""
+
 #: lib/Notifications/Workflow/Step/Receiver/Role.php:188
 msgid "%d Role"
 msgid_plural "%d Roles"
