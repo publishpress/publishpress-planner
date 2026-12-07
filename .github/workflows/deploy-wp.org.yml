@@ -25,3 +25,14 @@ jobs:
     with:
       stable_branch: master
     secrets: inherit
+
+  language-packs:
+    name: Publish language packs
+    needs:
+      - code-check
+    permissions:
+      contents: write
+    uses: publishpress/github-workflows/.github/workflows/language-pack.yml@v3
+    with:
+      text_domain: publishpress
+    secrets: inherit
