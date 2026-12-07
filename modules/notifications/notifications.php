@@ -33,6 +33,7 @@ if (! defined('PP_NOTIFICATION_USE_CRON')) {
 }
 
 use PublishPress\Notifications\Traits\Dependency_Injector;
+use PublishPress\Notifications\Workflow\ClearByDate;
 
 if (! class_exists('PP_Notifications')) {
     /**
@@ -127,6 +128,7 @@ if (! class_exists('PP_Notifications')) {
 
             if (is_admin()) {
                 add_action('admin_init', [$this, 'register_settings']);
+                add_action('admin_init', [$this, 'handle_clear_notifications_request']);
 
                 // Javascript and CSS if we need it
                 add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_scripts']);
@@ -2054,6 +2056,170 @@ if (! class_exists('PP_Notifications')) {
                 submit_button(null, 'primary', 'submit', false); ?>
             </form>
             <?php
+            $this->print_clear_notifications_form();
+        }
+
+        /**
+         * Maintenance control for sites that accumulated extra Notification workflows.
+         * Issue 1845's maintenance tab is not part of this screen, so the control stays here.
+         */
+        public function print_clear_notifications_form()
+        {
+            if (! current_user_can('manage_options')) {
+                return;
+            }
+
+            $start = $this->requested_clear_date('pp_notifications_start');
+            $end = $this->requested_clear_date('pp_notifications_end');
+            $confirm = __(
+                'This permanently deletes Notification workflows in this date range. Notification Log entries are kept. Continue?',
+                'publishpress'
+            );
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Displays the result of this form's redirect. No state is changed.
+            $error = isset($_GET['pp_notifications_clear_error'])
+                ? sanitize_key(wp_unslash($_GET['pp_notifications_clear_error']))
+                : '';
+            ?>
+            <hr />
+            <h3><?php esc_html_e('Clear notifications', 'publishpress'); ?></h3>
+            <p><?php
+                esc_html_e(
+                    'Permanently delete Notification workflows created between these dates. This does not delete Notification Log entries. Deletion cannot be undone.',
+                    'publishpress'
+                ); ?></p>
+            <?php
+            if ($error === 'invalid-date-range') {
+                echo '<div class="notice notice-error"><p>' . esc_html__(
+                    'Enter a start date and an end date. The end date must be the same day or later.',
+                    'publishpress'
+                ) . '</p></div>';
+            } elseif (isset($_GET['pp_notifications_cleared'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Displays the result of this form's redirect. No state is changed.
+                $cleared = absint(wp_unslash($_GET['pp_notifications_cleared']));
+                $remaining = isset($_GET['pp_notifications_remaining']) ? absint(wp_unslash($_GET['pp_notifications_remaining'])) : 0;
+                $message = sprintf(
+                    /* translators: %s: number of deleted notification workflows */
+                    _n(
+                        'Deleted %s Notification workflow.',
+                        'Deleted %s Notification workflows.',
+                        $cleared,
+                        'publishpress'
+                    ),
+                    number_format_i18n($cleared)
+                );
+                if ($remaining > 0) {
+                    $message .= ' ' . sprintf(
+                        /* translators: %s: number of notification workflows still in the selected date range */
+                        _n(
+                            '%s Notification workflow in this range is still left. Submit again to continue.',
+                            '%s Notification workflows in this range are still left. Submit again to continue.',
+                            $remaining,
+                            'publishpress'
+                        ),
+                        number_format_i18n($remaining)
+                    );
+                }
+                echo '<div class="notice notice-success"><p>' . esc_html($message) . '</p></div>';
+            }
+            ?>
+            <form
+                method="post"
+                action="<?php echo esc_url($this->clear_notifications_url()); ?>"
+                data-confirm="<?php echo esc_attr($confirm); ?>"
+                onsubmit="return window.confirm(this.dataset.confirm);"
+            >
+                <?php wp_nonce_field('pp_clear_notifications_by_date', 'pp_clear_notifications_nonce'); ?>
+                <table class="form-table" role="presentation">
+                    <tr>
+                        <th scope="row"><label for="pp_notifications_start"><?php esc_html_e('Start date', 'publishpress'); ?></label></th>
+                        <td><input type="date" id="pp_notifications_start" name="pp_notifications_start" value="<?php echo esc_attr($start); ?>" required /></td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="pp_notifications_end"><?php esc_html_e('End date', 'publishpress'); ?></label></th>
+                        <td><input type="date" id="pp_notifications_end" name="pp_notifications_end" value="<?php echo esc_attr($end); ?>" required /></td>
+                    </tr>
+                </table>
+                <?php submit_button(__('Clear notifications', 'publishpress'), 'secondary', 'pp_clear_notifications', false); ?>
+            </form>
+            <?php
+        }
+
+        /**
+         * @return void
+         */
+        public function handle_clear_notifications_request()
+        {
+            if (! isset($_POST['pp_clear_notifications'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Presence check only. The nonce is verified before any change.
+                return;
+            }
+
+            check_admin_referer('pp_clear_notifications_by_date', 'pp_clear_notifications_nonce');
+
+            if (! is_admin() || ! current_user_can('manage_options')) {
+                wp_die(esc_html__('You do not have necessary permissions to complete this action.', 'publishpress'));
+            }
+
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized below. Nonce already verified.
+            $pageValue = isset($_GET['page']) ? wp_unslash($_GET['page']) : '';
+            $page = is_string($pageValue) ? sanitize_key($pageValue) : '';
+            if ($page !== 'pp-modules-settings') {
+                return;
+            }
+
+            $start = isset($_POST['pp_notifications_start'])
+                ? sanitize_text_field(wp_unslash($_POST['pp_notifications_start']))
+                : '';
+            $end = isset($_POST['pp_notifications_end'])
+                ? sanitize_text_field(wp_unslash($_POST['pp_notifications_end']))
+                : '';
+
+            $result = ClearByDate::clear($start, $end);
+            $args = [
+                'page' => 'pp-modules-settings',
+                'settings_module' => $this->module->settings_slug,
+                'pp_notifications_start' => ClearByDate::normalizeDate($start) ? $start : '',
+                'pp_notifications_end' => ClearByDate::normalizeDate($end) ? $end : '',
+            ];
+
+            if (is_wp_error($result)) {
+                $args['pp_notifications_clear_error'] = 'invalid-date-range';
+            } else {
+                $args['pp_notifications_cleared'] = (int) $result['deleted'];
+                $args['pp_notifications_remaining'] = (int) $result['remaining'];
+            }
+
+            wp_safe_redirect(add_query_arg($args, admin_url('admin.php')));
+            exit;
+        }
+
+        /**
+         * @return string
+         */
+        private function clear_notifications_url()
+        {
+            return add_query_arg(
+                [
+                    'page' => 'pp-modules-settings',
+                    'settings_module' => $this->module->settings_slug,
+                ],
+                admin_url('admin.php')
+            );
+        }
+
+        /**
+         * @param string $key
+         *
+         * @return string
+         */
+        private function requested_clear_date($key)
+        {
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Repopulates the date fields after this form's redirect. No state is changed.
+            if (! isset($_GET[$key])) {
+                return '';
+            }
+
+            $value = sanitize_text_field(wp_unslash($_GET[$key]));
+
+            return ClearByDate::normalizeDate($value) ? $value : '';
         }
 
         /**
