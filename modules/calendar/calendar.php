@@ -351,6 +351,7 @@ if (! class_exists('PP_Calendar')) {
                     'default_publish_time' => '',
                     'show_calendar_posts_full_title' => 'off',
                     'calendar_today_in_first_row' => 'on',
+                    'calendar_quick_add' => 'on',
                     // Leave default as non array to confirm if user save settings or not
                     'content_calendar_filters' => '',
                     'content_calendar_custom_filters' => '',
@@ -1757,6 +1758,12 @@ if (! class_exists('PP_Calendar')) {
                 $options['calendar_today_in_first_row'] = 'on';
             } else {
                 $options['calendar_today_in_first_row'] = 'off';
+            }
+
+            if (isset($new_options['calendar_quick_add'])) {
+                $options['calendar_quick_add'] = 'on';
+            } else {
+                $options['calendar_quick_add'] = 'off';
             }
 
             if (isset($new_options['ics_subscription_public_visibility'])) {

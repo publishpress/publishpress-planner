@@ -99,6 +99,14 @@ if (! class_exists('PP_Calendar_Methods')) {
             );
 
             add_settings_field(
+                'calendar_quick_add',
+                __('Enable quick add when clicking an empty day', 'publishpress'),
+                [$this, 'settings_calendar_quick_add_option'],
+                $this->module->options_group_name,
+                $this->module->options_group_name . '_general'
+            );
+
+            add_settings_field(
                 'ics_subscription',
                 __('Enable subscriptions in iCal or Google Calendar', 'publishpress'),
                 [$this, 'settings_ics_subscription_option'],
@@ -498,6 +506,27 @@ if (! class_exists('PP_Calendar_Methods')) {
                 '<input type="checkbox" name="%s" value="on" %s>',
                 esc_attr($this->module->options_group_name) . '[calendar_today_in_first_row]',
                 'on' === $this->module->options->calendar_today_in_first_row ? 'checked' : ''
+            );
+
+            echo '</div>';
+        }
+
+        /**
+         * Open the quick-add box when clicking empty space on a calendar day.
+         * Missing values stay on so existing sites keep the current behavior.
+         */
+        public function settings_calendar_quick_add_option()
+        {
+            $enabled = isset($this->module->options->calendar_quick_add)
+                ? $this->module->options->calendar_quick_add
+                : 'on';
+
+            echo '<div class="c-input-group">';
+
+            echo sprintf(
+                '<input type="checkbox" name="%s" value="on" %s>',
+                esc_attr($this->module->options_group_name) . '[calendar_quick_add]',
+                'on' === $enabled ? 'checked' : ''
             );
 
             echo '</div>';
@@ -1230,6 +1259,10 @@ if (! class_exists('PP_Calendar_Methods')) {
                         'ajaxUrl' => esc_url(admin_url('admin-ajax.php')),
                         'nonce' => wp_create_nonce('publishpress-calendar-get-data'),
                         'userCanAddPosts' => count($postTypesUserCanCreate) > 0,
+                        'quickAddEnabled' => (
+                            ! isset($this->module->options->calendar_quick_add)
+                            || 'off' !== $this->module->options->calendar_quick_add
+                        ) ? 'on' : 'off',
                         'items' => $this->getCalendarData($firstDateToDisplay, $endDate, $calendar_request_args, $method_args),
                         'allowAddingMultipleAuthors' => (bool)apply_filters(
                             'publishpress_calendar_allow_multiple_authors',

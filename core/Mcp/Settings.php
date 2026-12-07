@@ -67,7 +67,7 @@ class Settings
                 'default_publish_time' => ['type' => 'string', 'pattern' => '^(|(?:[01][0-9]|2[0-3]):[0-5][0-9])$'],
                 'sort_by' => ['type' => 'string', 'enum' => ['time', 'status']],
                 'max_visible_posts_per_date' => ['type' => 'integer', 'enum' => array_merge([-1], range(4, 30))],
-                'show_calendar_posts_full_title' => $bool, 'calendar_today_in_first_row' => $bool],
+                'show_calendar_posts_full_title' => $bool, 'calendar_today_in_first_row' => $bool, 'calendar_quick_add' => $bool],
             'content_board' => ['post_types' => $postMap, 'posts_per_page' => ['type' => 'integer', 'minimum' => 1, 'maximum' => 999],
                 'content_board_scheduled_date' => Registry::object(['number' => ['type' => 'integer', 'minimum' => 1, 'maximum' => 31],
                     'period' => ['type' => 'string', 'enum' => ['days', 'weeks', 'months', 'years']]], ['number', 'period'])],
@@ -225,7 +225,7 @@ class Settings
         // Form validators expect unchecked checkboxes to be absent. Convert only at their boundary.
         $form = $values;
         if ($input['module'] === 'calendar') {
-            foreach (['show_calendar_posts_full_title', 'calendar_today_in_first_row', 'ics_subscription_public_visibility'] as $key) {
+            foreach (['show_calendar_posts_full_title', 'calendar_today_in_first_row', 'calendar_quick_add', 'ics_subscription_public_visibility'] as $key) {
                 if (($form[$key] ?? 'off') !== 'on') {
                     unset($form[$key]);
                 }

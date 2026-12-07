@@ -2,7 +2,7 @@ import NavigationBar from "./NavigationBar";
 import WeekDays from "./WeekDays";
 import MessageBar from "./MessageBar";
 import DayCell from "./DayCell";
-import {calculateWeeksInMilliseconds, getBeginDateOfWeekByDate, getDateAsStringInWpFormat, getDateInstanceFromString, addCalendarPosts, openPostModal, adjustTextareaHeight, updateModalPost, initToolTips} from "./Functions";
+import {calculateWeeksInMilliseconds, getBeginDateOfWeekByDate, getDateAsStringInWpFormat, getDateInstanceFromString, addCalendarPosts, openPostModal, adjustTextareaHeight, updateModalPost, initToolTips, isCalendarQuickAddEnabled} from "./Functions";
 import FilterBar from "./FilterBar";
 import ItemFormPopup from "./ItemFormPopup";
 
@@ -30,6 +30,7 @@ export default function AsyncCalendar(props) {
     const [hoveredDate, setHoveredDate] = React.useState();
     const [formDate, setFormDate] = React.useState();
     const [calendarFilter, setCalendarFilter] = React.useState(calendarFiltersValue);
+    const quickAddEnabled = isCalendarQuickAddEnabled(props.userCanAddPosts, props.quickAddEnabled);
 
     const DRAG_AND_DROP_HOVERING_CLASS = 'publishpress-calendar-day-hover';
 
@@ -168,7 +169,7 @@ export default function AsyncCalendar(props) {
     const didMount = () => {
         addEventListeners();
 
-        if (props.userCanAddPosts) {
+        if (quickAddEnabled) {
             initClickToCreateFeature();
         }
 
@@ -539,7 +540,7 @@ export default function AsyncCalendar(props) {
                     ajaxUrl={props.ajaxUrl}
                     onClickItemCallback={onClickItem}
                     onItemActionClickCallback={onPopupItemActionClick}
-                    canCreate={props.userCanAddPosts}
+                    canCreate={quickAddEnabled}
                     onCreatePostCallback={onCreatePost}
                     strings={props.strings}/>
             );
@@ -562,7 +563,7 @@ export default function AsyncCalendar(props) {
     React.useEffect(didMount, []);
     React.useEffect(initDraggableAndDroppableBehaviors);
 
-    if (props.userCanAddPosts) {
+    if (quickAddEnabled) {
         React.useEffect(
             initClickToCreateFeature,
             [
@@ -600,7 +601,7 @@ export default function AsyncCalendar(props) {
         'publishpress-calendar-theme-' + theme,
     ];
 
-    if (props.userCanAddPosts) {
+    if (quickAddEnabled) {
         componentClassName.push('user-can-add-posts');
     }
 
@@ -626,7 +627,7 @@ export default function AsyncCalendar(props) {
                 </tbody>
             </table>
 
-            {formDate &&
+            {quickAddEnabled && formDate &&
             <ItemFormPopup
                 date={formDate}
                 ajaxUrl={props.ajaxUrl}
