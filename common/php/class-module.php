@@ -336,6 +336,119 @@ if (!class_exists('PP_Module')) {
         }
 
         /**
+         * Calendar color slug for a PublishPress Revisions post.
+         *
+         * An approved, scheduled revision keeps WordPress post_status as pending
+         * or future, and stores future-revision in post_mime_type.
+         * rvy_in_revision_workflow() returns false for post_status future, so the
+         * calendar has to read the workflow MIME itself.
+         *
+         * Returns future for a scheduled revision, the revision MIME for other
+         * workflow revisions, or an empty string to keep post_status.
+         *
+         * @param object|false $post
+         *
+         * @return string
+         */
+        public static function revision_calendar_status($post)
+        {
+            if (!is_object($post)) {
+                return '';
+            }
+
+            $status = isset($post->post_status) ? (string) $post->post_status : '';
+            $mime = isset($post->post_mime_type) ? (string) $post->post_mime_type : '';
+
+            // A stale revision MIME must not recolor a live post.
+            if (in_array($status, ['publish', 'private', 'trash'], true)) {
+                return '';
+            }
+
+            // Color matches Scheduled, not the stored pending post_status.
+            if ('future-revision' === $mime || 'future-revision' === $status) {
+                return 'future';
+            }
+
+            // post_status future is already Scheduled. A leftover revision MIME
+            // must not switch the color back to Pending Review.
+            if ('future' === $status && self::is_revision_workflow_mime($mime)) {
+                return 'future';
+            }
+
+            if (self::is_revision_workflow_mime($mime)) {
+                return $mime;
+            }
+
+            if (function_exists('rvy_in_revision_workflow') && rvy_in_revision_workflow($post) && '' !== $mime) {
+                return $mime;
+            }
+
+            return '';
+        }
+
+        /**
+         * Status value shown for a revision on the calendar popup.
+         *
+         * Scheduled revisions use future-revision when the revision status list
+         * is active, and future (Scheduled) otherwise, so the selection is not pending.
+         *
+         * @param object|false $post
+         *
+         * @return string
+         */
+        public static function revision_calendar_display_status($post)
+        {
+            if (!is_object($post)) {
+                return '';
+            }
+
+            $status = isset($post->post_status) ? (string) $post->post_status : '';
+            $mime = isset($post->post_mime_type) ? (string) $post->post_mime_type : '';
+
+            if (in_array($status, ['publish', 'private', 'trash'], true)) {
+                return $status;
+            }
+
+            $in_revision = function_exists('rvy_in_revision_workflow') && rvy_in_revision_workflow($post);
+
+            if ('future-revision' === $mime || 'future-revision' === $status) {
+                return $in_revision ? 'future-revision' : 'future';
+            }
+
+            if ('future' === $status && self::is_revision_workflow_mime($mime)) {
+                return 'future';
+            }
+
+            if (self::is_revision_workflow_mime($mime)) {
+                return $mime;
+            }
+
+            if ($in_revision && '' !== $mime) {
+                return $mime;
+            }
+
+            return $status;
+        }
+
+        /**
+         * @param string $mime
+         *
+         * @return bool
+         */
+        private static function is_revision_workflow_mime($mime)
+        {
+            if ('' === $mime) {
+                return false;
+            }
+
+            if (function_exists('rvy_is_revision_status')) {
+                return (bool) rvy_is_revision_status($mime);
+            }
+
+            return in_array($mime, ['draft-revision', 'pending-revision', 'future-revision'], true);
+        }
+
+        /**
          * Returns the friendly name for a given status
          *
          * @param string $status The status slug
@@ -348,7 +461,12 @@ if (!class_exists('PP_Module')) {
         {
             global $publishpress;
 
-            $status = ($post && function_exists('rvy_in_revision_workflow') && rvy_in_revision_workflow($post)) ? $post->post_mime_type : $status;
+            if ($post) {
+                $display_status = self::revision_calendar_display_status($post);
+                if ('' !== $display_status) {
+                    $status = $display_status;
+                }
+            }
 
             $status_friendly_name = '';
 
@@ -363,13 +481,26 @@ if (!class_exists('PP_Module')) {
 
             // Custom statuses only handles workflow statuses
             if (!in_array($status, ['publish', 'future', 'private', 'trash'])) {
-                $status_object = $publishpress->getPostStatusBy('slug', $status);
+                $status_object = (is_object($publishpress) && method_exists($publishpress, 'getPostStatusBy'))
+                    ? $publishpress->getPostStatusBy('slug', $status)
+                    : null;
 
-                if ($status_object && !is_wp_error($status_object)) {
-                    $status_friendly_name = $status_object->label;
+                if ($status_object && (!function_exists('is_wp_error') || !is_wp_error($status_object))) {
+                    $label_matches_status = true;
+                    if ('future-revision' === $status) {
+                        $matched_slug = !empty($status_object->slug) ? $status_object->slug : (isset($status_object->name) ? $status_object->name : '');
+                        $label_matches_status = ('' === $matched_slug || 'future-revision' === $matched_slug);
+                    }
+                    if ($label_matches_status && !empty($status_object->label)) {
+                        $status_friendly_name = $status_object->label;
+                    }
                 }
             } elseif (array_key_exists($status, $builtin_stati)) {
                 $status_friendly_name = $builtin_stati[$status];
+            }
+
+            if ('' === $status_friendly_name && 'future-revision' === $status) {
+                $status_friendly_name = __('Scheduled', 'publishpress');
             }
 
             return $status_friendly_name;
@@ -1193,10 +1324,10 @@ if (!class_exists('PP_Module')) {
                 'post_title'       => $post_title,
                 'raw_title'        => $post->post_title,
                 'filtered_title'   => isset($post->filtered_title) ? $post->filtered_title : $post->post_title,
-                'post_status'      => (function_exists('rvy_in_revision_workflow') && rvy_in_revision_workflow($post->ID)) ? $post->post_mime_type : $post->post_status,
+                'post_status'      => self::revision_calendar_display_status($post),
                 'status_label'     => $this->get_post_status_friendly_name($post->post_status, $post),
                 'status_options'   => $this->getUserAuthorizedPostStatusOptions($post->post_type, $post),
-                'status_field_label'   => (function_exists('rvy_in_revision_workflow') && rvy_in_revision_workflow($post->ID)) ? esc_html__('Revision Status', 'publishpress') : esc_html__('Post Status', 'publishpress'),
+                'status_field_label'   => ('' !== self::revision_calendar_status($post)) ? esc_html__('Revision Status', 'publishpress') : esc_html__('Post Status', 'publishpress'),
                 'can_edit_post'    => $can_edit_post ? 1 : 0,
                 'date_markup'      => $can_edit_post ? $this->get_date_markup($post) : get_the_time(get_option("date_format"), $post->ID) . " " . get_the_time(get_option("time_format"), $post->ID),
                 'action_links'     => $this->get_post_action_links($post, $can_edit_post),
