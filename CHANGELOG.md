@@ -1,5 +1,14 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+[4.9.1] - 10 Dec, 2026
+
+- Added: Notification settings can allow extra post meta keys in the `[psppno_post meta:key]` shortcode, including a key such as `_yoast_wpseo_title`. A key that is not listed stays blank.
+- Fixed: The `[psppno_post meta:key]` shortcode no longer stops when it reads Planner editorial metadata. #2158
+- Fixed: Follower roles are checked against the live role registry. #2157
+- Fixed: Updated the translation files to the latest version.
+- Changed: Tested up to WordPress 7.2.
+- Changed: Development dependencies were updated.
+
 [4.9.0] - 13 Nov, 2026
 
 - Added: Private MCP actions for Planner content, editorial collaboration, notifications, view configuration and native maintenance, with capability checks and validated previews.

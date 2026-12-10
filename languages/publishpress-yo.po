@@ -1,0 +1,4752 @@
+# Copyright (C) 2026 PublishPress
+# This file is distributed under the same license as the PublishPress Planner Free plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: PublishPress Planner Free 4.9.1-beta.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/project\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-20T15:18:31+00:00\n"
+"PO-Revision-Date: 2026-11-20 17:25+0000\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: publishpress\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: yo\n"
+
+#: publishpress.php
+#. Plugin Name of the plugin
+msgid "PublishPress Planner Free"
+msgstr "PublishPress Planner Free"
+
+#: publishpress.php
+#. Plugin URI of the plugin
+msgid "https://publishpress.com/"
+msgstr "https://publishpress.com/"
+
+#: publishpress.php
+#. Description of the plugin
+msgid ""
+"PublishPress Planner helps you plan and publish content inside WordPress. "
+"Features include a content calendar, kanban board, and notifications."
+msgstr ""
+"PublishPress Planner ṣe iranlọwọ fun ọ lati gbero ati gbe akoonu jade "
+"laarin WordPress. Àwọn ẹ̀yà ara rẹ̀ pẹlu kalẹ́ńdà akoonu, pátákó kanban, "
+"àti àwọn ìfitónilétí."
+
+#: publishpress.php
+#: core/Mcp/bootstrap.php:22
+#: modules/calendar/library/calendar-utilities.php:1233
+#: modules/settings/settings.php:61
+#: modules/settings/views/footer-base.html.php:35
+#. Author of the plugin
+msgid "PublishPress"
+msgstr "PublishPress"
+
+#: publishpress.php
+#. Author URI of the plugin
+msgid "https://publishpress.com"
+msgstr "https://publishpress.com"
+
+#: common/php/class-module.php:45
+msgid "You cannot configure this Planner view."
+msgstr "O kò lè ṣètò ìwò Planner yìí."
+
+#: common/php/class-module.php:356
+#: modules/calendar/calendar.php:1441
+msgid "Published"
+msgstr "A ti tẹ̀ jáde"
+
+#: common/php/class-module.php:357
+msgid "Draft"
+msgstr "Àkọsílẹ̀ àkọ́kọ́"
+
+#: common/php/class-module.php:358
+#: modules/calendar/calendar.php:1436
+#: modules/content-board/content-board.php:988
+#: modules/notifications-log/library/NotificationsLogTable.php:543
+msgid "Scheduled"
+msgstr "A ti ṣètò ìtẹ̀jáde"
+
+#: common/php/class-module.php:359
+#: modules/content-board/content-board.php:998
+msgid "Private"
+msgstr "Àṣírí"
+
+#: common/php/class-module.php:360
+msgid "Pending Review"
+msgstr "Ń dúró de àyẹ̀wò"
+
+#: common/php/class-module.php:361
+#: modules/calendar/library/calendar-methods.php:1292
+#: modules/calendar/library/calendar-utilities.php:1103
+#: modules/content-board/content-board.php:1204
+#: modules/content-board/content-board.php:1299
+#: modules/content-overview/content-overview.php:1299
+#: modules/content-overview/content-overview.php:1794
+msgid "Trash"
+msgstr "Àpò ìdọ̀tí"
+
+#: common/php/class-module.php:790
+#: lib/Notifications/Workflow/Step/Receiver/Role.php:31
+msgid "Roles"
+msgstr "Àwọn ipa"
+
+#: common/php/class-module.php:792
+msgid "Role"
+msgstr "Ipa"
+
+#: common/php/class-module.php:800
+msgid "Groups"
+msgstr "Àwọn ẹgbẹ́"
+
+#: common/php/class-module.php:802
+msgid "Group"
+msgstr "Ẹgbẹ́"
+
+#: common/php/class-module.php:810
+#: lib/Notifications/Workflow/Step/Receiver/User.php:26
+msgid "Users"
+msgstr "Àwọn olùlò"
+
+#: common/php/class-module.php:819
+msgid "E-mails"
+msgstr "Àwọn í-meèlì"
+
+#: common/php/class-module.php:1121
+msgid "Equals (=)"
+msgstr "Ó dọ́gba (=)"
+
+#: common/php/class-module.php:1122
+msgid "Does not equal (!=)"
+msgstr "Kò dọ́gba (!=)"
+
+#: common/php/class-module.php:1123
+msgid "Greater than (>)"
+msgstr "Ó tóbi ju (>)"
+
+#: common/php/class-module.php:1124
+msgid "Greater than or equals (>=)"
+msgstr "Ó tóbi tàbí dọ́gba (>=)"
+
+#: common/php/class-module.php:1125
+msgid "Less than (<)"
+msgstr "Ó kéré ju (<)"
+
+#: common/php/class-module.php:1126
+msgid "Less than or equals (<=)"
+msgstr "Ó kéré tàbí dọ́gba (<=)"
+
+#: common/php/class-module.php:1127
+msgid "Like/Contains"
+msgstr "Ó jọra/Ó ní nínú"
+
+#: common/php/class-module.php:1128
+msgid "Not Like"
+msgstr "Kò jọra"
+
+#: common/php/class-module.php:1129
+msgid "Not Exists/Empty"
+msgstr "Kò sí/Ó ṣófo"
+
+#: common/php/class-module.php:1182
+#: views/workflow_receiver_group_field.html.php:10
+#: views/workflow_receiver_role_field.html.php:9
+#: views/workflow_receiver_user_field.html.php:9
+msgid "Select %s"
+msgstr "Yan %s"
+
+#: common/php/class-module.php:1199
+#: modules/calendar/library/calendar-utilities.php:1190
+#: modules/content-overview/content-overview.php:876
+#: modules/content-overview/content-overview.php:900
+#: modules/content-overview/content-overview.php:952
+#: modules/content-overview/content-overview.php:1021
+msgid "Revision Status"
+msgstr "Ipò àtúnyẹ̀wò"
+
+#: common/php/class-module.php:1199
+#: modules/calendar/library/calendar-methods.php:411
+#: modules/calendar/library/calendar-methods.php:898
+#: modules/calendar/library/calendar-methods.php:1297
+#: modules/calendar/library/calendar-utilities.php:47
+#: modules/calendar/library/calendar-utilities.php:1069
+#: modules/calendar/library/calendar-utilities.php:1187
+#: modules/content-board/content-board.php:814
+#: modules/content-board/content-board.php:1304
+#: modules/content-board/library/content-board-utilities.php:596
+#: modules/content-board/library/content-board-utilities.php:1167
+#: modules/content-overview/content-overview.php:1018
+#: modules/content-overview/content-overview.php:1304
+#: modules/content-overview/library/content-overview-utilities.php:491
+#: modules/content-overview/library/content-overview-utilities.php:703
+msgid "Post Status"
+msgstr "Ipò àkọsílẹ̀"
+
+#: common/php/class-publishpress.php:510, fuzzy
+msgid "Planner"
+msgstr "Planner"
+
+#: common/php/class-publishpress.php:591
+msgid "Configure"
+msgstr "Ṣètò"
+
+#: common/php/class-publishpress.php:594
+msgid "Please correct your form errors below and try again."
+msgstr "Jọ̀wọ́ ṣàtúnṣe àwọn àṣìṣe fọ́ọ̀mù rẹ ní ìsàlẹ̀ kí o sì tún gbìyànjú."
+
+#: common/php/class-publishpress.php:595
+#: modules/settings/settings.php:410
+msgid "Cheatin&#8217; uh?"
+msgstr "O ń ṣe àrékérekè, àbí?"
+
+#: common/php/class-publishpress.php:596
+msgid "You do not have necessary permissions to complete this action."
+msgstr "O kò ní àṣẹ tó yẹ láti ṣe iṣẹ́ yìí."
+
+#: common/php/class-publishpress.php:600
+msgid "Post does not exist"
+msgstr "Àkọsílẹ̀ kò sí"
+
+#: common/php/util.php:46
+msgid "(no title)"
+msgstr "(kò sí àkọlé)"
+
+#: core/Error.php:79
+msgid "Undefined error found"
+msgstr "A rí àṣìṣe tí a kò sọ ní pàtó"
+
+#: core/Error.php:80
+#: modules/calendar/library/calendar-methods.php:825
+msgid "Invalid nonce"
+msgstr "Nonce kò bófin mu"
+
+#: core/Error.php:81
+msgid "Access denied"
+msgstr "A kọ̀ láti fún ọ ní ààyè"
+
+#: core/Mcp/bootstrap.php:23
+msgid "Actions provided by PublishPress plugins."
+msgstr "Àwọn ìṣe tí àwọn ohun èlò ìtújáde PublishPress pèsè."
+
+#: core/Mcp/Content.php:23
+msgid "Move content to a Board status"
+msgstr "Gbe àkóónú lọ sí ipò Board kan"
+
+#: core/Mcp/Content.php:24
+msgid ""
+"Move an editable Board item to an authorized native status using "
+"expected_hash. Scheduling accepts a number of days, weeks, months or years; "
+"native publication/date behavior applies. Global schedule defaults remain "
+"unchanged. dry_run does not move content."
+msgstr ""
+"Gbe ohun Board tí a lè ṣàtúnṣe lọ sí ipò ìbílẹ̀ tí a fún ní àṣẹ nípa lílo "
+"expected_hash. Ìṣètò àkókò gba iye ọjọ́, ọ̀sẹ̀, oṣù tàbí ọdún; ìhùwàsí "
+"ìtẹ̀jáde/ọjọ́ ìbílẹ̀ ni yóò ṣiṣẹ́. Àwọn àiyipada ìṣètò àkókò àgbáyé kò ní "
+"yí padà. dry_run kò gbe àkóónú."
+
+#: core/Mcp/Content.php:33
+msgid "Find Planner users, roles and taxonomy choices"
+msgstr "Wa àwọn olùlò Planner, àwọn ipa àti àwọn àṣàyàn taxonomy"
+
+#: core/Mcp/Content.php:34
+msgid ""
+"Find a bounded page of native users, roles, public taxonomies, terms or "
+"Permissions groups for Planner filters and notification recipients. Returns "
+"identifiers and labels without email/account internals. User lookup "
+"requires list_users; groups require the active Permissions integration and "
+"its settings capability. Category filters use slugs; general workflow term "
+"filters use numeric term IDs."
+msgstr ""
+"Wa ojú-ewé tó ní ààlà ti àwọn olùlò ìbílẹ̀, àwọn ipa, àwọn taxonomy "
+"gbogbogbòò, àwọn ọ̀rọ̀ tàbí àwọn ẹgbẹ́ Permissions fún àwọn àlẹ̀mọ́ Planner "
+"àti àwọn olùgbà ìfitónilétí. Ó dá àwọn ìdánimọ̀ àti àwọn àmì padà láìsí "
+"àwọn kúlẹ̀kúlẹ̀ inú imeeli/àkọọ́lẹ̀. Ìwádìí olùlò nílò list_users; àwọn "
+"ẹgbẹ́ nílò ìṣọ̀kan Permissions tó ń ṣiṣẹ́ àti agbára àwọn ètò rẹ̀. Àwọn "
+"àlẹ̀mọ́ ẹ̀ka ń lo àwọn slug; àwọn àlẹ̀mọ́ ọ̀rọ̀ ìṣàn-iṣẹ́ gbogbogbòò ń lo "
+"àwọn ID ọ̀rọ̀ oní-nọ́ńbà."
+
+#: core/Mcp/Content.php:42
+msgid "Export selected Calendar content"
+msgstr "Ṣàgbéjáde àkóónú Calendar tí a yàn"
+
+#: core/Mcp/Content.php:43
+msgid ""
+"Render up to 100 explicitly selected readable/editable Calendar items as "
+"native iCalendar text. Does not create a public URL or return feed "
+"credentials. Editorial details require the native editorial-field viewing "
+"capability."
+msgstr ""
+"Ṣe àgbékalẹ̀ ọ̀rọ̀ iCalendar ìbílẹ̀ fún ohun Calendar tó ṣeé kà/tó ṣeé "
+"ṣàtúnṣe tó pọ̀ jù lọ 100 tí a yàn ní pàtó. Kò ṣẹ̀dá URL gbogbogbòò tàbí dá "
+"àwọn ìwé-ẹ̀rí ìkànnì padà. Àwọn kúlẹ̀kúlẹ̀ iṣẹ́ àtúnṣe nílò agbára ìbílẹ̀ "
+"láti wo àwọn pápá iṣẹ́ àtúnṣe."
+
+#: core/Mcp/Content.php:52
+msgid "Find Planner content"
+msgstr "Wa àkóónú Planner"
+
+#: core/Mcp/Content.php:53
+msgid ""
+"Find editable content for Calendar, Content Board or Content Overview. "
+"Bounded filters include post type, title search, status, author, taxonomy "
+"terms and date range. Every result requires native view and object "
+"permissions. Board and overview display configuration is available "
+"separately."
+msgstr ""
+"Wa àkóónú tí a lè ṣàtúnṣe fún Calendar, Content Board tàbí Content "
+"Overview. Àwọn àlẹ̀mọ́ tó ní ààlà ní post type, ìṣàwárí àkọlé, ipò, "
+"olùkọ̀wé, àwọn ọ̀rọ̀ taxonomy àti àkókò ọjọ́. Gbogbo èsì nílò àṣẹ ìbílẹ̀ "
+"láti wo àti àṣẹ lórí ohun náà. Ètò ìfihàn Board àti overview wà lọ́tọ̀."
+
+#: core/Mcp/Content.php:62
+msgid "Read a Planner content item"
+msgstr "Ka ohun àkóónú Planner kan"
+
+#: core/Mcp/Content.php:63
+msgid ""
+"Read an editable post with its current revision, native post type/status "
+"choices, terms and scheduling dates. Requires the selected Planner view and "
+"edit_post/read_post on this object. Passwords and arbitrary metadata are "
+"excluded."
+msgstr ""
+"Ka post tí a lè ṣàtúnṣe pẹ̀lú àtúnṣe rẹ̀ lọ́wọ́lọ́wọ́, àwọn àṣàyàn post "
+"type/ipò ìbílẹ̀, àwọn ọ̀rọ̀ àti àwọn ọjọ́ ìṣètò àkókò. Nílò ìwò Planner tí "
+"a yàn àti edit_post/read_post lórí ohun yìí. A kò ní fi àwọn ọ̀rọ̀ aṣínà "
+"àti metadata àìdánimọ̀ hàn."
+
+#: core/Mcp/Content.php:73
+msgid "Create or update Planner content"
+msgstr "Ṣẹ̀dá tàbí ṣe àtúnṣe àkóónú Planner"
+
+#: core/Mcp/Content.php:74
+msgid ""
+"Create a draft or update discovered content using native post controllers, "
+"author/term permissions and Planner hooks. Existing content requires "
+"expected_hash. Changes are a patch; omitted content, authors and terms "
+"remain. Dates use ISO 8601 with a time-zone offset. dry_run performs all "
+"permission and validation checks without saving or triggering notifications."
+msgstr ""
+"Ṣẹ̀dá àkọsílẹ̀ àkọ́kọ́ tàbí ṣe àtúnṣe àkóónú tí a rí nípa lílo àwọn olùdarí "
+"post ìbílẹ̀, àwọn àṣẹ olùkọ̀wé/ọ̀rọ̀ àti àwọn hooks Planner. Àkóónú tó ti "
+"wà nílò expected_hash. Àwọn àyípadà jẹ́ àtúnṣe apá kan; àkóónú, àwọn "
+"olùkọ̀wé àti àwọn ọ̀rọ̀ tí a kò dárúkọ dúró bí wọ́n ti rí. Àwọn ọjọ́ ń lo "
+"ISO 8601 pẹ̀lú àfikún àgbègbè àkókò. dry_run ṣe gbogbo àyẹ̀wò àṣẹ àti "
+"ìfọwọ́sí láìfi pamọ́ tàbí mú àwọn ìfitónilétí ṣiṣẹ́."
+
+#: core/Mcp/Content.php:84
+msgid "Reschedule Planner calendar items"
+msgstr "Ṣètò àkókò àwọn ohun Calendar Planner tuntun"
+
+#: core/Mcp/Content.php:85
+msgid ""
+"Move up to 50 Calendar items to YYYY-MM-DD dates, retaining each native "
+"time of day. Uses Calendar publishing/author permissions and move hooks. "
+"All objects and revisions are checked before any writes. dry_run previews "
+"the complete batch. A later failure reports already moved IDs rather than "
+"pretending the batch was unchanged."
+msgstr ""
+"Gbe ohun Calendar tó tó 50 lọ sí àwọn ọjọ́ YYYY-MM-DD, kí o sì pa àkókò "
+"ọjọ́ ìbílẹ̀ ohun kọ̀ọ̀kan mọ́. Ó ń lo àwọn àṣẹ ìtẹ̀jáde/olùkọ̀wé Calendar "
+"àti àwọn hooks ìgbépo. A máa ṣàyẹ̀wò gbogbo ohun àti àtúnṣe kíkọ̀ọ̀kan kí a "
+"tó kọ ohunkóhun. dry_run ṣàfihàn gbogbo ìpele iṣẹ́ náà. Bí ìkùnà bá ṣẹlẹ̀ "
+"lẹ́yìn náà, yóò ròyìn àwọn ID tí a ti gbé dípò kí ó sọ pé kò sí àyípadà "
+"kankan nínú ìpele iṣẹ́ náà."
+
+#: core/Mcp/Content.php:93
+msgid "Discover Planner content choices"
+msgstr "Ṣàwárí àwọn àṣàyàn àkóónú Planner"
+
+#: core/Mcp/Content.php:94
+msgid ""
+"Read native post types, post statuses and taxonomies for an enabled Planner "
+"view. Includes object capability names and active Pro editing/integration "
+"state. Use these exact identifiers before content writes."
+msgstr ""
+"Ka àwọn post type ìbílẹ̀, àwọn ipò post àti àwọn taxonomy fún ìwò Planner "
+"tí a ti mú ṣiṣẹ́. Ó ní àwọn orúkọ agbára ohun àti ipò àtúnṣe/ìṣọ̀kan Pro tó "
+"ń ṣiṣẹ́. Lo àwọn ìdánimọ̀ pàtó wọ̀nyí kí o tó kọ àkóónú."
+
+#: core/Mcp/Content.php:348
+#: core/Mcp/Content.php:351
+msgid "Use a valid ISO 8601 publication date."
+msgstr "Lo ọjọ́ ìtẹ̀jáde ISO 8601 tó bófin mu."
+
+#: core/Mcp/Content.php:405
+msgid "This post type does not support the supplied content field."
+msgstr "Post type yìí kò ṣe àtìlẹ́yìn fún pápá àkóónú tí a pèsè."
+
+#: core/Mcp/Content.php:441
+msgid ""
+"Content was saved, but some taxonomy assignments could not be confirmed. "
+"Read this object before retrying."
+msgstr ""
+"A fi àkóónú pamọ́, ṣùgbọ́n a kò lè fìdí àwọn ìpín taxonomy kan múlẹ̀. Ka "
+"ohun yìí kí o tó tún gbìyànjú."
+
+#: core/Mcp/Content.php:447
+msgid ""
+"Content term assignments could not be confirmed. Read this object before "
+"retrying."
+msgstr "A kò lè fìdí àwọn ìpín ọ̀rọ̀ àkóónú múlẹ̀. Ka ohun yìí kí o tó tún gbìyànjú."
+
+#: core/Mcp/Display.php:16
+msgid "Read native Planner display values"
+msgstr "Ka àwọn iye ìfihàn Planner ìbílẹ̀"
+
+#: core/Mcp/Display.php:17
+msgid ""
+"Read the selected post’s native Calendar information or configured "
+"Board/Overview column values as plain text. Uses active dependency "
+"renderers and native view/object permissions. Editorial fields require "
+"their own viewing capability; protected keys, structured custom metadata, "
+"links and form credentials are withheld."
+msgstr ""
+"Ka ìwífún Calendar ìbílẹ̀ ti post tí a yàn tàbí àwọn iye ọ̀wọ̀n "
+"Board/Overview tí a ṣètò gẹ́gẹ́ bí ọ̀rọ̀ lásán. Ó ń lo àwọn olùṣàfihàn "
+"ìgbẹ́kẹ̀lé tó ń ṣiṣẹ́ àti àwọn àṣẹ ìwò/ohun ìbílẹ̀. Àwọn pápá iṣẹ́ àtúnṣe "
+"nílò agbára ìwò tiwọn; a kò ní fi àwọn kọ́kọ́rọ́ ààbò, metadata àṣà tó ní "
+"ìṣètò, àwọn ìjápọ̀ àti àwọn ìwé-ẹ̀rí fọ́ọ̀mù hàn."
+
+#: core/Mcp/Display.php:24
+msgid "Read your Planner view filters"
+msgstr "Ka àwọn àlẹ̀mọ́ ìwò Planner rẹ"
+
+#: core/Mcp/Display.php:25
+msgid ""
+"Discover the native filter values and exact input schema for your own "
+"Calendar, Board or Overview. Includes active editorial fields, taxonomies "
+"and Pro integrations; no other user preferences are read."
+msgstr ""
+"Ṣàwárí àwọn iye àlẹ̀mọ́ ìbílẹ̀ àti ètò ìṣàgbéwọlé pàtó fún Calendar, Board "
+"tàbí Overview tirẹ. Ó ní àwọn pápá iṣẹ́ àtúnṣe tó ń ṣiṣẹ́, àwọn taxonomy "
+"àti àwọn ìṣọ̀kan Pro; a kò ka àwọn ààyò olùlò mìíràn."
+
+#: core/Mcp/Display.php:32
+msgid "Save your Planner view filters"
+msgstr "Fi àwọn àlẹ̀mọ́ ìwò Planner rẹ pamọ́"
+
+#: core/Mcp/Display.php:33
+msgid ""
+"Patch your own native view filter values using expected_hash and discovery. "
+"Native date, keyword, taxonomy and integration sanitizers apply. Omitted "
+"filters remain. dry_run does not save."
+msgstr ""
+"Ṣe àtúnṣe apá kan sí àwọn iye àlẹ̀mọ́ ìwò ìbílẹ̀ tirẹ nípa lílo "
+"expected_hash àti ìṣàwárí. Àwọn ohun èlò ìmọ́tótó ọjọ́, ọ̀rọ̀ pàtàkì, "
+"taxonomy àti ìṣọ̀kan ìbílẹ̀ ni yóò ṣiṣẹ́. Àwọn àlẹ̀mọ́ tí a kò dárúkọ dúró "
+"bí wọ́n ti rí. dry_run kò fi ohunkóhun pamọ́."
+
+#: core/Mcp/Display.php:41
+msgid "Find content using native Planner filters"
+msgstr "Wa àkóónú nípa lílo àwọn àlẹ̀mọ́ Planner ìbílẹ̀"
+
+#: core/Mcp/Display.php:42
+msgid ""
+"Query a bounded native Planner view using your saved filters or a typed "
+"filter patch. Uses the native Calendar/Board/Overview query, including "
+"active editorial metadata, taxonomy, Checklists, SEO and Revisions "
+"integration filters. Each returned object requires read/edit permission. "
+"Does not change saved preferences."
+msgstr ""
+"Ṣàwárí ìwò Planner ìbílẹ̀ tó ní ààlà nípa lílo àwọn àlẹ̀mọ́ tí o ti fipamọ́ "
+"tàbí àtúnṣe àlẹ̀mọ́ tí a tẹ̀ sí irú tó yẹ. Ó ń lo ìbéèrè "
+"Calendar/Board/Overview ìbílẹ̀, pẹ̀lú àwọn àlẹ̀mọ́ metadata iṣẹ́ àtúnṣe, "
+"taxonomy, Checklists, SEO àti Revisions tó ń ṣiṣẹ́. Ohun kọ̀ọ̀kan tí a dá "
+"padà nílò àṣẹ kíkà/àtúnṣe. Kò yí àwọn ààyò tí a fipamọ́ padà."
+
+#: core/Mcp/Display.php:52
+msgid "Read Planner view configuration"
+msgstr "Ka ìṣètò ìwò Planner"
+
+#: core/Mcp/Display.php:53
+msgid ""
+"Discover native ordered columns/filters, custom labels and active "
+"integration choices for Calendar, Board or Overview. Calendar supports "
+"filters only. Native Pro, Checklists, SEO and Revisions filters supply "
+"their own choices."
+msgstr ""
+"Ṣàwárí àwọn ọ̀wọ̀n/àlẹ̀mọ́ ìbílẹ̀ tí a tò, àwọn àmì àṣà àti àwọn àṣàyàn "
+"ìṣọ̀kan tó ń ṣiṣẹ́ fún Calendar, Board tàbí Overview. Calendar ń ṣe "
+"àtìlẹ́yìn fún àwọn àlẹ̀mọ́ nìkan. Àwọn àlẹ̀mọ́ Pro, Checklists, SEO àti "
+"Revisions ìbílẹ̀ ń pèsè àwọn àṣàyàn tiwọn."
+
+#: core/Mcp/Display.php:60
+msgid "Configure Planner columns and filters"
+msgstr "Ṣètò àwọn ọ̀wọ̀n àti àlẹ̀mọ́ Planner"
+
+#: core/Mcp/Display.php:61
+msgid ""
+"Replace one ordered list of native columns or filters using discovered "
+"identifiers and expected_hash. Custom metadata keys require explicit "
+"labels; credentials and protected security metadata are rejected. Other "
+"view settings remain unchanged. dry_run validates without writing."
+msgstr ""
+"Rọ́pò àkójọ kan tí a tò ti àwọn ọ̀wọ̀n tàbí àlẹ̀mọ́ ìbílẹ̀ nípa lílo àwọn "
+"ìdánimọ̀ tí a ṣàwárí àti expected_hash. Àwọn kọ́kọ́rọ́ metadata àṣà nílò "
+"àwọn àmì pàtó; a kọ àwọn ìwé-ẹ̀rí àti metadata ààbò tí a dáàbò bo. Àwọn ètò "
+"ìwò mìíràn kò ní yí padà. dry_run ń fìdí rẹ̀ múlẹ̀ láìkọ ohunkóhun."
+
+#: core/Mcp/Display.php:71
+msgid "Find custom view metadata keys"
+msgstr "Wa àwọn kọ́kọ́rọ́ metadata ìwò àṣà"
+
+#: core/Mcp/Display.php:72
+msgid ""
+"Search up to 20 existing metadata identifiers through native Planner "
+"discovery. No values are exposed; protected/security keys are withheld."
+msgstr ""
+"Ṣàwárí tó pọ̀ jù lọ àwọn ìdánimọ̀ metadata tó ti wà tẹ́lẹ̀ 20 nípasẹ̀ "
+"ìṣàwárí Planner ìbílẹ̀. A kò fi àwọn iye hàn; a kò ní fi àwọn kọ́kọ́rọ́ "
+"ààbò hàn."
+
+#: core/Mcp/Display.php:288
+msgid "Your view filters changed. Read them again."
+msgstr "Àwọn àlẹ̀mọ́ ìwò rẹ ti yí padà. Ka wọn lẹ́ẹ̀kan sí i."
+
+#: core/Mcp/Editorial.php:15
+msgid "Reorder all editorial fields"
+msgstr "Tún gbogbo àwọn pápá iṣẹ́ àtúnṣe tò"
+
+#: core/Mcp/Editorial.php:16
+msgid ""
+"Replace the order of all native Editorial Fields, supplying every field ID "
+"and its current expected_hash from discovery. All definitions are validated "
+"before native position updates. dry_run does not write. A failed "
+"multi-field update reports confirmed IDs."
+msgstr ""
+"Rọ́pò ìtò gbogbo àwọn Pápá Iṣẹ́ Àtúnṣe ìbílẹ̀, kí o sì pèsè gbogbo ID pápá "
+"àti expected_hash rẹ̀ lọ́wọ́lọ́wọ́ láti inú ìṣàwárí. A máa fìdí gbogbo "
+"ìtumọ̀ múlẹ̀ kí a tó ṣe àtúnṣe ipò ìbílẹ̀. dry_run kò kọ ohunkóhun. Bí "
+"àtúnṣe pápá púpọ̀ bá kùnà, yóò ròyìn àwọn ID tí a fìdí múlẹ̀."
+
+#: core/Mcp/Editorial.php:27
+msgid "Discover editorial fields"
+msgstr "Ṣàwárí àwọn pápá iṣẹ́ àtúnṣe"
+
+#: core/Mcp/Editorial.php:28
+msgid ""
+"Read native Editorial Fields, their exact definition schema, types, "
+"dropdown choices, post-type applicability and revisions. Includes checkbox, "
+"text, paragraph, number, date, location and user fields."
+msgstr ""
+"Ka àwọn Pápá Iṣẹ́ Àtúnṣe ìbílẹ̀, ètò ìtumọ̀ pàtó wọn, àwọn irú, àwọn àṣàyàn "
+"àkójọ ìsàlẹ̀, ìbámu post type àti àwọn àtúnṣe. Ó ní àwọn pápá àpótí àṣàyàn, "
+"ọ̀rọ̀, ìpínrọ̀, nọ́ńbà, ọjọ́, ibi àti olùlò."
+
+#: core/Mcp/Editorial.php:37
+msgid "Create or edit an editorial field"
+msgstr "Ṣẹ̀dá tàbí ṣàtúnṣe pápá àtúnyẹ̀wò"
+
+#: core/Mcp/Editorial.php:38
+msgid ""
+"Create or patch a native Editorial Field definition using discovered fields "
+"and choices. Existing definitions require expected_hash; existing slug/type "
+"cannot be changed because native post values depend on them. Preserves "
+"unrelated fields. dry_run validates without creating terms."
+msgstr ""
+"Ṣẹ̀dá tàbí ṣe àtúnṣe ìtumọ̀ Pápá Àtúnyẹ̀wò abinibi nípa lílo àwọn pápá àti "
+"àṣàyàn tí a ṣàwárí. Àwọn ìtumọ̀ tó ti wà nílò expected_hash; a kò lè yí "
+"slug/type tó ti wà padà nítorí pé àwọn iye ìfiránṣẹ́ abinibi sinmi lé wọn. "
+"Ó pa àwọn pápá mìíràn tí kò ní í ṣe mọ́ èyí mọ́. dry_run máa ń fìdí rẹ̀ "
+"múlẹ̀ láìṣẹ̀dá àwọn ọ̀rọ̀ taxonomy."
+
+#: core/Mcp/Editorial.php:46
+msgid "Delete an editorial field"
+msgstr "Pa pápá àtúnyẹ̀wò rẹ́"
+
+#: core/Mcp/Editorial.php:47
+msgid ""
+"Delete one native Editorial Field definition with its current revision. "
+"Uses native taxonomy deletion and cache refresh. Existing post metadata "
+"follows the native deletion behavior. dry_run checks access without "
+"deleting."
+msgstr ""
+"Pa ìtumọ̀ Pápá Àtúnyẹ̀wò abinibi kan ṣoṣo rẹ́ pẹ̀lú àtúnyẹ̀wò rẹ̀ "
+"lọ́wọ́lọ́wọ́. Ó ń lo píparẹ́ taxonomy abinibi àti títún cache ṣe. Àwọn "
+"metadata ìfiránṣẹ́ tó ti wà yóò tẹ̀lé ìhùwàsí píparẹ́ abinibi. dry_run máa "
+"ń ṣàyẹ̀wò ààyè láìpà á rẹ́."
+
+#: core/Mcp/Editorial.php:57
+msgid "Read a post’s editorial fields"
+msgstr "Ka àwọn pápá àtúnyẹ̀wò ìfiránṣẹ́ kan"
+
+#: core/Mcp/Editorial.php:58
+msgid ""
+"Read fields applicable to one editable post, their JSON schemas, native "
+"stored values and revision. Requires the filtered editorial-field view "
+"capability plus edit_post/read_post. Dates use the native YYYY-MM-DD HH:MM "
+"control format; empty values clear metadata."
+msgstr ""
+"Ka àwọn pápá tó kan ìfiránṣẹ́ kan tí a lè ṣàtúnṣe, àwọn ìlànà JSON wọn, "
+"àwọn iye abinibi tí a tọ́jú àti àtúnyẹ̀wò. Ó nílò agbára ìwo pápá àtúnyẹ̀wò "
+"tí a ṣe àlẹ̀mọ́ pẹ̀lú edit_post/read_post. Ọjọ́ máa ń lo ìṣàkóso ìṣètò "
+"abinibi YYYY-MM-DD HH:MM; àwọn iye òfo máa ń pa metadata rẹ́."
+
+#: core/Mcp/Editorial.php:65
+msgid "Update a post’s editorial fields"
+msgstr "Ṣe àtúnṣe àwọn pápá àtúnyẹ̀wò ìfiránṣẹ́ kan"
+
+#: core/Mcp/Editorial.php:66
+msgid ""
+"Patch only supplied native Editorial Field slugs using get-editorial-values "
+"discovery and expected_hash. All types, dates, user/role restrictions and "
+"dropdown choices are validated before writing. Omitted fields and term "
+"counts are preserved. Native zero/empty clearing semantics apply. dry_run "
+"previews without saving or firing field-update hooks."
+msgstr ""
+"Ṣe àtúnṣe àwọn slug Pápá Àtúnyẹ̀wò abinibi tí a pèsè nìkan nípa lílo ìwádìí "
+"get-editorial-values àti expected_hash. A máa fìdí gbogbo irú, ọjọ́, àwọn "
+"ìdíwọ́ olùlò/ipa àti àṣàyàn àkójọ-sílẹ̀ múlẹ̀ kíkọ́kọ́ kí a tó kọ "
+"ohunkóhun. A pa àwọn pápá tí a kò dárúkọ àti iye ọ̀rọ̀ taxonomy mọ́. Àwọn "
+"ìlànà ìbáṣepọ̀ ìparẹ́ abinibi fún iye òdo/òfo ló wúlò. dry_run máa ń "
+"ṣàfihàn àbájáde láìfi pamọ́ tàbí pe àwọn hook ìmúdójúìwọ̀n pápá."
+
+#: core/Mcp/Editorial.php:92
+msgid "Supply every editorial field in the desired order."
+msgstr "Pèsè gbogbo pápá àtúnyẹ̀wò ní ìtòlẹ́sẹẹsẹ tí o fẹ́."
+
+#: core/Mcp/Editorial.php:165
+#: modules/editorial-metadata/editorial-metadata.php:1549
+msgid "Editorial field not found."
+msgstr "A kò rí pápá àtúnyẹ̀wò náà."
+
+#: core/Mcp/Editorial.php:174
+msgid "Existing field slug and type are fixed by the native data model."
+msgstr "Slug àti irú pápá tó ti wà ti jẹ́ èyí tí àwòṣe dátà abinibi pinnu."
+
+#: core/Mcp/Editorial.php:196
+msgid "This editorial field name or slug is already in use."
+msgstr "Orúkọ tàbí slug pápá àtúnyẹ̀wò yìí ti wà ní lílò tẹ́lẹ̀."
+
+#: core/Mcp/Editorial.php:322
+msgid "Editorial fields changed. Read them again."
+msgstr "Àwọn pápá àtúnyẹ̀wò ti yí padà. Kà wọ́n lẹ́ẹ̀kansi."
+
+#: core/Mcp/Maintenance.php:15
+msgid "Read Planner dashboard content"
+msgstr "Ka àkóónú dashboard Planner"
+
+#: core/Mcp/Maintenance.php:16
+msgid ""
+"Read native unpublished status counts or your own followed content. "
+"Requires the enabled native widget and edit_posts. Counts additionally "
+"require edit_others_posts and read_private_posts; followed items require "
+"per-post read/edit access. No other user subscriptions are queried."
+msgstr ""
+"Ka iye ipò àìtẹ̀jáde abinibi tàbí àkóónú tí o fúnra rẹ̀ ń tẹ̀lé. Ó nílò "
+"widget abinibi tí a ti mú ṣiṣẹ́ àti edit_posts. Iye náà tún nílò "
+"edit_others_posts àti read_private_posts; àwọn ohun tí a ń tẹ̀lé nílò ààyè "
+"kíkà/ṣíṣe àtúnṣe fún ìfiránṣẹ́ kọ̀ọ̀kan. A kò béèrè nípa ìforúkọsílẹ̀ olùlò "
+"mìíràn kankan."
+
+#: core/Mcp/Maintenance.php:23
+msgid "Rotate the Calendar feed key"
+msgstr "Yí kọ́kọ́rọ́ ìkànnì Calendar padà"
+
+#: core/Mcp/Maintenance.php:24
+msgid ""
+"Invalidate existing authenticated Calendar subscription links using the "
+"revision from Calendar settings discovery. The new credential is never "
+"returned. Requires manage_options and an enabled Calendar. dry_run does not "
+"rotate the key."
+msgstr ""
+" sọ àwọn ìjápọ̀ ìforúkọsílẹ̀ Calendar tí a ti fìdí rẹ̀ múlẹ̀ tẹ́lẹ̀ di "
+"aláìṣiṣẹ́ nípa lílo àtúnyẹ̀wò láti inú ìwádìí àwọn ètò Calendar. A kì í dá "
+"ìwé-ẹ̀rí tuntun padà rí. Ó nílò manage_options àti Calendar tí a ti mú "
+"ṣiṣẹ́. dry_run kì í yí kọ́kọ́rọ́ náà padà."
+
+#: core/Mcp/Maintenance.php:35
+msgid "Inspect Edit Flow migration status"
+msgstr "Ṣàyẹ̀wò ipò ìṣípadà Edit Flow"
+
+#: core/Mcp/Maintenance.php:36
+msgid ""
+"Read a revision and counts for a native Edit Flow migration stage. Raw "
+"options, user data and metadata are never returned. User and content "
+"permissions are checked for affected objects."
+msgstr ""
+"Ka àtúnyẹ̀wò àti iye fún ìpele ìṣípadà Edit Flow abinibi kan. A kì í dá "
+"àwọn àṣàyàn aise, dátà olùlò àti metadata padà rí. A máa ń ṣàyẹ̀wò àṣẹ "
+"olùlò àti àkóónú fún àwọn ohun tí ó kan."
+
+#: core/Mcp/Maintenance.php:43
+msgid "Run an Edit Flow migration stage"
+msgstr "Ṣiṣe ìpele ìṣípadà Edit Flow kan"
+
+#: core/Mcp/Maintenance.php:44
+msgid ""
+"Run one native migration stage using expected_hash from status discovery. "
+"Affected users and posts must be editable; configuration locks and network "
+"permissions apply. dry_run validates without writing. These native stages "
+"are not transactional; inspect status after any unconfirmed failure. Stages "
+"are bounded to 1000 source records/objects."
+msgstr ""
+"Ṣiṣe ìpele ìṣípadà abinibi kan nípa lílo expected_hash láti inú ìwádìí ipò. "
+"Àwọn olùlò àti ìfiránṣẹ́ tí ó kan gbọdọ̀ ṣeé ṣàtúnṣe; àwọn ìdènà ìṣètò àti "
+"àṣẹ nẹ́tíwọ́ọ̀kì sì kan. dry_run máa ń fìdí rẹ̀ múlẹ̀ láìkọ ohunkóhun. Àwọn "
+"ìpele abinibi wọ̀nyí kì í ṣe ti ìṣòwò kan ṣoṣo; ṣàyẹ̀wò ipò lẹ́yìn ìkùnà "
+"èyíkéyìí tí a kò fìdí rẹ̀ múlẹ̀. A ti fi ààlà sí àwọn ìpele náà sí "
+"àkọsílẹ̀/orísun ohun 1000."
+
+#: core/Mcp/Maintenance.php:54
+msgid "Read the Planner dashboard note"
+msgstr "Ka àkíyèsí dashboard Planner"
+
+#: core/Mcp/Maintenance.php:55
+msgid ""
+"Read the native dashboard notepad and its revision. Requires the enabled "
+"notepad and native note editing capability."
+msgstr ""
+"Ka pátákó-àkọsílẹ̀ dashboard abinibi àti àtúnyẹ̀wò rẹ̀. Ó nílò "
+"pátákó-àkọsílẹ̀ tí a ti mú ṣiṣẹ́ àti agbára àtúnṣe àkọsílẹ̀ abinibi."
+
+#: core/Mcp/Maintenance.php:62
+msgid "Update the Planner dashboard note"
+msgstr "Ṣe àtúnṣe àkíyèsí dashboard Planner"
+
+#: core/Mcp/Maintenance.php:63
+msgid ""
+"Update the current native notepad using expected_hash. Native plain-text "
+"sanitization and object permission checks apply. dry_run does not save."
+msgstr ""
+"Ṣe àtúnṣe pátákó-àkọsílẹ̀ abinibi lọ́wọ́lọ́wọ́ nípa lílo expected_hash. "
+"Ìmọ́tótó ọ̀rọ̀ lásán abinibi àti àyẹ̀wò àṣẹ ohun ló wúlò. dry_run kì í fi "
+"pamọ́."
+
+#: core/Mcp/Maintenance.php:72
+msgid "Read Planner diagnostics status"
+msgstr "Ka ipò àyẹ̀wò Planner"
+
+#: core/Mcp/Maintenance.php:73
+msgid ""
+"Read only the native debug log existence, size and revision. Raw log data, "
+"paths, message payloads and credentials are excluded."
+msgstr ""
+"Ka wíwà, ìwọ̀n àti àtúnyẹ̀wò àkọsílẹ̀ ìṣàwárí aṣìṣe abinibi nìkan. A kò fi "
+"dátà àkọsílẹ̀ aise, àwọn ọ̀nà, àwọn àkóónú ìfiránṣẹ́ àti àwọn ìwé-ẹ̀rí kún "
+"un."
+
+#: core/Mcp/Maintenance.php:80
+msgid "Clear the Planner debug log"
+msgstr "Pa àkọsílẹ̀ ìṣàwárí aṣìṣe Planner rẹ́"
+
+#: core/Mcp/Maintenance.php:81
+msgid ""
+"Delete the native Planner log using its current revision and native "
+"capability. No arbitrary path is accepted. dry_run does not delete."
+msgstr ""
+"Pa àkọsílẹ̀ Planner abinibi rẹ́ nípa lílo àtúnyẹ̀wò rẹ̀ lọ́wọ́lọ́wọ́ àti "
+"agbára abinibi. A kò gba ọ̀nà àìdánimọ̀ kankan. dry_run kì í pa á rẹ́."
+
+#: core/Mcp/Maintenance.php:121
+msgid "Metadata migration is locked by site configuration."
+msgstr "Ìṣípadà metadata jẹ́ títìpa lábẹ́ ìṣètò ojúlé."
+
+#: core/Mcp/Maintenance.php:126
+msgid "Use native migration administration for datasets larger than 1000 records."
+msgstr "Lo ìṣàkóso ìṣípadà abinibi fún àwọn àkójọ dátà tó ní àkọsílẹ̀ tó ju 1000 lọ."
+
+#: core/Mcp/Maintenance.php:137
+msgid ""
+"Resolve conflicting legacy and Planner metadata in native administration "
+"first."
+msgstr " kọ́kọ́ yanjú ìjà láàárín metadata àtijọ́ àti ti Planner ní ìṣàkóso abinibi."
+
+#: core/Mcp/Maintenance.php:241
+msgid "The dashboard note changed. Read it again."
+msgstr "Àkíyèsí dashboard ti yí padà. Kà á lẹ́ẹ̀kansi."
+
+#: core/Mcp/Maintenance.php:267
+msgid "The debug log changed. Read it again."
+msgstr "Àkọsílẹ̀ ìṣàwárí aṣìṣe ti yí padà. Kà á lẹ́ẹ̀kansi."
+
+#: core/Mcp/Notifications.php:17
+msgid "Read an editorial discussion"
+msgstr "Ka ìjíròrò àtúnyẹ̀wò kan"
+
+#: core/Mcp/Notifications.php:18
+msgid ""
+"Read a bounded page of private editorial comments across permitted posts or "
+"on one editable/readable post. Cross-post browsing requires edit_posts; "
+"search and author_id filters are supported. Returns author IDs and "
+"permitted attachment IDs without email/IP/user-agent data. Requires "
+"Editorial Comments enabled for this post type."
+msgstr ""
+"Ka ojú-ewé díẹ̀ ti àwọn àkíyèsí àtúnyẹ̀wò àṣírí lórí àwọn ìfiránṣẹ́ tí a "
+"fún ní àṣẹ tàbí lórí ìfiránṣẹ́ kan tí a lè ṣàtúnṣe/kà. Ìwákiri káàkiri "
+"ọ̀pọ̀ ìfiránṣẹ́ nílò edit_posts; àwárí àti àwọn àlẹ̀mọ́ author_id ṣeé lò. Ó "
+"dá àwọn ID òǹkọ̀wé àti ID àfikún tí a fún ní àṣẹ padà láìsí dátà "
+"ímeèlì/IP/user-agent. Ó nílò kí a mú Editorial Comments ṣiṣẹ́ fún irú "
+"ìfiránṣẹ́ yìí."
+
+#: core/Mcp/Notifications.php:25
+msgid "Add or edit an editorial comment"
+msgstr "Fi àkíyèsí àtúnyẹ̀wò kún un tàbí ṣàtúnṣe rẹ̀"
+
+#: core/Mcp/Notifications.php:26
+msgid ""
+"Add a comment/reply or edit an existing editorial comment through the "
+"native lifecycle and notification hooks. Editing requires the native "
+"own/others comment capability and expected_hash. Attachments must be "
+"readable/editable existing media. dry_run checks without saving, sending "
+"notifications or altering files."
+msgstr ""
+"Fi àkíyèsí/ìdáhùn kún un tàbí ṣàtúnṣe àkíyèsí àtúnyẹ̀wò tó ti wà nípasẹ̀ "
+"ìlànà ìgbésí-ayé abinibi àti àwọn hook ìfitónilétí. Ṣíṣe àtúnṣe nílò agbára "
+"ìkíyèsí ti ara ẹni/ti àwọn ẹlòmíràn abinibi àti expected_hash. Àwọn àfikún "
+"gbọ́dọ̀ jẹ́ mídia tó ti wà tí a lè kà/ṣàtúnṣe. dry_run máa ń ṣàyẹ̀wò láìfi "
+"pamọ́, láìfi ìfitónilétí ránṣẹ́ tàbí yí àwọn fáìlì padà."
+
+#: core/Mcp/Notifications.php:36
+msgid "Delete an editorial comment"
+msgstr "Pa àkíyèsí àtúnyẹ̀wò rẹ́"
+
+#: core/Mcp/Notifications.php:37
+msgid ""
+"Trash one native editorial comment, or permanently delete an already "
+"trashed comment, with expected_hash and own/others deletion capability. "
+"Native comments with replies cannot be deleted. dry_run validates without "
+"changing the discussion."
+msgstr ""
+"Fi àkíyèsí àtúnyẹ̀wò abinibi kan ṣoṣo sínú pàǹtí, tàbí pa àkíyèsí tó ti wà "
+"nínú pàǹtí rẹ́ pátápátá, pẹ̀lú expected_hash àti agbára pípa ti ara ẹni/ti "
+"àwọn ẹlòmíràn. A kò lè pa àwọn àkíyèsí abinibi tó ní ìdáhùn rẹ́. dry_run "
+"máa ń fìdí rẹ̀ múlẹ̀ láìyí ìjíròrò náà padà."
+
+#: core/Mcp/Notifications.php:47
+msgid "Read post notification followers"
+msgstr "Ka àwọn ọmọlẹ́yìn ìfitónilétí àkọsílẹ̀"
+
+#: core/Mcp/Notifications.php:48
+msgid ""
+"Read native user, role, group and email follow selections for one editable "
+"post. Native email recipient addresses are included only for an authorized "
+"editable post. Includes expected_hash for supported follower patches."
+msgstr ""
+"Ka àwọn ààyò ìtẹ̀lé abinibi ti olùmúlò, ipa, ẹgbẹ́ àti ímeèlì fún àkọsílẹ̀ "
+"kan tí a lè ṣàtúnṣe. Àwọn àdírẹ́sì olùgbà ímeèlì abinibi wà nínú rẹ̀ fún "
+"àkọsílẹ̀ tí a lè ṣàtúnṣe tí a sì fún ní àṣẹ rẹ̀ nìkan. Ó ní expected_hash "
+"fún àwọn àtúnṣe olùgbọ́lẹ̀ tí a ṣe àtìlẹ́yìn fún."
+
+#: core/Mcp/Notifications.php:55
+msgid "Update post notification followers"
+msgstr "Ṣàtúnṣe àwọn ọmọlẹ́yìn ìfitónilétí àkọsílẹ̀"
+
+#: core/Mcp/Notifications.php:56
+msgid ""
+"Patch native user, role, group or email follower lists using expected_hash. "
+"Omitted follower selections remain unchanged. Every ID/role is validated "
+"before native taxonomy relationship writes. Requires "
+"edit_post_subscriptions and object edit/read access. dry_run previews "
+"without writing."
+msgstr ""
+"Ṣe àtúnṣe àwọn àkójọ olùmúlò, ipa, ẹgbẹ́ tàbí olùgbọ́lẹ̀ ímeèlì abinibi "
+"nípa lílo expected_hash. Àwọn ààyò olùgbọ́lẹ̀ tí a kò darúkọ dúró bí wọ́n "
+"ti rí. A ó fìdí gbogbo ID/ipa múlẹ̀ kí a tó kọ ìbáṣepọ̀ taxonomy abinibi. Ó "
+"nílò edit_post_subscriptions àti àṣẹ láti ṣàtúnṣe/kà ohun náà. dry_run ṣe "
+"àyẹ̀wò àbájáde láìkọ ohunkóhun."
+
+#: core/Mcp/Notifications.php:68
+msgid "Read user notification channels"
+msgstr "Ka àwọn ọ̀nà ìfitónilétí olùmúlò"
+
+#: core/Mcp/Notifications.php:69
+msgid ""
+"Read a user’s native workflow channel preferences. Requires "
+"pp_set_notification_channel and edit_user for that user. Includes available "
+"email/mute and active Pro Slack choices, with no OAuth tokens."
+msgstr ""
+"Ka àwọn ààyò ọ̀nà ìbánisọ̀rọ̀ iṣẹ́ ìṣàn abinibi ti olùmúlò kan. Ó nílò "
+"pp_set_notification_channel àti edit_user fún olùmúlò náà. Ó ní àwọn àṣàyàn "
+"ímeèlì/dákẹ́ àti Slack Pro tó ń ṣiṣẹ́, láìsí àmì ìfọwọ́sí OAuth."
+
+#: core/Mcp/Notifications.php:76
+msgid "Update user notification channels"
+msgstr "Ṣàtúnṣe àwọn ọ̀nà ìfitónilétí olùmúlò"
+
+#: core/Mcp/Notifications.php:77
+msgid ""
+"Patch native per-workflow user channel choices using expected_hash. Every "
+"workflow, channel and user permission is checked before writes. Use email, "
+"mute, or Slack when available; Slack destinations require active Pro. "
+"Omitted preferences remain. dry_run sends no messages and stores nothing."
+msgstr ""
+"Ṣe àtúnṣe àwọn àṣàyàn ọ̀nà ìbánisọ̀rọ̀ abinibi fún olùmúlò kọ̀ọ̀kan àti "
+"iṣẹ́ ìṣàn nípa lílo expected_hash. A ó ṣàyẹ̀wò gbogbo iṣẹ́ ìṣàn, ọ̀nà "
+"ìbánisọ̀rọ̀ àti àṣẹ olùmúlò kí a tó kọ ohunkóhun. Lo ímeèlì, dákẹ́, tàbí "
+"Slack tí ó bá wà; àwọn ibi tí a ń fi Slack ránṣẹ́ nílò Pro tó ń ṣiṣẹ́. Àwọn "
+"ààyò tí a kò darúkọ dúró bí wọ́n ti rí. dry_run kì í fi ránṣẹ́ tàbí tọ́jú "
+"ohunkóhun."
+
+#: core/Mcp/Notifications.php:88
+msgid "Read Planner delivery status"
+msgstr "Ka ipò ìfijiṣẹ́ Planner"
+
+#: core/Mcp/Notifications.php:89
+msgid ""
+"Read a bounded page of native notification log status. Every referenced "
+"post/workflow requires object access; cross-site records are excluded. "
+"Message bodies, email addresses, raw errors, credentials and cron payloads "
+"are never returned."
+msgstr ""
+"Ka ojú-ewé díẹ̀ kan tí iye rẹ̀ ní ààlà ti ipò àkọsílẹ̀ ìfitónilétí abinibi. "
+"Ohun èlò ìfiránṣẹ́/ìṣàn iṣẹ́ kọ̀ọ̀kan tí a tọ́ka sí nílò àṣẹ sí ohun náà; a "
+"yọ àwọn àkọsílẹ̀ láti ojúlé mìíràn kúrò. A kì í dá àwọn ara ìfiránṣẹ́, "
+"àdírẹ́sì ímeèlì, àṣìṣe àìlò, ìwé-ẹ̀rí àti ẹrù cron padà láé."
+
+#: core/Mcp/Notifications.php:96
+msgid "Archive or delete selected notification logs"
+msgstr "Fi àwọn àkọsílẹ̀ ìfitónilétí tí a yàn pamọ́ tàbí pa rẹ́"
+
+#: core/Mcp/Notifications.php:97
+msgid ""
+"Archive or delete up to 50 explicitly selected native delivery logs with "
+"their revisions. All permissions and objects are validated before changes. "
+"Deletion uses the native model and cancels that log’s associated queued "
+"task. dry_run does not cancel or delete anything. Partial failures report "
+"completed IDs."
+msgstr ""
+"Fi pamọ́ tàbí pa àwọn àkọsílẹ̀ ìfijiṣẹ́ abinibi tí a yàn ní pàtó, tó tó 50, "
+"pẹ̀lú àwọn àtúnyẹ̀wò wọn. A ó ṣàyẹ̀wò gbogbo àṣẹ àti ohun èlò kí a tó ṣe "
+"àyípadà. Ìparẹ́ máa ń lo àwòṣe abinibi, ó sì máa ń fagilé iṣẹ́ tó wà ní ìlà "
+"fún àkọsílẹ̀ náà. dry_run kì í fagilé tàbí pa ohunkóhun rẹ́. Àwọn ìkùnà apá "
+"kan máa ń ṣàfihàn àwọn ID tí iṣẹ́ parí lórí wọn."
+
+#: core/Mcp/Notifications.php:200
+msgid ""
+"Some editorial comment changes could not be confirmed. Read this discussion "
+"before retrying."
+msgstr ""
+"A kò lè fìdí díẹ̀ lára àwọn àyípadà àlàyé àtúnṣe múlẹ̀. Ka ìjíròrò yìí kí o "
+"tó tún gbìyànjú."
+
+#: core/Mcp/Notifications.php:218
+#: modules/editorial-comments/editorial-comments.php:808
+msgid "A comment with replies cannot be deleted."
+msgstr "A kò lè pa àlàyé kan tó ní àwọn ìdáhùn rẹ́."
+
+#: core/Mcp/Notifications.php:222
+#: core/Mcp/Workflows.php:258
+msgid "Trash is disabled. Use native administration for permanent deletion."
+msgstr "A ti pa Pàǹtírí. Lo ìṣàkóso abinibi láti pa rẹ́ títí láé."
+
+#: core/Mcp/Notifications.php:225
+msgid "Trash the comment before permanent deletion."
+msgstr "Fi àlàyé náà sínú Pàǹtírí kí o tó pa á rẹ́ títí láé."
+
+#: core/Mcp/Notifications.php:262
+msgid "Followers changed. Read them again."
+msgstr "Àwọn ọmọlẹ́yìn ti yípadà. Ka wọn lẹ́ẹ̀kan sí i."
+
+#: core/Mcp/Notifications.php:338
+msgid "Notification preferences changed. Read them again."
+msgstr "Àwọn ààyò ìfitónilétí ti yípadà. Ka wọn lẹ́ẹ̀kan sí i."
+
+#: core/Mcp/Registry.php:43
+msgid "Use the exact fields, types and choices returned by discovery."
+msgstr "Lo àwọn pápá, irú àti àṣàyàn pàtó tí ìṣàwárí dá padà."
+
+#: core/Mcp/Registry.php:48
+msgid "You do not have permission to use this Planner operation."
+msgstr "O kò ní àṣẹ láti lo iṣẹ́ Planner yìí."
+
+#: core/Mcp/Registry.php:71
+msgid "Invalid JSON type at %s."
+msgstr "Irú JSON kò bófin mu ní %s."
+
+#: core/Mcp/Registry.php:207
+msgid ""
+"Planner could not complete this operation. Inspect the current state before "
+"retrying; some changes may have been saved."
+msgstr ""
+"Planner kò lè parí iṣẹ́ yìí. Ṣàyẹ̀wò ipò lọ́wọ́lọ́wọ́ kí o tó tún gbìyànjú; "
+"ó ṣeé ṣe kí a ti fi àwọn àyípadà kan pamọ́."
+
+#: core/Mcp/Registry.php:237
+msgid "This object changed. Read it again before saving."
+msgstr "Ohun yìí ti yípadà. Ka á lẹ́ẹ̀kan sí i kí o tó tọ́jú rẹ̀."
+
+#: core/Mcp/Registry.php:242
+msgid ""
+"The operation could not be fully confirmed. Read the object before "
+"retrying; some changes may have been saved."
+msgstr ""
+"A kò lè fìdí iṣẹ́ náà múlẹ̀ pátápátá. Ka ohun náà kí o tó tún gbìyànjú; ó "
+"ṣeé ṣe kí a ti fi àwọn àyípadà kan pamọ́."
+
+#: core/Mcp/Settings.php:15
+msgid "Discover Planner features"
+msgstr "Ṣàwárí àwọn ẹ̀yà Planner"
+
+#: core/Mcp/Settings.php:16
+msgid ""
+"Discover Calendar, Content Board, Content Overview, Editorial Fields, "
+"Editorial Comments, notifications, dashboard, dependencies and Pro "
+"features. Each entry gives its settings schema and native module state. "
+"Secrets and license settings are not exposed."
+msgstr ""
+"Ṣàwárí Kalẹ́ńdà, Bọ́ọ̀dì Àkóónú, Àkópọ̀ Àkóónú, Àwọn Pápá Àtúnṣe, Àwọn "
+"Àlàyé Àtúnṣe, àwọn ìfitónilétí, dashboard, àwọn ìgbẹ́kẹ̀lé àti àwọn ẹ̀yà "
+"Pro. Àkọọlẹ̀ kọ̀ọ̀kan pèsè àwòrán ètò rẹ̀ àti ipò modulu abinibi. A kì í ṣí "
+"àwọn àṣírí àti ètò ìwé-àṣẹ payá."
+
+#: core/Mcp/Settings.php:24
+msgid "Read Planner settings"
+msgstr "Ka àwọn ètò Planner"
+
+#: core/Mcp/Settings.php:25
+msgid ""
+"Read one discovered Planner module, exact JSON types, native choices, "
+"defaults and its revision. For example calendar, content_board, "
+"notifications, editorial_metadata, or Pro reminders/slack."
+msgstr ""
+"Ka modulu Planner kan tí a ṣàwárí, àwọn irú JSON pàtó, àwọn àṣàyàn abinibi, "
+"àwọn àiyipada àkọ́kọ́ àti àtúnyẹ̀wò rẹ̀. Fún àpẹẹrẹ calendar, "
+"content_board, notifications, editorial_metadata, tàbí àwọn "
+"ìránnilétí/Slack Pro."
+
+#: core/Mcp/Settings.php:32
+msgid "Update Planner settings"
+msgstr "Ṣàtúnṣe àwọn ètò Planner"
+
+#: core/Mcp/Settings.php:33
+msgid ""
+"Patch supplied settings only, using the schema and expected_hash from "
+"get-plugin-settings. Native validators and configuration locks apply. "
+"dry_run validates without writing. Boolean JSON false is distinct from the "
+"string false. Empty lists clear list selections."
+msgstr ""
+"Ṣe àtúnṣe àwọn ètò tí a pèsè nìkan, ní lílo àwòrán ètò àti expected_hash "
+"láti get-plugin-settings. Àwọn olùdánwò abinibi àti àwọn ìdènà ìṣètò ṣì "
+"kan. dry_run máa ń fìdí wọn múlẹ̀ láìkọ ohunkóhun. JSON Boolean false yàtọ̀ "
+"sí ọ̀rọ̀ false. Àwọn àkójọ òfo máa ń mú àwọn àṣàyàn àkójọ kúrò."
+
+#: core/Mcp/Settings.php:41
+msgid "Enable or disable a Planner module"
+msgstr "Mú modulu Planner ṣiṣẹ́ tàbí dá a dúró"
+
+#: core/Mcp/Settings.php:42
+msgid ""
+"Change one native optional module switch using the revision returned by "
+"settings discovery. Mandatory/autoloaded modules cannot be disabled. "
+"Feature availability changes after the next request; refresh the AI "
+"connection after changes."
+msgstr ""
+"Yí ìṣàkóso modulu àṣàyàn abinibi kan padà ní lílo àtúnyẹ̀wò tí ìṣàwárí ètò "
+"dá padà. A kò lè dá àwọn modulu dandan/tí a ń kó sílẹ̀ láìfọwọ́sí dúró. "
+"Wíwà àwọn ẹ̀yà ara yóò yípadà lẹ́yìn ìbéèrè tó tẹ̀lé; tún ìsopọ̀ AI ṣe "
+"lẹ́yìn àwọn àyípadà."
+
+#: core/Mcp/Settings.php:65
+msgid ""
+"Native Calendar feed public visibility disables per-user visibility filters "
+"for subscription queries. Enable only when that wider visibility is "
+"intended."
+msgstr ""
+"Ìfihàn gbangba ti ìfọ́ọ̀dù Kalẹ́ńdà abinibi máa ń pa àwọn àlẹ̀mọ́ ìfihàn "
+"fún olùmúlò kọ̀ọ̀kan nígbà ìbéèrè ìforúkọsílẹ̀. Mú un ṣiṣẹ́ kìkì bí irú "
+"ìfihàn tó gbòòrò bẹ́ẹ̀ bá jẹ́ ohun tí a fẹ́."
+
+#: core/Mcp/Settings.php:129
+msgid "Planner module is unavailable in this edition."
+msgstr "Modulu Planner kò sí nínú ẹ̀dà yìí."
+
+#: core/Mcp/Settings.php:208
+msgid "Select at least one Calendar post type."
+msgstr "Yan ó kéré tán irú àkọsílẹ̀ Kalẹ́ńdà kan."
+
+#: core/Mcp/Settings.php:213
+msgid "This post type is enabled by site code."
+msgstr "Kóòdù ojúlé ló ti mú irú àkọsílẹ̀ yìí ṣiṣẹ́."
+
+#: core/Mcp/Settings.php:249
+#: core/Mcp/Settings.php:285
+msgid "Settings changed during validation. Read them again."
+msgstr "Àwọn ètò yípadà nígbà ìmúdájú. Ka wọn lẹ́ẹ̀kan sí i."
+
+#: core/Mcp/Settings.php:273
+msgid "Choose an optional native module."
+msgstr "Yan modulu abinibi àṣàyàn kan."
+
+#: core/Mcp/WorkflowFields.php:159
+msgid "Use Planner notification placeholders only."
+msgstr "Lo àwọn ààyè àfidípò ìfitónilétí Planner nìkan."
+
+#: core/Mcp/WorkflowFields.php:164
+msgid "This placeholder can expose protected data."
+msgstr "Ààyè àfidípò yìí lè ṣí dátà tí a dáàbò bò payá."
+
+#: core/Mcp/WorkflowFields.php:167
+msgid "Protected metadata placeholders are unavailable through MCP."
+msgstr "Àwọn ààyè metadata tí a dáàbò bò kò sí fún lílò nípasẹ̀ MCP."
+
+#: core/Mcp/WorkflowFields.php:236
+msgid "Conflicting values for the same native workflow field."
+msgstr "Àwọn iye tó ń tako ara wọn wà fún ààyè ìṣàn iṣẹ́ ìbílẹ̀ kan náà."
+
+#: core/Mcp/Workflows.php:15
+msgid "Discover notification workflow fields"
+msgstr "Ṣàwárí àwọn ààyè ìṣàn iṣẹ́ ìfitónilétí"
+
+#: core/Mcp/Workflows.php:16
+msgid ""
+"Read exact native workflow event, content, receiver, status/taxonomy "
+"filter, template and option schemas. Active Pro modules add before/after "
+"publishing timers and the network administrator receiver. Use these nested "
+"field names before saving; channels are selected in user notification "
+"preferences."
+msgstr ""
+"Ka àwọn ètò pàtó fún ìṣẹ̀lẹ̀ ìṣàn iṣẹ́ ìbílẹ̀, àkóónú, olùgbà, ipò/àlẹ̀mọ́ "
+"taxonomy, àdàkọ àti àṣàyàn. Àwọn modulu Pro tó ń ṣiṣẹ́ máa ń fi àwọn àago "
+"ṣáájú/ lẹ́yìn títẹ̀jáde àti olùgbà alákòóso nẹ́tíwọ́ọ̀kì kún un. Lo àwọn "
+"orúkọ ààyè inú ìpele wọ̀nyí kí o tó fipamọ́; a yan àwọn ọ̀nà ìfiranṣẹ́ nínú "
+"àwọn ààyò ìfitónilétí olùlò."
+
+#: core/Mcp/Workflows.php:23
+msgid "Find Planner notification workflows"
+msgstr "Wá àwọn ìṣàn iṣẹ́ ìfitónilétí Planner"
+
+#: core/Mcp/Workflows.php:24
+msgid ""
+"Find a bounded page of native notification workflows, including title, "
+"status and current revision. Requires native notification management and "
+"per-workflow access."
+msgstr ""
+"Wá ojú ìwé tó ní ààlà ti àwọn ìṣàn iṣẹ́ ìfitónilétí ìbílẹ̀, títí kan àkọlé, "
+"ipò àti àtúnyẹ̀wò lọ́wọ́lọ́wọ́. Ó nílò àṣẹ ìṣàkóso ìfitónilétí ìbílẹ̀ àti "
+"ààyè sí ìṣàn iṣẹ́ kọ̀ọ̀kan."
+
+#: core/Mcp/Workflows.php:31
+msgid "Read a notification workflow"
+msgstr "Ka ìṣàn iṣẹ́ ìfitónilétí kan"
+
+#: core/Mcp/Workflows.php:32
+msgid ""
+"Read native workflow configuration and expected_hash, including every "
+"supported active step and filter. Internal metadata and authentication "
+"credentials are excluded."
+msgstr ""
+"Ka ìṣètò ìṣàn iṣẹ́ ìbílẹ̀ àti expected_hash, pẹ̀lú gbogbo ìgbésẹ̀ àti "
+"àlẹ̀mọ́ tó ń ṣiṣẹ́ tí a ṣe àtìlẹ́yìn fún. A kò ní fi metadata inú àti ẹ̀rí "
+"ìfàṣẹsí hàn."
+
+#: core/Mcp/Workflows.php:39
+msgid "Create or update a notification workflow"
+msgstr "Ṣẹ̀dá tàbí ṣe àtúnṣe ìṣàn iṣẹ́ ìfitónilétí"
+
+#: core/Mcp/Workflows.php:40
+msgid ""
+"Create a draft or patch supplied native workflow fields. Existing workflows "
+"require expected_hash. Publish only after all configuration writes are "
+"verified. Native event/receiver classes persist values. dry_run validates "
+"choices, edition, object and content-scope permissions without writes or "
+"sending messages. Unconfirmed multi-step writes report the workflow ID and "
+"its active state; inspect it before retrying."
+msgstr ""
+"Ṣẹ̀dá àkọ́kọ́ tí a kò tíì tẹ̀jáde tàbí ṣe àtúnṣe sí àwọn ààyè ìṣàn iṣẹ́ "
+"ìbílẹ̀ tí a pèsè. Àwọn ìṣàn iṣẹ́ tó ti wà nílò expected_hash. Má ṣe tẹ̀jáde "
+"títí tí a ó fi fìdí gbogbo ìkọ̀wé ìṣètò múlẹ̀. Àwọn kíláàsì ìṣẹ̀lẹ̀/olùgbà "
+"ìbílẹ̀ ló ń tọ́jú àwọn iye. dry_run máa ń fìdí àwọn àṣàyàn, ẹ̀dà, àṣẹ ohun "
+"àti àṣẹ ààlà àkóónú múlẹ̀ láìkọ̀wé ohunkóhun tàbí fi àwọn ìfiránṣẹ́ ránṣẹ́. "
+"Bí a kò bá lè fìdí ìkọ̀wé onípele púpọ̀ múlẹ̀, a máa ròyìn ID ìṣàn iṣẹ́ àti "
+"ipò rẹ̀ tó ń ṣiṣẹ́; ṣàyẹ̀wò rẹ̀ kí o tó tún gbìyànjú."
+
+#: core/Mcp/Workflows.php:48
+msgid "Trash, restore or delete a notification workflow"
+msgstr ""
+"Fi ìṣàn iṣẹ́ ìfitónilétí sí inú àpò ìdọ̀tí, mú un padà bọ̀ sípò tàbí pa á "
+"rẹ́"
+
+#: core/Mcp/Workflows.php:49
+msgid ""
+"Use native workflow trash, restore and deletion with expected_hash and "
+"object permissions. Permanent deletion requires an already trashed "
+"workflow. dry_run checks without writing."
+msgstr ""
+"Lo àwọn iṣẹ́ ìbílẹ̀ láti fi ìṣàn iṣẹ́ sí inú àpò ìdọ̀tí, mú un padà bọ̀ "
+"sípò àti láti pa á rẹ́, pẹ̀lú expected_hash àti àwọn àṣẹ ohun. Ó gbọ́dọ̀ ti "
+"wà nínú àpò ìdọ̀tí kí a tó lè pa á rẹ́ títí láé. dry_run máa ń ṣàyẹ̀wò "
+"láìkọ̀wé ohunkóhun."
+
+#: core/Mcp/Workflows.php:59
+msgid "Export Planner notification workflows"
+msgstr "Ṣàgbéjáde àwọn ìṣàn iṣẹ́ ìfitónilétí Planner"
+
+#: core/Mcp/Workflows.php:60
+msgid ""
+"Export up to 50 authorized native notification configurations in the "
+"Planner MCP transfer format. Secrets, license keys and unrelated post "
+"metadata are excluded. Use import-workflows for validated copies."
+msgstr ""
+"Ṣàgbéjáde tó tó ààtò ìṣètò ìfitónilétí ìbílẹ̀ 50 tí a fún ní àṣẹ, ní ọ̀nà "
+"ìgbéjáde Planner MCP. A kò ní fi àwọn àṣírí, kọ́kọ́rọ́ ìwé-àṣẹ àti metadata "
+"ìfìwéránṣẹ́ tí kò ní í ṣe pẹ̀lú iṣẹ́ náà kún un. Lo import-workflows fún "
+"àwọn ẹ̀dà tí a fìdí rẹ̀ múlẹ̀."
+
+#: core/Mcp/Workflows.php:67
+msgid "Import Planner notification workflows"
+msgstr "Gbé àwọn ìṣàn iṣẹ́ ìfitónilétí Planner wọlé"
+
+#: core/Mcp/Workflows.php:68
+msgid ""
+"Import up to 50 typed workflow requests. All are validated before writing; "
+"dry_run previews the entire import. Native classes and edition/dependency "
+"rules apply. A later failure reports completed IDs and the failed index; it "
+"never claims an unchanged import."
+msgstr ""
+"Gbé tó àwọn ìbéèrè ìṣàn iṣẹ́ 50 tí a tẹ̀ sílẹ̀ gẹ́gẹ́ bí irú wọn wọlé. A ó "
+"fìdí gbogbo wọn múlẹ̀ kí a tó kọ ohunkóhun; dry_run máa ń ṣàfihàn gbogbo "
+"ìgbéwọlé náà ṣáájú. Àwọn kíláàsì ìbílẹ̀ àti àwọn òfin ẹ̀dà/ìgbẹ́kẹ̀lé ló "
+"kan. Bí ìkùnà bá wáyé lẹ́yìn náà, a máa ròyìn àwọn ID tó ti parí àti nọ́mbà "
+"atọ́ka ibi tí ìkùnà ti ṣẹlẹ̀; a kì í sọ pé ìgbéwọlé tí kò tíì parí ti yí "
+"padà."
+
+#: core/Mcp/Workflows.php:163
+msgid "A notification title is required."
+msgstr "A nílò àkọlé ìfitónilétí."
+
+#: core/Mcp/Workflows.php:244
+msgid ""
+"Workflow saving could not be confirmed. Inspect this workflow before "
+"retrying; it may remain inactive with partial changes."
+msgstr ""
+"A kò lè fìdí ìfipamọ́ ìṣàn iṣẹ́ múlẹ̀. Ṣàyẹ̀wò ìṣàn iṣẹ́ yìí kí o tó tún "
+"gbìyànjú; ó lè ṣì jẹ́ aláìṣiṣẹ́ pẹ̀lú àwọn ìyípadà díẹ̀."
+
+#: includes.php:127
+msgid ""
+"You're using PublishPress Planner Free. The Pro version has more features "
+"and support. %sUpgrade to Pro%s"
+msgstr ""
+"O ń lo PublishPress Planner Free. Ẹ̀dà Pro ní àwọn ẹ̀yà àti ìrànlọ́wọ́ sí "
+"i. %sLọ sí Pro%s"
+
+#: includes.php:161
+#: lib/Legacy/Util.php:216
+msgid "Upgrade to Pro"
+msgstr "Lọ sí Pro"
+
+#: lib/Legacy/Util.php:198
+msgid "Upgrade to PublishPress Planner Pro"
+msgstr "Lọ sí PublishPress Planner Pro"
+
+#: lib/Legacy/Util.php:203
+msgid "Enhance the power of PublishPress Planner with the Pro version:"
+msgstr "Mú agbára PublishPress Planner pọ̀ sí i pẹ̀lú ẹ̀dà Pro:"
+
+#: lib/Legacy/Util.php:206
+msgid "PublishPress Revisions integration"
+msgstr "Ìṣọ̀kan PublishPress Revisions"
+
+#: lib/Legacy/Util.php:207
+msgid "Slack integration for notifications"
+msgstr "Ìṣọ̀kan Slack fún àwọn ìfitónilétí"
+
+#: lib/Legacy/Util.php:208
+msgid "Send reminder notifications"
+msgstr "Fi àwọn ìfitónilétí ìránnilétí ránṣẹ́"
+
+#: lib/Legacy/Util.php:209
+msgid "Use post meta in notifications"
+msgstr "Lo metadata ìfìwéránṣẹ́ nínú àwọn ìfitónilétí"
+
+#: lib/Legacy/Util.php:210
+msgid "Modals so you can edit posts without changing screen"
+msgstr ""
+"Àwọn fèrèsé agbejade tó jẹ́ kí o ṣàtúnṣe àwọn ìfìwéránṣẹ́ láìyí ojú ìbòjú "
+"padà"
+
+#: lib/Legacy/Util.php:211
+msgid "Integration with SEO plugins"
+msgstr "Ìṣọ̀kan pẹ̀lú àwọn ohun itanna SEO"
+
+#: lib/Legacy/Util.php:212
+msgid "Remove PublishPress ads and branding"
+msgstr "Yọ àwọn ìpolówó àti àmì ìdámọ̀ PublishPress kúrò"
+
+#: lib/Legacy/Util.php:213
+msgid "Fast, professional support"
+msgstr "Ìrànlọ́wọ́ ọ̀jọ̀gbọ́n kíákíá"
+
+#: lib/Legacy/Util.php:223
+msgid "Need PublishPress Planner Support?"
+msgstr "Ṣé o nílò ìrànlọ́wọ́ PublishPress Planner?"
+
+#: lib/Legacy/Util.php:228
+msgid "If you need help or have a new feature request, let us know."
+msgstr "Bí o bá nílò ìrànlọ́wọ́ tàbí o ní àbá ẹ̀yà tuntun, jọ̀wọ́ jẹ́ kí a mọ̀."
+
+#: lib/Legacy/Util.php:229
+#: lib/Legacy/Util.php:230
+msgid "Request Support"
+msgstr "Béèrè fún ìrànlọ́wọ́"
+
+#: lib/Legacy/Util.php:239
+msgid "Detailed documentation is also available on the plugin website."
+msgstr "Àkọsílẹ̀ àlàyé tó kún rẹ́rẹ́ tún wà lórí ojúlé ohun itanna náà."
+
+#: lib/Legacy/Util.php:240
+#: lib/Legacy/Util.php:241
+msgid "View Knowledge Base"
+msgstr "Wo ibi ìpamọ́ ìmọ̀"
+
+#: lib/Notifications/Plugin.php:65
+#: modules/improved-notifications/improved-notifications.php:1178
+#: modules/notifications-log/library/NotificationsLogTable.php:511
+msgid "When to notify?"
+msgstr "Ìgbà wo la ó fi ìfitónilétí ránṣẹ́?"
+
+#: lib/Notifications/Plugin.php:66
+msgid "Filter the content?"
+msgstr "Ṣé a ó ṣe àlẹ̀mọ́ àkóónú náà?"
+
+#: lib/Notifications/Plugin.php:67
+#: modules/improved-notifications/improved-notifications.php:1198
+#: modules/notifications-log/library/NotificationsLogTable.php:513
+msgid "Who to notify?"
+msgstr "Ta ni a ó fi ìfitónilétí ránṣẹ́ sí?"
+
+#: lib/Notifications/Plugin.php:253
+#: lib/Notifications/Plugin.php:254
+msgid "Notification workflow updated."
+msgstr "A ṣe àtúnṣe ìṣàn iṣẹ́ ìfitónilétí."
+
+#: lib/Notifications/Plugin.php:255
+msgid "Notification workflow published."
+msgstr "A tẹ ìṣàn iṣẹ́ ìfitónilétí jáde."
+
+#: lib/Notifications/Plugin.php:256
+msgid "Notification workflow saved."
+msgstr "A ti fi ìṣàn iṣẹ ìfitónilétí pamọ́."
+
+#: lib/Notifications/Plugin.php:257
+msgid "Notification workflow submitted."
+msgstr "A ti fi ìṣàn iṣẹ ìfitónilétí ránṣẹ́."
+
+#: lib/Notifications/Plugin.php:259
+msgid "Notification workflow scheduled for: %s."
+msgstr "A ṣètò ìṣàn iṣẹ ìfitónilétí fún: %s."
+
+#: lib/Notifications/Plugin.php:262
+msgid "Notification workflow draft updated."
+msgstr "A ṣe àtúnṣe àkọ́kọ́ ìṣàn iṣẹ ìfitónilétí."
+
+#: lib/Notifications/Plugin.php:284
+msgid "%s notification workflow updated."
+msgid_plural "%s notification workflows updated."
+msgstr[0] "A ṣe àtúnṣe ìṣàn iṣẹ ìfitónilétí %s."
+msgstr[1] "A ṣe àtúnṣe àwọn ìṣàn iṣẹ ìfitónilétí %s."
+
+#: lib/Notifications/Plugin.php:290
+msgid "1 notification workflow not updated, somebody is editing it."
+msgstr "A kò ṣe àtúnṣe ìṣàn iṣẹ ìfitónilétí 1; ẹnìkan ń ṣàtúnṣe rẹ̀."
+
+#: lib/Notifications/Plugin.php:294
+msgid "%s notification workflow not updated, somebody is editing it."
+msgid_plural "%s notification workflows not updated, somebody is editing them."
+msgstr[0] "A kò ṣe àtúnṣe ìṣàn iṣẹ ìfitónilétí %s; ẹnìkan ń ṣàtúnṣe rẹ̀."
+msgstr[1] "A kò ṣe àtúnṣe àwọn ìṣàn iṣẹ ìfitónilétí %s; ẹnìkan ń ṣàtúnṣe wọn."
+
+#: lib/Notifications/Plugin.php:300
+msgid "%s notification workflow permanently deleted."
+msgid_plural "%s notification workflows permanently deleted."
+msgstr[0] "A ti pa ìṣàn iṣẹ ìfitónilétí %s rẹ́ títí láé."
+msgstr[1] "A ti pa àwọn ìṣàn iṣẹ ìfitónilétí %s rẹ́ títí láé."
+
+#: lib/Notifications/Plugin.php:306
+msgid "%s notification workflow moved to the Trash."
+msgid_plural "%s notification workflows moved to the Trash."
+msgstr[0] "A ti gbé ìṣàn iṣẹ ìfitónilétí %s lọ sí Àpò Ìdọ̀tí."
+msgstr[1] "A ti gbé àwọn ìṣàn iṣẹ ìfitónilétí %s lọ sí Àpò Ìdọ̀tí."
+
+#: lib/Notifications/Plugin.php:312
+msgid "%s notification workflow restored from the Trash."
+msgid_plural "%s notification workflows restored from the Trash."
+msgstr[0] "A ti mú ìṣàn iṣẹ ìfitónilétí %s padà láti inú Àpò Ìdọ̀tí."
+msgstr[1] "A ti mú àwọn ìṣàn iṣẹ ìfitónilétí %s padà láti inú Àpò Ìdọ̀tí."
+
+#: lib/Notifications/Plugin.php:346
+msgid "Please select at least one event"
+msgstr "Jọ̀wọ́ yan ó kéré tán ìṣẹ̀lẹ̀ kan"
+
+#: lib/Notifications/Plugin.php:379
+msgid "Not filtered"
+msgstr "A kò ṣe àlẹmọ̀"
+
+#: lib/Notifications/Table/Base.php:183
+msgid "Excerpt View"
+msgstr "Ìwò Àkótán"
+
+#: lib/Notifications/Table/Notifications.php:156
+#: lib/Notifications/Table/Workflows.php:142
+#: modules/calendar/library/calendar-methods.php:893
+#: modules/content-board/content-board.php:423
+#: modules/content-board/library/content-board-utilities.php:246
+#: modules/content-board/library/content-board-utilities.php:1161
+#: modules/content-overview/content-overview.php:430
+#: modules/content-overview/library/content-overview-utilities.php:485
+msgid "Title"
+msgstr "Àkọlé"
+
+#: lib/Notifications/Table/Notifications.php:157
+msgid "Message"
+msgstr "Ọ̀rọ̀"
+
+#: lib/Notifications/Table/Notifications.php:158
+#: modules/calendar/library/calendar-utilities.php:1063
+#: modules/content-board/library/content-board-utilities.php:120
+#: modules/content-overview/library/content-overview-methods.php:345
+#: modules/editorial-metadata/editorial-metadata.php:290
+#: modules/notifications-log/library/NotificationsLogTable.php:510
+msgid "Date"
+msgstr "Ọjọ́"
+
+#: lib/Notifications/Table/Notifications.php:159
+#: lib/Notifications/Table/Workflows.php:143
+#: modules/calendar/library/calendar-utilities.php:1058, fuzzy
+msgid "ID"
+msgstr "ID"
+
+#: lib/Notifications/Table/Notifications.php:235
+msgid "You don't have any notifications"
+msgstr "O kò ní ìfitónilétí kankan"
+
+#: lib/Notifications/Table/Workflows.php:217
+msgid "No workflows found."
+msgstr "A kò rí ìṣàn iṣẹ kankan."
+
+#: lib/Notifications/Workflow/Option/SkipUser.php:26
+msgid "Skip current user"
+msgstr "Fò ó fún olùlò lọ́wọ́lọ́wọ́"
+
+#: lib/Notifications/Workflow/Option/SkipUser.php:31
+msgid "Skip notifications for the user who triggered the action"
+msgstr "Fò àwọn ìfitónilétí fún olùlò tó fa ìgbésẹ̀ náà sílẹ̀"
+
+#: lib/Notifications/Workflow/Step/Channel/Email.php:31
+#: modules/editorial-comments/editorial-comments.php:1323
+msgid "Email"
+msgstr "Ímeèlì"
+
+#: lib/Notifications/Workflow/Step/Content/Main.php:29
+#: modules/calendar/library/calendar-methods.php:942
+#: modules/content-board/library/content-board-utilities.php:1209
+#: modules/content-overview/library/content-overview-utilities.php:533
+#: modules/improved-notifications/improved-notifications.php:1336
+#: views/workflow_help.html.php:2
+msgid "Content"
+msgstr "Àkóónú"
+
+#: lib/Notifications/Workflow/Step/Content/Main.php:53
+msgid "Subject"
+msgstr "Kókó ọ̀rọ̀"
+
+#: lib/Notifications/Workflow/Step/Content/Main.php:54
+msgid "Body"
+msgstr "Ara ọ̀rọ̀"
+
+#: lib/Notifications/Workflow/Step/Event/Editorial_Comment.php:24
+msgid "When an editorial comment is added"
+msgstr "Nígbà tí a bá fi àlàyé àtúnṣe kun"
+
+#: lib/Notifications/Workflow/Step/Event/Editorial_Comment.php:96
+msgid "Comment: %s (%d)"
+msgstr "Àlàyé: %s (%d)"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Post_Status.php:34
+msgid "When the status is changed"
+msgstr "Nígbà tí ipò bá yí padà"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Post_Status.php:35
+msgid "Previous status"
+msgstr "Ipò ìṣáájú"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Post_Status.php:36
+msgid "New status"
+msgstr "Ipò tuntun"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Post_Status.php:37
+msgid "- any status -"
+msgstr "- ipò èyíkéyìí -"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Post_Status.php:59
+msgid "New"
+msgstr "Tuntun"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Post_Status.php:64
+msgid "Auto-draft"
+msgstr "Àkọ́kọ́ aládàáṣe"
+
+#: lib/Notifications/Workflow/Step/Event/Filter/Taxonomies.php:34
+#: modules/calendar/library/calendar-utilities.php:1212
+#: modules/content-board/content-board.php:770
+#: modules/content-board/content-board.php:830
+#: modules/content-overview/content-overview.php:976
+#: modules/content-overview/content-overview.php:1043
+msgid "Taxonomies"
+msgstr "taxonomies"
+
+#: lib/Notifications/Workflow/Step/Event/Post_StatusTransition.php:28
+msgid "When the content is moved to a new status"
+msgstr "Nígbà tí a bá gbé àkóónú lọ sí ipò tuntun"
+
+#: lib/Notifications/Workflow/Step/Event/Post_StatusTransition.php:118
+msgid "Old post status: %s"
+msgstr "Ipò àtijọ́ ti ìfìwé: %s"
+
+#: lib/Notifications/Workflow/Step/Event/Post_StatusTransition.php:122
+msgid "New post status: %s"
+msgstr "Ipò tuntun ti ìfìwé: %s"
+
+#: lib/Notifications/Workflow/Step/Event/Post_TaxonomyUpdate.php:28
+msgid "When taxonomy is updated"
+msgstr "Nígbà tí a bá ṣe àtúnṣe taxonomy"
+
+#: lib/Notifications/Workflow/Step/Event/Post_Update.php:26
+msgid "When the content is updated"
+msgstr "Nígbà tí a bá ṣe àtúnṣe àkóónú"
+
+#: lib/Notifications/Workflow/Step/Event_Content/Category.php:24
+#: modules/calendar/library/calendar-utilities.php:1079
+msgid "Category"
+msgid_plural "Categories"
+msgstr[0] "Ẹ̀ka"
+msgstr[1] "Àwọn ẹ̀ka"
+
+#: lib/Notifications/Workflow/Step/Event_Content/Filter/Category.php:34
+#: modules/calendar/library/calendar-methods.php:925
+#: modules/content-board/library/content-board-utilities.php:1192
+#: modules/content-overview/library/content-overview-utilities.php:516
+msgid "Categories"
+msgstr "Àwọn ẹ̀ka"
+
+#: lib/Notifications/Workflow/Step/Event_Content/Filter/Post_Type.php:34
+#: modules/editorial-metadata/library/editorial-metadata-list-table.php:46
+msgid "Post Types"
+msgstr "Àwọn post type"
+
+#: lib/Notifications/Workflow/Step/Event_Content/Filter/Term.php:33
+msgid "Terms"
+msgstr "Àwọn ọ̀rọ̀"
+
+#: lib/Notifications/Workflow/Step/Event_Content/Post_Type.php:24
+msgid "Post type"
+msgstr "post type"
+
+#: lib/Notifications/Workflow/Step/Event_Content/Taxonomy.php:24
+msgid "Taxonomy"
+msgstr "taxonomy"
+
+#: lib/Notifications/Workflow/Step/Receiver/Author.php:26
+msgid "Authors of the content"
+msgstr "Àwọn òǹkọ̀wé àkóónú náà"
+
+#: lib/Notifications/Workflow/Step/Receiver/Author.php:96
+msgid "Authors"
+msgstr "Àwọn òǹkọ̀wé"
+
+#: lib/Notifications/Workflow/Step/Receiver/Follower.php:30
+msgid "Users who selected \"Notify me\" for the content"
+msgstr "Àwọn olùlò tí wọ́n yan \"Fi ìfitónilétí ránṣẹ́ sí mi\" fún àkóónú náà"
+
+#: lib/Notifications/Workflow/Step/Receiver/Follower.php:111
+msgid "role:%s"
+msgstr "ipa:%s"
+
+#: lib/Notifications/Workflow/Step/Receiver/Follower.php:135
+msgid "group %d: %s"
+msgstr "ẹgbẹ́ %d: %s"
+
+#: lib/Notifications/Workflow/Step/Receiver/Follower.php:156
+msgid "user"
+msgstr "olùlò"
+
+#: lib/Notifications/Workflow/Step/Receiver/Follower.php:171
+msgid "email"
+msgstr "ìmeèlì"
+
+#: lib/Notifications/Workflow/Step/Receiver/Follower.php:213
+msgid "\"Notify me\""
+msgstr "\"Fi ìfitónilétí ránṣẹ́ sí mi\""
+
+#: lib/Notifications/Workflow/Step/Receiver/Group.php:31
+msgid "Permission Groups"
+msgstr "Àwọn ẹgbẹ́ àṣẹ"
+
+#: lib/Notifications/Workflow/Step/Receiver/Group.php:237
+msgid "%d Group"
+msgid_plural "%d Groups"
+msgstr[0] "%d Ẹgbẹ́"
+msgstr[1] "%d Àwọn ẹgbẹ́"
+
+#: lib/Notifications/Workflow/Step/Receiver/ParentAuthor.php:26
+msgid "Authors of the parent page"
+msgstr "Àwọn òǹkọ̀wé ojú-ìwé òbí"
+
+#: lib/Notifications/Workflow/Step/Receiver/ParentAuthor.php:106
+msgid "Parent Page Authors"
+msgstr "Àwọn òǹkọ̀wé ojú-ìwé òbí"
+
+#: lib/Notifications/Workflow/Step/Receiver/RevisionAuthor.php:39
+msgid "Author of the revision"
+msgstr "Òǹkọ̀wé àtúnṣe náà"
+
+#: lib/Notifications/Workflow/Step/Receiver/RevisionAuthor.php:105
+msgid "Revision Author"
+msgstr "Òǹkọ̀wé àtúnṣe"
+
+#: lib/Notifications/Workflow/Step/Receiver/Role.php:188
+msgid "%d Role"
+msgid_plural "%d Roles"
+msgstr[0] "%d Ipa"
+msgstr[1] "%d Àwọn ipa"
+
+#: lib/Notifications/Workflow/Step/Receiver/Site_Admin.php:24
+#: lib/Notifications/Workflow/Step/Receiver/Site_Admin.php:73
+msgid "Site Administrator"
+msgstr "Alákòóso ojúlé"
+
+#: lib/Notifications/Workflow/Step/Receiver/User.php:167
+msgid "%d User"
+msgid_plural "%d Users"
+msgstr[0] "%d Olùlò"
+msgstr[1] "%d Àwọn olùlò"
+
+#: modules/async-notifications/async-notifications.php:71
+msgid "Async Notifications"
+msgstr "Àwọn ìfitónilétí aláìṣiṣẹpọ̀"
+
+#: modules/async-notifications/async-notifications.php:180
+msgid "Event: %s, Workflow ID: %s, Post ID: %s, User ID: %s"
+msgstr "Ìṣẹ̀lẹ̀: %s, ID ìṣàn iṣẹ́: %s, ID ìfiránṣẹ́: %s, ID olùlò: %s"
+
+#: modules/calendar/calendar.php:334
+#: modules/calendar/calendar.php:539
+#: modules/calendar/calendar.php:556
+#: modules/calendar/calendar.php:557
+msgid "Content Calendar"
+msgstr "Kàlẹ́ńdà Àkóónú"
+
+#: modules/calendar/calendar.php:359
+msgid "Post date updated."
+msgstr "A ti ṣe àtúnṣe ọjọ́ ìfiránṣẹ́."
+
+#: modules/calendar/calendar.php:360
+msgid "Post status updated."
+msgstr "A ti ṣe àtúnṣe ipò ìfiránṣẹ́."
+
+#: modules/calendar/calendar.php:361
+msgid "There was an error updating the post. Please try again."
+msgstr "Àṣìṣe kan wáyé nígbà tí a ń ṣe àtúnṣe ìfiránṣẹ́ náà. Jọ̀wọ́ tún gbìyànjú."
+
+#: modules/calendar/calendar.php:365
+msgid ""
+"Updating the post date dynamically doesn't work for published content. "
+"Please <a href='%s'>edit the post</a>."
+msgstr ""
+"Ṣíṣe àtúnṣe ọjọ́ ìfiránṣẹ́ ní ọ̀nà aládàáṣiṣẹ́ kò ṣiṣẹ́ fún àkóónú tí a ti "
+"tẹ̀ jáde. Jọ̀wọ́ <a href='%s'>ṣe àtúnṣe ìfiránṣẹ́ náà</a>."
+
+#: modules/calendar/calendar.php:369
+msgid ""
+"Calendar feed tokens revoked. Please inform all users they will need to "
+"resubscribe."
+msgstr ""
+"A ti fagilé àwọn àmì ìjẹ́rìí ìfọ́ọ̀dù kàlẹ́ńdà. Jọ̀wọ́ sọ fún gbogbo àwọn "
+"olùlò pé wọ́n nílò láti tún ṣe ìforúkọsílẹ̀."
+
+#: modules/calendar/calendar.php:373
+msgid ""
+"Your calendar subscription link was revoked. Copy the new link before you "
+"subscribe again."
+msgstr ""
+"A ti fagilé ìjápọ̀ ìforúkọsílẹ̀ kàlẹ́ńdà rẹ. Da ìjápọ̀ tuntun kọ́ kí o tó "
+"tún ṣe ìforúkọsílẹ̀."
+
+#: modules/calendar/calendar.php:381
+#: modules/editorial-comments/editorial-comments.php:82
+#: modules/editorial-metadata/editorial-metadata.php:119
+#: modules/notifications/notifications.php:97
+msgid "Overview"
+msgstr "Àkótán"
+
+#: modules/calendar/calendar.php:382
+msgid ""
+"<p>The calendar is a convenient week-by-week or month-by-month view into "
+"your content. Quickly see which stories are on track to being published on "
+"time, and which will need extra effort.</p>"
+msgstr ""
+"<p>Kàlẹ́ńdà náà jẹ́ ọ̀nà tó rọrùn láti wo àkóónú rẹ ní ọ̀sọ̀ọ̀sẹ̀ tàbí "
+"lóṣooṣù. Wo kíákíá àwọn ìtàn tó ń lọ bó ṣe yẹ kí a tẹ̀ jáde ní àkókò, àti "
+"àwọn tó nílò ìsapá àfikún.</p>"
+
+#: modules/calendar/calendar.php:387
+msgid ""
+"<p><strong>For more information:</strong></p><p><a "
+"href=\"https://publishpress.com/features/calendar/\">Calendar "
+"Documentation</a></p><p><a "
+"href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
+"Github</a></p>"
+msgstr ""
+"<p><strong>Fún àlàyé sí i:</strong></p><p><a "
+"href=\"https://publishpress.com/features/calendar/\">Ìwé ìtọ́sọ́nà "
+"kàlẹ́ńdà</a></p><p><a "
+"href=\"https://github.com/ostraining/PublishPress\">PublishPress lórí "
+"Github</a></p>"
+
+#: modules/calendar/calendar.php:628
+msgid ""
+"Calendar subscription links from before this update no longer work. Open "
+"the Content Calendar and copy a new subscribe link."
+msgstr ""
+"Àwọn ìjápọ̀ ìforúkọsílẹ̀ kàlẹ́ńdà láti ṣáájú àtúnṣe yìí kò ṣiṣẹ́ mọ́. Ṣí "
+"Kàlẹ́ńdà Àkóónú kí o sì da ìjápọ̀ ìforúkọsílẹ̀ tuntun kọ́."
+
+#: modules/calendar/calendar.php:912
+#: modules/calendar/library/calendar-utilities.php:1265
+#: modules/content-board/content-board.php:1052
+msgid "Weeks"
+msgstr "Àwọn ọ̀sẹ̀"
+
+#: modules/calendar/calendar.php:913
+msgid "Start Date"
+msgstr "Ọjọ́ ìbẹ̀rẹ̀"
+
+#: modules/calendar/calendar.php:914
+#: modules/calendar/library/calendar-utilities.php:467
+#: modules/calendar/library/calendar-utilities.php:468
+#: modules/content-board/library/content-board-utilities.php:28
+#: modules/content-overview/library/content-overview-methods.php:253
+msgid "Me Mode"
+msgstr "Ipò tèmi"
+
+#: modules/calendar/calendar.php:915
+msgid "Show Revision"
+msgstr "Fi àtúnyẹ̀wò hàn"
+
+#: modules/calendar/calendar.php:916
+#: modules/calendar/library/calendar-utilities.php:486
+#: modules/content-board/library/content-board-utilities.php:102
+#: modules/content-overview/library/content-overview-methods.php:327
+msgid "Search"
+msgstr "Wá"
+
+#: modules/calendar/calendar.php:1094
+#: modules/content-board/library/content-board-methods.php:147
+#: modules/content-overview/content-overview.php:694
+msgid "Filter updated successfully."
+msgstr "A ṣe àfikún àlẹ̀mọ́ náà láṣeyọrí."
+
+#: modules/calendar/calendar.php:1101
+msgid "Filter reset successfully."
+msgstr "A tún àlẹ̀mọ́ náà ṣe láṣeyọrí."
+
+#: modules/calendar/calendar.php:1174
+#: modules/content-board/content-board.php:712
+#: modules/content-overview/content-overview.php:873
+#: modules/content-overview/content-overview.php:897
+#: modules/content-overview/content-overview.php:949
+#: modules/notifications-log/library/NotificationsLogTable.php:514
+msgid "Status"
+msgstr "Ipò"
+
+#: modules/calendar/calendar.php:1175
+#: modules/calendar/calendar.php:1420
+#: modules/calendar/library/calendar-methods.php:915
+#: modules/calendar/library/calendar-methods.php:1300
+#: modules/calendar/library/calendar-utilities.php:115
+#: modules/calendar/library/calendar-utilities.php:1074
+#: modules/calendar/library/calendar-utilities.php:1193
+#: modules/content-board/content-board.php:702
+#: modules/content-board/content-board.php:713
+#: modules/content-board/content-board.php:756
+#: modules/content-board/content-board.php:815
+#: modules/content-board/library/content-board-utilities.php:649
+#: modules/content-board/library/content-board-utilities.php:1182
+#: modules/content-overview/content-overview.php:880
+#: modules/content-overview/content-overview.php:903
+#: modules/content-overview/content-overview.php:956
+#: modules/content-overview/content-overview.php:1024
+#: modules/content-overview/content-overview.php:1296
+#: modules/content-overview/library/content-overview-utilities.php:506
+#: modules/content-overview/library/content-overview-utilities.php:769
+#: modules/editorial-comments/library/EditorialCommentsTable.php:226
+msgid "Author"
+msgid_plural "Authors"
+msgstr[0] "Olùkọ̀wé"
+msgstr[1] "Àwọn olùkọ̀wé"
+
+#: modules/calendar/calendar.php:1176
+#: modules/calendar/calendar.php:1428
+#: modules/calendar/library/calendar-utilities.php:146
+#: modules/calendar/library/calendar-utilities.php:1053
+#: modules/calendar/library/calendar-utilities.php:1194
+#: modules/content-board/content-board.php:701
+#: modules/content-board/content-board.php:714
+#: modules/content-board/content-board.php:755
+#: modules/content-board/content-board.php:816
+#: modules/content-board/library/content-board-utilities.php:679
+#: modules/content-board/library/content-board-utilities.php:1155
+#: modules/content-overview/content-overview.php:879
+#: modules/content-overview/content-overview.php:904
+#: modules/content-overview/content-overview.php:955
+#: modules/content-overview/content-overview.php:1025
+#: modules/content-overview/library/content-overview-utilities.php:479
+#: modules/content-overview/library/content-overview-utilities.php:799
+msgid "Post Type"
+msgstr "post type"
+
+#: modules/calendar/calendar.php:1311
+msgid "Post moved to the trash."
+msgid_plural "%d posts moved to the trash."
+msgstr[0] "A gbé àpilẹ̀kọ náà lọ sí àpò ìdọ̀tí."
+msgstr[1] "A gbé àwọn àpilẹ̀kọ %d lọ sí àpò ìdọ̀tí."
+
+#: modules/calendar/calendar.php:1327
+#: modules/content-board/content-board.php:617
+#: modules/content-overview/library/content-overview-methods.php:214
+msgid "Undo"
+msgstr "Fagilé"
+
+#: modules/calendar/calendar.php:1337
+msgid "Post restored from the Trash."
+msgid_plural "%d posts restored from the Trash."
+msgstr[0] "A mú àpilẹ̀kọ náà padà láti inú Àpò Ìdọ̀tí."
+msgstr[1] "A mú àwọn àpilẹ̀kọ %d padà láti inú Àpò Ìdọ̀tí."
+
+#: modules/calendar/calendar.php:1369
+msgid "Initializing the calendar. Please wait..."
+msgstr "A ń bẹ̀rẹ̀ kálẹ́ńdà náà. Jọ̀wọ́ dúró..."
+
+#: modules/calendar/calendar.php:1373
+msgid ""
+"It seems like it is taking too long. Please, try reloading the page again "
+"and check the browser console looking for errors."
+msgstr ""
+"Ó dàbí pé ó ń gba àkókò púpọ̀ jù. Jọ̀wọ́, gbìyànjú láti tún ojú-ìwé náà "
+"gbee, kí o sì ṣàyẹ̀wò kọnsóòlù ẹ̀rọ aṣàwákiri fún àwọn àṣìṣe."
+
+#: modules/calendar/calendar.php:2089
+msgid ""
+"The selected user doesn't have enough permissions to be set as the post "
+"author."
+msgstr "Ó dàbí pé olùlò tí o yàn kò ní àṣẹ tó láti jẹ́ olùkọ̀wé àpilẹ̀kọ náà."
+
+#: modules/calendar/calendar.php:2098
+msgid "You do not have permission to set another user as the post author."
+msgstr "O kò ní àṣẹ láti yan olùlò mìíràn gẹ́gẹ́ bí olùkọ̀wé àpilẹ̀kọ náà."
+
+#: modules/calendar/library/calendar-methods.php:87
+msgid "Post types to show"
+msgstr "Àwọn irú post type láti fi hàn"
+
+#: modules/calendar/library/calendar-methods.php:95
+msgid "Show today's date in the first row"
+msgstr "Fi ọjọ́ òní hàn ní ìlà àkọ́kọ́"
+
+#: modules/calendar/library/calendar-methods.php:103
+msgid "Enable subscriptions in iCal or Google Calendar"
+msgstr "Jẹ́ kí àwọn ìforúkọsílẹ̀ ṣiṣẹ́ nínú iCal tàbí Google Calendar"
+
+#: modules/calendar/library/calendar-methods.php:111
+msgid "Allow public access to subscriptions in iCal or Google Calendar"
+msgstr ""
+"Fàyè gba gbogbo ènìyàn láti wọlé sí àwọn ìforúkọsílẹ̀ nínú iCal tàbí Google "
+"Calendar"
+
+#: modules/calendar/library/calendar-methods.php:119
+msgid "Statuses to display publish time"
+msgstr "Àwọn ipò tí àkókò títẹ̀jáde yóò hàn fún"
+
+#: modules/calendar/library/calendar-methods.php:127
+msgid "Posts publish time format"
+msgstr "Ọ̀nà ìṣètò àkókò títẹ̀jáde àwọn àpilẹ̀kọ"
+
+#: modules/calendar/library/calendar-methods.php:135
+msgid "Default publish time for items created in the calendar"
+msgstr "Àkókò títẹ̀jáde àìyípadà fún àwọn ohun èlò tí a ṣẹ̀dá nínú kálẹ́ńdà"
+
+#: modules/calendar/library/calendar-methods.php:143
+msgid "Field used for sorting the calendar items in a day cell"
+msgstr "Ààyè tí a lò láti to àwọn ohun èlò kálẹ́ńdà lẹ́sẹẹsẹ nínú sẹ́ẹ̀lì ọjọ́ kan"
+
+#: modules/calendar/library/calendar-methods.php:151
+msgid "Max visible posts per date"
+msgstr "Iye àpilẹ̀kọ tó pọ̀ jù tí a lè rí fún ọjọ́ kọ̀ọ̀kan"
+
+#: modules/calendar/library/calendar-methods.php:159
+msgid "Always show complete post titles"
+msgstr "Máa fi gbogbo àkọlé àpilẹ̀kọ hàn ní kíkún ní gbogbo ìgbà"
+
+#: modules/calendar/library/calendar-methods.php:179
+msgid "At least one post type must be selected"
+msgstr "A gbọ́dọ̀ yan ó kéré tán irú post type kan"
+
+#: modules/calendar/library/calendar-methods.php:281
+msgid "edit"
+msgstr "ṣàtúnṣe"
+
+#: modules/calendar/library/calendar-methods.php:295
+msgid ""
+"For Revisions integration on the Content Calendar, Overview and Content "
+"Board, please update %sPublishPress Revisions Pro%s."
+msgstr ""
+"Fún ìṣọ̀kan Revisions nínú Kálẹ́ńdà Àkóónú, Ìwòye àti Pátákó Àkóónú, jọ̀wọ́ "
+"ṣe àfikún sí %sPublishPress Revisions Pro%s."
+
+#: modules/calendar/library/calendar-methods.php:296
+msgid ""
+"For Revisions integration on the Content Calendar, Overview and Content "
+"Board, please update %sPublishPress Revisions%s."
+msgstr ""
+"Fún ìṣọ̀kan Revisions nínú Kálẹ́ńdà Àkóónú, Ìwòye àti Pátákó Àkóónú, jọ̀wọ́ "
+"ṣe àfikún sí %sPublishPress Revisions%s."
+
+#: modules/calendar/library/calendar-methods.php:313
+msgid ""
+"To refine your workflow with custom Post Statuses, install the "
+"%sPublishPress Statuses%s plugin."
+msgstr ""
+"Láti mú ìṣàn iṣẹ́ rẹ sunwọ̀n sí i pẹ̀lú Àwọn Ipò Àpilẹ̀kọ àdáṣe, fi ohun "
+"èlò ìfikún %sPublishPress Statuses%s sí."
+
+#: modules/calendar/library/calendar-methods.php:327
+msgid "For custom Revision Statuses, upgrade to %sPublishPress Statuses Pro%s."
+msgstr "Fún Àwọn Ipò Àtúnṣe àdáṣe, ṣe àgbéga sí %sPublishPress Statuses Pro%s."
+
+#: modules/calendar/library/calendar-methods.php:410
+msgid "Publishing Time"
+msgstr "Àkókò Títẹ̀jáde"
+
+#: modules/calendar/library/calendar-methods.php:466
+msgid "All posts"
+msgstr "Gbogbo àpilẹ̀kọ"
+
+#: modules/calendar/library/calendar-methods.php:514
+#: modules/dashboard/dashboard.php:370
+#: modules/dashboard/dashboard.php:393
+#: modules/dashboard/dashboard.php:427
+msgid "Disabled"
+msgstr "Ti pa"
+
+#: modules/calendar/library/calendar-methods.php:515
+#: modules/dashboard/dashboard.php:371
+#: modules/dashboard/dashboard.php:394
+#: modules/dashboard/dashboard.php:428
+msgid "Enabled"
+msgstr "Ti ṣiṣẹ́"
+
+#: modules/calendar/library/calendar-methods.php:533
+msgid "Revoke all calendar feed tokens"
+msgstr "Fagi gbogbo àmì ààmì ìfọ́wọ́sí ìkópadà kálẹ́ńdà"
+
+#: modules/calendar/library/calendar-methods.php:677
+msgid "You cannot rotate the feed key."
+msgstr "O kò lè yí kọ́kọ́rọ́ ìkópadà padà."
+
+#: modules/calendar/library/calendar-methods.php:834
+msgid "Invalid input"
+msgstr "Ìtẹ̀wọlé tí kò bófin mu"
+
+#: modules/calendar/library/calendar-methods.php:852
+msgid "Post not found"
+msgstr "A kò rí àpilẹ̀kọ náà"
+
+#: modules/calendar/library/calendar-methods.php:855
+msgid "Not enough permissions"
+msgstr "Àṣẹ kò tó"
+
+#: modules/calendar/library/calendar-methods.php:858
+#: modules/calendar/library/calendar-methods.php:864
+msgid "Invalid date"
+msgstr "Ọjọ́ tí kò bófin mu"
+
+#: modules/calendar/library/calendar-methods.php:904
+msgid "Publish Time"
+msgstr "Àkókò Títẹ̀jáde"
+
+#: modules/calendar/library/calendar-methods.php:934
+#: modules/content-board/library/content-board-utilities.php:1201
+#: modules/content-overview/library/content-overview-utilities.php:525
+msgid "Tags"
+msgstr "Àwọn àmì"
+
+#: modules/calendar/library/calendar-methods.php:1041
+msgid "Publish on"
+msgstr "Tẹ̀jáde ní"
+
+#: modules/calendar/library/calendar-methods.php:1240
+#: modules/calendar/library/calendar-methods.php:1289
+#: modules/notifications-log/notifications-log.php:213
+msgid "Loading..."
+msgstr "Ń lọ..."
+
+#: modules/calendar/library/calendar-methods.php:1241
+msgid "Loading item..."
+msgstr "Ń ṣàkójọpọ̀ ohun kan..."
+
+#: modules/calendar/library/calendar-methods.php:1242
+msgid "Click to add"
+msgstr "Tẹ̀ láti fi kún un"
+
+#: modules/calendar/library/calendar-methods.php:1243
+msgid "Moving the item..."
+msgstr "Ń ṣí ohun kan..."
+
+#: modules/calendar/library/calendar-methods.php:1244
+msgid "Hide the %s last items"
+msgstr "Fi àwọn ohun tó kẹ́yìn %s pamọ́"
+
+#: modules/calendar/library/calendar-methods.php:1245
+msgid "Show %s more"
+msgstr "Fi %s sí i"
+
+#: modules/calendar/library/calendar-methods.php:1246
+#: modules/calendar/library/calendar-methods.php:1765
+msgid "Untitled"
+msgstr "Láìsí àkọlé"
+
+#: modules/calendar/library/calendar-methods.php:1247
+msgid "Refresh"
+msgstr "Tún ṣe àtúnyẹ̀wò"
+
+#: modules/calendar/library/calendar-methods.php:1248
+msgid "Previous page"
+msgstr "Ojú ìwé tó ṣáájú"
+
+#: modules/calendar/library/calendar-methods.php:1249
+msgid "Previous week"
+msgstr "Ọ̀sẹ̀ tó ṣáájú"
+
+#: modules/calendar/library/calendar-methods.php:1250
+msgid "Next week"
+msgstr "Ọ̀sẹ̀ tó kàn"
+
+#: modules/calendar/library/calendar-methods.php:1251
+msgid "Next page"
+msgstr "Ojú ìwé tó kàn"
+
+#: modules/calendar/library/calendar-methods.php:1252
+#: modules/calendar/library/calendar-utilities.php:477
+#: modules/calendar/library/calendar-utilities.php:507
+#: modules/calendar/library/calendar-utilities.php:541
+msgid "Close"
+msgstr "Pade"
+
+#: modules/calendar/library/calendar-methods.php:1253
+#: modules/editorial-comments/lib/editorial-comments.js:347
+msgid "Save"
+msgstr "Fipamọ́"
+
+#: modules/calendar/library/calendar-methods.php:1254
+msgid "Saving..."
+msgstr "Ń fipamọ́..."
+
+#: modules/calendar/library/calendar-methods.php:1255
+msgid "Save and edit"
+msgstr "Fipamọ́ kí o sì ṣàtúnṣe"
+
+#: modules/calendar/library/calendar-methods.php:1256
+msgid "Add content for %s"
+msgstr "Fi àkóónú kún fún %s"
+
+#: modules/calendar/library/calendar-methods.php:1257
+msgid "Post type not found"
+msgstr "A kò rí post type"
+
+#: modules/calendar/library/calendar-methods.php:1258, fuzzy
+msgid "Post type:"
+msgstr "Post type:"
+
+#: modules/calendar/library/calendar-methods.php:1259
+#: modules/content-board/library/content-board-utilities.php:1132
+#: modules/content-overview/library/content-overview-utilities.php:456
+msgid "Please, wait! Loading the form fields..."
+msgstr "Jọ̀wọ́, dúró! A ń ṣàkójọpọ̀ àwọn pápá fọ́ọ̀mù..."
+
+#: modules/calendar/library/calendar-methods.php:1260
+msgid "Sun"
+msgstr "Àìkú"
+
+#: modules/calendar/library/calendar-methods.php:1261
+msgid "Mon"
+msgstr "Ajé"
+
+#: modules/calendar/library/calendar-methods.php:1262
+msgid "Tue"
+msgstr "Ìṣẹ́gun"
+
+#: modules/calendar/library/calendar-methods.php:1263
+msgid "Wed"
+msgstr "Ọjọ́rú"
+
+#: modules/calendar/library/calendar-methods.php:1264
+msgid "Thu"
+msgstr "Ọjọ́bọ"
+
+#: modules/calendar/library/calendar-methods.php:1265
+msgid "Fri"
+msgstr "Ẹtì"
+
+#: modules/calendar/library/calendar-methods.php:1266
+msgid "Sat"
+msgstr "Àbámẹ́ta"
+
+#: modules/calendar/library/calendar-methods.php:1267
+msgid "Jan"
+msgstr "Ṣẹ́rẹ́"
+
+#: modules/calendar/library/calendar-methods.php:1268
+msgid "Feb"
+msgstr "Èrèlè"
+
+#: modules/calendar/library/calendar-methods.php:1269
+msgid "Mar"
+msgstr "Ẹrẹ̀nà"
+
+#: modules/calendar/library/calendar-methods.php:1270
+msgid "Apr"
+msgstr "Ìgbé"
+
+#: modules/calendar/library/calendar-methods.php:1271
+msgid "May"
+msgstr "Ẹ̀bibi"
+
+#: modules/calendar/library/calendar-methods.php:1272
+msgid "Jun"
+msgstr "Òkúdu"
+
+#: modules/calendar/library/calendar-methods.php:1273
+msgid "Jul"
+msgstr "Agẹmọ"
+
+#: modules/calendar/library/calendar-methods.php:1274
+msgid "Aug"
+msgstr "Ògún"
+
+#: modules/calendar/library/calendar-methods.php:1275
+msgid "Sep"
+msgstr "Owewe"
+
+#: modules/calendar/library/calendar-methods.php:1276
+msgid "Oct"
+msgstr "Ọ̀wàrà"
+
+#: modules/calendar/library/calendar-methods.php:1277
+msgid "Nov"
+msgstr "Bélú"
+
+#: modules/calendar/library/calendar-methods.php:1278
+msgid "Dec"
+msgstr "Ọ̀pẹ"
+
+#: modules/calendar/library/calendar-methods.php:1279
+#: modules/calendar/library/calendar-utilities.php:51
+#: modules/content-board/library/content-board-utilities.php:600
+#: modules/content-overview/library/content-overview-utilities.php:707
+msgid "All statuses"
+msgstr "Gbogbo àwọn ipò"
+
+#: modules/calendar/library/calendar-methods.php:1280
+msgid "All categories"
+msgstr "Gbogbo àwọn ẹ̀ka"
+
+#: modules/calendar/library/calendar-methods.php:1281
+msgid "All tags"
+msgstr "Gbogbo àwọn àmì"
+
+#: modules/calendar/library/calendar-methods.php:1282
+#: modules/calendar/library/calendar-utilities.php:117
+#: modules/calendar/library/calendar-utilities.php:120
+#: modules/content-board/library/content-board-utilities.php:651
+#: modules/content-board/library/content-board-utilities.php:654
+#: modules/content-overview/library/content-overview-utilities.php:771
+#: modules/content-overview/library/content-overview-utilities.php:774
+msgid "All authors"
+msgstr "Gbogbo àwọn òǹkọ̀wé"
+
+#: modules/calendar/library/calendar-methods.php:1283
+msgid "All types"
+msgstr "Gbogbo àwọn irú"
+
+#: modules/calendar/library/calendar-methods.php:1284
+#: modules/calendar/library/calendar-utilities.php:512
+#: modules/calendar/lib/async-calendar/js/FilterBar.jsx:37
+msgid "%d week"
+msgid_plural "%d weeks"
+msgstr[0] "%d ọ̀sẹ̀"
+msgstr[1] "%d ọ̀sẹ̀ kan"
+
+#: modules/calendar/library/calendar-methods.php:1285
+msgid "%d weeks"
+msgstr "%d ọ̀sẹ̀"
+
+#: modules/calendar/library/calendar-methods.php:1286
+msgid "Today"
+msgstr "Lónìí"
+
+#: modules/calendar/library/calendar-methods.php:1287
+msgid "No terms"
+msgstr "Kò sí ọ̀rọ̀"
+
+#: modules/calendar/library/calendar-methods.php:1288
+#: modules/content-board/content-board.php:1277
+#: modules/content-overview/content-overview.php:1272
+msgid "No results found"
+msgstr "A kò rí àbájáde kankan"
+
+#: modules/calendar/library/calendar-methods.php:1290
+#: modules/content-board/content-board.php:1297
+#: modules/content-overview/content-overview.php:881
+#: modules/content-overview/content-overview.php:957
+#: modules/content-overview/content-overview.php:1297
+msgid "Post Date"
+msgstr "Ọjọ́ Ìfiránṣẹ́"
+
+#: modules/calendar/library/calendar-methods.php:1291
+#: modules/calendar/library/calendar-utilities.php:1096
+#: modules/content-board/content-board.php:1192
+#: modules/content-board/content-board.php:1298
+#: modules/content-overview/content-overview.php:1298
+#: modules/content-overview/content-overview.php:1782
+#: modules/editorial-comments/editorial-comments.php:647
+#: modules/editorial-metadata/library/editorial-metadata-list-table.php:157
+msgid "Edit"
+msgstr "Ṣàtúnṣe"
+
+#: modules/calendar/library/calendar-methods.php:1293
+#: modules/calendar/library/calendar-utilities.php:1113
+#: modules/content-board/content-board.php:1233
+#: modules/content-board/content-board.php:1300
+#: modules/content-overview/content-overview.php:1300
+#: modules/content-overview/content-overview.php:1823
+msgid "Preview"
+msgstr "Ṣàyẹ̀wò"
+
+#: modules/calendar/library/calendar-methods.php:1294
+#: modules/calendar/library/calendar-utilities.php:1110
+#: modules/content-board/content-board.php:1220
+#: modules/content-board/content-board.php:1301
+#: modules/content-overview/content-overview.php:1301
+#: modules/content-overview/content-overview.php:1810
+msgid "View"
+msgstr "Wo"
+
+#: modules/calendar/library/calendar-methods.php:1295
+#: modules/content-board/content-board.php:1302
+#: modules/content-overview/content-overview.php:1302
+msgid "Previous Post"
+msgstr "Ìfiránṣẹ́ Ìṣáájú"
+
+#: modules/calendar/library/calendar-methods.php:1296
+#: modules/content-board/content-board.php:1303
+#: modules/content-overview/content-overview.php:1303
+msgid "Next Post"
+msgstr "Ìfiránṣẹ́ Tókàn"
+
+#: modules/calendar/library/calendar-methods.php:1298
+#: modules/content-board/content-board.php:1305
+#: modules/content-overview/content-overview.php:1305
+msgid "Save Changes"
+msgstr "Fi Àwọn Àyípadà Pamọ́"
+
+#: modules/calendar/library/calendar-methods.php:1299
+#: modules/content-board/content-board.php:1306
+#: modules/content-overview/content-overview.php:1306
+msgid "Taxonomy not set."
+msgstr "A kò ṣètò taxonomy."
+
+#: modules/calendar/library/calendar-methods.php:1740
+msgid "No date supplied."
+msgstr "A kò pèsè ọjọ́."
+
+#: modules/calendar/library/calendar-methods.php:1751
+#: modules/calendar/library/calendar-methods.php:1759
+msgid "The selected post type is not enabled for the calendar."
+msgstr "Irú post type tí a yàn kò ṣiṣẹ́ fún kàlẹ́ńdà náà."
+
+#: modules/calendar/library/calendar-methods.php:1789
+msgid "Invalid Status supplied."
+msgstr "A pèsè ipò tí kò bófin mu."
+
+#: modules/calendar/library/calendar-methods.php:1793
+#: modules/content-board/library/content-board-methods.php:177
+#: modules/content-overview/content-overview.php:724
+msgid "You do not have permission to create a post with the selected status."
+msgstr "O kò ní àṣẹ láti ṣẹ̀dá ìfiránṣẹ́ pẹ̀lú ipò tí a yàn."
+
+#: modules/calendar/library/calendar-methods.php:1817
+msgid "Invalid Publish Date supplied."
+msgstr "A pèsè Ọjọ́ Ìtẹ̀jáde tí kò bófin mu."
+
+#: modules/calendar/library/calendar-methods.php:1889
+msgid "Post created successfully"
+msgstr "A ṣẹ̀dá ìfiránṣẹ́ ní àṣeyọrí"
+
+#: modules/calendar/library/calendar-methods.php:1896
+msgid "Post could not be created"
+msgstr "A kò lè ṣẹ̀dá ìfiránṣẹ́"
+
+#: modules/calendar/library/calendar-utilities.php:54
+#: modules/content-overview/library/content-overview-utilities.php:710
+msgid "(Hide all)"
+msgstr "(Fi gbogbo rẹ̀ pamọ́)"
+
+#: modules/calendar/library/calendar-utilities.php:90
+#: modules/calendar/library/calendar-utilities.php:93
+#: modules/content-board/library/content-board-utilities.php:626
+#: modules/content-board/library/content-board-utilities.php:629
+#: modules/content-overview/library/content-overview-utilities.php:746
+#: modules/content-overview/library/content-overview-utilities.php:749
+msgid "All %s"
+msgstr "Gbogbo %s"
+
+#: modules/calendar/library/calendar-utilities.php:150
+#: modules/content-board/library/content-board-utilities.php:683
+#: modules/content-overview/library/content-overview-utilities.php:803
+msgid "All post types"
+msgstr "Gbogbo post type"
+
+#: modules/calendar/library/calendar-utilities.php:169
+#: modules/calendar/library/calendar-utilities.php:485
+#: modules/content-board/library/content-board-utilities.php:101
+#: modules/content-board/library/content-board-utilities.php:702
+#: modules/content-overview/library/content-overview-methods.php:326
+#: modules/content-overview/library/content-overview-utilities.php:822
+msgid "Search box"
+msgstr "Àpótí ìṣàwárí"
+
+#: modules/calendar/library/calendar-utilities.php:198
+#: modules/calendar/library/calendar-utilities.php:309
+#: modules/calendar/library/calendar-utilities.php:347
+#: modules/calendar/library/calendar-utilities.php:433
+#: modules/content-board/content-board.php:1073
+#: modules/content-board/library/content-board-utilities.php:550
+#: modules/content-board/library/content-board-utilities.php:560
+#: modules/content-board/library/content-board-utilities.php:731
+#: modules/content-board/library/content-board-utilities.php:842
+#: modules/content-board/library/content-board-utilities.php:880
+#: modules/content-board/library/content-board-utilities.php:960
+#: modules/content-overview/library/content-overview-utilities.php:653
+#: modules/content-overview/library/content-overview-utilities.php:663
+#: modules/content-overview/library/content-overview-utilities.php:851
+#: modules/content-overview/library/content-overview-utilities.php:962
+#: modules/content-overview/library/content-overview-utilities.php:1000
+#: modules/content-overview/library/content-overview-utilities.php:1086
+msgid "Apply"
+msgstr "Lò ó"
+
+#: modules/calendar/library/calendar-utilities.php:211
+#: modules/content-board/library/content-board-utilities.php:744
+#: modules/content-overview/library/content-overview-utilities.php:864
+msgid "Select option..."
+msgstr "Yan àṣàyàn..."
+
+#: modules/calendar/library/calendar-utilities.php:245
+#: modules/calendar/library/calendar-utilities.php:279
+#: modules/content-board/library/content-board-utilities.php:116
+#: modules/content-board/library/content-board-utilities.php:778
+#: modules/content-board/library/content-board-utilities.php:812
+#: modules/content-overview/library/content-overview-methods.php:341
+#: modules/content-overview/library/content-overview-utilities.php:898
+#: modules/content-overview/library/content-overview-utilities.php:932
+msgid "to"
+msgstr "sí"
+
+#: modules/calendar/library/calendar-utilities.php:329
+#: modules/content-board/library/content-board-utilities.php:862
+#: modules/content-overview/library/content-overview-utilities.php:982
+msgid "Checked"
+msgstr "Ti ṣàyẹ̀wò"
+
+#: modules/calendar/library/calendar-utilities.php:370
+#: modules/content-board/library/content-board-utilities.php:897
+#: modules/content-overview/library/content-overview-utilities.php:1023
+msgid "All status"
+msgstr "Gbogbo ipò"
+
+#: modules/calendar/library/calendar-utilities.php:373
+#: modules/content-board/library/content-board-utilities.php:900
+#: modules/content-overview/library/content-overview-utilities.php:1026
+msgid "Passed"
+msgstr "Ti kọjá"
+
+#: modules/calendar/library/calendar-utilities.php:374
+#: modules/content-board/library/content-board-utilities.php:901
+#: modules/content-overview/library/content-overview-utilities.php:1027
+#: modules/notifications-log/library/NotificationsLogTable.php:291
+#: modules/notifications-log/library/NotificationsLogTable.php:307
+msgid "Failed"
+msgstr "Kùnà"
+
+#: modules/calendar/library/calendar-utilities.php:473
+#: modules/content-board/library/content-board-utilities.php:43
+#: modules/content-overview/library/content-overview-methods.php:268
+msgid "Customize Filters"
+msgstr "Ṣe àtúnṣe àwọn àlẹ̀mọ́"
+
+#: modules/calendar/library/calendar-utilities.php:485
+#: modules/content-board/library/content-board-utilities.php:101
+#: modules/content-overview/library/content-overview-methods.php:326
+msgid "Search content"
+msgstr "Ṣàwárí àkóónú"
+
+#: modules/calendar/library/calendar-utilities.php:502
+#: modules/calendar/library/calendar-utilities.php:503
+msgid "Period"
+msgstr "Àkókò"
+
+#: modules/calendar/library/calendar-utilities.php:503
+msgid "%1s weeks"
+msgstr "%1s ọ̀sẹ̀"
+
+#: modules/calendar/library/calendar-utilities.php:552
+#: modules/content-board/library/content-board-utilities.php:156
+#: modules/content-overview/library/content-overview-methods.php:381
+msgid "Reset Filters"
+msgstr "Tun Àwọn Àlẹmọ́ Ṣe"
+
+#: modules/calendar/library/calendar-utilities.php:553
+#: modules/content-board/library/content-board-utilities.php:157
+#: modules/content-board/library/content-board-utilities.php:553
+#: modules/content-overview/library/content-overview-methods.php:382
+#: modules/content-overview/library/content-overview-utilities.php:656
+msgid "Reset"
+msgstr "Tún ṣe"
+
+#: modules/calendar/library/calendar-utilities.php:581
+#: modules/content-board/library/content-board-utilities.php:365
+#: modules/content-overview/library/content-overview-utilities.php:171
+msgid "Enable Filters"
+msgstr "Mú Àwọn Àlẹmọ́ Ṣiṣẹ́"
+
+#: modules/calendar/library/calendar-utilities.php:582
+#: modules/content-board/library/content-board-utilities.php:366
+#: modules/content-overview/library/content-overview-utilities.php:172
+msgid "Reorder Filters"
+msgstr "Ṣètò Àwọn Àlẹmọ́ Tún"
+
+#: modules/calendar/library/calendar-utilities.php:587
+msgid "Enable or Disable Content calendar filter."
+msgstr "Mú àlẹmọ́ kalẹnda akoonu ṣiṣẹ́ tàbí dá a dúró."
+
+#: modules/calendar/library/calendar-utilities.php:600
+#: modules/content-board/library/content-board-utilities.php:238
+#: modules/content-board/library/content-board-utilities.php:255
+#: modules/content-board/library/content-board-utilities.php:384
+#: modules/content-overview/library/content-overview-utilities.php:44
+#: modules/content-overview/library/content-overview-utilities.php:190
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:75
+msgid "Add New"
+msgstr "Fi Tuntun Kun"
+
+#: modules/calendar/library/calendar-utilities.php:608
+#: modules/content-board/library/content-board-utilities.php:392
+#: modules/content-overview/library/content-overview-utilities.php:198
+msgid "Filter Title"
+msgstr "Àkọlé Àlẹmọ́"
+
+#: modules/calendar/library/calendar-utilities.php:612
+#: modules/content-board/library/content-board-utilities.php:250
+#: modules/content-overview/library/content-overview-utilities.php:56
+msgid "Search Metakey"
+msgstr "Wá Metakey"
+
+#: modules/calendar/library/calendar-utilities.php:617
+#: modules/content-board/library/content-board-utilities.php:401
+#: modules/content-overview/library/content-overview-utilities.php:207
+msgid "Add Filter"
+msgstr "Fi Àlẹmọ́ Kun"
+
+#: modules/calendar/library/calendar-utilities.php:660
+#: modules/content-board/library/content-board-utilities.php:444
+#: modules/content-overview/library/content-overview-utilities.php:250
+msgid "Drag to change enabled filters order."
+msgstr "Fa láti yí ìtòlẹ́sẹẹsẹ àwọn àlẹmọ́ tó ṣiṣẹ́ padà."
+
+#: modules/calendar/library/calendar-utilities.php:701
+#: modules/content-board/library/content-board-utilities.php:74
+#: modules/content-board/library/content-board-utilities.php:339
+#: modules/content-board/library/content-board-utilities.php:485
+#: modules/content-overview/library/content-overview-methods.php:299
+#: modules/content-overview/library/content-overview-utilities.php:145
+#: modules/content-overview/library/content-overview-utilities.php:291
+msgid "Apply Changes"
+msgstr "Fi Àwọn Ìyípadà Ṣíṣẹ́"
+
+#: modules/calendar/library/calendar-utilities.php:1084
+msgid "Tag"
+msgid_plural "Tags"
+msgstr[0] "àmì"
+msgstr[1] "àwọn àmì"
+
+#: modules/calendar/library/calendar-utilities.php:1180
+#: modules/content-board/content-board.php:805
+#: modules/content-overview/content-overview.php:1011
+msgid "Custom filters"
+msgstr "Àwọn àlẹmọ́ àdáṣe"
+
+#: modules/calendar/library/calendar-utilities.php:1181
+#: modules/content-board/content-board.php:806
+#: modules/content-overview/content-overview.php:1012
+msgid "Click the \"Add New\" button to create new filters."
+msgstr "Tẹ bọ́tìnì “Fi Tuntun Kun” láti ṣẹ̀dá àwọn àlẹmọ́ tuntun."
+
+#: modules/calendar/library/calendar-utilities.php:1198
+#: modules/content-board/content-board.php:812
+#: modules/content-overview/content-overview.php:1029
+msgid "Inbuilt filters"
+msgstr "Àwọn àlẹmọ́ tí a ṣe sínú rẹ̀"
+
+#: modules/calendar/library/calendar-utilities.php:1205
+#: modules/content-board/content-board.php:763
+#: modules/content-board/content-board.php:823
+#: modules/content-overview/content-overview.php:969
+#: modules/content-overview/content-overview.php:1036
+#: modules/editorial-metadata/editorial-metadata.php:95
+#: modules/editorial-metadata/editorial-metadata.php:508
+#: modules/editorial-metadata/editorial-metadata.php:1734
+#: modules/editorial-metadata/editorial-metadata.php:1735
+msgid "Editorial Fields"
+msgstr "Àwọn Ààyè Olootu"
+
+#: modules/calendar/library/calendar-utilities.php:1206
+#: modules/content-board/content-board.php:764
+#: modules/content-board/content-board.php:824
+#: modules/content-overview/content-overview.php:970
+#: modules/content-overview/content-overview.php:1037
+msgid "You do not have any editorial fields enabled"
+msgstr "O kò ní àwọn ààyè olootu kankan tí a mú ṣiṣẹ́"
+
+#: modules/calendar/library/calendar-utilities.php:1213
+#: modules/content-board/content-board.php:771
+#: modules/content-board/content-board.php:831
+#: modules/content-overview/content-overview.php:977
+#: modules/content-overview/content-overview.php:1044
+msgid "You do not have any public taxonomies"
+msgstr "O kò ní taxonomies gbogbogbòò kankan"
+
+#: modules/calendar/library/calendar-utilities.php:1235
+#: modules/calendar/library/calendar-utilities.php:1345
+msgid "Subscribe in iCal or Google Calendar"
+msgstr "Ṣe alabapin sí iCal tàbí Kalẹnda Google"
+
+#: modules/calendar/library/calendar-utilities.php:1240
+msgid "Start date"
+msgstr "Ọjọ́ ìbẹ̀rẹ̀"
+
+#: modules/calendar/library/calendar-utilities.php:1244
+msgid "Current week"
+msgstr "Ọ̀sẹ̀ lọ́wọ́lọ́wọ́"
+
+#: modules/calendar/library/calendar-utilities.php:1246
+msgid "One month ago"
+msgstr "Oṣù kan sẹ́yìn"
+
+#: modules/calendar/library/calendar-utilities.php:1248
+msgid "Two months ago"
+msgstr "Oṣù méjì sẹ́yìn"
+
+#: modules/calendar/library/calendar-utilities.php:1250
+msgid "Three months ago"
+msgstr "Oṣù mẹ́ta sẹ́yìn"
+
+#: modules/calendar/library/calendar-utilities.php:1252
+msgid "Four months ago"
+msgstr "Oṣù mẹ́rin sẹ́yìn"
+
+#: modules/calendar/library/calendar-utilities.php:1254
+msgid "Five months ago"
+msgstr "Oṣù márùn-ún sẹ́yìn"
+
+#: modules/calendar/library/calendar-utilities.php:1256
+msgid "Six months ago"
+msgstr "Oṣù mẹ́fà sẹ́yìn"
+
+#: modules/calendar/library/calendar-utilities.php:1262
+msgid "End date"
+msgstr "Ọjọ́ ìparí"
+
+#: modules/calendar/library/calendar-utilities.php:1267
+msgid "One week"
+msgstr "Ọ̀sẹ̀ kan"
+
+#: modules/calendar/library/calendar-utilities.php:1269
+msgid "Two weeks"
+msgstr "Ọ̀sẹ̀ méjì"
+
+#: modules/calendar/library/calendar-utilities.php:1271
+msgid "Three weeks"
+msgstr "Ọ̀sẹ̀ mẹ́ta"
+
+#: modules/calendar/library/calendar-utilities.php:1273
+msgid "Four weeks"
+msgstr "Ọ̀sẹ̀ mẹ́rin"
+
+#: modules/calendar/library/calendar-utilities.php:1277
+#: modules/content-board/content-board.php:1053
+msgid "Months"
+msgstr "Àwọn oṣù"
+
+#: modules/calendar/library/calendar-utilities.php:1279
+msgid "One month"
+msgstr "Oṣù kan"
+
+#: modules/calendar/library/calendar-utilities.php:1282
+msgid "Two months"
+msgstr "Oṣù méjì"
+
+#: modules/calendar/library/calendar-utilities.php:1284
+msgid "Three months"
+msgstr "Oṣù mẹ́ta"
+
+#: modules/calendar/library/calendar-utilities.php:1286
+msgid "Four months"
+msgstr "Oṣù mẹ́rin"
+
+#: modules/calendar/library/calendar-utilities.php:1288
+msgid "Five months"
+msgstr "Oṣù márùn-ún"
+
+#: modules/calendar/library/calendar-utilities.php:1290
+msgid "Six months"
+msgstr "Oṣù mẹ́fà"
+
+#: modules/calendar/library/calendar-utilities.php:1292
+msgid "Seven months"
+msgstr "Oṣù méje"
+
+#: modules/calendar/library/calendar-utilities.php:1294
+msgid "Eight months"
+msgstr "Oṣù mẹ́jọ"
+
+#: modules/calendar/library/calendar-utilities.php:1296
+msgid "Nine months"
+msgstr "Oṣù mẹ́sàn-án"
+
+#: modules/calendar/library/calendar-utilities.php:1298
+msgid "Ten months"
+msgstr "Oṣù mẹ́wàá"
+
+#: modules/calendar/library/calendar-utilities.php:1300
+msgid "Eleven months"
+msgstr "Oṣù mọ́kànlá"
+
+#: modules/calendar/library/calendar-utilities.php:1302
+msgid "Twelve months"
+msgstr "Oṣù méjìlá"
+
+#: modules/calendar/library/calendar-utilities.php:1314
+msgid "Download .ics file"
+msgstr "Ṣe ìgbàsílẹ̀ fáìlì .ics"
+
+#: modules/calendar/library/calendar-utilities.php:1321
+msgid "Copy to the clipboard"
+msgstr "Daakọ sí páìpù ìpamọ́"
+
+#: modules/calendar/library/calendar-utilities.php:1338
+msgid "Revoke this subscription link"
+msgstr "Fagilé ìjápọ̀ ìforúkọsílẹ̀ yìí"
+
+#: modules/calendar/library/calendar-utilities.php:1347
+msgid "Click here to subscribe in iCal or Google Calendar"
+msgstr "Tẹ ibi láti ṣe ìforúkọsílẹ̀ ní iCal tàbí Google Calendar"
+
+#: modules/content-board/content-board.php:144
+#: modules/content-board/content-board.php:381
+#: modules/content-board/content-board.php:398
+#: modules/content-board/content-board.php:399
+msgid "Content Board"
+msgstr "Pátákó Àkóónú"
+
+#: modules/content-board/content-board.php:746
+msgid "Custom Items"
+msgstr "Àwọn Ohun Àdáni"
+
+#: modules/content-board/content-board.php:747
+msgid "Click the \"Add New\" button to create new card data."
+msgstr "Tẹ bọ́tìnì \"Fikún Tuntun\" láti ṣẹ̀dá dátà káàdì tuntun."
+
+#: modules/content-board/content-board.php:753
+msgid "Inbuilt Card Data"
+msgstr "Dátà Káàdì Tí A Ṣe Sínú Ètò"
+
+#: modules/content-board/content-board.php:850
+#: modules/content-board/content-board.php:856
+#: modules/content-board/library/content-board-methods.php:79
+#: modules/content-overview/content-overview.php:1063
+#: modules/content-overview/content-overview.php:1069
+msgid "An error occured"
+msgstr "Àṣìṣe kan ṣẹlẹ̀"
+
+#: modules/content-board/content-board.php:854
+#: modules/content-board/library/content-board-methods.php:38
+#: modules/content-board/library/content-board-methods.php:83
+#: modules/content-overview/content-overview.php:1067
+msgid "Error validating nonce. Please reload this page and try again."
+msgstr "Àṣìṣe ìmúdájú nonce. Jọ̀wọ́ tún ojú-ewé yìí gberu kí o sì tún gbìyànjú."
+
+#: modules/content-board/content-board.php:858
+#: modules/content-board/library/content-board-methods.php:87
+#: modules/content-overview/content-overview.php:1071
+msgid "Invalid form request."
+msgstr "Ìbéèrè fọ́ọ̀mù kò bófin mu."
+
+#: modules/content-board/content-board.php:1035
+msgid "Move posts here to change their status"
+msgstr "Gbe àwọn ìfìwéránṣẹ́ síbí láti yí ipò wọn padà"
+
+#: modules/content-board/content-board.php:1038
+msgid "You do not have permission to move post to this status"
+msgstr "O kò ní àṣẹ láti gbé ìfìwéránṣẹ́ sí ipò yìí"
+
+#: modules/content-board/content-board.php:1051
+msgid "Days"
+msgstr "Ọjọ́"
+
+#: modules/content-board/content-board.php:1054
+msgid "Years"
+msgstr "Ọdún"
+
+#: modules/content-board/content-board.php:1063
+#: modules/content-board/content-board.php:1080
+msgid "Default Date"
+msgstr "Ọjọ́ Àìyípadà"
+
+#: modules/content-board/content-board.php:1070
+msgid ""
+"This is the default publish date from today for posts moving to the "
+"Scheduled status."
+msgstr ""
+"Èyí ni ọjọ́ ìtẹ̀jáde àìyípadà láti òní lọ fún àwọn ìfìwéránṣẹ́ tí a ń gbé "
+"sí ipò Tí A Ṣètò."
+
+#: modules/content-board/content-board.php:1114
+#: modules/content-board/content-board.php:1256
+msgid "Only editable posts will be moveable."
+msgstr "Àwọn ìfìwéránṣẹ́ tí a lè ṣàtúnṣe nìkan ni a lè gbé."
+
+#: modules/content-board/content-board.php:1188
+#: modules/content-overview/content-overview.php:1778
+#: modules/dashboard/dashboard.php:301
+msgid "Edit this post"
+msgstr "Ṣàtúnṣe ìfìwéránṣẹ́ yìí"
+
+#: modules/content-board/content-board.php:1200
+#: modules/content-overview/content-overview.php:1790
+msgid "Move this item to the Trash"
+msgstr "Gbe ohun yìí lọ sí Àpò Ìdọ̀tí"
+
+#: modules/content-board/content-board.php:1214
+#: modules/content-overview/content-overview.php:1804
+msgid "View &#8220;%s&#8221;"
+msgstr "Wo &#8220;%s&#8221;"
+
+#: modules/content-board/content-board.php:1230
+#: modules/content-overview/content-overview.php:1820
+msgid "Preview &#8220;%s&#8221;"
+msgstr "Ṣe àyẹ̀wò &#8220;%s&#8221;"
+
+#: modules/content-board/content-board.php:1282
+#: modules/content-overview/content-overview.php:1277
+msgid "There are no posts in the range or filter specified."
+msgstr "Kò sí ìfìwéránṣẹ́ kankan nínú àkókò tàbí àlẹ̀mọ́ tí a sọ pàtó."
+
+#: modules/content-board/content-board.php:1615
+#: modules/content-overview/content-overview.php:1658
+msgid "None"
+msgstr "Kò sí"
+
+#: modules/content-board/library/content-board-methods.php:43
+#: modules/content-board/library/content-board-methods.php:97
+msgid "Changes saved!"
+msgstr "A ti fi àwọn ìyípadà pamọ́!"
+
+#: modules/content-board/library/content-board-methods.php:49
+msgid "You cannot edit this content."
+msgstr "O kò lè ṣàtúnṣe àkóónú yìí."
+
+#: modules/content-board/library/content-board-methods.php:54
+msgid "Use an authorized status and valid schedule period."
+msgstr "Lo ipò tí a fún ní àṣẹ àti àkókò ètò tó bófin mu."
+
+#: modules/content-board/library/content-board-methods.php:58
+msgid "Post type unavailable."
+msgstr "post type kò sí."
+
+#: modules/content-board/library/content-board-methods.php:59
+msgid "You cannot publish this content."
+msgstr "O kò lè tẹ àkóónú yìí jáde."
+
+#: modules/content-board/library/content-board-methods.php:85
+msgid "You do not have permission to update schedule settings."
+msgstr "O kò ní àṣẹ láti ṣe àtúnṣe àwọn ètò ìṣètò àkókò."
+
+#: modules/content-board/library/content-board-methods.php:114
+#: modules/content-board/library/content-board-methods.php:133
+#: modules/content-board/library/content-board-methods.php:152
+#: modules/content-overview/content-overview.php:661
+#: modules/content-overview/content-overview.php:680
+#: modules/content-overview/content-overview.php:699
+msgid "You do not have permission to update these settings."
+msgstr "O kò ní àṣẹ láti ṣe àtúnṣe àwọn ètò wọ̀nyí."
+
+#: modules/content-board/library/content-board-methods.php:128
+msgid "Card Data updated successfully."
+msgstr "A ṣe àfikún Dátà Káàdì láṣeyọrí."
+
+#: modules/content-board/library/content-board-methods.php:160
+#: modules/content-overview/content-overview.php:707
+msgid "Settings updated successfully."
+msgstr "A ṣe àfikún àwọn ètò láṣeyọrí."
+
+#: modules/content-board/library/content-board-methods.php:246
+#: modules/content-overview/content-overview.php:793
+msgid "%s created successfully. <a href=\"%s\" target=\"_blank\">Edit %s</a>"
+msgstr "A ṣẹ̀dá %s láṣeyọrí. <a href=\"%s\" target=\"_blank\">Ṣàtúnṣe %s</a>"
+
+#: modules/content-board/library/content-board-methods.php:249
+#: modules/content-overview/content-overview.php:796
+msgid "%s could not be created"
+msgstr "A kò lè ṣẹ̀dá %s"
+
+#: modules/content-board/library/content-board-methods.php:255
+#: modules/content-overview/content-overview.php:802
+msgid "post"
+msgstr "ìfìwéránṣẹ́"
+
+#: modules/content-board/library/content-board-methods.php:257
+#: modules/content-overview/content-overview.php:804
+msgid "You do not have permission to add new %s"
+msgstr "O kò ní àṣẹ láti fi %s tuntun kún un"
+
+#: modules/content-board/library/content-board-methods.php:436
+#: modules/content-overview/library/content-overview-methods.php:160
+msgid "Post types to show:"
+msgstr "Àwọn irú ìfìwéránṣẹ́ láti fihàn:"
+
+#: modules/content-board/library/content-board-utilities.php:33
+msgid "Customize Card Data"
+msgstr "Ṣe àtúnṣe sí dátà káàdì"
+
+#: modules/content-board/library/content-board-utilities.php:53
+#: modules/content-overview/library/content-overview-methods.php:278
+msgid "Print"
+msgstr "Tẹ̀ jáde"
+
+#: modules/content-board/library/content-board-utilities.php:66
+#: modules/content-overview/library/content-overview-methods.php:291
+msgid "Maximum number of posts to display"
+msgstr "Iye ìfìwéránṣẹ́ tó pọ̀ jù lọ láti ṣàfihàn"
+
+#: modules/content-board/library/content-board-utilities.php:88
+#: modules/content-overview/library/content-overview-methods.php:313
+msgid "New Post"
+msgstr "Ìfìwéránṣẹ́ Tuntun"
+
+#: modules/content-board/library/content-board-utilities.php:219
+msgid "Enable or Disable"
+msgstr "Mú ṣiṣẹ́ tàbí mú ṣiṣẹ́ kúrò"
+
+#: modules/content-board/library/content-board-utilities.php:220
+msgid "Reorder"
+msgstr "Ṣètò lẹ́sẹẹsẹ̀"
+
+#: modules/content-board/library/content-board-utilities.php:225
+msgid "Enable or Disable Content Board Card Data."
+msgstr "Mú dátà káàdì Pátákó Àkóónú ṣiṣẹ́ tàbí mú un ṣiṣẹ́ kúrò."
+
+#: modules/content-board/library/content-board-utilities.php:298
+msgid "Drag to change enabled card data order."
+msgstr "Fà láti yí bí dátà káàdì tó ṣiṣẹ́ ṣe tò lẹ́sẹẹsẹ̀ padà."
+
+#: modules/content-board/library/content-board-utilities.php:371
+msgid "Enable or Disable Content Board filter."
+msgstr "Mú àlẹ̀mọ́ Pátákó Àkóónú ṣiṣẹ́ tàbí mú un ṣiṣẹ́ kúrò."
+
+#: modules/content-board/library/content-board-utilities.php:396
+#: modules/content-overview/library/content-overview-utilities.php:202
+msgid "Select Metakey"
+msgstr "Yan Metakey"
+
+#: modules/content-board/library/content-board-utilities.php:511
+#: modules/content-overview/library/content-overview-utilities.php:614
+msgid "Show content from"
+msgstr "Ṣàfihàn àkóónú láti"
+
+#: modules/content-board/library/content-board-utilities.php:556
+#: modules/content-overview/library/content-overview-utilities.php:659
+#: modules/editorial-comments/editorial-comments.php:591
+#: modules/editorial-comments/editorial-comments.php:593
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:432
+#: modules/editorial-comments/lib/editorial-comments.js:348
+msgid "Cancel"
+msgstr "Fagilé"
+
+#: modules/content-board/library/content-board-utilities.php:557
+#: modules/content-overview/library/content-overview-utilities.php:660
+msgid "Change"
+msgstr "Yí padà"
+
+#: modules/content-board/library/content-board-utilities.php:989
+#: modules/content-overview/library/content-overview-utilities.php:314
+msgid "Add New %s"
+msgstr "Fi %s Tuntun Kún Un"
+
+#: modules/content-board/library/content-board-utilities.php:1123
+#: modules/content-overview/library/content-overview-utilities.php:447
+msgid "Create %s"
+msgstr "Ṣẹ̀dá %s"
+
+#: modules/content-board/library/content-board-utilities.php:1125
+#: modules/content-overview/library/content-overview-utilities.php:449
+msgid "Submit"
+msgstr "Fi sílẹ̀"
+
+#: modules/content-board/library/content-board-utilities.php:1173
+#: modules/content-overview/library/content-overview-utilities.php:497
+msgid "Publish Date"
+msgstr "Ọjọ́ Títẹ̀jáde"
+
+#: modules/content-overview/content-overview.php:168
+#: modules/content-overview/content-overview.php:388
+#: modules/content-overview/content-overview.php:405
+#: modules/content-overview/content-overview.php:406
+msgid "Content Overview"
+msgstr "Àkótán Àkóónú"
+
+#: modules/content-overview/content-overview.php:675
+msgid "Column updated successfully."
+msgstr "A ṣe àtúnṣe ọwọ̀n náà ní àṣeyọrí."
+
+#: modules/content-overview/content-overview.php:882
+#: modules/content-overview/content-overview.php:958
+msgid "Last Modified"
+msgstr "Àtúnṣe Tó Kẹ́yìn"
+
+#: modules/content-overview/content-overview.php:942
+msgid "Custom Columns"
+msgstr "Àwọn Ọwọ̀n Àdáni"
+
+#: modules/content-overview/content-overview.php:943
+msgid "Click the \"Add New\" button to create new columns."
+msgstr "Tẹ bọ́tìnì \"Fi Tuntun Kún Un\" láti ṣẹ̀dá àwọn ọwọ̀n tuntun."
+
+#: modules/content-overview/content-overview.php:962
+msgid "Inbuilt Columns"
+msgstr "Àwọn Ọwọ̀n Tí A Ṣe Sínú Ètò"
+
+#: modules/content-overview/library/content-overview-methods.php:207
+msgid "Item moved to the trash."
+msgid_plural "%d items moved to the trash."
+msgstr[0] "A ti gbé ohun kan lọ sí àpò ìdọ̀tí."
+msgstr[1] "A ti gbé %d ohun lọ sí àpò ìdọ̀tí."
+
+#: modules/content-overview/library/content-overview-methods.php:221
+msgid "Item restored from the Trash."
+msgid_plural "%d items restored from the Trash."
+msgstr[0] "A ti mú ohun kan padà láti inú Àpò Ìdọ̀tí."
+msgstr[1] "A ti mú %d ohun padà láti inú Àpò Ìdọ̀tí."
+
+#: modules/content-overview/library/content-overview-methods.php:258
+msgid "Customize Columns"
+msgstr "Ṣe Àtúnṣe Sí Àwọn Ọwọ̀n"
+
+#: modules/content-overview/library/content-overview-utilities.php:25
+msgid "Enable Columns"
+msgstr "Mú Àwọn Ọwọ̀n Ṣiṣẹ́"
+
+#: modules/content-overview/library/content-overview-utilities.php:26
+msgid "Reorder Columns"
+msgstr "Ṣètò Àwọn Ọwọ̀n Lẹ́sẹẹsẹ̀"
+
+#: modules/content-overview/library/content-overview-utilities.php:31
+msgid "Enable or Disable Content Overview table column."
+msgstr "Mú ọwọ̀n tábìlì Àkótán Àkóónú ṣiṣẹ́ tàbí mú un ṣiṣẹ́ kúrò."
+
+#: modules/content-overview/library/content-overview-utilities.php:52
+msgid "Column Title"
+msgstr "Àkọlé Ọwọ̀n"
+
+#: modules/content-overview/library/content-overview-utilities.php:61
+msgid "Add Column"
+msgstr "Fi Ọwọ̀n Kún Un"
+
+#: modules/content-overview/library/content-overview-utilities.php:104
+msgid "Drag to change enabled columns order."
+msgstr "Fà láti yí bí àwọn ọwọ̀n tó ṣiṣẹ́ ṣe tò lẹ́sẹẹsẹ̀ padà."
+
+#: modules/content-overview/library/content-overview-utilities.php:177
+msgid "Enable or Disable Content Overview filter."
+msgstr "Mú àlẹ̀mọ́ Àkótán Àkóónú ṣiṣẹ́ tàbí mú un ṣiṣẹ́ kúrò."
+
+#: modules/dashboard/dashboard.php:56
+msgid "Dashboard Widgets"
+msgstr "Àwọn widget dashboard"
+
+#: modules/dashboard/dashboard.php:70
+msgid "Widget Options"
+msgstr "Àwọn Àṣàyàn Widget"
+
+#: modules/dashboard/dashboard.php:165
+msgid "Unpublished Content"
+msgstr "Àkóónú Tí A Kò Tẹ̀ Jáde"
+
+#: modules/dashboard/dashboard.php:174
+#: modules/dashboard/dashboard.php:355
+msgid "Notepad"
+msgstr "Ìwé Àkọsílẹ̀"
+
+#: modules/dashboard/dashboard.php:183
+#: modules/dashboard/dashboard.php:348
+msgid "My Content Notifications"
+msgstr "Àwọn Ìfitónilétí Àkóónú Mi"
+
+#: modules/dashboard/dashboard.php:222
+msgid "Posts at a Glance"
+msgstr "Àwọn Ìfiránṣẹ́ ní Ìṣókí"
+
+#: modules/dashboard/dashboard.php:307
+msgid "This post was last updated on "
+msgstr "Ìgbà tí a ṣe àtúnṣe sí ìfiránṣẹ́ yìí gbẹ̀yìn ni "
+
+#: modules/dashboard/dashboard.php:318
+msgid "Sorry! You're not subscribed to any posts!"
+msgstr "Má bínú! O kò ṣe ìforúkọsílẹ̀ sí ìfiránṣẹ́ kankan!"
+
+#: modules/dashboard/dashboard.php:341
+msgid "Post Status Widget"
+msgstr "widget Ipo Ìfiránṣẹ́"
+
+#: modules/dashboard/dashboard.php:412
+msgid "The notifications module will need to be enabled for this widget to display."
+msgstr "A nílò láti mú modulu ìfitónilétí ṣiṣẹ́ kí widget yìí lè hàn."
+
+#: modules/dashboard/widgets/dashboard-notepad.php:50
+msgid "Dashboard Note"
+msgstr "Àkọsílẹ̀ dashboard"
+
+#: modules/dashboard/widgets/dashboard-notepad.php:108
+msgid "You cannot update the dashboard note."
+msgstr "O kò lè ṣe àtúnṣe sí àkọsílẹ̀ dashboard náà."
+
+#: modules/dashboard/widgets/dashboard-notepad.php:112
+msgid "You cannot update this dashboard note."
+msgstr "O kò lè ṣe àtúnṣe sí àkọsílẹ̀ dashboard yìí."
+
+#: modules/dashboard/widgets/dashboard-notepad.php:132
+msgid "%1$s last updated on %2$s"
+msgstr "%1$s ṣe àtúnṣe gbẹ̀yìn ní %2$s"
+
+#: modules/dashboard/widgets/dashboard-notepad.php:152
+#: modules/dashboard/widgets/dashboard-notepad.php:168
+msgid "Dashboard note"
+msgstr "Àkọsílẹ̀ dashboard"
+
+#: modules/dashboard/widgets/dashboard-notepad.php:161
+msgid "Update Note"
+msgstr "Ṣe Àtúnṣe sí Àkọsílẹ̀"
+
+#: modules/debug/debug.php:68
+msgid "Debug"
+msgstr "Ṣàtúnṣe Àṣìṣe"
+
+#: modules/debug/debug.php:228
+#: modules/debug/debug.php:291
+msgid "PublishPress Debug Log"
+msgstr "Àkọsílẹ̀ Àṣìṣe PublishPress"
+
+#: modules/debug/debug.php:242
+#: modules/debug/debug.php:243
+msgid "Debug Log"
+msgstr "Àkọsílẹ̀ Àṣìṣe"
+
+#: modules/debug/debug.php:292
+msgid "File info"
+msgstr "Ìwífún fáìlì"
+
+#: modules/debug/debug.php:293
+msgid "Path"
+msgstr "Ọ̀nà"
+
+#: modules/debug/debug.php:294
+msgid "Log content"
+msgstr "Àkóónú àkọsílẹ̀"
+
+#: modules/debug/debug.php:295
+msgid "Size"
+msgstr "Ìwọ̀n"
+
+#: modules/debug/debug.php:296
+msgid "Created on"
+msgstr "Ọjọ́ tí a dá a sílẹ̀"
+
+#: modules/debug/debug.php:297
+msgid "Modified on"
+msgstr "Ọjọ́ tí a ṣe àtúnṣe sí i"
+
+#: modules/debug/debug.php:298
+msgid "Delete file"
+msgstr "Pa fáìlì rẹ́"
+
+#: modules/debug/debug.php:299
+msgid "Debug data"
+msgstr "Ìwífún àṣìṣe"
+
+#: modules/debug/debug.php:300
+msgid "Log File"
+msgstr "Fáìlì Àkọsílẹ̀"
+
+#: modules/debug/debug.php:303
+msgid "Log file not found."
+msgstr "A kò rí fáìlì àkọsílẹ̀ náà."
+
+#: modules/debug/debug.php:304
+msgid ""
+"If you see any error or look for information regarding PublishPress, please "
+"don't hesitate to contact the support team. E-mail us:"
+msgstr ""
+"Tí o bá rí àṣìṣe tàbí tí o ń wá ìwífún nípa PublishPress, má ṣe ṣiyèméjì "
+"láti kàn sí ẹgbẹ́ ìrànlọ́wọ́. Fi í-meèlì ránṣẹ́ sí wa:"
+
+#: modules/debug/debug.php:308
+msgid "Click to delete the log file. Be careful, this operation can not be undone. "
+msgstr "Tẹ láti pa fáìlì àkọsílẹ̀ rẹ́. Ṣọ́ra, a kò lè tún iṣẹ́ yìí ṣe lẹ́yìn náà. "
+
+#: modules/debug/debug.php:371
+msgid "Action nonce not found."
+msgstr "A kò rí nonce iṣẹ́ náà."
+
+#: modules/debug/debug.php:378
+msgid "Invalid action nonce."
+msgstr "Nonce iṣẹ́ náà kò bófin mu."
+
+#: modules/editorial-comments/editorial-comments.php:63
+#: modules/editorial-comments/editorial-comments.php:235
+#: modules/editorial-comments/editorial-comments.php:236
+#: modules/editorial-comments/editorial-comments.php:472
+msgid "Editorial Comments"
+msgstr "Àwọn Ọ̀rọ̀ Àlàyé Olootu"
+
+#: modules/editorial-comments/editorial-comments.php:78
+msgid "Choose Post Types"
+msgstr "Yan Àwọn Irú Ìfiránṣẹ́"
+
+#: modules/editorial-comments/editorial-comments.php:83
+msgid ""
+"<p>Editorial comments help you cut down on email overload and keep the "
+"conversation close to where it matters: your content. Threaded commenting "
+"in the admin, similar to what you find at the end of a blog post, allows "
+"writers and editors to privately leave feedback and discuss what needs to "
+"be changed before publication.</p><p>Anyone with access to view the story "
+"in progress will also have the ability to comment on it. If you have "
+"notifications enabled, those following the post will receive an email every "
+"time a comment is left.</p>"
+msgstr ""
+"<p>Àwọn ọ̀rọ̀ àlàyé olootu ń ràn ọ́ lọ́wọ́ láti dín ìkún omi í-meèlì kù, kí "
+"ìjíròrò sì wà nítòsí ibi tí ó ṣe pàtàkì jù: àkóónú rẹ. Ọ̀nà àlàyé onípele "
+"ní admin, tó jọ èyí tí o máa ń rí ní ìparí àkọsílẹ̀ bulọọgi, ń jẹ́ kí àwọn "
+"òǹkọ̀wé àti àwọn olootu fi èsì sílẹ̀ ní ìkọ̀kọ̀, kí wọ́n sì jíròrò ohun tí "
+"ó yẹ kí a yí padà kí a tó tẹ̀ ẹ́ jáde.</p><p>Ẹnikẹ́ni tó bá lè wo ìtàn tí a "
+"ṣì ń ṣiṣẹ́ lé lórí tún lè sọ ọ̀rọ̀ àlàyé nípa rẹ̀. Tí o bá ti mú àwọn "
+"ìfitónilétí ṣiṣẹ́, àwọn tó ń tẹ̀lé ìfiránṣẹ́ náà yóò gba í-meèlì ní gbogbo "
+"ìgbà tí ẹnikẹ́ni bá fi ọ̀rọ̀ àlàyé sílẹ̀.</p>"
+
+#: modules/editorial-comments/editorial-comments.php:88
+msgid ""
+"<p><strong>For more information:</strong></p><p><a "
+"href=\"https://publishpress.com/features/editorial-comments/\">Editorial "
+"Comments Documentation</a></p><p><a "
+"href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
+"Github</a></p>"
+msgstr ""
+"<p><strong>Fún àlàyé sí i:</strong></p><p><a "
+"href=\"https://publishpress.com/features/editorial-comments/\">Ìwé "
+"Ìtọ́sọ́nà Àwọn Ọ̀rọ̀ Àlàyé Olootu</a></p><p><a "
+"href=\"https://github.com/ostraining/PublishPress\">PublishPress lórí "
+"Github</a></p>"
+
+#: modules/editorial-comments/editorial-comments.php:205
+#: modules/editorial-comments/editorial-comments.php:736
+msgid "Remove"
+msgstr "Yọ kúrò"
+
+#: modules/editorial-comments/editorial-comments.php:206
+#: modules/editorial-comments/library/EditorialCommentsTable.php:180
+#: modules/notifications-log/notifications-log.php:207
+msgid "All Posts"
+msgstr "Gbogbo Àwọn Ìfiránṣẹ́"
+
+#: modules/editorial-comments/editorial-comments.php:207
+#: modules/editorial-comments/library/EditorialCommentsTable.php:196
+msgid "All Users"
+msgstr "Gbogbo Àwọn Olùlò"
+
+#: modules/editorial-comments/editorial-comments.php:276
+#. translators: %s: search keywords
+msgid "Search results for &#8220;%s&#8221;"
+msgstr "Àwọn àbájáde ìwákiri fún &#8220;%s&#8221;"
+
+#: modules/editorial-comments/editorial-comments.php:289
+msgid "Search Comments"
+msgstr "Wa Àwọn Ọ̀rọ̀ Àlàyé"
+
+#: modules/editorial-comments/editorial-comments.php:547
+msgid ""
+"You can add editorial comments to a post once you've saved it for the first "
+"time."
+msgstr ""
+"O lè fi àwọn ọ̀rọ̀ àlàyé olootu kún ìfiránṣẹ́ kan lẹ́yìn tí o bá ti fipamọ́ "
+"rẹ̀ ní ìgbà àkọ́kọ́."
+
+#: modules/editorial-comments/editorial-comments.php:567
+#: modules/editorial-comments/editorial-comments.php:571
+msgid "Add an editorial comment"
+msgstr "Fi ọ̀rọ̀ àlàyé olootu kún un"
+
+#: modules/editorial-comments/editorial-comments.php:576
+#: modules/editorial-comments/editorial-comments.php:577
+msgid "Attach file"
+msgstr "So fáìlì mọ́"
+
+#: modules/editorial-comments/editorial-comments.php:587
+#: modules/editorial-comments/editorial-comments.php:589
+msgid "Add Comment"
+msgstr "Fi Ọ̀rọ̀ Àlàyé Kún"
+
+#: modules/editorial-comments/editorial-comments.php:635
+msgid "Reply to this comment"
+msgstr "Dáhùn sí ọ̀rọ̀ àlàyé yìí"
+
+#: modules/editorial-comments/editorial-comments.php:638
+msgid "Reply"
+msgstr "Dáhùn"
+
+#: modules/editorial-comments/editorial-comments.php:658
+#: modules/editorial-comments/library/EditorialCommentsTable.php:432
+#: modules/editorial-metadata/library/editorial-metadata-list-table.php:159
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:310
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:340
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:621
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:651
+#: modules/notifications-log/library/NotificationsLogTable.php:390
+#: modules/notifications-log/library/NotificationsLogTable.php:421
+msgid "Delete"
+msgstr "Paarẹ́"
+
+#: modules/editorial-comments/editorial-comments.php:703
+msgid "said on %1$s at %2$s"
+msgstr "sọ ní %1$s ní %2$s"
+
+#: modules/editorial-comments/editorial-comments.php:764
+#: modules/editorial-comments/editorial-comments.php:767
+msgid "You cannot edit this editorial comment."
+msgstr "O kò lè ṣàtúnṣe ọ̀rọ̀ àlàyé àtúnṣe yìí."
+
+#: modules/editorial-comments/editorial-comments.php:771
+#: modules/editorial-comments/editorial-comments.php:778
+msgid "Comment changes are not authorized."
+msgstr "A kò fún ọ láṣẹ láti ṣe àyípadà sí ọ̀rọ̀ àlàyé náà."
+
+#: modules/editorial-comments/editorial-comments.php:780
+msgid "Comment could not be saved."
+msgstr "A kò lè fi ọ̀rọ̀ àlàyé náà pamọ́."
+
+#: modules/editorial-comments/editorial-comments.php:805
+msgid "You cannot delete this editorial comment."
+msgstr "O kò lè pa ọ̀rọ̀ àlàyé àtúnṣe yìí rẹ́."
+
+#: modules/editorial-comments/editorial-comments.php:824
+msgid ""
+"Nonce check failed. Please ensure you're supposed to be adding editorial "
+"comments."
+msgstr ""
+"Ìṣàyẹ̀wò nonce kùnà. Jọ̀wọ́ rí i dájú pé ó yẹ kí o máa fi àwọn ọ̀rọ̀ àlàyé "
+"àtúnṣe kún un."
+
+#: modules/editorial-comments/editorial-comments.php:832
+#: modules/editorial-comments/editorial-comments.php:962
+#: modules/editorial-comments/editorial-comments.php:1087
+#: modules/editorial-comments/editorial-comments.php:1198
+msgid "Invalid comment data"
+msgstr "Àwọn dátà ọ̀rọ̀ àlàyé kò bófin mu"
+
+#: modules/editorial-comments/editorial-comments.php:845
+msgid ""
+"Sorry, you don't have the privileges to add editorial comments. Please talk "
+"to your Administrator."
+msgstr ""
+"Má bínú, o kò ní àṣẹ láti fi àwọn ọ̀rọ̀ àlàyé àtúnṣe kún un. Jọ̀wọ́ bá "
+"Alákóso rẹ sọ̀rọ̀."
+
+#: modules/editorial-comments/editorial-comments.php:855
+#: modules/editorial-comments/editorial-comments.php:1008
+msgid "Please enter a comment."
+msgstr "Jọ̀wọ́ tẹ ọ̀rọ̀ àlàyé kan sí i."
+
+#: modules/editorial-comments/editorial-comments.php:931
+#: modules/editorial-comments/editorial-comments.php:1054
+#: modules/editorial-comments/editorial-comments.php:1159
+#: modules/editorial-comments/editorial-comments.php:1243
+msgid "There was a problem of some sort. Try again or contact your administrator."
+msgstr "Ìṣòro kan ṣẹlẹ̀. Gbìyànjú lẹ́ẹ̀kan sí i tàbí kàn sí alákóso rẹ."
+
+#: modules/editorial-comments/editorial-comments.php:951
+#: modules/editorial-comments/editorial-comments.php:1076
+#: modules/editorial-comments/editorial-comments.php:1188
+msgid ""
+"Nonce check failed. Please ensure you're supposed to be editing editorial "
+"comments."
+msgstr ""
+"Ìṣàyẹ̀wò nonce kùnà. Jọ̀wọ́ rí i dájú pé ó yẹ kí o máa ṣàtúnṣe àwọn ọ̀rọ̀ "
+"àlàyé àtúnṣe."
+
+#: modules/editorial-comments/editorial-comments.php:977
+#: modules/editorial-comments/editorial-comments.php:1102
+msgid ""
+"Sorry, you don't have the privileges to edit editorial comments. Please "
+"talk to your Administrator."
+msgstr ""
+"Má bínú, o kò ní àṣẹ láti ṣàtúnṣe àwọn ọ̀rọ̀ àlàyé àtúnṣe. Jọ̀wọ́ bá "
+"Alákóso rẹ sọ̀rọ̀."
+
+#: modules/editorial-comments/editorial-comments.php:995
+msgid ""
+"Sorry, you don't have the privileges to edit this editorial comment. Please "
+"talk to your Administrator."
+msgstr ""
+"Má bínú, o kò ní àṣẹ láti ṣàtúnṣe ọ̀rọ̀ àlàyé àtúnṣe yìí. Jọ̀wọ́ bá Alákóso "
+"rẹ sọ̀rọ̀."
+
+#: modules/editorial-comments/editorial-comments.php:1118
+#: modules/editorial-comments/editorial-comments.php:1217
+msgid ""
+"Sorry, you don't have the privileges to delete this editorial comment. "
+"Please talk to your Administrator."
+msgstr ""
+"Má bínú, o kò ní àṣẹ láti pa ọ̀rọ̀ àlàyé àtúnṣe yìí rẹ́. Jọ̀wọ́ bá Alákóso "
+"rẹ sọ̀rọ̀."
+
+#: modules/editorial-comments/editorial-comments.php:1139
+msgid "Sorry, you can't delete this editorial comment because it has some replies."
+msgstr "Má bínú, o kò lè pa ọ̀rọ̀ àlàyé àtúnṣe yìí rẹ́ nítorí pé ó ní àwọn ìdáhùn."
+
+#: modules/editorial-comments/editorial-comments.php:1229
+msgid "The editorial comment could not be deleted."
+msgstr "A kò lè pa ọ̀rọ̀ àlàyé àtúnṣe náà rẹ́."
+
+#: modules/editorial-comments/editorial-comments.php:1235
+msgid "Comment deleted successfully."
+msgstr "A ti pa ọ̀rọ̀ àlàyé náà rẹ́ ní àṣeyọrí."
+
+#: modules/editorial-comments/editorial-comments.php:1286
+msgid "Enable for these post types:"
+msgstr "Mú ṣiṣẹ́ fún àwọn irú ìfìjáde wọ̀nyí:"
+
+#: modules/editorial-comments/editorial-comments.php:1293
+msgid "Comment author name field:"
+msgstr "Ààyè orúkọ ẹni tó kọ ọ̀rọ̀ àlàyé:"
+
+#: modules/editorial-comments/editorial-comments.php:1318
+msgid "Nickname"
+msgstr "Orúkọ ìnagijẹ"
+
+#: modules/editorial-comments/editorial-comments.php:1319
+msgid "Username"
+msgstr "Orúkọ aṣàmúlò"
+
+#: modules/editorial-comments/editorial-comments.php:1320
+msgid "Display Name"
+msgstr "Orúkọ ìfihàn"
+
+#: modules/editorial-comments/editorial-comments.php:1321
+msgid "First Name"
+msgstr "Orúkọ àkọ́kọ́"
+
+#: modules/editorial-comments/editorial-comments.php:1322
+msgid "Last Name"
+msgstr "Orúkọ ìkẹyìn"
+
+#: modules/editorial-comments/editorial-comments.php:1324
+msgid "User Url"
+msgstr "URL aṣàmúlò"
+
+#: modules/editorial-comments/library/EditorialCommentsTable.php:158
+msgid "No editorial comments."
+msgstr "Kò sí àwọn ọ̀rọ̀ àlàyé àtúnṣe."
+
+#: modules/editorial-comments/library/EditorialCommentsTable.php:178
+#: modules/notifications-log/library/NotificationsLogTable.php:583
+msgid "Filter by post"
+msgstr "Ṣàlẹ̀mọ́ nípa ìfìjáde"
+
+#: modules/editorial-comments/library/EditorialCommentsTable.php:194
+msgid "Filter by user"
+msgstr "Ṣàlẹ̀mọ́ nípa aṣàmúlò"
+
+#: modules/editorial-comments/library/EditorialCommentsTable.php:208
+#: modules/notifications-log/library/NotificationsLogTable.php:673
+msgid "Filter"
+msgstr "Ṣàlẹ̀mọ́"
+
+#: modules/editorial-comments/library/EditorialCommentsTable.php:227
+msgid "Comment"
+msgstr "Ọ̀rọ̀ àlàyé"
+
+#: modules/editorial-comments/library/EditorialCommentsTable.php:229
+msgid "Post"
+msgstr "Ìfìjáde"
+
+#: modules/editorial-comments/library/EditorialCommentsTable.php:231
+msgid "Submitted on"
+msgstr "A fi sílẹ̀ ní"
+
+#: modules/editorial-comments/library/EditorialCommentsTable.php:334
+#: modules/editorial-metadata/input-handlers/editorial-metadata-input-date-handler.php:201
+#: modules/notifications/notifications.php:2075
+#. translators: 1: Comment date, 2: Comment time.
+msgid "%1$s at %2$s"
+msgstr "%1$s ní %2$s"
+
+#: modules/editorial-metadata/editorial-metadata.php:109
+msgid "Editorial fields term added."
+msgstr "A ti ṣàfikún ọ̀rọ̀ àkókò àwọn pápá àtúnṣe."
+
+#: modules/editorial-metadata/editorial-metadata.php:110
+msgid "Editorial fields term updated."
+msgstr "A ti ṣe àtúnṣe ọ̀rọ̀ àkókò àwọn pápá àtúnṣe."
+
+#: modules/editorial-metadata/editorial-metadata.php:111
+msgid "Editorial fields term doesn't exist."
+msgstr "Ọ̀rọ̀ àkòrí àwọn pápá àtúnṣe kò sí."
+
+#: modules/editorial-metadata/editorial-metadata.php:112
+msgid "Editorial fields term deleted."
+msgstr "A ti pa ọ̀rọ̀ àkòrí àwọn pápá àtúnṣe rẹ́."
+
+#: modules/editorial-metadata/editorial-metadata.php:113
+msgid "Editorial fields order updated."
+msgstr "A ti ṣe àtúnṣe ìtòlẹ́sẹẹsẹ àwọn pápá àtúnṣe."
+
+#: modules/editorial-metadata/editorial-metadata.php:114
+msgid "Editorial fields visibility changed."
+msgstr "A ti yí hàn-gbọ̀ngàn àwọn pápá àtúnṣe padà."
+
+#: modules/editorial-metadata/editorial-metadata.php:120
+msgid ""
+"<p>Keep track of important details about your content with editorial "
+"fields. This feature allows you to create as many date, text, number, etc. "
+"fields as you like, and then use them to store information like contact "
+"details or the location of an interview.</p><p>Once you’ve set your fields "
+"up, editorial fields integrates with both the calendar and the content "
+"overview. Make an editorial fields item visible to have it appear to the "
+"rest of your team. Keep it hidden to restrict the information between the "
+"writer and their editor.</p>"
+msgstr ""
+"<p>Máa tọ́pasẹ̀ àwọn kúlẹ̀kúlẹ̀ pàtàkì nípa àkóónú rẹ pẹ̀lú àwọn pápá "
+"àtúnṣe. Ẹ̀yà ara yìí jẹ́ kí o ṣẹ̀dá iye pápá ọjọ́, ọ̀rọ̀, nọ́ńbà àti bẹ́ẹ̀ "
+"bẹ́ẹ̀ lọ tó bá wù ọ, kí o sì lò wọ́n láti tọ́jú ìsọfúnni bíi kúlẹ̀kúlẹ̀ "
+"ìbánisọ̀rọ̀ tàbí ibi tí ìfọ̀rọ̀wánilẹ́nuwò ti wáyé.</p><p>Lẹ́yìn tí o bá ti "
+"ṣètò àwọn pápá rẹ, àwọn pápá àtúnṣe máa ń ṣiṣẹ́ pọ̀ mọ́ kàlẹ́ńdà àti àkópọ̀ "
+"àkóónú. Jẹ́ kí ohun kan nínú àwọn pápá àtúnṣe hàn kí àwọn tó kù nínú ẹgbẹ́ "
+"rẹ lè rí i. Pa á mọ́lẹ̀ kí ìsọfúnni náà lè wà láàárín akọ̀wé àti olóòtú rẹ̀ "
+"nìkan.</p>"
+
+#: modules/editorial-metadata/editorial-metadata.php:125
+msgid ""
+"<p><strong>For more information:</strong></p><p><a "
+"href=\"https://publishpress.com/features/editorial-metadata/\">Editorial "
+"Fields Documentation</a></p><p><a "
+"href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
+"Github</a></p>"
+msgstr ""
+"<p><strong>Fún ìsọfúnni síwájú sí i:</strong></p><p><a "
+"href=\"https://publishpress.com/features/editorial-metadata/\">Ìwé "
+"ìtọ́sọ́nà àwọn pápá àtúnṣe</a></p><p><a "
+"href=\"https://github.com/ostraining/PublishPress\">PublishPress lórí "
+"Github</a></p>"
+
+#: modules/editorial-metadata/editorial-metadata.php:212
+msgid "First Draft Date"
+msgstr "Ọjọ́ Àkọ́kọ́ Àkọsílẹ̀ Àkọ́kọ́"
+
+#: modules/editorial-metadata/editorial-metadata.php:215
+msgid "When the first draft needs to be ready."
+msgstr "Ìgbà tí àkọsílẹ̀ àkọ́kọ́ gbọ́dọ̀ ti múra tán."
+
+#: modules/editorial-metadata/editorial-metadata.php:220
+msgid "Assignment"
+msgstr "Iṣẹ́ tí a yàn"
+
+#: modules/editorial-metadata/editorial-metadata.php:223
+msgid "What the post needs to cover."
+msgstr "Ohun tí àkọlé náà gbọ́dọ̀ sọ̀rọ̀ nípa rẹ̀."
+
+#: modules/editorial-metadata/editorial-metadata.php:288
+msgid "Checkbox"
+msgstr "Àpótí àmì"
+
+#: modules/editorial-metadata/editorial-metadata.php:289
+msgid "Dropdown Select"
+msgstr "Àṣàyàn àkojọ̀ ìsàlẹ̀"
+
+#: modules/editorial-metadata/editorial-metadata.php:291
+msgid "Location"
+msgstr "Ibi"
+
+#: modules/editorial-metadata/editorial-metadata.php:292
+msgid "Number"
+msgstr "Nọ́ńbà"
+
+#: modules/editorial-metadata/editorial-metadata.php:293
+msgid "Paragraph"
+msgstr "Ìpínrọ̀"
+
+#: modules/editorial-metadata/editorial-metadata.php:294
+msgid "Text"
+msgstr "Ọ̀rọ̀"
+
+#: modules/editorial-metadata/editorial-metadata.php:295
+msgid "User"
+msgstr "Olùlò"
+
+#: modules/editorial-metadata/editorial-metadata.php:369
+msgid ""
+"Are you sure you want to delete this term? Any metadata for this term will "
+"remain but will not be visible unless this term is re-added."
+msgstr ""
+"Ṣé o dá ọ lójú pé o fẹ́ pa ọ̀rọ̀ àkòrí yìí rẹ́? Gbogbo dátà àfikún fún "
+"ọ̀rọ̀ àkòrí yìí yóò ṣì wà, ṣùgbọ́n kò ní hàn àyàfi tí a bá tún fi ọ̀rọ̀ "
+"àkòrí yìí kún un."
+
+#: modules/editorial-metadata/editorial-metadata.php:450
+msgid "Search Editorial Fields"
+msgstr "Wá àwọn pápá àtúnṣe"
+
+#: modules/editorial-metadata/editorial-metadata.php:451
+msgid "Popular Editorial Fields"
+msgstr "Àwọn pápá àtúnṣe tí ó gbajúmọ̀"
+
+#: modules/editorial-metadata/editorial-metadata.php:452
+msgid "All Editorial Fields"
+msgstr "Gbogbo àwọn pápá àtúnṣe"
+
+#: modules/editorial-metadata/editorial-metadata.php:453
+msgid "Edit Editorial Fields"
+msgstr "Ṣàtúnṣe àwọn pápá àtúnṣe"
+
+#: modules/editorial-metadata/editorial-metadata.php:454
+msgid "Update Editorial Fields"
+msgstr "Ṣe àtúnṣe àwọn pápá àtúnṣe"
+
+#: modules/editorial-metadata/editorial-metadata.php:455
+msgid "Add New Editorial Fields"
+msgstr "Fi àwọn pápá àtúnṣe tuntun kún un"
+
+#: modules/editorial-metadata/editorial-metadata.php:456
+msgid "New Editorial Fields"
+msgstr "Àwọn pápá àtúnṣe tuntun"
+
+#: modules/editorial-metadata/editorial-metadata.php:546
+msgid "No editorial fields available."
+msgstr "Kò sí àwọn pápá àtúnṣe tó wà."
+
+#: modules/editorial-metadata/editorial-metadata.php:548
+msgid " <a href=\"%s\">Add fields to get started</a>."
+msgstr " <a href=\"%s\">Fi àwọn pápá kún un láti bẹ̀rẹ̀</a>."
+
+#: modules/editorial-metadata/editorial-metadata.php:550
+msgid ""
+" Encourage your site administrator to configure your editorial workflow by "
+"adding editorial fields."
+msgstr ""
+" Gba alákòóso ojú òpó rẹ níyànjú láti ṣètò ìlànà iṣẹ́ àtúnṣe rẹ nípa fífi "
+"àwọn pápá àtúnṣe kún un."
+
+#: modules/editorial-metadata/editorial-metadata.php:1251
+#: modules/editorial-metadata/editorial-metadata.php:1408
+msgid "All options value and labels are required."
+msgstr "A nílò iye àti àwọn àmì gbogbo àṣàyàn."
+
+#: modules/editorial-metadata/editorial-metadata.php:1260
+msgid "Please enter a name for the editorial fields."
+msgstr "Jọ̀wọ́ tẹ orúkọ àwọn pápá àtúnṣe sí i."
+
+#: modules/editorial-metadata/editorial-metadata.php:1267
+msgid "Please enter a slug for the editorial fields."
+msgstr "Jọ̀wọ́ tẹ slug àwọn pápá àtúnṣe sí i."
+
+#: modules/editorial-metadata/editorial-metadata.php:1273
+msgid "Name conflicts with existing term. Please choose another."
+msgstr "Orúkọ náà bá ọ̀rọ̀ àkòrí tó ti wà tẹ́lẹ̀ mu. Jọ̀wọ́ yan òmíràn."
+
+#: modules/editorial-metadata/editorial-metadata.php:1280
+#: modules/editorial-metadata/editorial-metadata.php:1440
+msgid "Name already in use. Please choose another."
+msgstr "Orúkọ náà ti ń lò. Jọ̀wọ́ yan òmíràn."
+
+#: modules/editorial-metadata/editorial-metadata.php:1284
+msgid "Slug already in use. Please choose another."
+msgstr "Slug náà ti ń lò. Jọ̀wọ́ yan òmíràn."
+
+#: modules/editorial-metadata/editorial-metadata.php:1290
+#: modules/editorial-metadata/editorial-metadata.php:1297
+#: modules/editorial-metadata/editorial-metadata.php:1453
+msgid "Name cannot exceed 200 characters. Please try a shorter name."
+msgstr "Orúkọ kò lè ju ohun kikọ 200 lọ. Jọ̀wọ́ dán orúkọ kúkúrú sí i wò."
+
+#: modules/editorial-metadata/editorial-metadata.php:1307
+msgid "Please select a valid metadata type."
+msgstr "Jọ̀wọ́ yan irú dátà àfikún tó bófin mu."
+
+#: modules/editorial-metadata/editorial-metadata.php:1339
+msgid "Error adding term."
+msgstr "Àṣìṣe nígbà fífi ọ̀rọ̀ àkòrí kún un."
+
+#: modules/editorial-metadata/editorial-metadata.php:1417
+msgid "Please enter a name for the editorial fields"
+msgstr "Jọ̀wọ́ tẹ orúkọ àwọn pápá àtúnṣe sí i"
+
+#: modules/editorial-metadata/editorial-metadata.php:1422
+msgid "Please enter a valid, non-numeric name for the editorial fields."
+msgstr "Jọ̀wọ́ tẹ orúkọ àwọn pápá àtúnṣe tó bófin mu tí kì í ṣe nọ́ńbà sí i."
+
+#: modules/editorial-metadata/editorial-metadata.php:1431
+msgid "Metadata name conflicts with existing term. Please choose another."
+msgstr "Orúkọ dátà àfikún náà bá ọ̀rọ̀ àkòrí tó ti wà tẹ́lẹ̀ mu. Jọ̀wọ́ yan òmíràn."
+
+#: modules/editorial-metadata/editorial-metadata.php:1445
+msgid "Name conflicts with slug for another term. Please choose something else."
+msgstr "Orúkọ tako pẹ̀lú slug fún ọ̀rọ̀ mìíràn. Jọ̀wọ́ yan ohun mìíràn."
+
+#: modules/editorial-metadata/editorial-metadata.php:1489
+#: modules/editorial-metadata/editorial-metadata.php:1532
+msgid "Error updating term."
+msgstr "Àṣìṣe nígbà mímú ọ̀rọ̀ ṣe dé."
+
+#: modules/editorial-metadata/editorial-metadata.php:1548
+msgid "You cannot reorder editorial fields."
+msgstr "O kò lè tún àwọn pápá àtúnṣe ṣètò."
+
+#: modules/editorial-metadata/editorial-metadata.php:1553
+msgid "Some field positions could not be confirmed."
+msgstr "A kò lè jẹ́rìí sí àwọn ipò pápá kan."
+
+#: modules/editorial-metadata/editorial-metadata.php:1570
+msgid "Terms not set."
+msgstr "A kò ṣètò àwọn ọ̀rọ̀."
+
+#: modules/editorial-metadata/editorial-metadata.php:1605
+msgid "Error deleting term."
+msgstr "Àṣìṣe nígbà pípa ọ̀rọ̀ rẹ́."
+
+#: modules/editorial-metadata/editorial-metadata.php:1652
+msgid "Register editorial fields for these post types:"
+msgstr "Forúkọsílẹ̀ àwọn pápá àtúnṣe fún àwọn irú àkọsílẹ̀ wọ̀nyí:"
+
+#: modules/editorial-metadata/input-handlers/editorial-metadata-input-checkbox-handler.php:109
+#: modules/editorial-metadata/input-handlers/editorial-metadata-input-checkbox-handler.php:143
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:357
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:666
+msgid "No"
+msgstr "Rárá"
+
+#: modules/editorial-metadata/input-handlers/editorial-metadata-input-checkbox-handler.php:110
+#: modules/editorial-metadata/input-handlers/editorial-metadata-input-checkbox-handler.php:142
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:358
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:667
+msgid "Yes"
+msgstr "Bẹ́ẹ̀ni"
+
+#: modules/editorial-metadata/input-handlers/editorial-metadata-input-handler.php:84
+#: modules/editorial-metadata/input-handlers/editorial-metadata-input-handler.php:106
+#: modules/editorial-metadata/input-handlers/editorial-metadata-input-handler.php:127
+msgid "This editorial fields type is not yet supported."
+msgstr "Irú pápá àtúnṣe yìí kò tíì ní àtìlẹ́yìn."
+
+#: modules/editorial-metadata/input-handlers/editorial-metadata-input-handler.php:223
+msgid "Not set"
+msgstr "A kò ṣètò"
+
+#: modules/editorial-metadata/input-handlers/editorial-metadata-input-location-handler.php:82
+msgid "View &#8220;%s&#8221; on Google Maps"
+msgstr "Wo &#8220;%s&#8221; lórí Google Maps"
+
+#: modules/editorial-metadata/input-handlers/editorial-metadata-input-select-handler.php:255
+msgid "-- Select %s --"
+msgstr "-- Yan %s --"
+
+#: modules/editorial-metadata/input-handlers/editorial-metadata-input-user-handler.php:79
+msgid "-- Select a user --"
+msgstr "-- Yan olùlò kan --"
+
+#: modules/editorial-metadata/library/editorial-metadata-list-table.php:44
+msgid "Position"
+msgstr "Ipò"
+
+#: modules/editorial-metadata/library/editorial-metadata-list-table.php:45
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:450
+msgid "Name"
+msgstr "Orúkọ"
+
+#: modules/editorial-metadata/library/editorial-metadata-list-table.php:47
+msgid "Field Type"
+msgstr "Irú Pápá"
+
+#: modules/editorial-metadata/library/editorial-metadata-list-table.php:48
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:183
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:481
+msgid "Description"
+msgstr "Àpèjúwe"
+
+#: modules/editorial-metadata/library/editorial-metadata-list-table.php:133
+msgid "No editorial fields found."
+msgstr "A kò rí àwọn pápá àtúnṣe."
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:62
+msgid "Invalid request."
+msgstr "Ìbéèrè tí kò tọ́."
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:165
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:459
+msgid "The name is for labeling the editorial fields."
+msgstr "Orúkọ náà ni a fi ń sàmì sí àwọn pápá àtúnṣe."
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:170
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:464, fuzzy
+msgid "Slug"
+msgstr "Slug"
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:175
+msgid "The slug cannot be changed once the term has been created."
+msgstr "A kò lè yí slug padà lẹ́yìn tí a bá ti ṣẹ̀dá ọ̀rọ̀ náà."
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:191
+msgid ""
+"The description can be used to communicate with your team about what the "
+"field is for."
+msgstr "A lè lo àpèjúwe náà láti bá ẹgbẹ́ rẹ sọ̀rọ̀ nípa ohun tí pápá náà ń lò fún."
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:200
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:498
+msgid "Type"
+msgstr "Irú"
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:205
+msgid "The field type cannot be changed once created."
+msgstr "A kò lè yí irú pápá náà padà lẹ́yìn tí a bá ti ṣẹ̀dá rẹ̀."
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:211
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:523
+msgid "User role"
+msgstr "Ipa olùlò"
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:218
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:530
+msgid "Select roles..."
+msgstr "Yan àwọn ipa..."
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:230
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:544
+msgid ""
+"Filter the list of users in the editorial meta to users in the selected "
+"roles."
+msgstr ""
+"Ṣàlẹ̀mọ́ àkójọ àwọn olùlò inú àkójọ meta àtúnṣe kí ó fi àwọn olùlò nínú "
+"àwọn ipa tí a yàn hàn nìkan."
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:236
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:549
+msgid "Select Type"
+msgstr "Yan Irú"
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:240
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:552
+msgid "Single Select"
+msgstr "Yíyan Kan"
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:241
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:553
+msgid "Multiple Select"
+msgstr "Yíyan Púpọ̀"
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:258
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:573
+msgid "Indicate the select type."
+msgstr "Sọ irú yíyan náà."
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:265
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:578
+msgid "Dropdown Option"
+msgstr "Àṣàyàn Àkójọ-sílẹ̀"
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:270
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:581
+msgid ""
+"Enter the dropdown option value and label. You can move options to change "
+"their order."
+msgstr ""
+"Tẹ iye àti àmì àṣàyàn àkójọ-sílẹ̀ náà sílẹ̀. O lè gbé àwọn àṣàyàn náà láti "
+"yí ìtòlẹ́sẹẹsẹ wọn padà."
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:292
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:323
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:603
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:634
+msgid "Meta Value"
+msgstr "Iye Meta"
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:298
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:329
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:609
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:640
+msgid "Display Label"
+msgstr "Àmì Ìfihàn"
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:307
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:337
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:618
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:648
+msgid "Default option"
+msgstr "Àṣàyàn àkọ́kọ́"
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:310
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:340
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:621
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:651
+msgid "Delete option"
+msgstr "Pa àṣàyàn rẹ́"
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:345
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:656
+msgid "Add Another Option"
+msgstr "Fi Àṣàyàn Mìíràn Kún"
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:353
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:663
+msgid "Show on Content Calendar and Overview form"
+msgstr "Fi hàn lórí Kàlẹ́ńdà Àkóónú àti fọ́ọ̀mù Àkótán"
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:368
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:681
+msgid ""
+"If enabled, this field will be available when adding new posts on the "
+"Content Calendar and Overview screen."
+msgstr ""
+"Tí o bá ṣiṣẹ́, pápá yìí yóò wà nígbà tí o bá ń ṣàfikún àwọn ìfiránṣẹ́ "
+"tuntun lórí Kàlẹ́ńdà Àkóónú àti ojú ìwé Àkótán."
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:377
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:689
+msgid "Add to post types"
+msgstr "Ṣàfikún sí àwọn irú ìfiránṣẹ́"
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:382
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:693
+msgid "This field will be available for these post types."
+msgstr "Pápá yìí yóò wà fún àwọn irú ìfiránṣẹ́ wọ̀nyí."
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:401
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:711
+msgid "Show on Post Types screen"
+msgstr "Fi hàn lórí ojú ìwé Irú Ìfiránṣẹ́"
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:406
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:715
+msgid "This field will be viewable on the overview screens for these post types."
+msgstr "A ó lè wo pápá yìí lórí àwọn ojú ìwé àkótán fún àwọn irú ìfiránṣẹ́ wọ̀nyí."
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:429
+msgid "Update Editorial fields term"
+msgstr "Ṣàtúnṣe ọ̀rọ̀ ìpín metadata àtúnṣe"
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:473
+msgid ""
+"The \"slug\" is the URL-friendly version of the name. It is usually all "
+"lowercase and contains only letters, numbers, and hyphens."
+msgstr ""
+"“slug” jẹ́ ẹ̀yà orúkọ tí ó bá URL mu. Ó sábà máa ń jẹ́ lẹ́tà kékeré, ó sì "
+"ní àwọn lẹ́tà, nọ́ńbà àti àmì àsopọ̀ (-) nìkan."
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:490
+msgid ""
+"The description can be used to communicate with your team about what the "
+"metadata is for."
+msgstr ""
+"A lè lo àpèjúwe náà láti bá ẹgbẹ́ rẹ sọ̀rọ̀ nípa ohun tí metadata náà jẹ́ "
+"fún."
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:518
+msgid "Indicate the type of editorial fields."
+msgstr "Sọ irú àwọn pápá àtúnṣe pàtó."
+
+#: modules/editorial-metadata/library/editorial-metadata-utilities.php:737
+msgid "Add New Editorial fields term"
+msgstr "Ṣàfikún ọ̀rọ̀ pápá àtúnṣe tuntun"
+
+#: modules/efmigration/efmigration.php:288
+msgid ""
+"Edit Flow should not be used alongside PublishPress Planner. If you want to "
+"use PublishPress Planner, please complete Edit Flow data migration and then "
+"deactivate Edit Flow."
+msgstr ""
+"Kò yẹ kí a lo Edit Flow lẹ́gbẹ̀ẹ́ PublishPress Planner. Tí o bá fẹ́ lo "
+"PublishPress Planner, jọ̀wọ́ parí ìṣíkiri dátà Edit Flow, lẹ́yìn náà dá "
+"Edit Flow dúró."
+
+#: modules/efmigration/efmigration.php:372
+msgid "You cannot migrate Planner data."
+msgstr "O kò lè ṣí dátà Planner lọ síbòmíràn."
+
+#: modules/efmigration/efmigration.php:374
+msgid "Unknown migration step."
+msgstr "Ìgbésẹ̀ ìṣíkiri tí a kò mọ̀."
+
+#: modules/efmigration/efmigration.php:376
+msgid "Editorial metadata migration is disabled by site configuration."
+msgstr "Ìṣíkiri metadata àtúnṣe jẹ́ dídènà nípasẹ̀ ìṣètò ojú-òpó."
+
+#: modules/efmigration/efmigration.php:381
+msgid "Invalid legacy module options."
+msgstr "Àwọn àṣàyàn modulu àtijọ́ kò bófin mu."
+
+#: modules/efmigration/efmigration.php:433
+msgid "Some module options could not be confirmed."
+msgstr "A kò lè jẹ́rìí sí àwọn àṣàyàn modulu kan."
+
+#: modules/efmigration/efmigration.php:453
+msgid "Some user preferences could not be confirmed."
+msgstr "A kò lè jẹ́rìí sí àwọn ààyò olùlò kan."
+
+#: modules/efmigration/efmigration.php:559
+msgid "Term migration failed."
+msgstr "Ìṣíkiri ọ̀rọ̀ ìpín kùnà."
+
+#: modules/efmigration/efmigration.php:577
+msgid "Post metadata migration failed."
+msgstr "Ìṣíkiri metadata ìfiránṣẹ́ kùnà."
+
+#: modules/improved-notifications/improved-notifications.php:102
+msgid "Advanced Notifications"
+msgstr "Àwọn Ìfitónilétí Onípele Gíga"
+
+#: modules/improved-notifications/improved-notifications.php:257
+msgid "Duplicated notification threshold:"
+msgstr "Ààlà ìfitónilétí àdàkọ:"
+
+#: modules/improved-notifications/improved-notifications.php:265
+msgid "Default notification channels:"
+msgstr "Àwọn ọ̀nà ìfitónilétí àiyipada:"
+
+#: modules/improved-notifications/improved-notifications.php:363
+msgid "Existing Post is updated"
+msgstr "A ṣe àtúnṣe ìfiránṣẹ́ tó ti wà tẹ́lẹ̀"
+
+#: modules/improved-notifications/improved-notifications.php:409
+msgid "New Post is created in Draft status"
+msgstr "A ṣẹ̀dá ìfiránṣẹ́ tuntun pẹ̀lú ipò Àkọ́kọ́"
+
+#: modules/improved-notifications/improved-notifications.php:462
+msgid "New Post is Published"
+msgstr "A tẹ ìfiránṣẹ́ tuntun jáde"
+
+#: modules/improved-notifications/improved-notifications.php:501
+msgid "Notify on editorial comments"
+msgstr "Fi ìfitónilétí ránṣẹ́ lórí àwọn àlàyé àtúnṣe"
+
+#: modules/improved-notifications/improved-notifications.php:612
+msgid "minutes"
+msgstr "ìṣẹ́jú"
+
+#: modules/improved-notifications/improved-notifications.php:616
+msgid ""
+"This will prevent too many notifications being sent for the same or similar "
+"events. Set this to a higher number if you are receiving duplicate emails."
+msgstr ""
+"Èyí yóò dènà fífi ìfitónilétí púpọ̀ jù lọ ránṣẹ́ fún àwọn ìṣẹ̀lẹ̀ kan náà "
+"tàbí tó jọra. Ṣètò èyí sí nọ́ńbà tó ga jù bí o bá ń gba àwọn í-meèlì àdàkọ."
+
+#: modules/improved-notifications/improved-notifications.php:662
+#: modules/improved-notifications/improved-notifications.php:1513
+#: views/user_profile_notification_channels.html.php:1
+msgid "Editorial Notifications"
+msgstr "Àwọn Ìfitónilétí Àtúnṣe"
+
+#: modules/improved-notifications/improved-notifications.php:663
+#: modules/improved-notifications/improved-notifications.php:1514
+#: views/user_profile_notification_channels.html.php:6
+msgid "Choose the channels where each workflow will send notifications to:"
+msgstr "Yan àwọn ọ̀nà tí ìṣàn iṣẹ́ kọ̀ọ̀kan yóò fi fi ìfitónilétí ránṣẹ́:"
+
+#: modules/improved-notifications/improved-notifications.php:667
+#: modules/improved-notifications/improved-notifications.php:1501
+#: modules/improved-notifications/improved-notifications.php:1518
+msgid "Muted"
+msgstr "Pa ìfitónilétí rẹ́"
+
+#: modules/improved-notifications/improved-notifications.php:668
+#: modules/improved-notifications/improved-notifications.php:1519
+#: views/user_profile_notification_channels.html.php:14
+msgid "Workflows"
+msgstr "Àwọn Ìṣàn Iṣẹ́"
+
+#: modules/improved-notifications/improved-notifications.php:669
+#: modules/improved-notifications/improved-notifications.php:1520
+#: views/user_profile_notification_channels.html.php:15
+msgid "Channels"
+msgstr "Àwọn Ọ̀nà"
+
+#: modules/improved-notifications/improved-notifications.php:1103
+#: modules/notifications-log/notifications-log.php:75
+#: modules/notifications-log/notifications-log.php:266
+#: modules/notifications-log/notifications-log.php:492
+#: modules/notifications-log/notifications-log.php:493
+msgid "Notifications Log"
+msgstr "Àkọsílẹ̀ Ìfitónilétí"
+
+#: modules/improved-notifications/improved-notifications.php:1137
+msgid "Workflow Settings"
+msgstr "Àwọn Ètò Ìṣàn Iṣẹ́"
+
+#: modules/improved-notifications/improved-notifications.php:1147
+#: views/settings_notification_channels.html.php:5
+#: views/user_profile_notification_channels.html.php:16
+msgid "Options"
+msgstr "Àwọn Àṣàyàn"
+
+#: modules/improved-notifications/improved-notifications.php:1157
+msgid "Help"
+msgstr "Ìrànlọ́wọ́"
+
+#: modules/improved-notifications/improved-notifications.php:1188
+#: modules/notifications-log/library/NotificationsLogTable.php:512
+msgid "For which content?"
+msgstr "Fún àkóónú wo?"
+
+#: modules/improved-notifications/improved-notifications.php:1208
+msgid "What to say?"
+msgstr "Kí ni a ó sọ?"
+
+#: modules/improved-notifications/improved-notifications.php:1328
+msgid "Select at least one option for each section."
+msgstr "Yan o kere ju aṣayan kan fún apá kọ̀ọ̀kan."
+
+#: modules/improved-notifications/improved-notifications.php:1332
+msgid ""
+"You can add dynamic information to the Subject or Body text using the "
+"following shortcodes:"
+msgstr ""
+"O lè fi ìwífún tó ń yípadà kún ọ̀rọ̀ Kókó tàbí Ara nípa lílo àwọn shortcode "
+"wọ̀nyí:"
+
+#: modules/improved-notifications/improved-notifications.php:1337
+msgid "Editorial Comment"
+msgstr "Ọ̀rọ̀ Àfikún Olootu"
+
+#: modules/improved-notifications/improved-notifications.php:1338
+msgid "User making changes or comments"
+msgstr "Olùlò tó ń ṣe àtúnṣe tàbí tó ń sọ ọ̀rọ̀"
+
+#: modules/improved-notifications/improved-notifications.php:1339
+msgid "Workflow"
+msgstr "Ṣíṣàn Iṣẹ́"
+
+#: modules/improved-notifications/improved-notifications.php:1340
+msgid "Format"
+msgstr "Ọ̀nà Ìṣètò"
+
+#: modules/improved-notifications/improved-notifications.php:1341
+msgid "Receiver"
+msgstr "Olùgbà"
+
+#: modules/improved-notifications/improved-notifications.php:1342
+msgid "shortcode"
+msgstr "shortcode"
+
+#: modules/improved-notifications/improved-notifications.php:1343
+msgid "field"
+msgstr "pápá"
+
+#: modules/improved-notifications/improved-notifications.php:1344
+msgid ""
+"On each shortcode, you can select one or more fields. If more than one, "
+"they will be displayed separated by \", \"."
+msgstr ""
+"Lórí shortcode kọ̀ọ̀kan, o lè yan pápá kan tàbí jù bẹ́ẹ̀ lọ. Tí o bá yan ju "
+"ẹyọ kan lọ, a óò fi wọ́n hàn pẹ̀lú \", \" láàárín wọn."
+
+#: modules/improved-notifications/improved-notifications.php:1348
+msgid "Available fields"
+msgstr "Àwọn pápá tó wà"
+
+#: modules/improved-notifications/improved-notifications.php:1349
+msgid "Meta fields"
+msgstr "Àwọn pápá Meta"
+
+#: modules/improved-notifications/improved-notifications.php:1350
+msgid "Click here to read more about shortcode options..."
+msgstr "Tẹ ibi láti ka sí i nípa àwọn àṣàyàn shortcode..."
+
+#: modules/improved-notifications/improved-notifications.php:1643
+msgid "You cannot change these notification preferences."
+msgstr "O kò lè yí àwọn ààyò ìfitónilétí wọ̀nyí padà."
+
+#: modules/improved-notifications/improved-notifications.php:1649
+msgid ""
+"Some channel changes could not be confirmed. Read preferences before "
+"retrying."
+msgstr ""
+"A kò lè fìdí àwọn àyípadà kan sí àwọn ọ̀nà ìfitónilétí múlẹ̀. Ka àwọn ààyò "
+"náà kí o tó tún gbìyànjú."
+
+#: modules/modules-settings/modules-settings.php:50
+msgid "Features"
+msgstr "Àwọn Ẹ̀yà"
+
+#: modules/modules-settings/modules-settings.php:236
+msgid "Feel free to select only the features you need."
+msgstr "O lè yan àwọn ẹ̀yà tí o nílò nìkan."
+
+#: modules/modules-settings/modules-settings.php:242
+msgid "Enabled features"
+msgstr "Àwọn ẹ̀yà tó ṣiṣẹ́"
+
+#: modules/notifications-log/library/ModuleErrors.php:54
+msgid "Invalid receiver for the notification"
+msgstr "Olùgbà fún ìfitónilétí náà kò tọ́"
+
+#: modules/notifications-log/library/ModuleErrors.php:55
+msgid "Invalid channel for the notification"
+msgstr "Ọ̀nà ìfitónilétí náà kò tọ́"
+
+#: modules/notifications-log/library/ModuleErrors.php:56
+msgid "Notification log not found"
+msgstr "A kò rí àkọsílẹ̀ ìfitónilétí náà"
+
+#: modules/notifications-log/library/NotificationsLogModel.php:264
+msgid "The parent log was deleted or probably rescheduled"
+msgstr "A ti pa àkọsílẹ̀ òbí rẹ́ tàbí ó ṣeé ṣe kí a ti tún ṣètò rẹ̀"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:116
+msgid "Workflow: %s"
+msgstr "Ṣíṣàn Iṣẹ́: %s"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:128
+msgid "User: %s (%d)"
+msgstr "Olùlò: %s (%d)"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:157
+#: modules/notifications-log/library/NotificationsLogTable.php:575
+msgid "Deleted post"
+msgstr "Àkọsílẹ̀ ìfiránṣẹ́ tí a pa rẹ́"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:163
+msgid "Post type: %s"
+msgstr "post type: %s"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:167
+msgid "Post ID: %d"
+msgstr "ID Àkọsílẹ̀ ìfiránṣẹ́: %d"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:170
+msgid "Blog ID: %d"
+msgstr "ID Bulọọgi: %d"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:247
+msgid "Scheduled for %d receivers. Click here to display them."
+msgstr "A ṣètò rẹ̀ fún àwọn olùgbà %d. Tẹ ibi láti fi wọ́n hàn."
+
+#: modules/notifications-log/library/NotificationsLogTable.php:275
+msgid " Scheduled, but late"
+msgstr " Ti ṣètò, ṣùgbọ́n ó ti pẹ́"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:277
+msgid " Scheduled"
+msgstr " Ti ṣètò"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:296
+#: modules/notifications-log/library/NotificationsLogTable.php:547
+msgid "Error"
+msgstr "Àṣìṣe"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:297
+msgid "The notification was set as \"Scheduled\" but the cron task is not found"
+msgstr "A ṣètò ìfitónilétí náà sí \"Ti ṣètò\" ṣùgbọ́n a kò rí iṣẹ́ cron náà"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:302
+msgid "Sent"
+msgstr "Ti fi ránṣẹ́"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:305
+#: modules/notifications-log/library/NotificationsLogTable.php:539
+msgid "Skipped"
+msgstr "Ti fo kọjá"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:318
+msgid "asynchronous"
+msgstr "àìṣiṣẹ́pọ̀"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:318
+msgid "synchronous"
+msgstr "ṣiṣẹ́pọ̀"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:375
+#: modules/notifications-log/library/NotificationsLogTable.php:420
+msgid "Reschedule"
+msgstr "Tún ṣètò"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:397
+msgid "Blog: "
+msgstr "Bulọọgi: "
+
+#: modules/notifications-log/library/NotificationsLogTable.php:422
+msgid "Delete All"
+msgstr "Pa Gbogbo Rẹ́"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:531
+msgid "All"
+msgstr "Gbogbo"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:535
+msgid "Success"
+msgstr "Aṣeyọrí"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:594
+msgid "Deleted workflow"
+msgstr "Iṣẹ́ ìṣàn iṣẹ́ tí a pa rẹ́"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:602
+msgid "Filter by workflow"
+msgstr "Ṣàlẹ̀mọ́ nípa ìṣàn iṣẹ́"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:609
+msgid "Filter by event"
+msgstr "Ṣàlẹ̀mọ́ nípa ìṣẹ̀lẹ̀"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:613
+msgid "All events"
+msgstr "Gbogbo àwọn ìṣẹ̀lẹ̀"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:627
+msgid "Filter by channel"
+msgstr "Ṣàlẹ̀mọ́ nípa ikanni"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:631
+msgid "All channels"
+msgstr "Gbogbo àwọn ikanni"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:648
+#: modules/notifications-log/library/NotificationsLogTable.php:651
+msgid "From date"
+msgstr "Láti ọjọ́"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:655
+#: modules/notifications-log/library/NotificationsLogTable.php:658
+msgid "To date"
+msgstr "Títí di ọjọ́"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:666
+msgid "Filter by receiver"
+msgstr "Ṣàlẹ̀mọ́ nípa olùgbà"
+
+#: modules/notifications-log/library/NotificationsLogTable.php:667
+msgid "All Receivers"
+msgstr "Gbogbo àwọn Olùgbà"
+
+#: modules/notifications-log/notifications-log.php:208
+msgid "All Workflows"
+msgstr "Gbogbo àwọn Ìṣàn Iṣẹ́"
+
+#: modules/notifications-log/notifications-log.php:209
+msgid "All Actions"
+msgstr "Gbogbo àwọn Ìṣe"
+
+#: modules/notifications-log/notifications-log.php:210
+msgid "All Channels"
+msgstr "Gbogbo àwọn Ikanni"
+
+#: modules/notifications-log/notifications-log.php:211
+msgid "All Statuses"
+msgstr "Gbogbo àwọn Ipò"
+
+#: modules/notifications-log/notifications-log.php:212
+#: publishpress.php:146
+#: publishpress.php:151
+msgid "Notification"
+msgstr "Ìfitónilétí"
+
+#: modules/notifications-log/notifications-log.php:275
+msgid "%s notification found."
+msgid_plural "%s notifications found."
+msgstr[0] "Ìfitónilétí %s ni a rí."
+msgstr[1] "Àwọn ìfitónilétí %s ni a rí."
+
+#: modules/notifications-log/notifications-log.php:287
+msgid "No notifications found."
+msgstr "A kò rí ìfitónilétí kankan."
+
+#: modules/notifications-log/notifications-log.php:445
+msgid ""
+"This notification is very similar to another one sent less than %d minutes "
+"ago for the same receiver"
+msgstr ""
+"Ìfitónilétí yìí jọ èyí tí a fi ránṣẹ́ sí olùgbà kan náà ní ìṣẹ́jú tí kò tó "
+"%d sẹ́yìn gan-an"
+
+#: modules/notifications-log/notifications-log.php:820
+msgid "Subject:"
+msgstr "Kókó ọ̀rọ̀:"
+
+#: modules/notifications-log/notifications-log.php:828
+msgid "Content:"
+msgstr "Àkóónú:"
+
+#: modules/notifications-log/notifications-log.php:838
+msgid ""
+"This is a preview of the scheduled message. The content can still change "
+"until the notification is sent."
+msgstr ""
+"Èyí jẹ́ àwòkọ́ṣe ti ìfiránṣẹ́ tí a ṣètò. Àkóónú náà ṣì lè yí padà títí di "
+"ìgbà tí a ó fi ìfitónilétí náà ránṣẹ́."
+
+#: modules/notifications/notifications.php:75
+#: modules/notifications/notifications.php:572
+#: publishpress.php:145
+#: publishpress.php:150
+msgid "Notifications"
+msgstr "Àwọn Ìfitónilétí"
+
+#: modules/notifications/notifications.php:98
+msgid ""
+"<p>Notifications ensure you keep up to date with progress your most "
+"important content. Users can be subscribed to notifications on a post one "
+"by one or by selecting roles.</p><p>When enabled, notifications can be sent "
+"when a post changes status or an editorial comment is left by a writer or "
+"an editor.</p>"
+msgstr ""
+"<p>Àwọn ìfitónilétí ń jẹ́ kí o mọ̀ nípa ìlọsíwájú àwọn àkóónú rẹ tó ṣe "
+"pàtàkì jù. A lè ṣe àlábàápín àwọn olùlò sí ìfitónilétí lórí ìfìwéránṣẹ́ "
+"kọ̀ọ̀kan, tàbí nípa yíyan àwọn ipa.</p><p>Nígbà tí a bá mú wọn ṣiṣẹ́, a lè "
+"fi ìfitónilétí ránṣẹ́ nígbà tí ipò ìfìwéránṣẹ́ bá yí padà tàbí tí akọ̀wé "
+"tàbí olóòtú bá kọ àlàyé àtúnṣe sí i.</p>"
+
+#: modules/notifications/notifications.php:103
+msgid ""
+"<p><strong>For more information:</strong></p><p><a "
+"href=\"https://publishpress.com/features/notifications/\">Notifications "
+"Documentation</a></p><p><a "
+"href=\"https://github.com/ostraining/PublishPress\">PublishPress on "
+"Github</a></p>"
+msgstr ""
+"<p><strong>Fún ìwífún síwájú sí i:</strong></p><p><a "
+"href=\"https://publishpress.com/features/notifications/\">Àkọsílẹ̀ "
+"Ìfitónilétí</a></p><p><a "
+"href=\"https://github.com/ostraining/PublishPress\">PublishPress lórí "
+"Github</a></p>"
+
+#: modules/notifications/notifications.php:303
+#: modules/notifications/notifications.php:306
+msgid "Notify User"
+msgstr "Fi ìfitónilétí ránṣẹ́ sí Olùlò"
+
+#: modules/notifications/notifications.php:305
+msgid "Notify Users"
+msgstr "Fi ìfitónilétí ránṣẹ́ sí Àwọn Olùlò"
+
+#: modules/notifications/notifications.php:318
+#: modules/notifications/notifications.php:321
+msgid "Notify Role"
+msgstr "Fi ìfitónilétí ránṣẹ́ sí Ipa"
+
+#: modules/notifications/notifications.php:320
+msgid "Notify Roles"
+msgstr "Fi ìfitónilétí ránṣẹ́ sí Àwọn Ipa"
+
+#: modules/notifications/notifications.php:334
+#: modules/notifications/notifications.php:337
+msgid "Notification Group"
+msgstr "Ẹgbẹ́ Ìfitónilétí"
+
+#: modules/notifications/notifications.php:336
+msgid "Notification Groups"
+msgstr "Àwọn Ẹgbẹ́ Ìfitónilétí"
+
+#: modules/notifications/notifications.php:350
+#: modules/notifications/notifications.php:353
+msgid "Notify Email"
+msgstr "Fi ìfitónilétí ránṣẹ́ sí Ímeèlì"
+
+#: modules/notifications/notifications.php:352
+msgid "Notify Emails"
+msgstr "Fi ìfitónilétí ránṣẹ́ sí Àwọn Ímeèlì"
+
+#: modules/notifications/notifications.php:530
+#: modules/notifications/notifications.php:981
+msgid "Click to stop being notified on updates for this post"
+msgstr "Tẹ̀ láti dáwọ́ gbigba ìfitónilétí nípa àwọn àtúnṣe sí ìfìwéránṣẹ́ yìí dúró"
+
+#: modules/notifications/notifications.php:531
+#: modules/notifications/notifications.php:980
+msgid "Stop notifying me"
+msgstr "Dáwọ́ fífi ìfitónilétí ránṣẹ́ sí mi dúró"
+
+#: modules/notifications/notifications.php:534
+#: modules/notifications/notifications.php:987
+msgid "Click to start being notified on updates for this post"
+msgstr "Tẹ̀ láti bẹ̀rẹ̀ sí í gba ìfitónilétí nípa àwọn àtúnṣe sí ìfìwéránṣẹ́ yìí"
+
+#: modules/notifications/notifications.php:535
+#: modules/notifications/notifications.php:986
+msgid "Notify me"
+msgstr "Fi ìfitónilétí ránṣẹ́ sí mi"
+
+#: modules/notifications/notifications.php:640
+msgid ""
+"Enter users, roles, or email addresses that should receive notifications "
+"for this post."
+msgstr ""
+"Tẹ àwọn olùlò, àwọn ipa, tàbí àwọn àdírẹ́sì ímeèlì tí ó yẹ kí wọ́n gba "
+"ìfitónilétí fún ìfìwéránṣẹ́ yìí."
+
+#: modules/notifications/notifications.php:644
+msgid "Show active notifications"
+msgstr "Ṣàfihàn àwọn ìfitónilétí tí ó ń ṣiṣẹ́"
+
+#: modules/notifications/notifications.php:683
+msgid ""
+"This won't have any effect unless you have at least one workflow targeting "
+"the \"Users who selected \"Notify me\" for the content\" option."
+msgstr ""
+"Èyí kò ní ipa kankan àfi tí o bá ní ó kéré tán ìṣàn iṣẹ́ kan tó ń dojúkọ "
+"àṣàyàn \"Àwọn olùlò tó yan \"Fi ìfitónilétí ránṣẹ́ sí mi\" fún àkóónú\"."
+
+#: modules/notifications/notifications.php:697
+msgid "Active Notifications"
+msgstr "Àwọn Ìfitónilétí Tó Ń Ṣiṣẹ́"
+
+#: modules/notifications/notifications.php:725
+msgid "Workflow has users enrolled"
+msgstr "Àwọn olùlò ti forúkọ sílẹ̀ sínú ìṣàn iṣẹ́"
+
+#: modules/notifications/notifications.php:732
+msgid "No active notifications found for this %s."
+msgstr "A kò rí ìfitónilétí tó ń ṣiṣẹ́ fún %s yìí."
+
+#: modules/notifications/notifications.php:1095
+msgid "You are receiving this email because you are subscribed to \"%s\"."
+msgstr "O ń gba ímeèlì yìí nítorí pé o ṣe alabapin sí \"%s\"."
+
+#: modules/notifications/notifications.php:1100
+msgid "This email was sent %s."
+msgstr "A fi ímeèlì yìí ránṣẹ́ %s."
+
+#: modules/notifications/notifications.php:1770
+msgid "Show the \"Notify me\" and \"Stop notifying me\" links for these post types:"
+msgstr ""
+"Fi àwọn ìjápọ̀ \"Fi ìfitónilétí ránṣẹ́ sí mi\" àti \"Dá fífi ìfitónilétí "
+"ránṣẹ́ sí mi dúró\" hàn fún àwọn irú ìfìwéránṣẹ́ wọ̀nyí:"
+
+#: modules/notifications/notifications.php:1778
+msgid "Email from:"
+msgstr "Ímeèlì láti ọ̀dọ̀:"
+
+#: modules/notifications/notifications.php:1786
+msgid "Always notify the author of the content:"
+msgstr "Máa fi ìfitónilétí ránṣẹ́ sí òǹkọ̀wé àkóónú náà ní gbogbo ìgbà:"
+
+#: modules/notifications/notifications.php:1794
+msgid "Always notify users who have edited the content:"
+msgstr ""
+"Máa fi ìfitónilétí ránṣẹ́ sí àwọn olùlò tó ti ṣàtúnṣe àkóónú náà ní gbogbo "
+"ìgbà:"
+
+#: modules/notifications/notifications.php:1802
+msgid "Blacklisted taxonomies for Notifications"
+msgstr "Àwọn taxonomy tí a dí lọ́wọ́ fún Ìfitónilétí"
+
+#: modules/notifications/notifications.php:1810
+msgid "Allowed post meta keys for the meta shortcode:"
+msgstr "Àwọn kọ́kọ́rọ́ meta ìfìwéránṣẹ́ tí a gbà láàyè fún shortcode meta:"
+
+#: modules/notifications/notifications.php:1924, fuzzy
+msgid "slug1,slug2"
+msgstr "slug1,slug2"
+
+#: modules/notifications/notifications.php:1930
+msgid ""
+"Add a list of taxonomy-slugs separated by comma that should not be loaded "
+"by the Taxonomy content filter when adding a new Notification Workflow."
+msgstr ""
+"Tẹ àkójọ àwọn slug taxonomy tí a yà sọ́tọ̀ pẹ̀lú koma sílẹ̀, èyí tí àlẹ̀mọ́ "
+"àkóónú Taxonomy kò gbọ́dọ̀ gbé wá nígbà tí o bá ń ṣàfikún Ìṣàn Iṣẹ́ "
+"Ìfitónilétí tuntun."
+
+#: modules/notifications/notifications.php:1963
+msgid ""
+"Enter exact meta keys, separated by commas or line breaks. Use a key in "
+"[psppno_post meta:key]. Planner editorial metadata is already allowed. A "
+"key that is not in this list stays blank."
+msgstr ""
+"Tẹ àwọn kọ́kọ́rọ́ meta pàtó sílẹ̀, kí o sì yà wọ́n sọ́tọ̀ pẹ̀lú koma tàbí "
+"ìlà tuntun. Lo kọ́kọ́rọ́ kan nínú [psppno_post meta:key]. A ti gba metadata "
+"ètò àtúnṣe Planner láàyè tẹ́lẹ̀. Kọ́kọ́rọ́ tí kò sí nínú àkójọ yìí yóò wà "
+"ní òfo."
+
+#: modules/notifications/notifications.php:2104
+msgid "WordPress Scheduler"
+msgstr "Olùṣètò Àkókò WordPress"
+
+#: modules/notifications/notifications.php:2113
+msgid "[%1$s] New %2$s Created: \"%3$s\""
+msgstr "[%1$s] A Ṣẹ̀dá %2$s Tuntun: \"%3$s\""
+
+#: modules/notifications/notifications.php:2120
+msgid "A new %1$s (#%2$s \"%3$s\" ) was created by %4$s %5$s"
+msgstr "A ṣẹ̀dá %1$s tuntun (#%2$s \"%3$s\" ) láti ọwọ́ %4$s %5$s"
+
+#: modules/notifications/notifications.php:2130
+msgid "[%1$s] %2$s Trashed: \"%3$s\""
+msgstr "[%1$s] A Ju %2$s Sọnù: \"%3$s\""
+
+#: modules/notifications/notifications.php:2137
+msgid "%1$s #%2$s \"%3$s\" was moved to the trash by %4$s %5$s"
+msgstr "A gbé %1$s #%2$s \"%3$s\" lọ sí ibi ìdọ̀tí láti ọwọ́ %4$s %5$s"
+
+#: modules/notifications/notifications.php:2147
+msgid "[%1$s] %2$s Restored (from Trash ): \"%3$s\""
+msgstr "[%1$s] A Mú %2$s Padà (láti Ibi Ìdọ̀tí ): \"%3$s\""
+
+#: modules/notifications/notifications.php:2154
+msgid "%1$s #%2$s \"%3$s\" was restored from trash by %4$s %5$s"
+msgstr "A mú %1$s #%2$s \"%3$s\" padà láti ibi ìdọ̀tí láti ọwọ́ %4$s %5$s"
+
+#: modules/notifications/notifications.php:2177
+msgid "[%1$s] %2$s Published: \"%3$s\""
+msgstr "[%1$s] A Ṣe Àtẹ̀jáde %2$s: \"%3$s\""
+
+#: modules/notifications/notifications.php:2184
+msgid "%1$s #%2$s \"%3$s\" was published by %4$s %5$s"
+msgstr "A ṣe àtẹ̀jáde %1$s #%2$s \"%3$s\" láti ọwọ́ %4$s %5$s"
+
+#: modules/notifications/notifications.php:2194
+msgid "[%1$s] %2$s Unpublished: \"%3$s\""
+msgstr "[%1$s] A Dá Àtẹ̀jáde %2$s Dúró: \"%3$s\""
+
+#: modules/notifications/notifications.php:2201
+msgid "%1$s #%2$s \"%3$s\" was unpublished by %4$s %5$s"
+msgstr "A dá àtẹ̀jáde %1$s #%2$s \"%3$s\" dúró láti ọwọ́ %4$s %5$s"
+
+#: modules/notifications/notifications.php:2211
+msgid "[%1$s] %2$s Status Changed for \"%3$s\""
+msgstr "[%1$s] Ipò Yípadà fún \"%3$s\" ti %2$s"
+
+#: modules/notifications/notifications.php:2218
+msgid "Status was changed for %1$s #%2$s \"%3$s\" by %4$s %5$s"
+msgstr "Ipò %1$s #%2$s \"%3$s\" yípadà láti ọwọ́ %4$s %5$s"
+
+#: modules/notifications/notifications.php:2229
+msgid "This action was taken on %1$s at %2$s %3$s"
+msgstr "A ṣe ìgbésẹ̀ yìí lórí %1$s ní %2$s %3$s"
+
+#: modules/notifications/notifications.php:2242, fuzzy
+msgid "%1$s => %2$s"
+msgstr "%1$s => %2$s"
+
+#: modules/notifications/notifications.php:2250
+msgid "== %s Details =="
+msgstr "== Àlàyé %s =="
+
+#: modules/notifications/notifications.php:2251
+msgid "Title: %s"
+msgstr "Àkọlé: %s"
+
+#: modules/notifications/notifications.php:2255
+msgid "Author: %1$s (%2$s )"
+msgstr "Òǹkọ̀wé: %1$s (%2$s )"
+
+#: modules/notifications/notifications.php:2269
+#: modules/notifications/notifications.php:2322
+msgid "== Actions =="
+msgstr "== Àwọn Ìgbésẹ̀ =="
+
+#: modules/notifications/notifications.php:2271
+#: modules/notifications/notifications.php:2328
+msgid "Add editorial comment: %s"
+msgstr "Fi àkíyèsí àtúnṣe kún un: %s"
+
+#: modules/notifications/notifications.php:2274
+#: modules/notifications/notifications.php:2331
+msgid "Edit: %s"
+msgstr "Ṣàtúnṣe: %s"
+
+#: modules/notifications/notifications.php:2275
+#: modules/notifications/notifications.php:2332
+msgid "View: %s"
+msgstr "Wo: %s"
+
+#: modules/notifications/notifications.php:2286
+msgid "[%1$s] New Editorial Comment: \"%2$s\""
+msgstr "[%1$s] Àkíyèsí Àtúnṣe Tuntun: \"%2$s\""
+
+#: modules/notifications/notifications.php:2293
+msgid "A new editorial comment was added to %3$s #%1$s \"%2$s\""
+msgstr "A fi àkíyèsí àtúnṣe tuntun kún %3$s #%1$s \"%2$s\""
+
+#: modules/notifications/notifications.php:2300
+msgid "%1$s (%2$s ) said on %3$s at %4$s:"
+msgstr "%1$s (%2$s ) sọ ní %3$s ní %4$s:"
+
+#: modules/notifications/notifications.php:2324
+msgid "Reply: %s"
+msgstr "Ìdáhùn: %s"
+
+#: modules/notifications/notifications.php:2335
+msgid "You can see all editorial comments on this %s here: "
+msgstr "O lè wo gbogbo àwọn ọ̀rọ̀ àtúnṣe lórí %s yìí níbí: "
+
+#: modules/reviews/reviews.php:66
+msgid "Reviews"
+msgstr "Àwọn àyẹ̀wò"
+
+#: modules/settings/settings.php:124
+msgid "settings"
+msgstr "ètò"
+
+#: modules/settings/settings.php:141
+msgid "PublishPress Settings"
+msgstr "Àwọn Ètò PublishPress"
+
+#: modules/settings/settings.php:142
+msgid "Settings"
+msgstr "Àwọn ètò"
+
+#: modules/settings/settings.php:272
+msgid "PublishPress Planner"
+msgstr "PublishPress Planner"
+
+#: modules/settings/settings.php:275
+msgid "If you like %s please leave us a %s rating. Thank you!"
+msgstr "Tí o bá fẹ́ràn %s, jọ̀wọ́ fún wa ní ìwọ̀n %s. Ẹ ṣéun!"
+
+#: modules/settings/settings.php:295
+msgid "There are no PublishPress modules registered"
+msgstr "Kò sí àwọn modulu PublishPress tí a forúkọ sílẹ̀"
+
+#: modules/settings/settings.php:386
+msgid ""
+"Disabled because add_post_type_support('%1$s', '%2$s') is included in a "
+"loaded file."
+msgstr ""
+"Ti dá iṣẹ́ dúró nítorí add_post_type_support('%1$s', '%2$s') wà nínú fáìlì "
+"tí a ti ṣàkójọpọ̀."
+
+#: modules/settings/views/footer-base.html.php:21
+msgid "About"
+msgstr "Nípa"
+
+#: modules/settings/views/footer-base.html.php:25
+msgid "Documentation"
+msgstr "Ìwé ìtọ́sọ́nà"
+
+#: modules/settings/views/footer-base.html.php:28
+msgid "Contact the PublishPress team"
+msgstr "Kàn sí ẹgbẹ́ PublishPress"
+
+#: modules/settings/views/footer-base.html.php:29
+msgid "Contact"
+msgstr "Kàn sí wa"
+
+#: modules/settings/views/footer-base.html.php:34
+msgid "Visit PublishPress"
+msgstr "Ṣèbẹ̀wò sí PublishPress"
+
+#: modules/theeventscalendar-integration/theeventscalendar-integration.php:52
+msgid "The Events Calendar Integration"
+msgstr "Ìṣọ̀kan Kalẹ́ńdà Àwọn Ìṣẹ̀lẹ̀"
+
+#: modules/theeventscalendar-integration/theeventscalendar-integration.php:53
+msgid "Integrate with the The Events Calendar plugin"
+msgstr "Ṣe ìṣọ̀kan pẹ̀lú ohun èlò ìfikún The Events Calendar"
+
+#: publishpress.php:147
+msgid "Add New Notification"
+msgstr "Fi Ìfitónilétí Tuntun Kún"
+
+#: publishpress.php:148
+msgid "Edit Notification"
+msgstr "Ṣàtúnṣe Ìfitónilétí"
+
+#: publishpress.php:149
+msgid "Search Notifications"
+msgstr "Wá Àwọn Ìfitónilétí"
+
+#: publishpress.php:152
+#: publishpress.php:153
+msgid "No notification found"
+msgstr "A kò rí ìfitónilétí kankan"
+
+#: publishpress.php:194
+msgid ""
+"PublishPress Planner tried to load multiple times. Please, deactivate and "
+"remove other instances of PublishPress, specially if you are using "
+"PublishPress Pro."
+msgstr ""
+"PublishPress Planner gbìyànjú láti rù sókè ní ọ̀pọ̀ ìgbà. Jọ̀wọ́, mú àwọn "
+"ẹ̀dà PublishPress mìíràn ṣiṣẹ́ kúrò, kí o sì yọ wọ́n kúrò, pàápàá bí o bá ń "
+"lo PublishPress Pro."
+
+#: publishpress.php:202
+msgid "Warning"
+msgstr "Ìkìlọ̀"
+
+#: views/workflow_help.html.php:27
+msgid "Read more about notification workflows"
+msgstr "Ka síi nípa àwọn ìlànà iṣẹ́ ìfitónilétí"
+
+#: modules/editorial-comments/lib/editorial-comments.js:203
+#: modules/editorial-comments/lib/editorial-comments.js:369
+msgid "Please enter a comment"
+msgstr "Jọ̀wọ́ kọ ọ̀rọ̀ sílẹ̀"
+
+#: modules/editorial-comments/lib/editorial-comments.js:375
+msgid "Sending content..."
+msgstr "Ń fi àkóónú ránṣẹ́..."
+
+#: modules/editorial-comments/lib/editorial-comments.js:432
+msgid ""
+"This comment can't be deleted because it has one or more replies. Before "
+"deleting it make sure to delete all the replies first."
+msgstr ""
+"A kò lè pa ọ̀rọ̀ yìí rẹ́ nítorí ó ní ìdáhùn kan tàbí jù bẹ́ẹ̀ lọ. Kí o tó "
+"pa á rẹ́, rí i dájú pé o ti pa gbogbo ìdáhùn rẹ́ kọ́kọ́."
+
+#: modules/editorial-comments/lib/editorial-comments.js:436
+msgid "Are you sure you want to delete this comment?"
+msgstr "Ṣé o dá ọ lójú pé o fẹ́ pa ọ̀rọ̀ yìí rẹ́?"
+
+#: modules/notifications-log/assets/js/admin.js:73
+msgid "for"
+msgstr "fún"
+
+#: modules/notifications-log/assets/js/admin.js:73
+msgid "by"
+msgstr "láti ọ̀dọ̀"
+
+#: modules/content-board/library/content-board-utilities.php:540
+#: modules/content-overview/library/content-overview-utilities.php:643
+msgctxt "%1$s = start date, %2$s = end date"
+msgid " %1$s <div class=\"input-divider\">to</div> %2$s"
+msgstr " %1$s <div class=\"input-divider\">sí</div> %2$s"
+
+#: modules/editorial-metadata/editorial-metadata.php:448
+msgctxt "taxonomy general name"
+msgid "Editorial Field"
+msgstr "Ààyè Olootu"
+
+#: modules/editorial-metadata/editorial-metadata.php:449
+msgctxt "taxonomy singular name"
+msgid "Editorial Field"
+msgstr "Ààyè Olootu"
