@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 - Fixed: The `[psppno_post meta:key]` shortcode no longer stops when it reads Planner editorial metadata. #2158
 - Fixed: Follower roles are checked against the live role registry. #2157
 - Fixed: Updated the translation files to the latest version.
+- Changed: Tested up to WordPress 7.2.
+- Changed: Development dependencies were updated.
 
 [4.9.0] - 13 Nov, 2026
 
