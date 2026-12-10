@@ -1,6 +1,6 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
-[4.9.1] - Unreleased
+[4.9.1] - 10 Dec, 2026
 
 - Added: Notification settings can allow extra post meta keys in the `[psppno_post meta:key]` shortcode, including a key such as `_yoast_wpseo_title`. A key that is not listed stays blank.
 - Fixed: The `[psppno_post meta:key]` shortcode no longer stops when it reads Planner editorial metadata. #2158
