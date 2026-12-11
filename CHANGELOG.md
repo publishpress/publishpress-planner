@@ -1,8 +1,9 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
-[Unreleased]
+[4.9.2] - 11 Dec, 2026
 
 - Fixed: Planner MCP settings use native validation and filtered default notification channels.
+- Changed: Updated DOMPurify and the Terser and cross-spawn build dependencies.
 
 [4.9.1] - 10 Dec, 2026
 
