@@ -1385,9 +1385,8 @@ if (! class_exists('PP_Calendar_Methods')) {
             $filtered_title = apply_filters('pp_calendar_post_title_html', $post->post_title, $post);
             $post->filtered_title = $filtered_title;
 
-            if (function_exists('rvy_in_revision_workflow') && rvy_in_revision_workflow($post)) {
-                $_post_status = $post->post_mime_type;
-            } else {
+            $_post_status = self::revision_calendar_status($post);
+            if ('' === $_post_status) {
                 $_post_status = $post->post_status;
             }
 
@@ -1402,7 +1401,7 @@ if (! class_exists('PP_Calendar_Methods')) {
                 'timestamp' => esc_attr($post->post_date),
                 'icon' => esc_attr($postTypeOptions['icon']),
                 'color' => esc_attr($postTypeOptions['color']),
-                'showTime' => (bool)$this->showPostsPublishTime($post->post_status),
+                'showTime' => (bool)$this->showPostsPublishTime($_post_status),
                 'canEdit' => $canEdit,
             ];
 
