@@ -41,6 +41,7 @@ Here are explanations for these options:
 
 - **Site Administrator**: This is not an individual user. This refers to the email address entered in the “General Settings” area of WordPress. Because this is an email address, the notifications are always sent by email.
 - **Authors of the content**: Notifies the users who are set as the authors of the content.
+- **The revisor of the revision**: When PublishPress Revisions is active, notifies the person who submitted the revision. The option is omitted when Revisions is inactive.
 - **Users**: You can select multiple users, searching for them by name or filtering only the selected ones.
 - **Roles**: You can select multiple WordPress user roles. [These can be customized using the “Roles” feature in PublishPress Planner](https://publishpress.com/docs/user-groups/).
 - **Users who selected “Notify me” for the content**: [Click here to read about this feature](https://publishpress.com/docs/follow/).
