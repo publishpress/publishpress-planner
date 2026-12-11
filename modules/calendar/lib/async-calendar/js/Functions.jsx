@@ -1,4 +1,22 @@
 /**
+ * Quick add stays available unless Calendar settings explicitly disable it.
+ * A missing value keeps the historical click-to-add behavior. "off", false,
+ * 0 and "" are disabled. wp_localize_script stringifies booleans, so PHP
+ * passes "on" or "off".
+ */
+export function isCalendarQuickAddEnabled(userCanAddPosts, quickAddEnabled) {
+    if (!userCanAddPosts) {
+        return false;
+    }
+
+    return quickAddEnabled !== 'off'
+        && quickAddEnabled !== false
+        && quickAddEnabled !== 0
+        && quickAddEnabled !== '0'
+        && quickAddEnabled !== '';
+}
+
+/**
  * Base on :
  *     https://stackoverflow.com/questions/16590500/javascript-calculate-date-from-week-number
  */

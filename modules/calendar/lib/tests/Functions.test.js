@@ -7,7 +7,8 @@ import {
     getHourStringOnFormat,
     getMonthNameByMonthIndex,
     getSelect2LanguageParameters,
-    getWeekNumberByDate
+    getWeekNumberByDate,
+    isCalendarQuickAddEnabled
 } from "../async-calendar/js/Functions";
 
 /*
@@ -436,4 +437,20 @@ test('getSelect2LanguageParameters returns localized Select2 messages', () => {
             global.publishpressCalendarParams = previousParams;
         }
     }
+})
+
+test('isCalendarQuickAddEnabled keeps quick add on unless the setting is explicitly off', () => {
+    expect(isCalendarQuickAddEnabled(true, 'on')).toStrictEqual(true);
+    expect(isCalendarQuickAddEnabled('1', undefined)).toStrictEqual(true);
+    expect(isCalendarQuickAddEnabled(true, true)).toStrictEqual(true);
+
+    expect(isCalendarQuickAddEnabled(true, 'off')).toStrictEqual(false);
+    expect(isCalendarQuickAddEnabled('1', false)).toStrictEqual(false);
+    expect(isCalendarQuickAddEnabled('1', '')).toStrictEqual(false);
+    expect(isCalendarQuickAddEnabled('1', 0)).toStrictEqual(false);
+    expect(isCalendarQuickAddEnabled('1', '0')).toStrictEqual(false);
+
+    expect(isCalendarQuickAddEnabled(false, 'on')).toStrictEqual(false);
+    expect(isCalendarQuickAddEnabled('', 'on')).toStrictEqual(false);
+    expect(isCalendarQuickAddEnabled(0, undefined)).toStrictEqual(false);
 })

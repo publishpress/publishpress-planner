@@ -28,6 +28,7 @@ jQuery(() => {
                 postTypes={publishpressCalendarParams.postTypes}
                 postTypesCanCreate={publishpressCalendarParams.postTypesCanCreate}
                 userCanAddPosts={publishpressCalendarParams.userCanAddPosts}
+                quickAddEnabled={publishpressCalendarParams.quickAddEnabled}
                 items={publishpressCalendarParams.items}
                 allowAddingMultipleAuthors={publishpressCalendarParams.allowAddingMultipleAuthors}
                 requestFilter={publishpressCalendarParams.requestFilter}
