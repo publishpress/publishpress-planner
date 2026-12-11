@@ -627,27 +627,9 @@ if (! class_exists('PP_Improved_Notifications')) {
          */
         public function settings_default_channels_option()
         {
-            $view = $this->get_service('view');
-
-            /**
-             * Filters the list of notification channels to display in the
-             * user profile.
-             *
-             * [
-             *    'name': string
-             *    'label': string
-             *    'options': [
-             *        'name'
-             *        'html'
-             *    ]
-             * ]
-             *
-             * @param array
-             */
-            $default_channels = [];
-            $channels = apply_filters('psppno_filter_channels_user_profile', $default_channels);
+            $channels = $this->get_default_channel_choices();
             $default_channel = apply_filters('psppno_filter_default_notification_channel', 'email');
-            $workflows = $this->get_published_workflows();
+            $workflows = $this->get_default_channel_workflows();
             $channels_options = isset($this->module->options->channel_options) ? (array)$this->module->options->channel_options : [];
             $selected_channels = isset($this->module->options->default_channels) ? (array)$this->module->options->default_channels : [];
 
@@ -675,6 +657,28 @@ if (! class_exists('PP_Improved_Notifications')) {
             ];
 
             $this->get_service('view')->display('settings_notification_channels', $context);
+        }
+
+        /**
+         * Returns the filtered notification channels offered by the settings form.
+         */
+        public function get_default_channel_choices(): array
+        {
+            return apply_filters('psppno_filter_channels_user_profile', []);
+        }
+
+        /**
+         * Returns the workflows listed by the default channel settings form.
+         */
+        public function get_default_channel_workflows(): array
+        {
+            if (!post_type_exists(PUBLISHPRESS_NOTIF_POST_TYPE_WORKFLOW)) {
+                return [];
+            }
+
+            return array_filter($this->query_published_workflows(), static function ($workflow) {
+                return current_user_can('read_post', $workflow->ID) && current_user_can('edit_post', $workflow->ID);
+            });
         }
 
         /**
@@ -1410,24 +1414,24 @@ if (! class_exists('PP_Improved_Notifications')) {
         protected function get_published_workflows()
         {
             if (empty($this->published_workflows)) {
-                $postsPerPage = $this->isWPVIPEnvironment() ? 100 : -1;
-
-                // Build the query
-                $query_args = [
-                    'posts_per_page' => $postsPerPage,
-                    'post_type' => PUBLISHPRESS_NOTIF_POST_TYPE_WORKFLOW,
-                    'post_status' => 'publish',
-                    'no_found_rows' => true,
-                    'cache_results' => true,
-                    'meta_query' => [],
-                ];
-
-                $query = new WP_Query($query_args);
-
-                $this->published_workflows = $query->posts;
+                $this->published_workflows = $this->query_published_workflows();
             }
 
             return $this->published_workflows;
+        }
+
+        private function query_published_workflows(): array
+        {
+            $query = new WP_Query([
+                'posts_per_page' => $this->isWPVIPEnvironment() ? 100 : -1,
+                'post_type' => PUBLISHPRESS_NOTIF_POST_TYPE_WORKFLOW,
+                'post_status' => 'publish',
+                'no_found_rows' => true,
+                'cache_results' => true,
+                'meta_query' => [],
+            ]);
+
+            return $query->posts;
         }
 
         /**
@@ -1574,13 +1578,39 @@ if (! class_exists('PP_Improved_Notifications')) {
         }
 
         /**
-         * Validate data entered by the user
+         * Validates changed channel rows and keeps previously saved rows omitted from input.
          *
-         * @param array $new_options New values that have been entered by the user
-         *
-         * @return array $new_options Form values after they've been sanitized
-         * @since 0.7
-         *
+         * @return array|WP_Error
+         */
+        public function validate_default_channels(array $new_options)
+        {
+            $stored_channels = $this->module->options->default_channels ?? null;
+            if (!array_key_exists('default_channels', $new_options) || $new_options['default_channels'] === $stored_channels) {
+                return $new_options;
+            }
+            if (!is_array($new_options['default_channels'])) {
+                return new WP_Error('invalid_default_channels', __('Choose an available notification channel for each workflow.', 'publishpress'));
+            }
+
+            $stored_channels = is_array($stored_channels) || is_object($stored_channels) ? (array) $stored_channels : [];
+            $allowed_channels = array_column($this->get_default_channel_choices(), 'name');
+            $workflow_ids = array_fill_keys(wp_list_pluck($this->get_default_channel_workflows(), 'ID'), true);
+            foreach ($new_options['default_channels'] as $workflow_id => $channel) {
+                if (isset($stored_channels[$workflow_id]) && $channel === $stored_channels[$workflow_id]) {
+                    continue;
+                }
+                if (!isset($workflow_ids[$workflow_id]) || !in_array($channel, $allowed_channels, true)) {
+                    return new WP_Error('invalid_default_channels', __('Choose an available notification channel for each workflow.', 'publishpress'));
+                }
+                $stored_channels[$workflow_id] = $channel;
+            }
+            $new_options['default_channels'] = $stored_channels;
+
+            return $new_options;
+        }
+
+        /**
+         * Sanitize the notification settings submitted by the user.
          */
         public function settings_validate($new_options)
         {

@@ -1,5 +1,9 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+[Unreleased]
+
+- Fixed: Planner MCP settings use native validation and filtered default notification channels.
+
 [4.9.1] - 10 Dec, 2026
 
 - Added: Notification settings can allow extra post meta keys in the `[psppno_post meta:key]` shortcode, including a key such as `_yoast_wpseo_title`. A key that is not listed stays blank.

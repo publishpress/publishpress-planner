@@ -426,9 +426,18 @@ if (! class_exists('PP_Settings')) {
                 if (method_exists($publishpress->$module_name, 'settings_validate')) {
                     $new_options = $publishpress->$module_name->settings_validate($new_options);
                 }
+                if (is_wp_error($new_options)) {
+                    wp_die(esc_html($new_options->get_error_message()), '', ['response' => 400, 'back_link' => true]);
+                }
 
                 // New way to validate settings
-                $new_options = apply_filters('publishpress_validate_module_settings', $new_options, $module_name);
+                $new_options = apply_filters('publishpress_validate_module_settings', $new_options, $module_name, false);
+                if ($publishpress->$module_name instanceof PP_Improved_Notifications && is_array($new_options)) {
+                    $new_options = $publishpress->$module_name->validate_default_channels($new_options);
+                }
+                if (is_wp_error($new_options)) {
+                    wp_die(esc_html($new_options->get_error_message()), '', ['response' => 400, 'back_link' => true]);
+                }
 
                 // Cast our object and save the data.
                 $new_options = (object)array_merge((array)$publishpress->$module_name->module->options, $new_options);

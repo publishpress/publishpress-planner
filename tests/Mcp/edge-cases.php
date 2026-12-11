@@ -15,6 +15,104 @@ $failed = callPlanner('update-plugin-settings', ['module' => 'calendar', 'expect
 check(is_wp_error($failed), 'Failed native option write claimed success');
 check(get_option('publishpress_calendar_options') == $beforeOption, 'Failed option write changed storage');
 remove_filter('pre_update_option_publishpress_calendar_options', $blockOption, PHP_INT_MAX);
+
+$notificationSettings = ['module' => 'improved_notifications'];
+$notificationOption = 'publishpress_improved_notifications_options';
+$beforeNotificationSettings = get_option($notificationOption);
+$filterChannels = static function ($channels) {
+    return array_values(array_filter($channels, static fn($channel) => $channel->name !== 'email'));
+};
+add_filter('psppno_filter_channels_user_profile', $filterChannels);
+$state = success(callPlanner('get-plugin-settings', $notificationSettings), 'Filtered default-channel discovery');
+$choices = $state['schema']['properties']['default_channels']['properties'][$full['id']]['enum'] ?? [];
+check(!in_array('email', $choices, true), 'Filtered channel advertised in MCP settings');
+check(is_wp_error(callPlanner('update-plugin-settings', $notificationSettings + [
+    'expected_hash' => $state['expected_hash'],
+    'settings' => (object) ['default_channels' => (object) [$full['id'] => 'email']],
+    'dry_run' => true,
+])), 'Hidden channel accepted in MCP settings');
+remove_filter('psppno_filter_channels_user_profile', $filterChannels);
+
+$otherWorkflow = wp_insert_post([
+    'post_title' => 'Channel settings fixture',
+    'post_type' => PUBLISHPRESS_NOTIF_POST_TYPE_WORKFLOW,
+    'post_status' => 'publish',
+], true);
+check(is_int($otherWorkflow) && $otherWorkflow > 0, 'Could not create channel settings fixture');
+$fixtureChannel = static function ($channels) use ($filterChannels) {
+    $channels = $filterChannels($channels);
+    $channels[] = (object) ['name' => 'fixture_delivery'];
+    return $channels;
+};
+add_filter('psppno_filter_channels_user_profile', $fixtureChannel);
+$native = success(PublishPress()->improved_notifications->validate_default_channels([
+    'default_channels' => [$otherWorkflow => 'fixture_delivery'],
+]), 'Shared channel validation');
+check($native['default_channels'][$otherWorkflow] === 'fixture_delivery'
+    && $native['default_channels'][$full['id']] === 'email', 'Shared validator lost an existing filtered channel row');
+$preview = success(callPlanner('update-plugin-settings', $notificationSettings + [
+    'expected_hash' => $state['expected_hash'],
+    'settings' => (object) ['default_channels' => (object) [$otherWorkflow => 'fixture_delivery']],
+    'dry_run' => true,
+]), 'Preview a channel offered by the native control');
+check($preview['settings']->default_channels->{$otherWorkflow} === 'fixture_delivery'
+    && $preview['settings']->default_channels->{$full['id']} === 'email', 'Preview dropped an existing channel row');
+remove_filter('psppno_filter_channels_user_profile', $fixtureChannel);
+wp_delete_post($otherWorkflow, true);
+
+$filterSchema = static function ($fields, $module) {
+    if ($module === 'improved_notifications') {
+        $fields['duplicated_notification_threshold']['minimum'] = 0;
+        $fields['unused_fixture_field'] = ['type' => 'string'];
+        unset($fields['default_channels']);
+    }
+    return $fields;
+};
+add_filter('publishpress_planner_mcp_setting_fields', $filterSchema, 10, 2);
+$state = success(callPlanner('get-plugin-settings', $notificationSettings), 'Filtered notification settings schema');
+$properties = $state['schema']['properties'];
+check(!isset($properties['default_channels'])
+    && !isset($properties['unused_fixture_field'])
+    && $properties['duplicated_notification_threshold']['minimum'] === 1, 'Schema filter did not just narrow native fields');
+remove_filter('publishpress_planner_mcp_setting_fields', $filterSchema, 10);
+
+$threshold = $notificationSettings + [
+    'expected_hash' => $state['expected_hash'],
+    'settings' => (object) ['duplicated_notification_threshold' => 40],
+    'dry_run' => true,
+];
+$normalizeThreshold = static function ($options, $module, $dryRun) {
+    if ($module === 'improved_notifications' && $dryRun) {
+        $options['duplicated_notification_threshold'] = 41;
+    }
+    return $options;
+};
+add_filter('publishpress_validate_module_settings', $normalizeThreshold, 10, 3);
+$preview = success(callPlanner('update-plugin-settings', $threshold), 'Native validation normalizes MCP preview');
+check($preview['settings']->duplicated_notification_threshold === 41, 'MCP preview omitted the native normalization');
+remove_filter('publishpress_validate_module_settings', $normalizeThreshold, 10);
+
+$rejectThreshold = static function ($options, $module) {
+    if ($module === 'improved_notifications') {
+        unset($options['duplicated_notification_threshold']);
+    }
+    return $options;
+};
+add_filter('publishpress_validate_module_settings', $rejectThreshold, 10, 2);
+check(is_wp_error(callPlanner('update-plugin-settings', $threshold)), 'MCP ignored a native settings rejection');
+remove_filter('publishpress_validate_module_settings', $rejectThreshold, 10);
+
+$invalidThreshold = static function ($options, $module) {
+    if ($module === 'improved_notifications') {
+        $options['duplicated_notification_threshold'] = [41];
+    }
+    return $options;
+};
+add_filter('publishpress_validate_module_settings', $invalidThreshold, 10, 2);
+check(is_wp_error(callPlanner('update-plugin-settings', $threshold)), 'Malformed native normalization was accepted');
+remove_filter('publishpress_validate_module_settings', $invalidThreshold, 10);
+check(get_option($notificationOption) == $beforeNotificationSettings, 'Notification previews changed stored options');
+
 register_taxonomy('mcp_private_restless', ['post'], ['public' => true, 'show_ui' => true, 'show_in_rest' => false]);
 $term = wp_insert_term('Non REST fixture', 'mcp_private_restless');
 $content = callPlanner('get-content', ['id' => $fixturePost['id']]);
