@@ -214,6 +214,44 @@ if (! function_exists('publishpress_planner_load_plugin')) {
     }
 }
 
+add_filter('publishpress_bundled_translations_hub_notice_enabled', function ($enabled, $domain) {
+    if ($domain === 'publishpress') {
+        return true;
+    }
+
+    return $enabled;
+}, 10, 2);
+
+add_filter('publishpress_bundled_translations_hub_notice_screens', function ($screens, $domain) {
+    if ($domain !== 'publishpress') {
+        return $screens;
+    }
+
+    if (! is_array($screens)) {
+        $screens = [];
+    }
+
+    // Top-level menu slug changes with the first enabled module. Submenus use the Planner hook.
+    $screens[] = 'toplevel_page_pp-calendar';
+    $screens[] = 'planner_page_pp-calendar';
+    $screens[] = 'toplevel_page_pp-content-overview';
+    $screens[] = 'planner_page_pp-content-overview';
+    $screens[] = 'toplevel_page_pp-content-board';
+    $screens[] = 'planner_page_pp-content-board';
+    $screens[] = 'toplevel_page_pp-modules-settings';
+    $screens[] = 'planner_page_pp-modules-settings';
+    $screens[] = 'planner_page_pp-manage-roles';
+    $screens[] = 'planner_page_pp-editorial-metadata';
+    $screens[] = 'planner_page_pp-editorial-comments';
+    $screens[] = 'planner_page_publishpress_debug_log';
+    $screens[] = 'admin_page_pp-notif-log';
+    $screens[] = 'admin_page_pp-efmigration';
+    $screens[] = 'edit-psppnotif_workflow';
+    $screens[] = 'psppnotif_workflow';
+
+    return $screens;
+}, 10, 2);
+
 add_action('plugins_loaded', 'publishpress_planner_load_plugin', -10);
 
 register_activation_hook(

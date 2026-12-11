@@ -22,6 +22,6 @@
     "publishpress/psr-container": "^2.0.1.9",
     "publishpress/instance-protection": "^2.0",
     "sabre/vobject": "^3.4",
-    "publishpress/bundled-translations": "^1.0"
+    "publishpress/bundled-translations": "^1.0.6"
   }
 }
