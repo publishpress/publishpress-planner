@@ -101,6 +101,12 @@ class Shortcodes
         $user = $this->get_actor();
 
         if (! $user instanceof WP_User) {
+            $fields = empty($attrs) ? ['display_name'] : array_diff_key((array) $attrs, ['separator' => true]);
+
+            if (array_intersect($fields, ['name', 'display_name'])) {
+                return __('System', 'publishpress');
+            }
+
             return '';
         }
 
