@@ -13,6 +13,7 @@ use Exception;
 use PublishPress\Notifications\Traits\Dependency_Injector;
 use PublishPress\Notifications\Traits\PublishPress_Module;
 use WP_Post;
+use WP_User;
 
 class Shortcodes
 {
@@ -98,6 +99,16 @@ class Shortcodes
     public function handle_psppno_actor($attrs)
     {
         $user = $this->get_actor();
+
+        if (! $user instanceof WP_User) {
+            $fields = empty($attrs) ? ['display_name'] : array_diff_key((array) $attrs, ['separator' => true]);
+
+            if (array_intersect($fields, ['name', 'display_name'])) {
+                return __('System', 'publishpress');
+            }
+
+            return '';
+        }
 
         return $this->get_user_data($user, $attrs);
     }
