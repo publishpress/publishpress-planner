@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Receiver;
 
+defined('ABSPATH') || exit;
+
 use PublishPress\Notifications\Traits\Dependency_Injector;
 use PublishPress\Notifications\Traits\PublishPress_Module;
 
@@ -81,8 +83,8 @@ class Role extends Simple_Checkbox implements Receiver_Interface
         $roles = get_editable_roles();
 
         $selected_roles = (array)$this->get_metadata(static::META_LIST_KEY);
-        if (empty($selected_groups)) {
-            $selected_groups = [];
+        if (empty($selected_roles)) {
+            $selected_roles = [];
         }
         foreach ($roles as $role => &$data) {
             $data = (object)$data;
@@ -185,6 +187,7 @@ class Role extends Simple_Checkbox implements Receiver_Interface
                 $count = count($items);
 
                 $values[] = sprintf(
+                    /* translators: %d: number of roles. */
                     _n('%d Role', "%d Roles", count($items), 'publishpress'),
                     count($items)
                 );

@@ -10,32 +10,42 @@
 }*/
 
 .psppno_workflow_user_fields .psppno_workflow_channel input[type=radio] {
-    margin-top: -11px;
-    margin-right: 5px;
+    margin: 0 5px 0 0;
 }
 
 .psppno_workflow_user_fields .psppno_workflow_channel img {
     width: 16px;
-    padding-top: 4px;
 }
 
 .psppno_workflow_column_header.psppno_channels {
     width: 260px;
 }
 
+/* Radio, icon, name and any Pro lock centred on one line. */
 .psppno_workflow_channel_field {
-    display: inline;
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
 }
 
-.psppno_workflows td {
+.psppno_workflow_channel_field label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.psppno_workflows td,
+.psppno_workflows th[scope="row"] {
     border-bottom: 1px solid #ccc;
 }
 
- .psppno_workflows th {
+.psppno_workflows th[scope="col"] {
     text-align: center;
- }
+}
 
-.psppno_workflows td.psppno_workflow_title {
+.psppno_workflows td.psppno_workflow_title,
+.psppno_workflows th.psppno_workflow_title {
+    text-align: left;
     white-space: nowrap;
 }
 

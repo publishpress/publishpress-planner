@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Event;
 
+defined('ABSPATH') || exit;
+
 use PublishPress\Notifications\Workflow\Step\Event\Filter;
 
 class Post_TaxonomyUpdate extends Base

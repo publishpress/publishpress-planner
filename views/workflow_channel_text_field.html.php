@@ -1,3 +1,4 @@
+<?php defined('ABSPATH') || exit; ?>
 <div>
     <?php if (! empty($context['label'])) : ?>
         <label for="<?php echo esc_attr($context['id']); ?>"><?php echo esc_html($context['label']); ?></label>

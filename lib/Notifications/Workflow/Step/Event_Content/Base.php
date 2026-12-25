@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Event_Content;
 
+defined('ABSPATH') || exit;
+
 use PublishPress\Notifications\Workflow\Step\Event\Base as Base_Step;
 
 class Base extends Base_Step

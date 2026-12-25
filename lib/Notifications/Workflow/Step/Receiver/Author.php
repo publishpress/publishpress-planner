@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Receiver;
 
+defined('ABSPATH') || exit;
+
 class Author extends Simple_Checkbox implements Receiver_Interface
 {
     const META_KEY = '_psppno_toauthor';
@@ -42,7 +44,13 @@ class Author extends Simple_Checkbox implements Receiver_Interface
     {
         // If checked, add the authors to the list of receivers
         if ($this->is_selected($workflow->ID)) {
-            $post = get_post($args['params']['post_id']);
+            $postId = isset($args['params']['post_id'])
+                ? absint($args['params']['post_id'])
+                : 0;
+            $post = $postId ? get_post($postId) : null;
+            if (! $post instanceof \WP_Post) {
+                return $receivers;
+            }
 
             if (empty($post) || is_wp_error($post)) {
                 return $receivers;

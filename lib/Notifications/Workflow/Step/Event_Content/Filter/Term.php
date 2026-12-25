@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Event_Content\Filter;
 
+defined('ABSPATH') || exit;
+
 use PP_Notifications;
 use PublishPress\Notifications\Workflow\Step\Event\Filter\Filter_Interface;
 use PublishPress\Notifications\Workflow\Step\Event_Content\Taxonomy as Step_Taxonomy;
@@ -34,7 +36,10 @@ class Term extends Base implements Filter_Interface
             ],
         ];
 
-        $this->get_service('view')->display('workflow_filter_multiple_select', $context);
+        echo wp_kses(
+            $this->get_service('view')->render('workflow_filter_multiple_select', $context),
+            $this->get_allowed_field_html()
+        );
     }
 
     /**

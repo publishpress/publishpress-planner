@@ -1,0 +1,140 @@
+.ppnotif-delivery-schedule {
+    max-width: 1100px;
+}
+
+.ppnotif-delivery-schedule__section {
+    padding: 4px 0 18px;
+    border-bottom: 1px solid #dcdcde;
+}
+
+.ppnotif-delivery-schedule__section:last-child {
+    border-bottom: 0;
+}
+
+.ppnotif-delivery-schedule__section h3 {
+    margin: 16px 0 6px;
+    font-size: 15px;
+}
+
+.ppnotif-delivery-schedule label:not([for^="ppnotif-require"]) {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.ppnotif-delivery-schedule input[type="text"],
+.ppnotif-delivery-schedule textarea,
+.ppnotif-delivery-schedule select[multiple] {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ppnotif-delivery-schedule > .ppnotif-delivery-schedule__section > p {
+    max-width: 760px;
+}
+
+.ppnotif-delivery-schedule__digest-fields {
+    max-width: 760px;
+}
+
+.ppnotif-delivery-schedule__queue {
+    box-sizing: border-box;
+    margin: 16px 0 0;
+    padding: 14px 16px;
+    border: 1px solid #c3c4c7;
+    background: #f6f7f7;
+}
+
+.ppnotif-delivery-schedule__queue h4 {
+    margin: 0 0 6px;
+    font-size: 14px;
+}
+
+.ppnotif-delivery-schedule__queue p {
+    margin: 6px 0;
+}
+
+.ppnotif-delivery-schedule__queue-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ppnotif-delivery-schedule__queue .spinner {
+    float: none;
+    margin: 0;
+}
+
+#ppnotif-digest-queue-notice {
+    margin: 10px 0 0;
+}
+
+.ppnotif-delivery-schedule__digest-fields .description,
+.ppnotif-delivery-schedule__row .description,
+.ppnotif-delivery-schedule__cron-note {
+    display: block;
+    margin-top: 5px;
+}
+
+.ppnotif-delivery-schedule__digest-notice {
+    display: none;
+    margin: 16px 0 0;
+}
+
+/*
+ * Reminder and escalation fields stay editable while a digest is selected, so
+ * they are not faded; the digest notice above says they do not run.
+ */
+
+#ppnotif-send-digests-now[aria-disabled="true"] {
+    cursor: progress;
+}
+
+.ppnotif-delivery-schedule__followups.is-inactive::before {
+    content: "";
+    position: absolute;
+}
+
+.ppnotif-delivery-schedule__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 900px;
+}
+
+.ppnotif-delivery-schedule__row > p {
+    margin: 0 0 12px;
+}
+
+.ppnotif-delivery-schedule__delay {
+    display: grid;
+    grid-template-columns: minmax(90px, 120px) minmax(130px, 180px);
+    gap: 8px;
+}
+
+.ppnotif-delivery-schedule__delay input,
+.ppnotif-delivery-schedule__delay select {
+    width: 100%;
+}
+
+.ppnotif-delivery-schedule__delay-field {
+    max-width: 310px;
+}
+
+.ppnotif-delivery-schedule__resolution label {
+    display: inline;
+}
+
+.ppnotif-delivery-schedule__cron-note {
+    margin-top: 16px;
+}
+
+@media screen and (max-width: 782px) {
+    .ppnotif-delivery-schedule__row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .ppnotif-delivery-schedule__delay {
+        grid-template-columns: minmax(80px, 1fr) minmax(120px, 1fr);
+    }
+}

@@ -64,15 +64,49 @@ abstract class Helper
      */
     public static function isDuplicatedNotification($content, $receiver, $channel, $threshold)
     {
+        if (static::wasNotificationDelivered($content, $receiver, $channel)) {
+            return true;
+        }
+
+        static::registerNotificationDelivery($content, $receiver, $channel, $threshold);
+
+        return false;
+    }
+
+    /**
+     * Check whether an equivalent notification was delivered recently.
+     *
+     * Unlike isDuplicatedNotification(), this method does not reserve the
+     * notification before the channel reports a successful delivery.
+     *
+     * @param array  $content Notification content.
+     * @param string $receiver Receiver address.
+     * @param string $channel Channel identifier.
+     *
+     * @return bool
+     */
+    public static function wasNotificationDelivered($content, $receiver, $channel)
+    {
+        $uid = static::calculateNotificationUID($content, $receiver, $channel);
+
+        return (bool) get_transient('ppnotif_' . $uid);
+    }
+
+    /**
+     * Mark an equivalent notification as delivered for duplicate protection.
+     *
+     * @param array  $content Notification content.
+     * @param string $receiver Receiver address.
+     * @param string $channel Channel identifier.
+     * @param int    $threshold Duplicate-detection window in minutes.
+     *
+     * @return bool
+     */
+    public static function registerNotificationDelivery($content, $receiver, $channel, $threshold)
+    {
         $uid = static::calculateNotificationUID($content, $receiver, $channel);
 
         $transientName = 'ppnotif_' . $uid;
-
-        // Check if we already have the transient.
-        if (get_transient($transientName)) {
-            // Yes, duplicated notification.
-            return true;
-        }
 
         /**
          * Filters the value of the timeout to ignore duplicated notifications.
@@ -83,15 +117,13 @@ abstract class Helper
          * @return int
          */
         $timeout = (int)apply_filters(
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public hook kept for backward compatibility.
             'pp_duplicated_notification_timeout',
             ($threshold + 5) * 60,
             $uid
         );
 
-        // Set the flag and return as non-duplicated.
-        set_transient($transientName, 1, $timeout);
-
-        return false;
+        return set_transient($transientName, 1, $timeout);
     }
 
     public static function isDuplicatedNotificationSchedule($timestamp, $data)
@@ -115,6 +147,7 @@ abstract class Helper
          * @return int
          */
         $timeout = (int)apply_filters(
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public hook kept for backward compatibility.
             'pp_duplicated_notification_timeout',
             (static::getDuplicatedNotificationThreshold() + 5) * 60,
             $uid

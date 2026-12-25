@@ -4,6 +4,7 @@
 
 namespace PublishPress\Core\Mcp;
 
+use PublishPress\NotificationsLog\LogCapabilities;
 use PublishPress\NotificationsLog\NotificationsLogModel as Log;
 
 defined('ABSPATH') || exit;
@@ -82,7 +83,7 @@ class Notifications
             $preferences,
             true
         );
-        $logs = static fn() => Registry::module('notifications_log') && current_user_can(apply_filters('pp_view_notifications_cap', 'read_pp_notif_workflow'));
+        $logs = static fn() => Registry::module('notifications_log') && LogCapabilities::current_user_can_view();
         Registry::add(
             'list-notification-logs',
             __('Read Planner delivery status', 'publishpress'),
@@ -98,7 +99,7 @@ class Notifications
             Registry::object(['items' => ['type' => 'array', 'minItems' => 1, 'maxItems' => 50, 'items' => Registry::object(['id' => Registry::id(), 'expected_hash' => Registry::revision()], ['id', 'expected_hash'])],
                 'operation' => ['type' => 'string', 'enum' => ['archive', 'delete']], 'dry_run' => ['type' => 'boolean']], ['items', 'operation']),
             [self::class, 'manageLogs'],
-            static fn() => $logs() && current_user_can('manage_options'),
+            static fn() => $logs() && LogCapabilities::current_user_can_manage() && current_user_can('manage_options'),
             true,
             true
         );

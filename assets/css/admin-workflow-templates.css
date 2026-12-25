@@ -1,0 +1,43 @@
+.publishpress-notifications-workflow-templates .publishpress-notifications-template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    max-width: 1200px;
+}
+
+.publishpress-notifications-workflow-templates .publishpress-notifications-template-grid .card {
+    box-sizing: border-box;
+    margin: 0;
+    max-width: none;
+    padding: 20px;
+}
+
+.publishpress-notifications-workflow-templates fieldset {
+    margin: 18px 0 24px;
+    padding: 12px 16px;
+    border: 1px solid #c3c4c7;
+    background: #fff;
+}
+
+.publishpress-notifications-workflow-templates fieldset legend {
+    padding: 0 6px;
+    font-weight: 600;
+}
+
+.publishpress-notifications-template-roles-field[hidden] {
+    display: none;
+}
+
+.publishpress-notifications-template-roles-field {
+    max-width: 760px;
+}
+
+.publishpress-notifications-template-roles-field select {
+    display: block;
+    min-width: 190px;
+    margin-top: 6px;
+}
+
+.publishpress-notifications-workflow-templates .form-table {
+    max-width: 1000px;
+}

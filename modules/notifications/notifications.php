@@ -1,4 +1,6 @@
 <?php
+defined('ABSPATH') || exit;
+
 /**
  * @package PublishPress
  * @author  PublishPress
@@ -32,6 +34,7 @@ if (! defined('PP_NOTIFICATION_USE_CRON')) {
     define('PP_NOTIFICATION_USE_CRON', false);
 }
 
+use PublishPress\Notifications\Admin\Settings_Tabs;
 use PublishPress\Notifications\Traits\Dependency_Injector;
 
 if (! class_exists('PP_Notifications')) {
@@ -88,6 +91,8 @@ if (! class_exists('PP_Notifications')) {
                     'notify_current_user_by_default' => '1',
                     'blacklisted_taxonomies' => '',
                     'shortcode_meta_keys' => '',
+                    'subscription_default' => 'opt_out',
+                    'subscription_page_id' => 0,
                 ],
                 'configure_page_cb' => 'print_configure_view',
                 'post_type_support' => 'pp_notification',
@@ -121,7 +126,7 @@ if (! class_exists('PP_Notifications')) {
 
             // Allow users to use a different user capability for editing post subscriptions
             $this->edit_post_subscriptions_cap = apply_filters(
-                'pp_edit_post_subscriptions_cap',
+                'pp_edit_post_subscriptions_cap', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public hook kept for backward compatibility
                 $this->edit_post_subscriptions_cap
             );
 
@@ -131,11 +136,13 @@ if (! class_exists('PP_Notifications')) {
                 // Javascript and CSS if we need it
                 add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_scripts']);
                 add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_styles']);
+                add_action('admin_enqueue_scripts', [Settings_Tabs::class, 'enqueue_assets']);
+                add_action('publishpress_notifications_settings_enqueue_assets', [$this, 'enqueue_settings_assets']);
 
-                // Add a "Notify" link to posts
-                if (apply_filters('pp_notifications_show_notify_link', true)) {
-                    // A little extra JS for the Notify button
-                    add_action('admin_head', [$this, 'action_admin_head_notify_js']);
+                // Add a "Follow" link to posts.
+                if (apply_filters('pp_notifications_show_notify_link', true)) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public hook kept for backward compatibility
+                    // Follow / Unfollow interaction and wp.a11y announcements.
+                    add_action('admin_enqueue_scripts', [$this, 'enqueue_notify_link_scripts']);
                     // Manage Posts
                     add_filter('post_row_actions', [$this, 'filter_post_row_actions'], 10, 2);
                     add_filter('page_row_actions', [$this, 'filter_post_row_actions'], 10, 2);
@@ -213,20 +220,12 @@ if (! class_exists('PP_Notifications')) {
             // Upgrade path to v0.7
             if (version_compare($previous_version, '0.7', '<')) {
                 // Migrate whether notifications were enabled or not
-                if ($enabled = get_option('publishpress_notifications_enabled')) {
-                    $enabled = 'on';
-                } else {
-                    $enabled = 'off';
-                }
+                $enabled = get_option('publishpress_notifications_enabled') ? 'on' : 'off';
                 $publishpress->update_module_option($this->module->name, 'enabled', $enabled);
                 delete_option('publishpress_notifications_enabled');
                 // Migrate whether to always notify the admin
                 // @todo: Remove after sometime. The setting always notify admin was removed.
-                if ($always_notify_admin = get_option('publishpress_always_notify_admin')) {
-                    $always_notify_admin = 'on';
-                } else {
-                    $always_notify_admin = 'off';
-                }
+                $always_notify_admin = get_option('publishpress_always_notify_admin') ? 'on' : 'off';
                 $publishpress->update_module_option($this->module->name, 'always_notify_admin', $always_notify_admin);
                 delete_option('publishpress_always_notify_admin');
 
@@ -242,6 +241,9 @@ if (! class_exists('PP_Notifications')) {
         private function setDefaultCapabilities()
         {
             $role = get_role('administrator');
+            if (! $role) {
+                return;
+            }
 
             $capabilities = [
                 'edit_pp_notif_workflow',
@@ -265,6 +267,7 @@ if (! class_exists('PP_Notifications')) {
             global $wpdb;
 
             // Migrate Following Users
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-time migration renaming a legacy taxonomy; no core API renames a taxonomy
             $wpdb->query(
                 $wpdb->prepare(
                     "UPDATE {$wpdb->prefix}term_taxonomy SET taxonomy = %s WHERE taxonomy = 'following_users'",
@@ -373,7 +376,8 @@ if (! class_exists('PP_Notifications')) {
                     'publishpress-select2',
                     PUBLISHPRESS_URL . 'common/libs/select2/js/select2-full.min.js',
                     ['jquery'],
-                    PUBLISHPRESS_VERSION
+                    PUBLISHPRESS_VERSION,
+                    false
                 );
 
                 wp_enqueue_script(
@@ -438,48 +442,33 @@ if (! class_exists('PP_Notifications')) {
         }
 
         /**
-         * JS required for the Notify link to work
-         *
-         * @since 0.8
+         * Load the Follow / Unfollow interaction and its wp.a11y announcements.
          */
-        public function action_admin_head_notify_js()
+        public function enqueue_notify_link_scripts()
         {
-            ?>
-            <script type='text/javascript'>
-                (function ($) {
-                    $(document).ready(function ($) {
-                        /**
-                         * Action to Notify / Stop Notifying posts on the manage posts screen
-                         */
-                        $('.wp-list-table, #pp-calendar-view, #pp-story-budget-wrap').on('click', '.pp_notify_link a', function (e) {
+            $notifyMessages = [
+                'following' => __('Following', 'publishpress'),
+                'notFollowing' => __('Not following', 'publishpress'),
+                'error' => __('The follow setting could not be changed. Please try again.', 'publishpress'),
+                'dismiss' => __('Dismiss this notice.', 'publishpress'),
+            ];
 
-                            e.preventDefault();
-
-                            var link = $(this);
-
-                            $.ajax({
-                                type: 'GET',
-                                url: link.attr('href'),
-                                success: function (data) {
-                                    if ('success' === data.status) {
-                                        link.attr('href', data.message.link);
-                                        link.attr('title', data.message.title);
-                                        link.text(data.message.text);
-                                    }
-                                    // @todo expose the error somehow
-                                }
-                            });
-
-                            return false;
-                        });
-                    });
-                })(jQuery);
-            </script>
-            <?php
+            wp_enqueue_script(
+                'publishpress-notifications-follow-links',
+                $this->module->module_url . 'assets/notify-links.js',
+                ['jquery', 'wp-a11y'],
+                PUBLISHPRESS_VERSION,
+                true
+            );
+            wp_localize_script(
+                'publishpress-notifications-follow-links',
+                'publishpressNotificationsFollowLinks',
+                $notifyMessages
+            );
         }
 
         /**
-         * Add a "Notify" link to supported post types Manage Posts view
+         * Add a "Follow" link to supported post types Manage Posts view.
          *
          * @param array $actions Any existing item actions
          * @param int|object $post Post id or object
@@ -496,23 +485,20 @@ if (! class_exists('PP_Notifications')) {
                 return $actions;
             }
 
-            if (! current_user_can($this->edit_post_subscriptions_cap) && ! current_user_can(
-                    'edit_post',
-                    $post->ID
-                )) {
+            if (! current_user_can($this->edit_post_subscriptions_cap)) {
                 return $actions;
             }
 
             $parts = $this->get_notify_action_parts($post);
             $actions['pp_notify_link'] = '<a title="' . esc_attr($parts['title']) . '" href="' . esc_url(
                     $parts['link']
-                ) . '">' . $parts['text'] . '</a>';
+                ) . '">' . esc_html($parts['text']) . '</a>';
 
             return $actions;
         }
 
         /**
-         * Get an action parts for a user to set Notify or Stop Notify for a post
+         * Get the action parts for following or unfollowing a post.
          *
          * @since 0.8
          */
@@ -527,12 +513,12 @@ if (! class_exists('PP_Notifications')) {
 
             if (in_array(wp_get_current_user()->user_login, $user_to_notify)) {
                 $args['method'] = 'stop_notifying';
-                $title_text = __('Click to stop being notified on updates for this post', 'publishpress');
-                $link_text = __('Stop notifying me', 'publishpress');
+                $title_text = __('Stop following updates for this post', 'publishpress');
+                $link_text = __('Unfollow', 'publishpress');
             } else {
                 $args['method'] = 'start_notifying';
-                $title_text = __('Click to start being notified on updates for this post', 'publishpress');
-                $link_text = __('Notify me', 'publishpress');
+                $title_text = __('Follow updates for this post', 'publishpress');
+                $link_text = __('Follow', 'publishpress');
             }
 
             // wp_nonce_url() has encoding issues: http://core.trac.wordpress.org/ticket/20771
@@ -636,12 +622,18 @@ if (! class_exists('PP_Notifications')) {
                 <span id="subscriptions"></span>
                 <div style="<?php echo esc_attr($notify_me_style); ?>">
                     <p>
-                        <?php
+                        <label for="to_notify" id="publishpress-notifications-to-notify-label" class="publishpress-notifications-to-notify-label"><?php
                         esc_html_e(
                             'Enter users, roles, or email addresses that should receive notifications for this post.',
                             'publishpress'
-                        ); ?><?php
-                        if (! empty($followersWorkflows)) : ?><a class="notification-followers" href="javascript:void(0);" title="<?php _e('Show active notifications', 'publishpress');?>">&sup1;</a><?php
+                        ); ?></label><?php
+                        if (! empty($followersWorkflows) && current_user_can('edit_pp_notif_workflows')) : ?><button
+                            type="button"
+                            class="notification-followers"
+                            aria-expanded="false"
+                            aria-controls="publishpress-notifications-active-workflows"
+                        ><span aria-hidden="true">&sup1;</span><span class="screen-reader-text"><?php
+                            esc_html_e('Show active notifications', 'publishpress'); ?></span></button><?php
                         endif; ?>
                     </p>
 
@@ -662,16 +654,43 @@ if (! class_exists('PP_Notifications')) {
                     </div>
 
                     <style>
-                        a.notification-followers, a.notification-followers:active, a.notification-followers:visited, a.notification-followers:link {
-                            text-decoration: none;
+                        #pp_post_notify_box .publishpress-notifications-to-notify-label {
+                            cursor: default;
+                        }
+                        #pp_post_notify_box button.notification-followers {
+                            min-width: 24px;
+                            min-height: 24px;
+                            margin: 0 0 0 2px;
+                            padding: 0 4px;
+                            border: 1px solid transparent;
+                            border-radius: 2px;
+                            background: transparent;
+                            color: #2271b1;
+                            font-size: 14px;
+                            line-height: 22px;
+                            vertical-align: middle;
+                            cursor: pointer;
+                        }
+                        #pp_post_notify_box button.notification-followers:hover {
+                            color: #135e96;
+                            border-color: #c3c4c7;
+                        }
+                        #pp_post_notify_box button.notification-followers:focus {
+                            outline: 2px solid #2271b1;
+                            outline-offset: 1px;
                         }
                     </style>
 
                     <script type="text/javascript">
                     /* <![CDATA[ */
                     jQuery(document).ready(function ($) {
-                        $('#pp_post_notify_box a.notification-followers').on('click', function() {
-                            $('div.pp_post_notify_workflows').show();
+                        $('#pp_post_notify_box button.notification-followers').on('click', function() {
+                            var $button = $(this),
+                                $panel = $('#' + $button.attr('aria-controls')),
+                                expand = $button.attr('aria-expanded') !== 'true';
+
+                            $panel.toggle(expand);
+                            $button.attr('aria-expanded', expand ? 'true' : 'false');
                         });
                     });
                     /* ]]> */
@@ -681,7 +700,7 @@ if (! class_exists('PP_Notifications')) {
                     if (empty($followersWorkflows)) : ?>
                         <p class="no-workflows"><?php
                             echo esc_html__(
-                                'This won\'t have any effect unless you have at least one workflow targeting the "Users who selected "Notify me" for the content" option.',
+                                'This won\'t have any effect unless you have at least one notification targeting the "Users following the content" option.',
                                 'publishpress'
                             ); ?></p>
                     <?php
@@ -690,7 +709,7 @@ if (! class_exists('PP_Notifications')) {
 
                 <?php
                 if (current_user_can('edit_pp_notif_workflows')) : ?>
-                    <div class="pp_post_notify_workflows" style="display: none">
+                    <div class="pp_post_notify_workflows" id="publishpress-notifications-active-workflows" style="display: none">
                         <?php
                         if (! empty($activeWorkflows)) : ?>
                             <h3><?php
@@ -706,7 +725,7 @@ if (! class_exists('PP_Notifications')) {
                                                 'post.php?post=' . $workflow->workflow_post->ID . '&action=edit&classic-editor'
                                             )
                                         ); ?>"
-                                           target="_blank">
+                                           target="_blank" rel="noopener noreferrer">
                                             <?php
                                             echo esc_html($workflow->workflow_post->post_title); ?><?php
                                             if (in_array(
@@ -714,6 +733,7 @@ if (! class_exists('PP_Notifications')) {
                                                 $followersWorkflows
                                             )): ?>&sup1;<?php
                                             endif; ?>
+                                            <span class="screen-reader-text"><?php esc_html_e('(opens in a new tab)', 'publishpress'); ?></span>
                                         </a>
                                     </li>
                                 <?php
@@ -722,13 +742,14 @@ if (! class_exists('PP_Notifications')) {
 
                             <?php if (!empty($followersWorkflows)):?>
                             <p>
-                                &sup1; = <?php _e('Workflow has users enrolled', 'publishpress');?>
+                                &sup1; = <?php esc_html_e('Workflow has users enrolled', 'publishpress');?>
                             </p>
                             <?php endif;?>
                         <?php
                         else: ?>
                             <p class="no-workflows"><?php
                                 echo sprintf(
+                                    /* translators: %s: post type label */
                                     esc_html__(
                                         'No active notifications found for this %s.',
                                         'publishpress'
@@ -816,7 +837,7 @@ if (! class_exists('PP_Notifications')) {
         public function action_save_post($postId)
         {
             if (! isset($_POST['pp_notifications_nonce']) || ! wp_verify_nonce(
-                    sanitize_text_field($_POST['pp_notifications_nonce']),
+                    sanitize_text_field(wp_unslash($_POST['pp_notifications_nonce'])),
                     'save_roles'
                 )) {
                 return;
@@ -865,17 +886,19 @@ if (! class_exists('PP_Notifications')) {
             }
             wp_remove_object_terms($postId, $emails, $this->notify_email_taxonomy);
 
-            if (apply_filters('pp_notification_auto_subscribe_current_user', true)) {
-                if (! isset($_POST['to_notify'])) {
-                    $_POST['to_notify'] = [];
-                }
-                if (! array_search(get_current_user_id(), $_POST['to_notify'])) {
-                    $_POST['to_notify'][] = get_current_user_id();
+            $usersToNotify = isset($_POST['to_notify'])
+                ? (array) wp_unslash($_POST['to_notify']) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Entries are sanitized by type in loop below.
+                : [];
+            if (apply_filters('pp_notification_auto_subscribe_current_user', true)) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public filter kept for backward compatibility.
+                $currentUserId = get_current_user_id();
+                if (! in_array($currentUserId, array_map('intval', $usersToNotify), true)) {
+                    $usersToNotify[] = $currentUserId;
                 }
             }
 
-            if (isset($_POST['to_notify'])) {
-                foreach ($_POST['to_notify'] as $id) {
+            if ($usersToNotify) {
+                // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each entry is cast to int or sanitised in the loop
+                foreach ($usersToNotify as $id) {
                     if (is_numeric($id)) {
                         // User id
                         $this->post_set_users_to_notify($postId, (int)$id, true);
@@ -905,7 +928,10 @@ if (! class_exists('PP_Notifications')) {
         public function handle_user_post_subscription()
         {
             if (! isset($_GET['_wpnonce'])
-                || ! wp_verify_nonce(sanitize_key($_GET['_wpnonce']), 'pp_notifications_user_post_subscription')
+                || ! wp_verify_nonce(
+                    sanitize_key(wp_unslash($_GET['_wpnonce'])),
+                    'pp_notifications_user_post_subscription'
+                )
             ) {
                 $this->print_ajax_response('error', $this->module->messages['nonce-failed']);
             }
@@ -914,20 +940,37 @@ if (! class_exists('PP_Notifications')) {
                 $this->print_ajax_response('error', $this->module->messages['invalid-permissions']);
             }
 
-            if (! isset($_GET['post_id']) || empty((int)$_GET['post_id'])) {
+            $method = sanitize_key(wp_unslash($_GET['method']));
+            if (! in_array($method, ['start_notifying', 'stop_notifying'], true)) {
+                $this->print_ajax_response('error', $this->module->messages['invalid-permissions']);
+            }
+
+            $postId = isset($_GET['post_id']) ? absint(wp_unslash($_GET['post_id'])) : 0;
+            if (! $postId) {
                 $this->print_ajax_response('error', $this->module->messages['missing-post']);
             }
 
-            $post = get_post((int)$_GET['post_id']);
+            $post = get_post($postId);
 
             if (! $post) {
                 $this->print_ajax_response('error', $this->module->messages['missing-post']);
             }
 
-            if ('start_notifying' === $_GET['method']) {
-                $retval = $this->post_set_users_to_notify($post, get_current_user_id());
+            if ('start_notifying' === $method) {
+                $supportedPostTypes = $this->get_post_types_for_module($this->module);
+                if (
+                    ! in_array($post->post_type, $supportedPostTypes, true)
+                    || ! current_user_can('read_post', $postId)
+                ) {
+                    $this->print_ajax_response(
+                        'error',
+                        __('You do not have permission to follow this content.', 'publishpress')
+                    );
+                }
+
+                $retval = $this->follow_post($post);
             } else {
-                $retval = $this->post_set_users_stop_notify($post, get_current_user_id());
+                $retval = $this->unfollow_post($post);
             }
 
             if (is_wp_error($retval)) {
@@ -977,14 +1020,14 @@ if (! class_exists('PP_Notifications')) {
             if (in_array(wp_get_current_user()->user_login, $user_to_notify)) {
                 $link = [
                     'args' => ['method' => 'stop_notifying'],
-                    'label' => __('Stop notifying me', 'publishpress'),
-                    'title' => __('Click to stop being notified on updates for this post', 'publishpress'),
+                    'label' => __('Unfollow', 'publishpress'),
+                    'title' => __('Stop following updates for this post', 'publishpress'),
                 ];
             } else {
                 $link = [
                     'args' => ['method' => 'start_notifying'],
-                    'label' => __('Notify me', 'publishpress'),
-                    'title' => __('Click to start being notified on updates for this post', 'publishpress'),
+                    'label' => __('Follow', 'publishpress'),
+                    'title' => __('Follow updates for this post', 'publishpress'),
                 ];
             }
 
@@ -1007,12 +1050,12 @@ if (! class_exists('PP_Notifications')) {
 
             // Kill switch for notification
             if (! apply_filters(
-                    'pp_notification_status_change',
+                    'pp_notification_status_change', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public hook kept for backward compatibility
                     $new_status,
                     $old_status,
                     $post
                 ) || ! apply_filters(
-                    "pp_notification_{$post->post_type}_status_change",
+                    "pp_notification_{$post->post_type}_status_change", // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public hook kept for backward compatibility
                     $new_status,
                     $old_status,
                     $post
@@ -1027,7 +1070,7 @@ if (! class_exists('PP_Notifications')) {
 
             // No need to notify if it's a revision, auto-draft, or if post status wasn't changed
             $ignored_statuses = apply_filters(
-                'pp_notification_ignored_statuses',
+                'pp_notification_ignored_statuses', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public hook kept for backward compatibility
                 [$old_status, 'inherit', 'auto-draft'],
                 $post->post_type
             );
@@ -1039,7 +1082,7 @@ if (! class_exists('PP_Notifications')) {
                     'post' => $post,
                 ];
 
-                do_action('pp_send_notification_status_update', $args);
+                do_action('pp_send_notification_status_update', $args); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public hook kept for backward compatibility
             }
         }
 
@@ -1056,7 +1099,7 @@ if (! class_exists('PP_Notifications')) {
             }
 
             // Kill switch for notification
-            if (! apply_filters('pp_notification_editorial_comment', $comment, $post)) {
+            if (! apply_filters('pp_notification_editorial_comment', $comment, $post)) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public hook kept for backward compatibility
                 return false;
             }
 
@@ -1067,7 +1110,7 @@ if (! class_exists('PP_Notifications')) {
             $post_title = pp_draft_or_post_title($post_id);
 
             // Set the post author to be notified for the post but make it filterable
-            if (apply_filters('pp_notification_auto_subscribe_post_author', true, 'comment')) {
+            if (apply_filters('pp_notification_auto_subscribe_post_author', true, 'comment')) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public hook kept for backward compatibility
                 $this->post_set_users_to_notify($post, (int )$post->post_author);
             }
 
@@ -1084,7 +1127,7 @@ if (! class_exists('PP_Notifications')) {
                 'comment' => $comment,
             ];
 
-            do_action('pp_send_notification_comment', $args);
+            do_action('pp_send_notification_comment', $args); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public hook kept for backward compatibility
         }
 
         private function get_notification_footer($post)
@@ -1092,11 +1135,13 @@ if (! class_exists('PP_Notifications')) {
             $body = "";
             $body .= "\r\n--------------------\r\n";
             $body .= sprintf(
+                /* translators: %s: post title */
                 __('You are receiving this email because you are subscribed to "%s".', 'publishpress'),
                 pp_draft_or_post_title($post->ID)
             );
             $body .= "\r\n";
             // phpcs:disable WordPress.DateTime.RestrictedFunctions.date_date
+            /* translators: %s: date and time the email was sent */
             $body .= sprintf(__('This email was sent %s.', 'publishpress'), date('r'));
             // phpcs:enable
             $body .= "\r\n \r\n";
@@ -1123,10 +1168,10 @@ if (! class_exists('PP_Notifications')) {
                 $recipients = explode(',', $recipients);
             }
 
-            $subject = apply_filters('pp_notification_send_email_subject', $subject, $action, $post);
-            $message = apply_filters('pp_notification_send_email_message', $message, $action, $post);
+            $subject = apply_filters('pp_notification_send_email_subject', $subject, $action, $post); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public hook kept for backward compatibility
+            $message = apply_filters('pp_notification_send_email_message', $message, $action, $post); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public hook kept for backward compatibility
             $message_headers = apply_filters(
-                'pp_notification_send_email_message_headers',
+                'pp_notification_send_email_message_headers', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public hook kept for backward compatibility
                 $message_headers,
                 $action,
                 $post
@@ -1250,7 +1295,7 @@ if (! class_exists('PP_Notifications')) {
             }
 
             // Filter to allow further modification of recipients
-            $recipients = apply_filters('pp_notification_recipients', $recipients, $post, $string);
+            $recipients = apply_filters('pp_notification_recipients', $recipients, $post, $string); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public hook kept for backward compatibility
 
             // If string set to true, return comma-delimited
             if ($string && is_array($recipients)) {
@@ -1318,6 +1363,23 @@ if (! class_exists('PP_Notifications')) {
             } else {
                 return true;
             }
+        }
+
+        /**
+         * Follow a post for notification updates.
+         *
+         * @param int|object          $post  Post object or ID.
+         * @param int|string|array|0 $users One or more users, or the current user by default.
+         *
+         * @return true|WP_Error True on success, WP_Error on failure.
+         */
+        public function follow_post($post, $users = 0)
+        {
+            if (! $users) {
+                $users = get_current_user_id();
+            }
+
+            return $this->post_set_users_to_notify($post, $users);
         }
 
         /**
@@ -1397,7 +1459,8 @@ if (! class_exists('PP_Notifications')) {
                     $group_id = str_replace('group-', '', $group_id);
                 }
 
-                if ($group = \PublishPress\Permissions\API::getGroup($group_id)) {
+                $group = \PublishPress\Permissions\API::getGroup($group_id);
+                if ($group) {
                     // Add user as a term if they don't exist
                     $slug = 'group-' . $group_id;
                     $term = $this->add_term_if_not_exists($group->name, $this->notify_group_taxonomy, compact('slug'));
@@ -1521,6 +1584,23 @@ if (! class_exists('PP_Notifications')) {
             } else {
                 return true;
             }
+        }
+
+        /**
+         * Stop following a post for notification updates.
+         *
+         * @param int|object          $post  Post object or ID.
+         * @param int|string|array|0 $users One or more users, or the current user by default.
+         *
+         * @return true|WP_Error True on success, WP_Error on failure.
+         */
+        public function unfollow_post($post, $users = 0)
+        {
+            if (! $users) {
+                $users = get_current_user_id();
+            }
+
+            return $this->post_set_users_stop_notify($post, $users);
         }
 
         /**
@@ -1727,7 +1807,7 @@ if (! class_exists('PP_Notifications')) {
             }
 
             $post_args = [
-                'tax_query' => [
+                'tax_query' => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- following is stored as the pp_notify_user taxonomy by design (Planner-compatible)
                     [
                         'taxonomy' => $this->notify_user_taxonomy,
                         'field' => 'slug',
@@ -1767,7 +1847,7 @@ if (! class_exists('PP_Notifications')) {
             );
             add_settings_field(
                 'post_types',
-                __('Show the "Notify me" and "Stop notifying me" links for these post types:', 'publishpress'),
+                __('Show the "Follow" and "Unfollow" links for these post types:', 'publishpress'),
                 [$this, 'settings_post_types_option'],
                 $this->module->options_group_name,
                 $this->module->options_group_name . '_general'
@@ -1778,7 +1858,8 @@ if (! class_exists('PP_Notifications')) {
                 __('Email from:', 'publishpress'),
                 [$this, 'settings_email_from_option'],
                 $this->module->options_group_name,
-                $this->module->options_group_name . '_general'
+                $this->module->options_group_name . '_general',
+                ['label_for' => $this->module->slug . '_email_from_name']
             );
 
             add_settings_field(
@@ -1786,7 +1867,8 @@ if (! class_exists('PP_Notifications')) {
                 __('Always notify the author of the content:', 'publishpress'),
                 [$this, 'settings_notify_author_by_default_option'],
                 $this->module->options_group_name,
-                $this->module->options_group_name . '_general'
+                $this->module->options_group_name . '_general',
+                ['label_for' => $this->module->slug . '_notify_author_by_default']
             );
 
             add_settings_field(
@@ -1794,7 +1876,8 @@ if (! class_exists('PP_Notifications')) {
                 __('Always notify users who have edited the content:', 'publishpress'),
                 [$this, 'settings_notify_current_user_by_default_option'],
                 $this->module->options_group_name,
-                $this->module->options_group_name . '_general'
+                $this->module->options_group_name . '_general',
+                ['label_for' => $this->module->slug . '_notify_current_user_by_default']
             );
 
             add_settings_field(
@@ -1802,12 +1885,13 @@ if (! class_exists('PP_Notifications')) {
                 __('Blacklisted taxonomies for Notifications', 'publishpress'),
                 [$this, 'settings_blacklisted_taxonomies_option'],
                 $this->module->options_group_name,
-                $this->module->options_group_name . '_general'
+                $this->module->options_group_name . '_general',
+                ['label_for' => $this->module->slug . '_blacklisted_taxonomies']
             );
 
             add_settings_field(
                 'shortcode_meta_keys',
-                __('Allowed post meta keys for the meta shortcode:', 'publishpress'),
+                __('Allowed meta keys for notification shortcodes:', 'publishpress'),
                 [$this, 'settings_shortcode_meta_keys_option'],
                 $this->module->options_group_name,
                 $this->module->options_group_name . '_general'
@@ -1852,23 +1936,39 @@ if (! class_exists('PP_Notifications')) {
         {
             $email_from = $this->get_email_from();
 
-            echo '<input
+            echo '<label class="screen-reader-text" for="' . esc_attr($this->module->slug) . '_email_from_name">'
+                . esc_html__('Sender name', 'publishpress')
+                . '</label>
+                <input
                     id="' . esc_attr($this->module->slug) . '_email_from_name"
                     type="text"
-                    style="min-width: 300px"
-                    placeholder="' . esc_attr(get_bloginfo('name')) . '"
+                    style="min-width: 300px; margin-bottom: 8px"
+                    placeholder="' . esc_attr(
+                        sprintf(
+                            /* translators: %s: site title, used when the field is empty */
+                            __('Name (%s)', 'publishpress'),
+                            get_bloginfo('name')
+                        )
+                    ) . '"
                     name="' . esc_attr($this->module->options_group_name) . '[email_from_name]"
-                    value="' . esc_attr($email_from['name']) . '" />
-                </label>';
+                    value="' . esc_attr($email_from['name']) . '" />';
             echo '<br />';
-            echo '<input
+            echo '<label class="screen-reader-text" for="' . esc_attr($this->module->slug) . '_email_from">'
+                . esc_html__('Sender email address', 'publishpress')
+                . '</label>
+                <input
                     id="' . esc_attr($this->module->slug) . '_email_from"
                     type="email"
                     style="min-width: 300px"
-                    placeholder="' . esc_attr(get_bloginfo('admin_email')) . '"
+                    placeholder="' . esc_attr(
+                        sprintf(
+                            /* translators: %s: administration email address, used when the field is empty */
+                            __('Email address (%s)', 'publishpress'),
+                            get_bloginfo('admin_email')
+                        )
+                    ) . '"
                     name="' . esc_attr($this->module->options_group_name) . '[email_from]"
-                    value="' . esc_attr($email_from['email']) . '" />
-                </label>';
+                    value="' . esc_attr($email_from['email']) . '" />';
         }
 
         /**
@@ -1910,25 +2010,41 @@ if (! class_exists('PP_Notifications')) {
             $blacklisted_taxonomies = isset($this->module->options->blacklisted_taxonomies)
                 ? $this->module->options->blacklisted_taxonomies
                 : '';
+            // Stored as a comma-separated list of slugs, which the workflow filters read.
+            $selected = array_filter(array_map('trim', explode(',', (string) $blacklisted_taxonomies)));
+
+            $options = [];
+            foreach (get_taxonomies([], 'objects') as $taxonomy) {
+                $label = empty($taxonomy->labels->name) ? $taxonomy->name : $taxonomy->labels->name;
+                $options[$taxonomy->name] = $label . ' (' . $taxonomy->name . ')';
+            }
+            // Keep saved slugs whose taxonomy is not registered right now.
+            foreach ($selected as $slug) {
+                if (! isset($options[$slug])) {
+                    $options[$slug] = $slug;
+                }
+            }
             ?>
             <div style="max-width: 300px;">
-                <input
-                        type="text"
+                <select
+                        multiple
                         id="<?php
                         echo esc_attr($this->module->slug); ?>_blacklisted_taxonomies"
                         name="<?php
-                        echo esc_attr($this->module->options_group_name); ?>[blacklisted_taxonomies]"
-                        value="<?php
-                        echo esc_attr($blacklisted_taxonomies); ?>"
-                        placeholder="<?php
-                        esc_attr_e('slug1,slug2', 'publishpress'); ?>"
+                        echo esc_attr($this->module->options_group_name); ?>[blacklisted_taxonomies][]"
+                        data-placeholder="<?php
+                        esc_attr_e('Select taxonomies', 'publishpress'); ?>"
                         style="width: 100%;"
-                />
+                >
+                    <?php foreach ($options as $slug => $label) : ?>
+                        <option value="<?php echo esc_attr($slug); ?>" <?php selected(in_array($slug, $selected, true)); ?>><?php echo esc_html($label); ?></option>
+                    <?php endforeach; ?>
+                </select>
 
                 <div style="margin-top: 5px;">
                     <p><?php
                         esc_html_e(
-                            'Add a list of taxonomy-slugs separated by comma that should not be loaded by the Taxonomy content filter when adding a new Notification Workflow.',
+                            'Taxonomies that should not be loaded by the Taxonomy content filter when adding a new Notification Workflow.',
                             'publishpress'
                         ); ?></p>
                 </div>
@@ -1937,7 +2053,7 @@ if (! class_exists('PP_Notifications')) {
         }
 
         /**
-         * Exact meta keys the [psppno_post meta:key] shortcode may print.
+         * Exact meta keys the notification shortcodes may print.
          */
         public function settings_shortcode_meta_keys_option()
         {
@@ -1961,12 +2077,50 @@ if (! class_exists('PP_Notifications')) {
                 <div style="margin-top: 5px;">
                     <p><?php
                         esc_html_e(
-                            'Enter exact meta keys, separated by commas or line breaks. Use a key in [psppno_post meta:key]. Planner editorial metadata is already allowed. A key that is not in this list stays blank.',
+                            'Enter exact meta keys, separated by commas or line breaks. Use a key in [psppno_post meta:key] or [psppno_custom_field key="key"]. The list also applies to the old and new values in [psppno_meta]. Planner editorial metadata is already allowed. A key that is not in this list stays blank.',
                             'publishpress'
                         ); ?></p>
                 </div>
             </div>
             <?php
+        }
+
+        /**
+         * Load Select2 for the blacklisted taxonomies field on the Settings screen.
+         *
+         * @param string $tab Active Settings tab.
+         */
+        public function enqueue_settings_assets($tab)
+        {
+            if (Settings_Tabs::NOTIFICATIONS !== $tab) {
+                return;
+            }
+
+            wp_enqueue_style(
+                'publishpress-select2',
+                PUBLISHPRESS_URL . 'common/libs/select2/css/select2-full.min.css',
+                [],
+                PUBLISHPRESS_VERSION
+            );
+            wp_enqueue_script(
+                'publishpress-select2',
+                PUBLISHPRESS_URL . 'common/libs/select2/js/select2-full.min.js',
+                ['jquery'],
+                PUBLISHPRESS_VERSION,
+                true
+            );
+            wp_add_inline_script(
+                'publishpress-select2',
+                'jQuery(function ($) { $("#' . esc_js($this->module->slug) . '_blacklisted_taxonomies").pp_select2({ width: "100%" }); });'
+            );
+            // wp-admin's button styles make the remove button taller than the selected item,
+            // which pushes its "x" down; fit it to the item and centre the "x".
+            wp_add_inline_style(
+                'publishpress-select2',
+                '#' . sanitize_html_class($this->module->slug) . '_blacklisted_taxonomies + .pp_select2-container .pp_select2-selection__choice__remove {'
+                . ' display: flex; align-items: center; justify-content: center;'
+                . ' height: 100%; min-height: 0; line-height: 1; }'
+            );
         }
 
         /**
@@ -1976,6 +2130,26 @@ if (! class_exists('PP_Notifications')) {
          */
         public function settings_validate($new_options)
         {
+            $new_options = is_array($new_options) ? $new_options : [];
+
+            if (isset($new_options['shortcode_meta_keys'])) {
+                $meta_keys = \PublishPress\Notifications\Shortcodes::sanitize_shortcode_meta_keys($new_options['shortcode_meta_keys']);
+                $new_options['shortcode_meta_keys'] = implode(', ', $meta_keys);
+            }
+
+            $generalOptionKeys = [
+                'post_types',
+                'email_from_name',
+                'email_from',
+                'notify_author_by_default',
+                'notify_current_user_by_default',
+                'blacklisted_taxonomies',
+            ];
+
+            if (! array_intersect($generalOptionKeys, array_keys($new_options))) {
+                return $new_options;
+            }
+
             // Whitelist validation for the post type options
             if (! isset($new_options['post_types'])) {
                 $new_options['post_types'] = [];
@@ -1987,9 +2161,17 @@ if (! class_exists('PP_Notifications')) {
 
             if (isset($new_options['email_from'])) {
                 $new_options['email_from_name'] = sanitize_text_field($new_options['email_from_name'] ?? '');
-                $new_options['email_from'] = filter_var($new_options['email_from'], FILTER_SANITIZE_EMAIL);
+                $new_options['email_from'] = sanitize_email($new_options['email_from']);
             }
 
+
+            // The field posts an array of slugs; store them as the comma-separated list the
+            // workflow filters read. Nothing selected clears it.
+            $blacklisted = isset($new_options['blacklisted_taxonomies']) ? $new_options['blacklisted_taxonomies'] : [];
+            if (! is_array($blacklisted)) {
+                $blacklisted = explode(',', (string) $blacklisted);
+            }
+            $new_options['blacklisted_taxonomies'] = implode(',', array_filter(array_map('sanitize_key', $blacklisted)));
 
             if (isset($new_options['notify_author_by_default'])) {
                 $new_options['notify_author_by_default'] = (bool)$new_options['notify_author_by_default'] ? '1' : '0';
@@ -2004,11 +2186,6 @@ if (! class_exists('PP_Notifications')) {
                 $new_options['notify_current_user_by_default'] = '0';
             }
 
-            if (isset($new_options['shortcode_meta_keys'])) {
-                $meta_keys = \PublishPress\Notifications\Shortcodes::sanitize_shortcode_meta_keys($new_options['shortcode_meta_keys']);
-                $new_options['shortcode_meta_keys'] = implode(', ', $meta_keys);
-            }
-
             return $new_options;
         }
 
@@ -2019,31 +2196,59 @@ if (! class_exists('PP_Notifications')) {
          */
         public function print_configure_view()
         {
-            global $publishpress; ?>
+            global $publishpress;
+
+            $activeTab = Settings_Tabs::current();
+            Settings_Tabs::render($activeTab);
+
+            if (! Settings_Tabs::isOwn($activeTab)) {
+                // Add-on tabs save through options.php, which reports back with settings errors.
+                settings_errors();
+
+                /**
+                 * Draws an add-on's tab, registered with publishpress_notifications_settings_tabs.
+                 * The add-on prints its own form.
+                 *
+                 * @param string $activeTab Active tab.
+                 */
+                do_action('publishpress_notifications_render_settings_tab', $activeTab);
+
+                return;
+            }
+
+            $formUrl = Settings_Tabs::url($activeTab);
+            ?>
             <form class="basic-settings"
-                  action="<?php
-                  echo esc_url(menu_page_url($this->module->settings_slug, false)); ?>" method="post">
+                  action="<?php echo esc_url($formUrl); ?>" method="post">
                 <?php
                 settings_fields($this->module->options_group_name); ?>
                 <?php
-                do_settings_sections($this->module->options_group_name); ?>
+                $sectionSuffix = 'subscriptions' === $activeTab
+                    ? '_subscriptions'
+                    : '_general';
+                $this->renderSettingsSection(
+                    $this->module->options_group_name . $sectionSuffix
+                );
+                ?>
 
                 <?php
-                foreach ($publishpress->class_names as $slug => $class_name) {
-                    $mod_data = $publishpress->$slug->module;
+                if ('notifications' === $activeTab) {
+                    foreach ($publishpress->class_names as $slug => $class_name) {
+                        $mod_data = $publishpress->$slug->module;
 
-                    if ($mod_data->autoload
-                        || $mod_data->slug === $this->module->slug
-                        || ! isset($mod_data->notification_options)
-                        || $mod_data->options->enabled != 'on') {
-                        continue;
+                        if ($mod_data->autoload
+                            || $mod_data->slug === $this->module->slug
+                            || ! isset($mod_data->notification_options)
+                            || $mod_data->options->enabled != 'on') {
+                            continue;
+                        }
+
+                        echo '<input name="publishpress_module_name[]" type="hidden" value="' . esc_attr(
+                                $mod_data->name
+                            ) . '" />';
+
+                        $publishpress->$slug->print_configure_view();
                     }
-
-                    echo '<input name="publishpress_module_name[]" type="hidden" value="' . esc_attr(
-                            $mod_data->name
-                        ) . '" />';
-
-                    $publishpress->$slug->print_configure_view();
                 } ?>
 
                 <?php
@@ -2054,6 +2259,40 @@ if (! class_exists('PP_Notifications')) {
                 submit_button(null, 'primary', 'submit', false); ?>
             </form>
             <?php
+        }
+
+        /**
+         * Render one Settings API section without repeating its title.
+         *
+         * The section title is represented by the active navigation tab.
+         *
+         * @param string $sectionId Settings API section identifier.
+         *
+         * @return void
+         */
+        private function renderSettingsSection($sectionId)
+        {
+            global $wp_settings_sections, $wp_settings_fields;
+
+            $page = $this->module->options_group_name;
+
+            if (! isset($wp_settings_sections[$page][$sectionId])) {
+                return;
+            }
+
+            $section = $wp_settings_sections[$page][$sectionId];
+
+            if ($section['callback']) {
+                call_user_func($section['callback'], $section);
+            }
+
+            if (empty($wp_settings_fields[$page][$sectionId])) {
+                return;
+            }
+
+            echo '<table class="form-table" role="presentation">';
+            do_settings_fields($page, $sectionId);
+            echo '</table>';
         }
 
         /**
@@ -2072,6 +2311,7 @@ if (! class_exists('PP_Notifications')) {
             $date = date_i18n(get_option('date_format'), $scheduled_ts);
             $time = date_i18n(get_option('time_format'), $scheduled_ts);
 
+            /* translators: 1: date, 2: time */
             return sprintf(__('%1$s at %2$s', 'publishpress'), $date, $time);
         }
 
@@ -2108,15 +2348,15 @@ if (! class_exists('PP_Notifications')) {
             // Email subject and first line of body
             // Set message subjects according to what action is being taken on the Post
             if ($old_status == 'new' || $old_status == 'auto-draft') {
-                /* translators: 1: site name, 2: post type, 3. post title */
                 $subject = sprintf(
+                    /* translators: 1: site name, 2: post type, 3. post title */
                     __('[%1$s] New %2$s Created: "%3$s"', 'publishpress'),
                     $blogname,
                     $post_type,
                     $post_title
                 );
-                /* translators: 1: post type, 2: post id, 3. post title, 4. user name, 5. user email */
                 $body .= sprintf(
+                        /* translators: 1: post type, 2: post id, 3. post title, 4. user name, 5. user email */
                         __('A new %1$s (#%2$s "%3$s" ) was created by %4$s %5$s', 'publishpress'),
                         $post_type,
                         $post_id,
@@ -2125,15 +2365,15 @@ if (! class_exists('PP_Notifications')) {
                         $current_user->user_email
                     ) . "\r\n";
             } elseif ($new_status == 'trash') {
-                /* translators: 1: site name, 2: post type, 3. post title */
                 $subject = sprintf(
+                    /* translators: 1: site name, 2: post type, 3. post title */
                     __('[%1$s] %2$s Trashed: "%3$s"', 'publishpress'),
                     $blogname,
                     $post_type,
                     $post_title
                 );
-                /* translators: 1: post type, 2: post id, 3. post title, 4. user name, 5. user email */
                 $body .= sprintf(
+                        /* translators: 1: post type, 2: post id, 3. post title, 4. user name, 5. user email */
                         __('%1$s #%2$s "%3$s" was moved to the trash by %4$s %5$s', 'publishpress'),
                         $post_type,
                         $post_id,
@@ -2142,15 +2382,15 @@ if (! class_exists('PP_Notifications')) {
                         $current_user_email
                     ) . "\r\n";
             } elseif ($old_status == 'trash') {
-                /* translators: 1: site name, 2: post type, 3. post title */
                 $subject = sprintf(
+                    /* translators: 1: site name, 2: post type, 3. post title */
                     __('[%1$s] %2$s Restored (from Trash ): "%3$s"', 'publishpress'),
                     $blogname,
                     $post_type,
                     $post_title
                 );
-                /* translators: 1: post type, 2: post id, 3. post title, 4. user name, 5. user email */
                 $body .= sprintf(
+                        /* translators: 1: post type, 2: post id, 3. post title, 4. user name, 5. user email */
                         __('%1$s #%2$s "%3$s" was restored from trash by %4$s %5$s', 'publishpress'),
                         $post_type,
                         $post_id,
@@ -2160,10 +2400,10 @@ if (! class_exists('PP_Notifications')) {
                     ) . "\r\n";
             } elseif ($new_status == 'future') {
                 /* translators: 1: site name, 2: post type, 3. post title */
-                $subject = sprintf(__('[%1$s] %2$s Scheduled: "%3$s"'), $blogname, $post_type, $post_title);
-                /* translators: 1: post type, 2: post id, 3. post title, 4. user name, 5. user email 6. scheduled date  */
+                $subject = sprintf(__('[%1$s] %2$s Scheduled: "%3$s"', 'publishpress'), $blogname, $post_type, $post_title);
                 $body .= sprintf(
-                        __('%1$s #%2$s "%3$s" was scheduled by %4$s %5$s.  It will be published on %6$s'),
+                        /* translators: 1: post type, 2: post id, 3. post title, 4. user name, 5. user email 6. scheduled date  */
+                        __('%1$s #%2$s "%3$s" was scheduled by %4$s %5$s.  It will be published on %6$s', 'publishpress'),
                         $post_type,
                         $post_id,
                         $post_title,
@@ -2172,15 +2412,15 @@ if (! class_exists('PP_Notifications')) {
                         $this->get_scheduled_datetime($post)
                     ) . "\r\n";
             } elseif ($new_status == 'publish') {
-                /* translators: 1: site name, 2: post type, 3. post title */
                 $subject = sprintf(
+                    /* translators: 1: site name, 2: post type, 3. post title */
                     __('[%1$s] %2$s Published: "%3$s"', 'publishpress'),
                     $blogname,
                     $post_type,
                     $post_title
                 );
-                /* translators: 1: post type, 2: post id, 3. post title, 4. user name, 5. user email */
                 $body .= sprintf(
+                        /* translators: 1: post type, 2: post id, 3. post title, 4. user name, 5. user email */
                         __('%1$s #%2$s "%3$s" was published by %4$s %5$s', 'publishpress'),
                         $post_type,
                         $post_id,
@@ -2189,15 +2429,15 @@ if (! class_exists('PP_Notifications')) {
                         $current_user_email
                     ) . "\r\n";
             } elseif ($old_status == 'publish') {
-                /* translators: 1: site name, 2: post type, 3. post title */
                 $subject = sprintf(
+                    /* translators: 1: site name, 2: post type, 3. post title */
                     __('[%1$s] %2$s Unpublished: "%3$s"', 'publishpress'),
                     $blogname,
                     $post_type,
                     $post_title
                 );
-                /* translators: 1: post type, 2: post id, 3. post title, 4. user name, 5. user email */
                 $body .= sprintf(
+                        /* translators: 1: post type, 2: post id, 3. post title, 4. user name, 5. user email */
                         __('%1$s #%2$s "%3$s" was unpublished by %4$s %5$s', 'publishpress'),
                         $post_type,
                         $post_id,
@@ -2206,15 +2446,15 @@ if (! class_exists('PP_Notifications')) {
                         $current_user_email
                     ) . "\r\n";
             } else {
-                /* translators: 1: site name, 2: post type, 3. post title */
                 $subject = sprintf(
+                    /* translators: 1: site name, 2: post type, 3. post title */
                     __('[%1$s] %2$s Status Changed for "%3$s"', 'publishpress'),
                     $blogname,
                     $post_type,
                     $post_title
                 );
-                /* translators: 1: post type, 2: post id, 3. post title, 4. user name, 5. user email */
                 $body .= sprintf(
+                        /* translators: 1: post type, 2: post id, 3. post title, 4. user name, 5. user email */
                         __('Status was changed for %1$s #%2$s "%3$s" by %4$s %5$s', 'publishpress'),
                         $post_type,
                         $post_id,
@@ -2224,8 +2464,8 @@ if (! class_exists('PP_Notifications')) {
                     ) . "\r\n";
             }
 
-            /* translators: 1: date, 2: time, 3: timezone */
             $body .= sprintf(
+                    /* translators: 1: date, 2: time, 3: timezone */
                     __('This action was taken on %1$s at %2$s %3$s', 'publishpress'),
                     date_i18n(get_option('date_format')),
                     date_i18n(get_option('time_format')),
@@ -2237,8 +2477,8 @@ if (! class_exists('PP_Notifications')) {
 
             // Email body
             $body .= "\r\n";
-            /* translators: 1: old status, 2: new status */
             $body .= sprintf(
+                /* translators: 1: old status, 2: new status */
                 __('%1$s => %2$s', 'publishpress'),
                 $old_status_friendly_name,
                 $new_status_friendly_name
@@ -2247,11 +2487,13 @@ if (! class_exists('PP_Notifications')) {
 
             $body .= "--------------------\r\n\r\n";
 
+            /* translators: %s: post type label */
             $body .= sprintf(__('== %s Details ==', 'publishpress'), $post_type) . "\r\n";
+            /* translators: %s: post title */
             $body .= sprintf(__('Title: %s', 'publishpress'), $post_title) . "\r\n";
             if (! empty($post_author)) {
-                /* translators: 1: author name, 2: author email */
                 $body .= sprintf(
+                        /* translators: 1: author name, 2: author email */
                         __('Author: %1$s (%2$s )', 'publishpress'),
                         $post_author->display_name,
                         $post_author->user_email
@@ -2268,10 +2510,13 @@ if (! class_exists('PP_Notifications')) {
             $body .= "\r\n";
             $body .= __('== Actions ==', 'publishpress') . "\r\n";
             $body .= sprintf(
+                    /* translators: %s: URL of the post edit screen */
                     __('Add editorial comment: %s', 'publishpress'),
                     $edit_link . '#editorialcomments/add'
                 ) . "\r\n";
+            /* translators: %s: URL of the post edit screen */
             $body .= sprintf(__('Edit: %s', 'publishpress'), $edit_link) . "\r\n";
+            /* translators: %s: URL to view the post */
             $body .= sprintf(__('View: %s', 'publishpress'), $view_link) . "\r\n";
 
             $body .= $this->get_notification_footer($post);
@@ -2281,22 +2526,22 @@ if (! class_exists('PP_Notifications')) {
 
         public function send_notification_comment($args)
         {
-            /* translators: 1: blog name, 2: post title */
             $subject = sprintf(
+                /* translators: 1: blog name, 2: post title */
                 __('[%1$s] New Editorial Comment: "%2$s"', 'publishpress'),
                 $args['blogname'],
                 $args['post_title']
             );
 
-            /* translators: 1: post id, 2: post title, 3. post type */
             $body = sprintf(
+                    /* translators: 1: post id, 2: post title, 3. post type */
                     __('A new editorial comment was added to %3$s #%1$s "%2$s"', 'publishpress'),
                     $args['post_id'],
                     $args['post_title'],
                     $args['post_type']
                 ) . "\r\n\r\n";
-            /* translators: 1: comment author, 2: author email, 3: date, 4: time */
             $body .= sprintf(
+                    /* translators: 1: comment author, 2: author email, 3: date, 4: time */
                     __('%1$s (%2$s ) said on %3$s at %4$s:', 'publishpress'),
                     $args['current_user']->display_name,
                     $args['current_user']->user_email,
@@ -2321,17 +2566,22 @@ if (! class_exists('PP_Notifications')) {
             $body .= "\r\n";
             $body .= __('== Actions ==', 'publishpress') . "\r\n";
             $body .= sprintf(
+                    /* translators: %s: URL to reply to the editorial comment */
                     __('Reply: %s', 'publishpress'),
                     $edit_link . '#editorialcomments/reply/' . $args['comment']->comment_ID
                 ) . "\r\n";
             $body .= sprintf(
+                    /* translators: %s: URL of the post edit screen */
                     __('Add editorial comment: %s', 'publishpress'),
                     $edit_link . '#editorialcomments/add'
                 ) . "\r\n";
+            /* translators: %s: URL of the post edit screen */
             $body .= sprintf(__('Edit: %s', 'publishpress'), $edit_link) . "\r\n";
+            /* translators: %s: URL to view the post */
             $body .= sprintf(__('View: %s', 'publishpress'), $view_link) . "\r\n";
 
             $body .= "\r\n" . sprintf(
+                    /* translators: %s: post type label */
                     __('You can see all editorial comments on this %s here: ', 'publishpress'),
                     $args['post_type']
                 ) . "\r\n";

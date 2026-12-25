@@ -266,3 +266,10 @@ register_activation_hook(
         update_option('pp_planner_activated', true);
     }
 );
+
+register_deactivation_hook(
+    __FILE__,
+    function () {
+        wp_clear_scheduled_hook('publishpress_notifications_purge_logs');
+    }
+);

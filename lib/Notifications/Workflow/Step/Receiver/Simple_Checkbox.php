@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Receiver;
 
+defined('ABSPATH') || exit;
+
 class Simple_Checkbox extends Base implements Receiver_Interface
 {
     const META_KEY = '_psppno_to_______';

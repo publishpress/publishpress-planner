@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Event;
 
+defined('ABSPATH') || exit;
+
 class Post_Update extends Base
 {
     const META_KEY_SELECTED = '_psppno_evtpostupdate';

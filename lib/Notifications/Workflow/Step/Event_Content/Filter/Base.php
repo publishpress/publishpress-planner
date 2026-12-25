@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Event_Content\Filter;
 
+defined('ABSPATH') || exit;
+
 use PublishPress\Notifications\Workflow\Step\Event\Filter\Base as Event_Filter_Base;
 
 class Base extends Event_Filter_Base

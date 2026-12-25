@@ -53,6 +53,37 @@
     min-height: 230px;
 }
 
+#psppno-workflow-metabox-section-event .publishpress-notifications-event-selector + .pp_select2-container {
+    display: block;
+    margin-bottom: 16px;
+    width: 100% !important;
+}
+
+#psppno-workflow-metabox-section-event .pp_select2-selection--multiple {
+    border-color: #8c8f94;
+    border-radius: 4px;
+    min-height: 36px;
+    padding-bottom: 1px;
+}
+
+#psppno-workflow-metabox-section-event .pp_select2-search--inline .pp_select2-search__field {
+    min-height: 24px;
+}
+
+#psppno-workflow-metabox-section-event .publishpress-notifications-event-source-field,
+#psppno-workflow-metabox-section-event .publishpress-notifications-event-source-label {
+    display: none;
+}
+
+.publishpress-notifications-exclusions-toggle-label {
+    display: block;
+    margin: 12px 0 8px;
+}
+
+.publishpress-notifications-exclusions-panel[hidden] {
+    display: none;
+}
+
 #psppno-workflow-metabox-section-event .publishpress_notif_event_post_save_filters {
     margin-bottom: 0;
 }
@@ -119,7 +150,7 @@
 
 #pp_post_notify_box .no-workflows {
     font-style: italic;
-    color: #a3a3a3;
+    color: #646970;
     margin-top: 15px;
 }
 
@@ -175,7 +206,7 @@
 }
 
 .psppno_workflow_metabox_option_description {
-    color: silver;
+    color: #646970;
     margin-left: 23px;
 }
 
@@ -217,9 +248,111 @@ body.post-type-psppnotif_workflow #wpbody-content {
     border-left: 8px solid #f3f3f3;
 }
 
+.ppnotif-custom-field-controls {
+    border: 0;
+    margin: 0;
+    min-width: 0;
+    padding: 0;
+}
+
+.ppnotif-custom-field-controls > legend,
+.ppnotif-custom-field-change-types > legend {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.ppnotif-custom-field-controls p {
+    margin: 0 0 10px;
+}
+
+.ppnotif-custom-field-controls label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.ppnotif-custom-field-controls input[type="text"],
+.ppnotif-custom-field-controls select {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.ppnotif-custom-field-controls .description {
+    display: block;
+    margin-top: 3px;
+}
+
+.ppnotif-custom-field-change-types {
+    border: 0;
+    margin: 0 0 10px;
+    padding: 0;
+}
+
+.ppnotif-custom-field-change-types label {
+    display: inline-block;
+    font-weight: 400;
+    margin: 0 10px 4px 0;
+}
+
+.ppnotif-custom-field-value[hidden] {
+    display: none;
+}
+
+.ppnotif-recipient-email label,
+.ppnotif-recipient-exclusions label {
+    display: block;
+    margin: 8px 0 4px;
+    font-weight: 600;
+}
+
+.ppnotif-recipient-email textarea,
+.ppnotif-recipient-exclusions textarea {
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+.ppnotif-recipient-email .description,
+.ppnotif-recipient-exclusions .description {
+    display: block;
+    margin-top: 4px;
+}
+
+.ppnotif-recipient-exclusions {
+    padding-top: 4px;
+    margin-top: 12px;
+    border-top: 1px solid #dcdcde;
+}
+
+.ppnotif-recipient-exclusions h4 {
+    margin: 8px 0 4px;
+}
+
+#psppno-workflow-metabox-section-receiver .publishpress_notif_excluded_user_list,
+#psppno-workflow-metabox-section-receiver .publishpress_notif_excluded_role_list {
+    width: 100%;
+    margin-bottom: 9px;
+}
+
 
 .psppno_workflow_metabox_section_header.invalid {
     background-color: #ff8585 !important;
+    color: #1d2327;
+}
+
+/* Text and icon so a failed section is not marked by colour alone. */
+.psppno_workflow_metabox_section_header .publishpress-notifications-section-error {
+    margin-left: 6px;
+    font-weight: 600;
+}
+
+.psppno_workflow_metabox_section_header .publishpress-notifications-section-error .dashicons {
+    vertical-align: text-bottom;
+}
+
+#error_messages:focus {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
 }
 
 .wrap .logo-header {
@@ -230,4 +363,9 @@ body.post-type-psppnotif_workflow #wpbody-content {
 
 #improved-notifications_duplicated_notification_threshold {
     width: 70px;
+}
+
+.form-table tr.publishpress-notifications-workflow-revisions-setting th,
+.form-table tr.publishpress-notifications-workflow-revisions-setting td {
+    padding-top: 24px;
 }

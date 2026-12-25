@@ -1,4 +1,6 @@
 <?php
+defined('ABSPATH') || exit;
+
 /**
  * @package PublishPress
  * @author  PublishPress
@@ -30,14 +32,20 @@
 
 use PublishPress\Core\Ajax;
 use PublishPress\Core\Error;
+use PublishPress\Notifications\Admin\Email_Preview_HTML_Policy;
+use PublishPress\Notifications\Admin\Navigation;
+use PublishPress\AsyncNotifications\DeliveryRetry;
 use PublishPress\Legacy\Auto_loader;
 use PublishPress\Notifications\Traits\Dependency_Injector;
 use PublishPress\Notifications\Workflow\Workflow;
 use PublishPress\NotificationsLog\CliHandler;
+use PublishPress\NotificationsLog\DeliveryHealthDashboard;
+use PublishPress\NotificationsLog\LogCapabilities;
 use PublishPress\NotificationsLog\ModuleErrors;
 use PublishPress\NotificationsLog\NotificationsLogHandler;
 use PublishPress\NotificationsLog\NotificationsLogModel;
 use PublishPress\NotificationsLog\NotificationsLogTable;
+use PublishPress\NotificationsLog\LogPrivacy;
 
 if (! class_exists('PP_Notifications_Log')) {
     /**
@@ -58,6 +66,13 @@ if (! class_exists('PP_Notifications_Log')) {
          * @var string
          */
         const MENU_SLUG = 'pp-notif-log';
+
+        const HEALTH_MENU_SLUG = 'pp-notif-health';
+
+        /**
+         * @var float|null
+         */
+        private $deliveryStartedAt = null;
 
         /**
          * The constructor
@@ -86,11 +101,11 @@ if (! class_exists('PP_Notifications_Log')) {
 
             // Apply a filter to the default options
             $args['default_options'] = apply_filters(
-                'pp_notifications_queue_default_options',
+                'pp_notifications_queue_default_options', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public hook kept for backward compatibility
                 $args['default_options']
             );
             $args['default_options'] = apply_filters(
-                'pp_notifications_queue_default_options',
+                'pp_notifications_queue_default_options', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public hook kept for backward compatibility
                 $args['default_options']
             );
             $this->module = $publishpress->register_module(
@@ -110,8 +125,11 @@ if (! class_exists('PP_Notifications_Log')) {
          */
         public function init()
         {
+            (new LogPrivacy())->init();
+
             if (is_admin()) {
                 add_action('admin_enqueue_scripts', [$this, 'enqueueAdminScripts']);
+                add_filter('admin_body_class', [$this, 'filterAdminBodyClass']);
                 //add_action('publishpress_notif_post_metabox', [$this, 'postNotificationMetaBox']);
                 add_action('publishpress_admin_submenu', [$this, 'action_admin_submenu'], 20);
 
@@ -123,6 +141,7 @@ if (! class_exists('PP_Notifications_Log')) {
             }
 
             add_action('publishpress_notif_notification_sending', [$this, 'actionNotificationSending'], 10, 7);
+            add_action('publishpress_notifications_delivery_started', [$this, 'actionDeliveryStarted'], 10, 3);
             add_action(
                 'publishpress_notifications_skipped_duplicated',
                 [$this, 'actionNotificationSkippedDueToDuplication'],
@@ -136,6 +155,21 @@ if (! class_exists('PP_Notifications_Log')) {
 
             if (class_exists('WP_Cli')) {
                 new CliHandler();
+            }
+        }
+
+        /**
+         * Grant default log and message-content capabilities on upgrade.
+         *
+         * @param string $previous_version Previous plugin version.
+         */
+        public function upgrade($previous_version)
+        {
+            LogCapabilities::grant_default_capabilities();
+
+            $administrator = get_role('administrator');
+            if ($administrator && method_exists($administrator, 'add_cap')) {
+                $administrator->add_cap(LogPrivacy::CAPABILITY_VIEW_CONTENT);
             }
         }
 
@@ -159,7 +193,21 @@ if (! class_exists('PP_Notifications_Log')) {
         {
             if ($this->is_whitelisted_functional_view()) {
                 wp_enqueue_script('jquery-ui-dialog');
+                wp_enqueue_script('jquery-ui-datepicker');
                 wp_enqueue_style('wp-jquery-ui-dialog');
+                wp_enqueue_style(
+                    'publishpress-jquery-ui-datepicker',
+                    PUBLISHPRESS_URL . 'common/css/jquery.ui.datepicker.css',
+                    [],
+                    PUBLISHPRESS_VERSION
+                );
+
+                wp_enqueue_style(
+                    'publishpress-jquery-ui-theme',
+                    PUBLISHPRESS_URL . 'common/css/jquery.ui.theme.css',
+                    ['publishpress-jquery-ui-datepicker'],
+                    PUBLISHPRESS_VERSION
+                );
 
                 $this->enqueue_datepicker_resources();
 
@@ -183,7 +231,8 @@ if (! class_exists('PP_Notifications_Log')) {
                     'publishpress-select2',
                     PUBLISHPRESS_URL . 'common/libs/select2/js/select2-full.min.js',
                     ['jquery'],
-                    PUBLISHPRESS_VERSION
+                    PUBLISHPRESS_VERSION,
+                    false
                 );
 
                 wp_enqueue_script(
@@ -193,6 +242,7 @@ if (! class_exists('PP_Notifications_Log')) {
                         'jquery-ui-dialog',
                         'jquery-ui-datepicker',
                         'publishpress-select2',
+                        'wp-i18n',
                     ],
                     PUBLISHPRESS_VERSION,
                     true
@@ -205,22 +255,27 @@ if (! class_exists('PP_Notifications_Log')) {
                         'nonce' => wp_create_nonce('notifications-log-admin'),
                         'text' => [
                             'allPosts' => __('All Posts', 'publishpress'),
-                            'allWorkflows' => __('All Workflows', 'publishpress'),
+                            'allWorkflows' => __('All Notifications', 'publishpress'),
                             'allActions' => __('All Actions', 'publishpress'),
                             'allChannels' => __('All Channels', 'publishpress'),
                             'allStatuses' => __('All Statuses', 'publishpress'),
                             'dialogTitle' => __('Notification', 'publishpress'),
                             'loading' => __('Loading...', 'publishpress'),
                         ],
-                        'page_url' => admin_url('admin.php?page=pp-notif-log'),
+                        'page_url' => Navigation::log_url(),
                     ]
                 );
+
+                $adminCssPath = __DIR__ . '/assets/css/admin.css';
+                $adminCssVersion = file_exists($adminCssPath)
+                    ? (string) filemtime($adminCssPath)
+                    : PUBLISHPRESS_VERSION;
 
                 wp_enqueue_style(
                     'publishpress-notifications-log',
                     $this->module_url . 'assets/css/admin.css',
                     [],
-                    PUBLISHPRESS_VERSION
+                    $adminCssVersion
                 );
 
                 wp_enqueue_style(
@@ -235,7 +290,8 @@ if (! class_exists('PP_Notifications_Log')) {
                     'publishpress-select2',
                     plugins_url('common/libs/select2/js/select2-full.min.js', PUBLISHPRESS_FILE_PATH),
                     ['jquery'],
-                    PUBLISHPRESS_VERSION
+                    PUBLISHPRESS_VERSION,
+                    false
                 );
             }
         }
@@ -251,7 +307,50 @@ if (! class_exists('PP_Notifications_Log')) {
         {
             global $current_screen;
 
-            return $current_screen->base === 'admin_page_pp-notif-log';
+            if (! is_object($current_screen) || empty($current_screen->base)) {
+                return false;
+            }
+
+            return $this->matchesLogScreen($current_screen->base, self::MENU_SLUG)
+                || $this->matchesLogScreen($current_screen->base, self::HEALTH_MENU_SLUG);
+        }
+
+        /**
+         * Determine whether a screen base belongs to a log page.
+         *
+         * @param string $screenBase Screen base.
+         * @param string $pageSlug Page slug.
+         * @return bool
+         */
+        private function matchesLogScreen($screenBase, $pageSlug)
+        {
+            $screenSuffix = '_page_' . $pageSlug;
+
+            return 'admin_page_' . $pageSlug === $screenBase
+                || $screenSuffix === substr($screenBase, -strlen($screenSuffix));
+        }
+
+        /**
+         * Add a stable body class that does not depend on the menu parent slug.
+         *
+         * @param string $classes Admin body classes.
+         *
+         * @return string
+         */
+        public function filterAdminBodyClass($classes)
+        {
+            global $current_screen;
+
+            if (! $this->is_whitelisted_functional_view()) {
+                return $classes;
+            }
+
+            $classes .= ' publishpress-notifications-log-page';
+            if ($this->matchesLogScreen($current_screen->base, self::HEALTH_MENU_SLUG)) {
+                $classes .= ' publishpress-notifications-health-page';
+            }
+
+            return trim($classes);
         }
 
         /**
@@ -267,11 +366,20 @@ if (! class_exists('PP_Notifications_Log')) {
 
                 <?php
                 if ($logCount > 0) : ?>
-                    <a href="/wp-admin/admin.php?page=pp-notif-log&orderby=date&order=desc&post_id=<?php
-                    echo (int)$post->ID; ?>"
+                    <a href="<?php
+                    echo esc_url(
+                        Navigation::log_url(
+                            [
+                                'orderby' => 'date',
+                                'order' => 'desc',
+                                'post_id' => (int) $post->ID,
+                            ]
+                        )
+                    ); ?>"
                        class="view_log"><?php
                         echo esc_html(
                             sprintf(
+                                /* translators: %s: number of notifications in the log for this post */
                                 _n(
                                     '%s notification found.',
                                     '%s notifications found.',
@@ -294,6 +402,9 @@ if (! class_exists('PP_Notifications_Log')) {
         public function registerAsyncNotificationLogAndAddLogId($data)
         {
             $logHandler = new NotificationsLogHandler();
+            $retryAttempt = isset($data['event_args']['publishpress_notifications_retry']['attempt'])
+                ? absint($data['event_args']['publishpress_notifications_retry']['attempt'])
+                : 0;
 
             $logData = [
                 'event' => $data['event_args']['event'],
@@ -310,6 +421,7 @@ if (! class_exists('PP_Notifications_Log')) {
                 'success' => isset($data['success']) ? $data['success'] : null,
                 'error' => isset($data['error']) ? $data['error'] : null,
                 'event_args' => $data['event_args'],
+                'retry_attempt' => $retryAttempt,
             ];
 
             $data['log_id'] = $logHandler->registerLog($logData);
@@ -358,7 +470,10 @@ if (! class_exists('PP_Notifications_Log')) {
 
             $error = '';
 
-            if (true !== $deliveryResult) {
+            if (is_wp_error($deliveryResult)) {
+                $error = $deliveryResult->get_error_message();
+                $deliveryResult = false;
+            } elseif (true !== $deliveryResult) {
                 $error = apply_filters(
                     'publishpress_notif_error_log',
                     $error,
@@ -371,12 +486,25 @@ if (! class_exists('PP_Notifications_Log')) {
 
             $eventArgs = $workflow->event_args;
 
+            $deliveryLatency = null;
+            if (null !== $this->deliveryStartedAt) {
+                $deliveryLatency = (int) round((microtime(true) - $this->deliveryStartedAt) * 1000);
+                $deliveryLatency = max(0, $deliveryLatency);
+            }
+            $this->deliveryStartedAt = null;
+            $retryContext = is_array($eventArgs)
+                && isset($eventArgs['publishpress_notifications_retry'])
+                && is_array($eventArgs['publishpress_notifications_retry'])
+                    ? $eventArgs['publishpress_notifications_retry']
+                    : [];
+            $retryAttempt = isset($retryContext['attempt']) ? absint($retryContext['attempt']) : 0;
+
             $logData = [
                 'event' => $eventArgs['event'],
                 'user_id' => $eventArgs['user_id'],
                 'workflow_id' => $workflow->workflow_post->ID,
                 'content' => maybe_serialize(['subject' => $subject, 'body' => $body]),
-                'status' => 'sent',
+                'status' => true === $deliveryResult ? 'sent' : 'error',
                 'channel' => $channel,
                 'receiver' => $receiver['receiver'],
                 'receiver_group' => $receiver['group'],
@@ -384,6 +512,8 @@ if (! class_exists('PP_Notifications_Log')) {
                 'error' => $error,
                 'async' => $async,
                 'event_args' => $eventArgs,
+                'delivery_latency_ms' => $deliveryLatency,
+                'retry_attempt' => $retryAttempt,
             ];
 
             if (isset($receiver['subgroup'])) {
@@ -442,6 +572,7 @@ if (! class_exists('PP_Notifications_Log')) {
                 'receiver_group' => $receiver['group'],
                 'success' => false,
                 'error' => sprintf(
+                    /* translators: %d: duplicate-detection window, in minutes */
                     __(
                         'This notification is very similar to another one sent less than %d minutes ago for the same receiver',
                         'publishpress'
@@ -480,34 +611,61 @@ if (! class_exists('PP_Notifications_Log')) {
          */
         public function action_admin_submenu()
         {
-            if (false === $this->getReadWorkflowsCapability()) {
+            if (! LogCapabilities::current_user_can_view()) {
                 return;
             }
 
             $publishpress = $this->get_service('publishpress');
 
             // Main Menu
-            $hook = add_submenu_page(
-                '',
+            $hook = Navigation::add_page(
                 esc_html__('Notifications Log', 'publishpress'),
                 esc_html__('Notifications Log', 'publishpress'),
-                $this->getReadWorkflowsCapability(),
+                LogCapabilities::view_capability(),
                 self::MENU_SLUG,
-                [$this, 'render_admin_page'],
-                40
+                [$this, 'render_admin_page']
             );
 
             add_action('load-' . $hook, [$this, 'addScreenOptions']);
+
+            Navigation::add_page(
+                esc_html__('Delivery Health', 'publishpress'),
+                esc_html__('Delivery Health', 'publishpress'),
+                LogCapabilities::view_capability(),
+                self::HEALTH_MENU_SLUG,
+                [$this, 'render_delivery_health_page']
+            );
         }
 
-        protected function getReadWorkflowsCapability()
+        /**
+         * Record when one delivery attempt begins so its elapsed time can be logged.
+         *
+         * @param Workflow $workflow Workflow being delivered.
+         * @param string   $channel Delivery channel.
+         * @param bool     $async Whether this attempt is asynchronous.
+         */
+        public function actionDeliveryStarted($workflow, $channel, $async)
         {
-            return apply_filters('pp_view_notifications_cap', 'read_pp_notif_workflow');
+            $this->deliveryStartedAt = microtime(true);
         }
 
-        protected function currentUserCanReadWorkflows()
+        /**
+         * Render the delivery health page inside the existing Notifications admin shell.
+         */
+        public function render_delivery_health_page()
         {
-            return current_user_can($this->getReadWorkflowsCapability());
+            if (! LogCapabilities::current_user_can_view()) {
+                wp_die(esc_html__('You do not have permission to view notification logs.', 'publishpress'));
+            }
+
+            $publishpress = $this->get_service('publishpress');
+            $healthModule = clone $publishpress->modules->notifications_log;
+            $healthModule->title = __('Delivery Health', 'publishpress');
+            $publishpress->settings->print_default_header($healthModule);
+
+            (new DeliveryHealthDashboard())->render();
+
+            $publishpress->settings->print_default_footer($publishpress->modules->notifications_log);
         }
 
         public function addScreenOptions()
@@ -537,20 +695,27 @@ if (! class_exists('PP_Notifications_Log')) {
          */
         public function render_admin_page()
         {
+            if (! LogCapabilities::current_user_can_view()) {
+                wp_die(esc_html__('You do not have permission to view notification logs.', 'publishpress'));
+            }
+
             $publishpress = $this->get_service('publishpress');
             $publishpress->settings->print_default_header($publishpress->modules->notifications_log);
 
             $logTable = new NotificationsLogTable(new NotificationsLogHandler());
-            $logTable->views();
 
             //Fetch, prepare, sort, and filter our data...
             $logTable->prepare_items();
 
             $page = '';
+            // phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only: echoes the current admin page slug back into the filter form
             if (isset($_REQUEST['page'])) {
-                $page = sanitize_text_field($_REQUEST['page']);
-            } ?>
+                $page = sanitize_text_field(wp_unslash($_REQUEST['page']));
+            }
+            // phpcs:enable WordPress.Security.NonceVerification.Recommended
+            ?>
             <div class="wrap">
+                <?php LogPrivacy::render_settings(); ?>
                 <!-- Forms are NOT created automatically, so you need to wrap the table in one to use features like bulk actions -->
                 <form id="log-filter" method="get">
                     <!-- For plugins, we also need to ensure that the form posts back to our current page -->
@@ -573,23 +738,23 @@ if (! class_exists('PP_Notifications_Log')) {
             $ajax = Ajax::getInstance();
 
             if (! isset($_GET['nonce']) || ! wp_verify_nonce(
-                    sanitize_text_field($_GET['nonce']),
+                    sanitize_text_field(wp_unslash($_GET['nonce'])),
                     'notifications-log-admin'
                 )) {
                 $ajax->sendJsonError(Error::ERROR_CODE_INVALID_NONCE);
             }
 
-            if (false === $this->currentUserCanReadWorkflows()) {
+            if (! LogCapabilities::current_user_can_view()) {
                 $ajax->sendJsonError(Error::ERROR_CODE_ACCESS_DENIED);
             }
 
             global $wpdb;
 
             $commentType = NotificationsLogModel::COMMENT_TYPE;
-            $search = isset($_GET['search']) ? $wpdb->esc_like(sanitize_text_field($_GET['search'])) : '';
+            $search = isset($_GET['search']) ? $wpdb->esc_like(sanitize_text_field(wp_unslash($_GET['search']))) : '';
             $search = '%' . $search . '%';
 
-            $posts = $wpdb->get_results(
+            $posts = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- AJAX autocomplete over the log, which is stored as comments; no core API joins them to posts, and live search results are not worth caching
                 $wpdb->prepare(
                     "SELECT DISTINCT c.comment_post_id AS 'ID', p.post_title AS 'post_title'
                 FROM {$wpdb->comments} AS c
@@ -628,23 +793,23 @@ if (! class_exists('PP_Notifications_Log')) {
             $ajax = Ajax::getInstance();
 
             if (! isset($_GET['nonce']) || ! wp_verify_nonce(
-                    sanitize_text_field($_GET['nonce']),
+                    sanitize_text_field(wp_unslash($_GET['nonce'])),
                     'notifications-log-admin'
                 )) {
                 $ajax->sendJsonError(Error::ERROR_CODE_INVALID_NONCE);
             }
 
-            if (false === $this->currentUserCanReadWorkflows()) {
+            if (! LogCapabilities::current_user_can_view()) {
                 $ajax->sendJsonError(Error::ERROR_CODE_ACCESS_DENIED);
             }
 
             global $wpdb;
 
             $metaKeyWorkflow = NotificationsLogModel::META_NOTIF_WORKFLOW_ID;
-            $search = isset($_GET['search']) ? $wpdb->esc_like(sanitize_text_field($_GET['search'])) : '';
+            $search = isset($_GET['search']) ? $wpdb->esc_like(sanitize_text_field(wp_unslash($_GET['search']))) : '';
             $search = '%' . $search . '%';
 
-            $posts = $wpdb->get_results(
+            $posts = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- AJAX autocomplete over the log, which is stored as comments; no core API joins them to posts, and live search results are not worth caching
                 $wpdb->prepare(
                     "SELECT DISTINCT cm.meta_value AS 'ID', p.post_title AS 'post_title'
                 FROM {$wpdb->commentmeta} AS cm
@@ -686,7 +851,7 @@ if (! class_exists('PP_Notifications_Log')) {
             }
 
             if (isset($_REQUEST['action']) && -1 != $_REQUEST['action']) {
-                $currentAction = sanitize_text_field($_REQUEST['action']);
+                $currentAction = sanitize_text_field(wp_unslash($_REQUEST['action']));
             }
 
             if (empty($currentAction)) {
@@ -699,6 +864,25 @@ if (! class_exists('PP_Notifications_Log')) {
 
             check_admin_referer('bulk-notifications_log');
 
+            if (! LogCapabilities::current_user_can_view()) {
+                wp_die(esc_html__('You are not allowed to access notification logs.', 'publishpress'));
+            }
+
+            if (
+                in_array(
+                    $currentAction,
+                    [
+                        NotificationsLogTable::BULK_ACTION_DELETE,
+                        NotificationsLogTable::BULK_ACTION_DELETE_ALL,
+                        NotificationsLogTable::BULK_ACTION_TRY_AGAIN,
+                    ],
+                    true
+                )
+                && ! LogCapabilities::current_user_can_manage()
+            ) {
+                wp_die(esc_html__('You are not allowed to change notification logs.', 'publishpress'));
+            }
+
             $shouldRedirect = false;
 
             if (NotificationsLogTable::BULK_ACTION_DELETE === $currentAction) {
@@ -706,10 +890,8 @@ if (! class_exists('PP_Notifications_Log')) {
 
                 if (! empty($ids)) {
                     foreach ($ids as $id) {
-                        $logComment = get_comment($id);
-
-                        if (! empty($logComment)) {
-                            $log = new NotificationsLogModel($logComment);
+                        $log = NotificationsLogModel::get_validated_log($id, false);
+                        if ($log instanceof NotificationsLogModel) {
                             $log->delete();
                         }
                     }
@@ -731,8 +913,10 @@ if (! class_exists('PP_Notifications_Log')) {
                 if (! empty($notifications)) {
                     foreach ($notifications as $logComment) {
                         if (! empty($logComment)) {
-                            $log = new NotificationsLogModel($logComment);
-                            $log->delete();
+                            $log = NotificationsLogModel::get_validated_log($logComment->comment_ID, false);
+                            if ($log instanceof NotificationsLogModel) {
+                                $log->delete();
+                            }
                         }
                     }
                 }
@@ -743,15 +927,43 @@ if (! class_exists('PP_Notifications_Log')) {
 
                 if (! empty($ids)) {
                     foreach ($ids as $id) {
-                        $logComment = get_comment($id);
+                        $log = NotificationsLogModel::get_validated_log($id);
 
-                        if (! empty($logComment)) {
-                            $log = new NotificationsLogModel($logComment);
+                        if (
+                            $log instanceof NotificationsLogModel
+                            && in_array($log->status, ['error', 'scheduled'], true)
+                            && $log->current_user_can_access_workflow('edit_post')
+                        ) {
+
+                            $eventArgs = is_array($log->eventArgs) ? $log->eventArgs : [];
+                            $privacySettings = LogPrivacy::settings();
+                            if (
+                                'error' === $log->status
+                                && ! empty($privacySettings['redact_recipient'])
+                            ) {
+                                continue;
+                            }
+
+                            if (
+                                'error' === $log->status
+                                && ! empty($log->channel)
+                                && ! empty($log->receiver)
+                            ) {
+                                $eventArgs = DeliveryRetry::prepare_manual_replay(
+                                    $eventArgs,
+                                    $log->channel,
+                                    $log->receiver
+                                );
+                            } else {
+                                unset($eventArgs[DeliveryRetry::CONTEXT_KEY]);
+                            }
 
                             $scheduler = $this->get_service('notification_scheduler');
-                            $scheduler->scheduleNotification($log->workflowId, $log->eventArgs);
+                            $scheduled = $scheduler->scheduleNotification($log->workflowId, $eventArgs);
 
-                            $log->delete();
+                            if ($scheduled) {
+                                $log->delete();
+                            }
                         }
                     }
                 }
@@ -760,7 +972,7 @@ if (! class_exists('PP_Notifications_Log')) {
             }
 
             if ($shouldRedirect) {
-                wp_redirect(admin_url('admin.php?page=pp-notif-log'));
+                wp_safe_redirect(Navigation::log_url());
                 exit();
             }
 
@@ -772,21 +984,25 @@ if (! class_exists('PP_Notifications_Log')) {
             $errorHandler = Error::getInstance();
 
             if (! isset($_REQUEST['nonce']) || ! wp_verify_nonce(
-                    sanitize_text_field($_REQUEST['nonce']),
+                    sanitize_text_field(wp_unslash($_REQUEST['nonce'])),
                     'notifications-log-admin'
                 )) {
                 $errorHandler->wpDie(Error::ERROR_CODE_INVALID_NONCE);
             }
 
-            if (false === $this->currentUserCanReadWorkflows()) {
+            if (! LogCapabilities::current_user_can_view()) {
+                $errorHandler->wpDie(Error::ERROR_CODE_ACCESS_DENIED);
+            }
+
+            if (! LogPrivacy::current_user_can_view_content()) {
                 $errorHandler->wpDie(Error::ERROR_CODE_ACCESS_DENIED);
             }
 
             $output = '';
 
-            $id = isset($_REQUEST['id']) ? (int)$_REQUEST['id'] : 0;
-            $receiver = isset($_REQUEST['receiver']) ? sanitize_text_field($_REQUEST['receiver']) : '';
-            $channel = isset($_REQUEST['channel']) ? sanitize_text_field($_REQUEST['channel']) : '';
+            $id = isset($_REQUEST['id']) ? absint(wp_unslash($_REQUEST['id'])) : 0;
+            $receiver = isset($_REQUEST['receiver']) ? sanitize_text_field(wp_unslash($_REQUEST['receiver'])) : '';
+            $channel = isset($_REQUEST['channel']) ? sanitize_text_field(wp_unslash($_REQUEST['channel'])) : '';
 
             if (empty($receiver)) {
                 $errorHandler->wpDie(ModuleErrors::ERROR_CODE_INVALID_RECEIVER);
@@ -797,9 +1013,12 @@ if (! class_exists('PP_Notifications_Log')) {
             }
 
             if (! empty($id)) {
-                $comment = get_comment($id);
-                if (is_object($comment)) {
-                    $log = new NotificationsLogModel($comment);
+                $log = NotificationsLogModel::get_validated_log($id);
+                if (
+                    $log instanceof NotificationsLogModel
+                    && $log->current_user_can_access_workflow('read_post')
+                    && $this->logHasRecipientChannel($log, $receiver, $channel)
+                ) {
 
                     $log->switchToTheBlog();
 
@@ -814,23 +1033,47 @@ if (! class_exists('PP_Notifications_Log')) {
                         $content = $log->content;
                     }
 
+                    // Scheduled previews are rendered from the current workflow.
+                    // Keep any details already removed from this saved log hidden.
+                    if (
+                        is_array($content)
+                        && is_array($log->content)
+                        && LogPrivacy::message_content_has_redaction($log->content)
+                    ) {
+                        foreach (['subject', 'body'] as $contentPart) {
+                            if (
+                                isset($log->content[$contentPart])
+                                && LogPrivacy::REDACTED === $log->content[$contentPart]
+                            ) {
+                                $content[$contentPart] = LogPrivacy::REDACTED;
+                            }
+                        }
+                    }
+
+                    $content = LogPrivacy::redact_content_for_display($content);
+                    $content = is_array($content) ? $content : [];
+                    $subject = isset($content['subject']) && is_scalar($content['subject'])
+                        ? (string) $content['subject']
+                        : '';
+                    $body = isset($content['body']) && is_scalar($content['body'])
+                        ? (string) $content['body']
+                        : '';
+
                     ob_start(); ?>
                     <div class="preview-notification">
                         <div class="subject"><label><?php
-                                _e(
+                                esc_html_e(
                                     'Subject:',
                                     'publishpress'
                                 ); ?></label><?php
-                            echo esc_html($content['subject']); ?></div>
+                            echo esc_html($subject); ?></div>
                         <div class="content">
                             <label>
                                 <?php
                                 esc_html_e('Content:', 'publishpress'); ?>
                             </label>
                             <?php
-                            // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
-                            echo wp_kses_post(wpautop($content['body']));
-                            // phpcs:enable ?>
+                            echo wp_kses(wpautop($body), Email_Preview_HTML_Policy::allowed_html()); ?>
                         </div>
                         <?php
                         if ($log->status === 'scheduled') : ?>
@@ -856,6 +1099,42 @@ if (! class_exists('PP_Notifications_Log')) {
             // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             echo $output;
             die();
+        }
+
+        /**
+         * Ensure preview parameters identify a recipient and channel on this log entry.
+         *
+         * @param NotificationsLogModel $log Log entry.
+         * @param string                $receiver Requested recipient.
+         * @param string                $channel Requested delivery channel.
+         * @return bool
+         */
+        private function logHasRecipientChannel($log, $receiver, $channel)
+        {
+            $log->switchToTheBlog();
+            $recipients = $log->getReceiversByGroup();
+            $log->restoreCurrentBlog();
+            if (! is_array($recipients)) {
+                return false;
+            }
+
+            foreach ($recipients as $group) {
+                if (! is_array($group)) {
+                    continue;
+                }
+                foreach ($group as $recipient) {
+                    if (
+                        is_array($recipient)
+                        && isset($recipient['receiver'], $recipient['channel'])
+                        && (string) $recipient['receiver'] === $receiver
+                        && (string) $recipient['channel'] === $channel
+                    ) {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
         }
     }
 }

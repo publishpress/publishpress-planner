@@ -23,6 +23,8 @@
 
 namespace PublishPress\NotificationsLog;
 
+defined('ABSPATH') || exit;
+
 use Exception;
 use PP_Editorial_Comments;
 use WP_CLI;
@@ -37,7 +39,7 @@ class CliHandler
     public function __construct()
     {
         WP_CLI::add_command(
-            'publishpress-notifications',
+            'publishpress',
             [$this, 'handleCommands'],
             [
                 'shortdesc' => 'Manages content notifications',
@@ -135,7 +137,7 @@ class CliHandler
 
         // Register actions -- will be used to set up notifications and other modules can hook into this
         if ($comment_id) {
-            do_action('pp_post_insert_editorial_comment', $comment);
+            do_action('pp_post_insert_editorial_comment', $comment); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public hook kept for backward compatibility
             WP_CLI::success('New comment created');
         }
     }

@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Receiver;
 
+defined('ABSPATH') || exit;
+
 use PublishPress\Notifications\Traits\Dependency_Injector;
 use PublishPress\Notifications\Traits\PublishPress_Module;
 
@@ -200,15 +202,15 @@ class Group extends Simple_Checkbox implements Receiver_Interface
 
         if (!empty($groups) && class_exists('PublishPress\Permissions\API')) {
             foreach ((array)$groups as $group_id) {
-                if ($group_users = \PublishPress\Permissions\API::getGroupMembers($group_id, 'pp_group')) {
-                    if ($group = \PublishPress\Permissions\API::getGroup($group_id)) {
-                        foreach ($group_users as $user) {
-                            $users[] = [
-                                'receiver' => $user->ID,
-                                'group'    => self::META_VALUE,
-                                'subgroup' => "{$group_id}: $group->name"
-                            ];
-                        }
+                $group_users = \PublishPress\Permissions\API::getGroupMembers($group_id, 'pp_group');
+                $group = \PublishPress\Permissions\API::getGroup($group_id);
+                if ($group_users && $group) {
+                    foreach ($group_users as $user) {
+                        $users[] = [
+                            'receiver' => $user->ID,
+                            'group'    => self::META_VALUE,
+                            'subgroup' => "{$group_id}: $group->name"
+                        ];
                     }
                 }
             }
@@ -234,6 +236,7 @@ class Group extends Simple_Checkbox implements Receiver_Interface
                 $count = count($items);
 
                 $values[] = sprintf(
+                    /* translators: %d: number of groups. */
                     _n('%d Group', "%d Groups", count($items), 'publishpress'),
                     count($items)
                 );

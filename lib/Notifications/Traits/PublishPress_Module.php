@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Traits;
 
+defined('ABSPATH') || exit;
+
 trait PublishPress_Module
 {
     /**

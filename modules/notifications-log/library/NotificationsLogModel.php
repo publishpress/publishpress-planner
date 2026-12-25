@@ -23,6 +23,9 @@
 
 namespace PublishPress\NotificationsLog;
 
+defined('ABSPATH') || exit;
+
+use PublishPress\Notifications\Event_Data;
 use PublishPress\AsyncNotifications\WPCronAdapter;
 use PublishPress\Notifications\Workflow\Workflow;
 use WP_Comment;
@@ -79,6 +82,10 @@ class NotificationsLogModel
     const META_NOTIF_BLOG_ID = '_ppnotif_blog_id';
 
     const META_NOTIF_PARENT_ID = '_ppnotif_parent_id';
+
+    const META_NOTIF_DELIVERY_LATENCY_MS = '_ppnotif_delivery_latency_ms';
+
+    const META_NOTIF_RETRY_ATTEMPT = '_ppnotif_retry_attempt';
 
     /**
      * @var int
@@ -211,6 +218,140 @@ class NotificationsLogModel
     private $isFromAnotherBlogCache = null;
 
     /**
+     * Load a log only when its ID identifies a notification log in this site's context.
+     *
+     * Network log mirrors must point to a notification log on their recorded source site.
+     * When requested, the related workflow must also still exist as a notification workflow.
+     *
+     * @param int  $id             Requested comment ID.
+     * @param bool $requireWorkflow Whether a valid related workflow is required.
+     * @return self|null
+     */
+    public static function get_validated_log($id, $requireWorkflow = true)
+    {
+        $id = absint($id);
+        $comment = $id ? get_comment($id) : null;
+        if (
+            ! $comment instanceof WP_Comment
+            || self::COMMENT_TYPE !== $comment->comment_type
+            || self::COMMENT_ACTIVE !== $comment->comment_approved
+            || self::COMMENT_AUTHOR !== $comment->comment_author
+            || self::COMMENT_USER_AGENT !== $comment->comment_agent
+        ) {
+            return null;
+        }
+
+        $blogId = absint(get_comment_meta($id, self::META_NOTIF_BLOG_ID, true));
+        $parentId = absint(get_comment_meta($id, self::META_NOTIF_PARENT_ID, true));
+        $workflowId = 0;
+
+        if ($blogId > 0 && $blogId !== get_current_blog_id()) {
+            if (! $parentId || ! get_site($blogId)) {
+                return null;
+            }
+
+            switch_to_blog($blogId);
+            $parent = get_comment($parentId);
+            if (
+                ! $parent instanceof WP_Comment
+                || self::COMMENT_TYPE !== $parent->comment_type
+                || self::COMMENT_ACTIVE !== $parent->comment_approved
+                || self::COMMENT_AUTHOR !== $parent->comment_author
+                || self::COMMENT_USER_AGENT !== $parent->comment_agent
+            ) {
+                restore_current_blog();
+                return null;
+            }
+            $workflowId = absint(get_comment_meta($parentId, self::META_NOTIF_WORKFLOW_ID, true));
+            if (! $workflowId) {
+                restore_current_blog();
+                return null;
+            }
+            $workflowIsValid = $workflowId
+                && PUBLISHPRESS_NOTIF_POST_TYPE_WORKFLOW === get_post_type($workflowId);
+            restore_current_blog();
+
+            if ($requireWorkflow && ! $workflowIsValid) {
+                return null;
+            }
+        } else {
+            $workflowId = absint(get_comment_meta($id, self::META_NOTIF_WORKFLOW_ID, true));
+            if (! $workflowId) {
+                return null;
+            }
+            $workflowIsValid = $workflowId
+                && PUBLISHPRESS_NOTIF_POST_TYPE_WORKFLOW === get_post_type($workflowId);
+            if ($requireWorkflow && ! $workflowIsValid) {
+                return null;
+            }
+        }
+
+        return new self($comment);
+    }
+
+    /**
+     * Decode the message payload stored in a notification log.
+     *
+     * Legacy log entries store serialized arrays. Disable class construction and
+     * accept only the expected subject/body string fields so malformed or
+     * unexpected payloads cannot instantiate objects or leak into the log UI.
+     *
+     * @param mixed $content Serialized or already-decoded message content.
+     * @return array|null Valid subject/body fields, or null for unsupported data.
+     */
+    public static function decode_content($content)
+    {
+        if (is_string($content)) {
+            // Keep malformed legacy payload warnings out of the admin screen; the handler is restored immediately after decoding.
+            // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_set_error_handler -- Scoped warning handling keeps malformed legacy log payloads from disrupting admin output.
+            set_error_handler(
+                static function () {
+                    return true;
+                }
+            );
+            try {
+                $content = unserialize($content, ['allowed_classes' => false]);
+            } catch (\Throwable $exception) {
+                $content = null;
+            } finally {
+                restore_error_handler();
+            }
+        }
+
+        if (! is_array($content)) {
+            return null;
+        }
+
+        $decoded = [];
+        foreach (['subject', 'body'] as $part) {
+            if (! array_key_exists($part, $content) || ! is_string($content[$part])) {
+                return null;
+            }
+
+            $decoded[$part] = $content[$part];
+        }
+
+        return $decoded;
+    }
+
+    /**
+     * Check a workflow capability in the workflow's site context.
+     *
+     * @param string $capability Capability to check.
+     * @return bool
+     */
+    public function current_user_can_access_workflow($capability)
+    {
+        $this->switchToTheBlog();
+        $canAccess = $this->workflowId > 0
+            && PUBLISHPRESS_NOTIF_POST_TYPE_WORKFLOW === get_post_type($this->workflowId)
+            && current_user_can($capability, $this->workflowId);
+        $this->restoreCurrentBlog();
+
+        return $canAccess;
+    }
+
+    /**
      * NotificationsLogModel constructor.
      *
      * @param WP_Comment $log
@@ -229,7 +370,10 @@ class NotificationsLogModel
 
         $this->postId = (int)$log->comment_post_ID;
         $this->author = self::COMMENT_AUTHOR;
-        $this->content = maybe_unserialize($log->comment_content);
+        $this->content = self::decode_content($log->comment_content);
+        if (null === $this->content) {
+            $this->content = [];
+        }
         $this->date = $log->comment_date;
 
         if ($log !== null) {
@@ -324,9 +468,12 @@ class NotificationsLogModel
 
     private function getPostTitle()
     {
-        $post = get_post($this->postId);
+        $summary = Event_Data::get_summary(
+            is_array($this->eventArgs) ? $this->eventArgs : [],
+            $this->postId
+        );
 
-        return (! empty($post) && ! is_wp_error($post)) ? $post->post_title : '';
+        return isset($summary['label']) ? (string) $summary['label'] : '';
     }
 
     private function getWorkflow()

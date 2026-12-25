@@ -691,16 +691,15 @@ class publishpress
     public function register_scripts_and_styles()
     {
         global $pagenow, $typenow;
-        $publishpress_pages = [
+        $publishpress_pages = array_merge([
             'pp-calendar',
             'pp-content-overview',
             'pp-content-board',
-            'pp-notif-log',
             'pp-manage-roles',
             'pp-modules-settings',
             'pp-editorial-comments',
             'pp-editorial-metadata',
-        ];
+        ], PublishPress\Notifications\Admin\Navigation::page_slugs());
 
         $is_pp_page_param      = isset($_GET['page']) && in_array(sanitize_key($_GET['page']), $publishpress_pages);
         $is_pp_post_type_param = isset($_GET['post_type']) && sanitize_key($_GET['post_type']) === 'psppnotif_workflow';
@@ -1153,6 +1152,9 @@ class publishpress
             'delete_pp_notif_workflow',
             'edit_pp_notif_workflow',
             'read_pp_notif_workflow',
+            'read_notifications_log',
+            'manage_notifications_log',
+            'view_notifications_log_content',
         ];
 
         $pluginCaps['PublishPress Planner'] = $caps;

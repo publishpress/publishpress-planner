@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Receiver;
 
+defined('ABSPATH') || exit;
+
 class RevisionAuthor extends Simple_Checkbox implements Receiver_Interface
 {
     const META_KEY = '_psppno_to_revision_author';

@@ -242,20 +242,41 @@
         }
 
         // restore class and title from select element
-        this.$parent = $('<div/>', {
-            'class': 'ms-parent ' + ($el.attr('class') || '')
-        }).attr('title', $el.attr('title') || '');
+        // PublishPress: only copy a real title, never "undefined" or an empty one.
+        this.$parent = $('<div class="ms-parent"/>').addClass($el.attr('class') || '');
+        if ($el.attr('title')) {
+            this.$parent.attr('title', $el.attr('title'));
+        }
 
         // add placeholder to choice button
-        this.$choice = $('<button/>', {
-            type: 'button',
-            'class': 'ms-choice'
-        }).append(
-            $('<span/>', {
-                'class': 'placeholder'
-            }).text(this.options.placeholder),
-            $('<div/>')
-        );
+        this.$choice = $([
+                '<button type="button" class="ms-choice" aria-expanded="false">',
+                '<span class="placeholder"></span>',
+                '<div aria-hidden="true"></div>',
+                '</button>'
+            ].join(''));
+        this.$choice.find('>span').text(this.options.placeholder || '');
+
+        // PublishPress: name the button by the select's label plus its current value.
+        var baseId = ($el.attr('id') || ('ms-' + name.replace(/[^A-Za-z0-9_-]/g, '-')) || 'ms') +
+                '-' + Math.random().toString(36).slice(2, 8),
+            valueId = baseId + '-value',
+            labelledBy = [];
+
+        this.$choice.find('>span').attr('id', valueId);
+        if (this.$label.length) {
+            var $firstLabel = this.$label.first();
+            if (!$firstLabel.attr('id')) {
+                $firstLabel.attr('id', baseId + '-label');
+            }
+            labelledBy.push($firstLabel.attr('id'));
+        }
+        labelledBy.push(valueId);
+        this.$choice.attr('aria-labelledby', labelledBy.join(' '));
+        if (!this.$label.length && $el.attr('aria-label')) {
+            this.$choice.attr('aria-label', $el.attr('aria-label'));
+            this.$choice.removeAttr('aria-labelledby');
+        }
 
         // default position is bottom
         this.$drop = $('<div/>', {
@@ -270,7 +291,7 @@
         this.$parent.append(this.$drop);
 
         if (this.$el.prop('disabled')) {
-            this.$choice.addClass('disabled');
+            this.$choice.addClass('disabled').attr('aria-disabled', 'true');
         }
 
         if (this.options.width) this.$parent.css('width', this.options.width);
@@ -316,6 +337,10 @@
                         'class': 'ms-search'
                     }).append($searchInput)
                 );
+                // PublishPress: give the search field an accessible name.
+                this.$drop.find('.ms-search input')
+                    .attr('placeholder', this.options.filterPlaceholder || '')
+                    .attr('aria-label', this.options.filterLabel || this.options.filterPlaceholder || 'Search');
             }
 
             if (this.options.selectAll && !this.options.single) {
@@ -635,6 +660,7 @@
             }
             this.options.isOpen = true;
             this.$parent.addClass('open');
+            this.$choice.attr('aria-expanded', 'true');
             this.$drop[this.animateMethod('show')]();
 
             this.$selectAll.parent().attr('hidden', false);
@@ -665,6 +691,7 @@
         close: function () {
             this.options.isOpen = false;
             this.$parent.removeClass('open');
+            this.$choice.attr('aria-expanded', 'false');
             this.$drop[this.animateMethod('hide')]();
             if (this.options.container) {
                 this.$parent.append(this.$drop);
@@ -821,11 +848,11 @@
         },
 
         enable: function () {
-            this.$choice.removeClass('disabled');
+            this.$choice.removeClass('disabled').removeAttr('aria-disabled');
         },
 
         disable: function () {
-            this.$choice.addClass('disabled');
+            this.$choice.addClass('disabled').attr('aria-disabled', 'true');
         },
 
         checkAll: function () {
@@ -984,6 +1011,7 @@
         countSelected: '# of % selected',
         noMatchesFound: 'No matches found.',
         filterPlaceholder: 'Search',
+        filterLabel: '',
 
         styler: function () {
             return false;

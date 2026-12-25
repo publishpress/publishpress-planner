@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Option;
 
+defined('ABSPATH') || exit;
+
 class SkipUser extends OptionCheckboxAbstract
 {
     protected function getName()

@@ -1,0 +1,100 @@
+.ppnotif-preview-test__controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ppnotif-preview-test__controls label,
+.ppnotif-preview-test__controls select {
+    display: block;
+    width: 100%;
+}
+
+.ppnotif-preview-test__controls label {
+    margin-bottom: 6px;
+}
+
+.ppnotif-preview-test__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.ppnotif-preview-test__actions .spinner {
+    float: none;
+    margin: 0;
+}
+
+.ppnotif-preview-test__notice {
+    margin: 14px 0;
+}
+
+.ppnotif-preview-test__result {
+    margin-top: 16px;
+    border: 1px solid #c3c4c7;
+    background: #fff;
+}
+
+.ppnotif-preview-test__result dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    border-bottom: 1px solid #c3c4c7;
+}
+
+.ppnotif-preview-test__result dl > div {
+    padding: 12px 16px;
+    border-right: 1px solid #c3c4c7;
+    border-bottom: 1px solid #c3c4c7;
+}
+
+.ppnotif-preview-test__result dl > div:nth-child(3n) {
+    border-right: 0;
+}
+
+.ppnotif-preview-test__result dl > div:nth-child(n + 7) {
+    border-bottom: 0;
+}
+
+.ppnotif-preview-test__result dt {
+    margin-bottom: 3px;
+    color: #646970;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.ppnotif-preview-test__result dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+#ppnotif-preview-body {
+    display: block;
+    width: 100%;
+    min-height: 360px;
+    border: 0;
+    background: #fff;
+}
+
+@media screen and (max-width: 782px) {
+    .ppnotif-preview-test__controls,
+    .ppnotif-preview-test__result dl {
+        grid-template-columns: 1fr;
+    }
+
+    .ppnotif-preview-test__result dl > div {
+        border-right: 0;
+        border-bottom: 1px solid #c3c4c7;
+    }
+
+    .ppnotif-preview-test__result dl > div:last-child {
+        border-bottom: 0;
+    }
+}
+
+/* Busy while a preview or test runs; aria-disabled keeps the button focusable. */
+.ppnotif-preview-test .button[aria-disabled="true"] {
+    cursor: progress;
+}

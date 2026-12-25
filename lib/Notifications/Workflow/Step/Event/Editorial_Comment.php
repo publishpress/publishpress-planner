@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Event;
 
+defined('ABSPATH') || exit;
+
 class Editorial_Comment extends Base
 {
     const META_KEY_SELECTED = '_psppno_evtedcomment';
@@ -86,16 +88,20 @@ class Editorial_Comment extends Base
         if ($log->event === self::META_VALUE_SELECTED) {
             $comment = get_comment($log->commentId);
 
-            $commentText = trim($comment->comment_content);
+            $commentText = trim(wp_strip_all_tags($comment->comment_content));
 
             if (function_exists('mb_strimwidth')) {
                 $commentText = mb_strimwidth($commentText, 0, 30, '...');
             }
 
             $paramsString = sprintf(
-                __('Comment: %s (%d)', 'publishpress'),
-                '<a target="_blank" href="' . admin_url('post.php?post=' . esc_attr($log->postId) . '&action=edit#comment-' . $log->commentId) . '">' . $commentText . '</a>',
-                $log->commentId
+                /* translators: 1: linked excerpt of the comment, 2: comment ID. */
+                esc_html__('Comment: %1$s (%2$d)', 'publishpress'),
+                '<a target="_blank" rel="noopener noreferrer" href="' . esc_url(
+                    admin_url('post.php?post=' . absint($log->postId) . '&action=edit#comment-' . absint($log->commentId))
+                ) . '">' . esc_html($commentText)
+                . ' <span class="screen-reader-text">' . esc_html__('(opens in a new tab)', 'publishpress') . '</span></a>',
+                absint($log->commentId)
             );
         }
 

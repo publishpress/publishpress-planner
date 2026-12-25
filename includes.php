@@ -118,6 +118,9 @@ if (! defined('PP_LOADED')) {
     $notifications_plugin = new PublishPress\Notifications\Plugin();
     $notifications_plugin->init();
 
+    $notifications_features = new PublishPress\Notifications\Features();
+    $notifications_features->init();
+
     if (is_admin() && ! defined('PUBLISHPRESS_SKIP_VERSION_NOTICES')) {
         if (current_user_can('install_plugins')) {
             add_filter(
@@ -133,6 +136,12 @@ if (! defined('PP_LOADED')) {
                             ['base' => 'planner_page_pp-editorial-comments'],
                             ['base' => 'planner_page_publishpress_debug_log'],
                             ['base' => 'admin_page_pp-notif-log'],
+                            ['base' => 'admin_page_pp-notif-health'],
+                            ['base' => 'admin_page_publishpress-notifications-following'],
+                            ['base' => 'admin_page_publishpress-notifications-channels'],
+                            ['base' => 'admin_page_publishpress-notifications-workflow-templates'],
+                            ['base' => 'admin_page_publishpress-notifications-import-export'],
+                            ['base' => 'admin_page_publishpress-notifications-setup-wizard'],
                             ['base' => 'edit', 'id' => 'edit-psppnotif_workflow'],
                             ['base' => 'post', 'id' => 'psppnotif_workflow'],
                             ['base' => 'planner_page_pp-content-overview'],

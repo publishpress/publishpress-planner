@@ -1,0 +1,99 @@
+#psppno-workflow-metabox-section-channel {
+    width: 100%;
+}
+
+.ppnotif-email-settings {
+    margin-top: 10px;
+}
+
+.ppnotif-core-email-replacement {
+    margin: 16px 0 20px;
+    padding: 14px 16px;
+    border-left: 4px solid #3c5af5;
+    background: #f6f7ff;
+}
+
+.ppnotif-core-email-replacement > p:first-child {
+    margin-top: 0;
+}
+
+.ppnotif-core-email-replacement label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.ppnotif-core-email-replacement select {
+    width: 100%;
+    max-width: 620px;
+}
+
+.ppnotif-core-email-replacement .button + .description {
+    margin-left: 8px;
+}
+
+.ppnotif-core-email-replacement__security-note {
+    padding-top: 10px;
+    border-top: 1px solid #dcdcde;
+}
+
+.ppnotif-email-settings__fields {
+    margin-top: 16px;
+}
+
+.ppnotif-email-settings__fields.is-disabled {
+    display: none;
+}
+
+.ppnotif-email-settings__pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.ppnotif-email-settings__pair > p {
+    margin: 0 0 16px;
+}
+
+.ppnotif-email-settings__fields label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.ppnotif-email-settings__fields input,
+.ppnotif-email-settings__fields select,
+.ppnotif-email-settings__fields textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ppnotif-email-settings__format {
+    max-width: calc(50% - 10px);
+    margin: 0 0 16px;
+}
+
+.ppnotif-email-settings__fields textarea {
+    resize: vertical;
+}
+
+.ppnotif-email-settings__fields .description {
+    display: block;
+    margin-top: 5px;
+}
+
+@media screen and (max-width: 782px) {
+    .ppnotif-email-settings__format {
+        max-width: none;
+    }
+
+    .ppnotif-email-settings__pair {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .ppnotif-core-email-replacement .button + .description {
+        display: block;
+        margin: 8px 0 0;
+    }
+}

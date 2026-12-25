@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow;
 
+defined('ABSPATH') || exit;
+
 use WP_Query;
 
 class WorkflowsController
@@ -56,7 +58,16 @@ class WorkflowsController
             if (!empty($query->posts)) {
                 foreach (apply_filters('publishpress_post_notification_trigger_workflows', $query->posts) as $workflowPost) {
                     // Run the workflow only if retrieved post has postmeta matching the current event. Note that each event has a different postmeta key.
-                    if (!empty($params['event_key']) && get_post_meta($workflowPost->ID, $params['event_key'], true)) {
+                    $shouldRun = ! empty($params['event_key'])
+                        && get_metadata('post', $workflowPost->ID, $params['event_key'], true);
+                    $shouldRun = apply_filters(
+                        'publishpress_notifications_should_run_workflow',
+                        $shouldRun,
+                        $workflowPost,
+                        $params
+                    );
+
+                    if ($shouldRun) {
                         $workflow = new Workflow($workflowPost);
                         $workflow->run($params);
                     }
@@ -66,7 +77,7 @@ class WorkflowsController
             // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Log a notification delivery failure for diagnostics.
             error_log(
                 sprintf(
-                    '[PublishPress Notifications] Exception: %s, %s',
+                    '[PublishPress Planner] Exception: %s, %s',
                     $e->getMessage(),
                     __METHOD__
                 )
@@ -93,14 +104,15 @@ class WorkflowsController
 
         // Build the query
         $query_args = [
-            'nopaging'               => true, // phpcs:ignore WordPressVIPMinimum.Performance.NoPaging.nopaging_nopaging -- Every matching workflow must run; pagination would omit notifications.
-            'post_type'              => PUBLISHPRESS_NOTIF_POST_TYPE_WORKFLOW,
-            'post_status'            => 'publish',
-            'no_found_rows'          => true,
-            'cache_results'          => true,
+            'posts_per_page' => 100,
+            'post_type'     => PUBLISHPRESS_NOTIF_POST_TYPE_WORKFLOW,
+            'post_status'   => 'publish',
+            'no_found_rows' => true,
+            'cache_results' => true,
             'update_post_term_cache' => false,
-            'meta_query'             => [],
-            'needs_event_filter'     => true,
+            // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Workflow settings live in post meta; the steps add their conditions here, on the small set of workflow posts.
+            'meta_query'    => [],
+            'needs_event_filter' => true,
         ];
 
         /**
@@ -118,7 +130,7 @@ class WorkflowsController
 
         $wpdb->query('SET SESSION SQL_BIG_SELECTS=1'); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 
-        return new WP_Query($query_args);
+        return (object) ['posts' => $this->query_all_workflow_posts($query_args)];
     }
 
     /**
@@ -141,7 +153,14 @@ class WorkflowsController
 
         // When
         $classes_event = [
+            '\\PublishPress\\Notifications\\Workflow\\Step\\Event\\Comment_Added',
+            '\\PublishPress\\Notifications\\Workflow\\Step\\Event\\Comment_Awaiting_Moderation',
+            '\\PublishPress\\Notifications\\Workflow\\Step\\Event\\Comment_Approved',
+            '\\PublishPress\\Notifications\\Workflow\\Step\\Event\\Comment_Reply',
+            '\\PublishPress\\Notifications\\Workflow\\Step\\Event\\Note_Added',
             '\\PublishPress\\Notifications\\Workflow\\Step\\Event\\Editorial_Comment',
+            '\\PublishPress\\Notifications\\Workflow\\Step\\Event\\Post_Meta_Change',
+            '\\PublishPress\\Notifications\\Workflow\\Step\\Event\\User_Meta_Change',
             '\\PublishPress\\Notifications\\Workflow\\Step\\Event\\Post_Update',
             '\\PublishPress\\Notifications\\Workflow\\Step\\Event\\Post_TaxonomyUpdate',
             '\\PublishPress\\Notifications\\Workflow\\Step\\Event\\Post_StatusTransition',
@@ -166,6 +185,8 @@ class WorkflowsController
             '\\PublishPress\\Notifications\\Workflow\\Step\\Event_Content\\Post_Type',
             '\\PublishPress\\Notifications\\Workflow\\Step\\Event_Content\\Category',
             '\\PublishPress\\Notifications\\Workflow\\Step\\Event_Content\\Taxonomy',
+            '\\PublishPress\\Notifications\\Workflow\\Step\\Event_Content\\Custom_Field',
+            '\\PublishPress\\Notifications\\Workflow\\Step\\Event_Content\\System',
         ];
         /**
          * Filters the list of classes to define workflow "when - which content" steps.
@@ -181,11 +202,16 @@ class WorkflowsController
         $classes_receiver = [
             '\\PublishPress\\Notifications\\Workflow\\Step\\Receiver\\Site_Admin',
             '\\PublishPress\\Notifications\\Workflow\\Step\\Receiver\\Author',
+            '\\PublishPress\\Notifications\\Workflow\\Step\\Receiver\\Comment_Author',
+            '\\PublishPress\\Notifications\\Workflow\\Step\\Receiver\\Parent_Comment_Author',
             '\\PublishPress\\Notifications\\Workflow\\Step\\Receiver\\RevisionAuthor',
             '\\PublishPress\\Notifications\\Workflow\\Step\\Receiver\\User',
             '\\PublishPress\\Notifications\\Workflow\\Step\\Receiver\\Role',
             '\\PublishPress\\Notifications\\Workflow\\Step\\Receiver\\Group',
             '\\PublishPress\\Notifications\\Workflow\\Step\\Receiver\\Follower',
+            '\\PublishPress\\Notifications\\Workflow\\Step\\Receiver\\Email_Address',
+            '\\PublishPress\\Notifications\\Workflow\\Step\\Receiver\\Custom_Field_Email',
+            '\\PublishPress\\Notifications\\Workflow\\Step\\Receiver\\Exclusions',
         ];
 
         if (!defined('PRESSPERMIT_VERSION')) {
@@ -206,6 +232,8 @@ class WorkflowsController
         // Where
         $classes_channel = [
             '\\PublishPress\\Notifications\\Workflow\\Step\\Channel\\Email',
+            '\\PublishPress\\Notifications\\Workflow\\Step\\Channel\\Microsoft_Teams',
+            '\\PublishPress\\Notifications\\Workflow\\Step\\Channel\\Webhook',
         ];
         /**
          * Filters the list of classes to define workflow "where" steps.
@@ -252,6 +280,14 @@ class WorkflowsController
             if (class_exists($class)) {
                 $this->configurationSteps[] = new $class;
             }
+        }
+
+        foreach (Step\Event\Event_Registry::get_definitions() as $event => $definition) {
+            if (Step\Event\User_Meta_Change::EVENT_NAME === $event) {
+                continue;
+            }
+
+            new Step\Event\Registered_Event($event, $definition);
         }
     }
 
@@ -304,11 +340,12 @@ class WorkflowsController
 
         // Build the query
         $query_args = [
-            'nopaging'      => true, // phpcs:ignore WordPressVIPMinimum.Performance.NoPaging.nopaging_nopaging -- Return all matching workflow definitions, not a partial page.
+            'posts_per_page' => 100,
             'post_type'     => PUBLISHPRESS_NOTIF_POST_TYPE_WORKFLOW,
             'post_status'   => 'publish',
             'no_found_rows' => true,
             'cache_results' => true,
+            // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Workflow settings live in post meta; the steps add their conditions here, on the small set of workflow posts.
             'meta_query'    => [],
         ];
 
@@ -321,7 +358,7 @@ class WorkflowsController
          */
         $query_args = apply_filters('publishpress_notifications_running_workflow_meta_query', $query_args, $args);
 
-        $query = new WP_Query($query_args);
+        $query = (object) ['posts' => $this->query_all_workflow_posts($query_args)];
 
         if (!empty($query->posts)) {
             foreach ($query->posts as $post) {
@@ -330,5 +367,42 @@ class WorkflowsController
         }
 
         return $workflows;
+    }
+
+    /**
+     * Query matching workflows in bounded pages while preserving all results.
+     *
+     * @param array $queryArgs WP_Query arguments.
+     *
+     * @return array
+     */
+    private function query_all_workflow_posts($queryArgs)
+    {
+        unset($queryArgs['nopaging']);
+        $posts = [];
+        $page = 1;
+        $requestedPageSize = isset($queryArgs['posts_per_page'])
+            ? (int) $queryArgs['posts_per_page']
+            : 100;
+        $pageSize = $requestedPageSize > 0 ? min(500, $requestedPageSize) : 100;
+        $hasOffset = isset($queryArgs['offset']);
+        $baseOffset = $hasOffset ? (int) $queryArgs['offset'] : 0;
+
+        do {
+            $queryArgs['posts_per_page'] = $pageSize;
+            if ($hasOffset) {
+                $queryArgs['offset'] = $baseOffset + (($page - 1) * $pageSize);
+                unset($queryArgs['paged']);
+            } else {
+                $queryArgs['paged'] = $page;
+            }
+
+            $query = new WP_Query($queryArgs);
+            $batch = is_array($query->posts) ? $query->posts : [];
+            $posts = array_merge($posts, $batch);
+            $page++;
+        } while (count($batch) === $pageSize);
+
+        return $posts;
     }
 }

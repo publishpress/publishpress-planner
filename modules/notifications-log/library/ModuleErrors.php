@@ -23,6 +23,8 @@
 
 namespace PublishPress\NotificationsLog;
 
+defined('ABSPATH') || exit;
+
 
 use PublishPress\Core\ModuleErrorsInterface;
 

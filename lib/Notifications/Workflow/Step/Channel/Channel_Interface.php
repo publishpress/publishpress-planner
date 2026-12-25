@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Channel;
 
+defined('ABSPATH') || exit;
+
 interface Channel_Interface
 {
     /**

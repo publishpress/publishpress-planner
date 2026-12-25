@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications;
 
+defined('ABSPATH') || exit;
+
 use PublishPress\Pimple\Container;
 use PP_Debug;
 use PublishPress\AsyncNotifications\SchedulerInterface;
