@@ -1,0 +1,213 @@
+.ppnotif-setup-wizard {
+    max-width: 1120px;
+}
+
+.ppnotif-setup-wizard__welcome,
+.ppnotif-setup-wizard__heading {
+    max-width: 800px;
+    margin: 24px 0;
+}
+
+.ppnotif-setup-wizard__eyebrow {
+    margin: 0 0 8px;
+    color: #655997;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+.ppnotif-setup-wizard__welcome h1,
+.ppnotif-setup-wizard__heading h1,
+.ppnotif-setup-wizard__panel h1 {
+    margin: 0 0 12px;
+    font-size: 26px;
+    line-height: 1.3;
+}
+
+.ppnotif-setup-wizard__lead {
+    max-width: 720px;
+    font-size: 16px;
+}
+
+.ppnotif-setup-wizard__start-options,
+.ppnotif-setup-wizard__recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.ppnotif-setup-wizard__option,
+.ppnotif-setup-wizard__recipe {
+    box-sizing: border-box;
+    padding: 22px;
+    border: 1px solid #c3c4c7;
+    background: #fff;
+}
+
+.ppnotif-setup-wizard__option--primary {
+    border-top: 4px solid #655997;
+}
+
+.ppnotif-setup-wizard__option h2,
+.ppnotif-setup-wizard__recipe h2 {
+    margin-top: 0;
+}
+
+.ppnotif-setup-wizard__option .button {
+    margin-top: 8px;
+}
+
+.ppnotif-setup-wizard__skip {
+    margin-top: 28px;
+}
+
+.ppnotif-setup-wizard__progress {
+    display: flex;
+    gap: 0;
+    margin: 24px 0 32px;
+    padding: 0;
+    list-style: none;
+}
+
+.ppnotif-setup-wizard__progress li {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 10px 12px;
+    border-bottom: 3px solid #dcdcde;
+    color: #646970;
+}
+
+.ppnotif-setup-wizard__progress li span {
+    display: inline-flex;
+    flex: 0 0 26px;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #f0f0f1;
+    font-weight: 600;
+}
+
+.ppnotif-setup-wizard__progress li.is-current {
+    border-color: #655997;
+    color: #1d2327;
+    font-weight: 600;
+}
+
+.ppnotif-setup-wizard__progress li.is-current span,
+.ppnotif-setup-wizard__progress li.is-complete span {
+    background: #655997;
+    color: #fff;
+}
+
+.ppnotif-setup-wizard__form {
+    max-width: 860px;
+    padding: 24px;
+    border: 1px solid #c3c4c7;
+    background: #fff;
+}
+
+.ppnotif-setup-wizard__form.is-enhanced [data-wizard-panel][hidden],
+.ppnotif-setup-wizard [hidden] {
+    display: none;
+}
+
+.ppnotif-setup-wizard__field {
+    margin: 20px 0;
+}
+
+.ppnotif-setup-wizard__field > label,
+.ppnotif-setup-wizard__roles > label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.ppnotif-setup-wizard__recipients,
+.ppnotif-setup-wizard__filters {
+    margin: 20px 0;
+    padding: 16px;
+    border: 1px solid #dcdcde;
+}
+
+.ppnotif-setup-wizard__recipients legend,
+.ppnotif-setup-wizard__filters legend {
+    padding: 0 6px;
+    font-weight: 600;
+}
+
+.ppnotif-setup-wizard__check {
+    display: block;
+    margin: 10px 0;
+}
+
+.ppnotif-setup-wizard__roles {
+    max-width: 760px;
+    margin: 14px 0 8px 24px;
+}
+
+.ppnotif-setup-wizard__roles select,
+.ppnotif-setup-wizard__roles .pp_select2-container {
+    width: 100% !important;
+}
+
+.ppnotif-setup-wizard__form-error {
+    margin-bottom: 16px;
+    padding: 10px 12px;
+    border-left: 4px solid #d63638;
+    background: #fcf0f1;
+}
+
+.ppnotif-setup-wizard__summary {
+    margin: 20px 0;
+    border-top: 1px solid #dcdcde;
+}
+
+.ppnotif-setup-wizard__summary div {
+    display: grid;
+    grid-template-columns: minmax(130px, 220px) 1fr;
+    gap: 16px;
+    padding: 12px 8px;
+    border-bottom: 1px solid #dcdcde;
+}
+
+.ppnotif-setup-wizard__summary dt {
+    font-weight: 600;
+}
+
+.ppnotif-setup-wizard__summary dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.ppnotif-setup-wizard__actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.ppnotif-setup-wizard__actions .submit {
+    margin: 0;
+    padding: 0;
+}
+
+@media (max-width: 782px) {
+    .ppnotif-setup-wizard__progress {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ppnotif-setup-wizard__progress li {
+        padding: 8px 4px;
+    }
+
+    .ppnotif-setup-wizard__form {
+        padding: 16px;
+    }
+}

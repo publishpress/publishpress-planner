@@ -23,6 +23,8 @@
 
 namespace PublishPress\AsyncNotifications;
 
+defined('ABSPATH') || exit;
+
 use Exception;
 use PublishPress\Notifications\Helper;
 use PublishPress\Notifications\Traits\Dependency_Injector;
@@ -49,11 +51,6 @@ class WPCronAdapter implements SchedulerInterface
      */
     public function scheduleNotification($workflowPostId, $eventArgs)
     {
-        $data = [
-            'workflow_id' => $workflowPostId,
-            'event_args' => $eventArgs,
-        ];
-
         $delay = (int) apply_filters(
             'publishpress_notifications_schedule_delay_in_seconds',
             Notification::DEFAULT_DELAY_FOR_SENDING_NOTIFICATION_IN_SECONDS
@@ -77,20 +74,13 @@ class WPCronAdapter implements SchedulerInterface
 
         $time = max($time, $now + max(0, $delay));
 
-        if (Helper::isDuplicatedNotificationSchedule($time, $data)) {
-            return;
-        }
-
-        /**
-         * @param array $data
-         */
-        $data = apply_filters('publishpress_notifications_scheduled_data', $data);
-
         $timestamp = apply_filters(
             'publishpress_notifications_scheduled_time_for_notification',
             $time,
             $workflowPostId,
-            $eventArgs['params']['post_id']
+            isset($eventArgs['params']['post_id'])
+                ? $eventArgs['params']['post_id']
+                : 0
         );
 
         if (false === $timestamp) {
@@ -103,6 +93,47 @@ class WPCronAdapter implements SchedulerInterface
             return;
         }
 
+        return $this->scheduleNotificationAt(
+            $workflowPostId,
+            $eventArgs,
+            $timestamp
+        );
+    }
+
+    /**
+     * Schedule a notification for an exact time.
+     *
+     * Digests, reminders, and escalations use the same cron and log pipeline
+     * as immediate asynchronous notifications.
+     *
+     * @param int   $workflowPostId Workflow post ID.
+     * @param array $eventArgs Event arguments.
+     * @param int   $timestamp Unix timestamp.
+     *
+     * @return bool
+     * @throws Exception
+     */
+    public function scheduleNotificationAt($workflowPostId, $eventArgs, $timestamp)
+    {
+        $timestamp = absint($timestamp);
+        if ($timestamp < 1) {
+            return false;
+        }
+
+        $data = [
+            'workflow_id' => (int) $workflowPostId,
+            'event_args' => $eventArgs,
+        ];
+
+        if (Helper::isDuplicatedNotificationSchedule($timestamp, $data)) {
+            return false;
+        }
+
+        /**
+         * @param array $data
+         */
+        $data = apply_filters('publishpress_notifications_scheduled_data', $data);
+
         $cronId = $this->getCronId($data);
         do_action('publishpress_notifications_scheduled_cron_task', $data, $cronId);
 
@@ -112,6 +143,8 @@ class WPCronAdapter implements SchedulerInterface
          * @param array $data
          */
         do_action('publishpress_notifications_scheduled_notification', $data);
+
+        return (bool) $data['result'];
     }
 
     private function getCronId($args)

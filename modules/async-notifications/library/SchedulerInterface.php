@@ -23,6 +23,8 @@
 
 namespace PublishPress\AsyncNotifications;
 
+defined('ABSPATH') || exit;
+
 use Exception;
 
 /**

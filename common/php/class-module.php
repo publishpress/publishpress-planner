@@ -531,7 +531,7 @@ if (!class_exists('PP_Module')) {
          */
         protected function is_whitelisted_functional_view($module_name = null)
         {
-            $whitelisted_pages = ['pp-calendar', 'pp-content-overview', 'pp-content-board', 'pp-notif-log', 'pp-modules-settings'];
+            $whitelisted_pages = array_merge(['pp-calendar', 'pp-content-overview', 'pp-content-board', 'pp-modules-settings'], \PublishPress\Notifications\Admin\Navigation::page_slugs());
 
             if (isset($_GET['page']) &&  in_array($_GET['page'], $whitelisted_pages)) {
                 return true;

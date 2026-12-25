@@ -9,9 +9,12 @@
 
 namespace PublishPress\Notifications;
 
+defined('ABSPATH') || exit;
+
 use Exception;
 use PublishPress\Notifications\Traits\Dependency_Injector;
 use PublishPress\Notifications\Traits\PublishPress_Module;
+use PublishPress\Notifications\Workflow\Step\Custom_Field_Comparator;
 use WP_Post;
 
 class Shortcodes
@@ -68,8 +71,358 @@ class Shortcodes
         add_shortcode('psppno_actor', [$this, 'handle_psppno_actor']);
         add_shortcode('psppno_post', [$this, 'handle_psppno_post']);
         add_shortcode('psppno_workflow', [$this, 'handle_psppno_workflow']);
+        add_shortcode('psppno_comment', [$this, 'handle_psppno_comment']);
+        add_shortcode('psppno_note', [$this, 'handle_psppno_note']);
         add_shortcode('psppno_edcomment', [$this, 'handle_psppno_edcomment']);
+        add_shortcode('psppno_meta', [$this, 'handle_psppno_meta']);
         add_shortcode('psppno_receiver', [$this, 'handle_psppno_receiver']);
+        add_shortcode('psppno_event', [$this, 'handle_psppno_event']);
+        add_shortcode('psppno_media', [$this, 'handle_psppno_media']);
+        add_shortcode('psppno_term', [$this, 'handle_psppno_term']);
+        add_shortcode('psppno_site', [$this, 'handle_psppno_site']);
+        add_shortcode('psppno_user', [$this, 'handle_psppno_user']);
+        add_shortcode('psppno_update', [$this, 'handle_psppno_update']);
+        add_shortcode('psppno_order', [$this, 'handle_psppno_order']);
+        add_shortcode(
+            'publishpress_notifications_cart_subscription',
+            [$this, 'handle_psppno_cart_subscription']
+        );
+        add_shortcode('psppno_customer', [$this, 'handle_psppno_customer']);
+        add_shortcode('psppno_product', [$this, 'handle_psppno_product']);
+        add_shortcode('psppno_coupon', [$this, 'handle_psppno_coupon']);
+        add_shortcode('psppno_review', [$this, 'handle_psppno_review']);
+        add_shortcode('psppno_custom_field', [$this, 'handle_psppno_custom_field']);
+    }
+
+    /**
+     * Return general data about the event that triggered a workflow.
+     *
+     * @param array|string $attrs Shortcode attributes.
+     *
+     * @return string
+     */
+    public function handle_psppno_event($attrs)
+    {
+        return $this->handle_registered_event_shortcode($attrs, 'event', 'object_label');
+    }
+
+    /**
+     * @param array|string $attrs Shortcode attributes.
+     *
+     * @return string
+     */
+    public function handle_psppno_media($attrs)
+    {
+        return $this->handle_registered_event_shortcode($attrs, 'media', 'title');
+    }
+
+    /**
+     * @param array|string $attrs Shortcode attributes.
+     *
+     * @return string
+     */
+    public function handle_psppno_term($attrs)
+    {
+        return $this->handle_registered_event_shortcode($attrs, 'term', 'name');
+    }
+
+    /**
+     * @param array|string $attrs Shortcode attributes.
+     *
+     * @return string
+     */
+    public function handle_psppno_site($attrs)
+    {
+        return $this->handle_registered_event_shortcode($attrs, 'site', 'name');
+    }
+
+    /**
+     * @param array|string $attrs Shortcode attributes.
+     *
+     * @return string
+     */
+    public function handle_psppno_user($attrs)
+    {
+        return $this->handle_registered_event_shortcode($attrs, 'user', 'display_name');
+    }
+
+    /**
+     * @param array|string $attrs Shortcode attributes.
+     *
+     * @return string
+     */
+    public function handle_psppno_update($attrs)
+    {
+        return $this->handle_registered_event_shortcode($attrs, 'update', 'name');
+    }
+
+    /**
+     * @param array|string $attrs Shortcode attributes.
+     *
+     * @return string
+     */
+    public function handle_psppno_order($attrs)
+    {
+        return $this->handle_registered_event_shortcode($attrs, 'order', 'number');
+    }
+
+    /**
+     * @param array|string $attrs Shortcode attributes.
+     *
+     * @return string
+     */
+    public function handle_psppno_cart_subscription($attrs)
+    {
+        return $this->handle_registered_event_shortcode(
+            $attrs,
+            'cart_subscription',
+            'product_name'
+        );
+    }
+
+    /**
+     * @param array|string $attrs Shortcode attributes.
+     *
+     * @return string
+     */
+    public function handle_psppno_customer($attrs)
+    {
+        return $this->handle_registered_event_shortcode($attrs, 'customer', 'display_name');
+    }
+
+    /**
+     * @param array|string $attrs Shortcode attributes.
+     *
+     * @return string
+     */
+    public function handle_psppno_product($attrs)
+    {
+        return $this->handle_registered_event_shortcode($attrs, 'product', 'name');
+    }
+
+    /**
+     * @param array|string $attrs Shortcode attributes.
+     *
+     * @return string
+     */
+    public function handle_psppno_coupon($attrs)
+    {
+        return $this->handle_registered_event_shortcode($attrs, 'coupon', 'code');
+    }
+
+    /**
+     * @param array|string $attrs Shortcode attributes.
+     *
+     * @return string
+     */
+    public function handle_psppno_review($attrs)
+    {
+        return $this->handle_registered_event_shortcode($attrs, 'review', 'content');
+    }
+
+    /**
+     * Return and format a custom field from the event object.
+     *
+     * Examples:
+     * [psppno_custom_field key="project_status"]
+     * [psppno_custom_field key="interests" object="user" type="array"]
+     * [psppno_custom_field key="event_date" type="date" format="F j, Y"]
+     *
+     * @param array|string $attrs Shortcode attributes.
+     *
+     * @return string
+     */
+    public function handle_psppno_custom_field($attrs)
+    {
+        if (! is_array($attrs)) {
+            $attrs = empty($attrs) ? [] : [$attrs];
+        }
+
+        $positionalKey = isset($attrs[0]) && is_scalar($attrs[0])
+            ? (string) $attrs[0]
+            : '';
+        $attrs = shortcode_atts(
+            [
+                'key' => $positionalKey,
+                'object' => 'post',
+                'type' => 'text',
+                'format' => '',
+                'separator' => ', ',
+            ],
+            $attrs,
+            'psppno_custom_field'
+        );
+        $key = is_scalar($attrs['key'])
+            ? substr((string) $attrs['key'], 0, 191)
+            : '';
+
+        if ('' === $key || ! $this->is_shortcode_meta_key_allowed($key, $this->get_post())) {
+            return '';
+        }
+
+        // A field that points to a user must not reveal more than the user shortcodes do.
+        if (
+            is_scalar($attrs['type'])
+            && 'user' === sanitize_key((string) $attrs['type'])
+            && is_scalar($attrs['format'])
+            && $this->user_field_is_redacted(sanitize_key((string) $attrs['format']))
+        ) {
+            return '';
+        }
+
+        $value = Custom_Field_Value::get(
+            $attrs['object'],
+            $key,
+            (array) $this->event_args,
+            $this->cache_receiver
+        );
+        $output = Custom_Field_Value::format(
+            $value,
+            $attrs['type'],
+            $attrs['format'],
+            $attrs['separator']
+        );
+
+        /**
+         * Filters formatted custom-field shortcode output.
+         *
+         * @param string $output Formatted output.
+         * @param mixed  $value Raw metadata value.
+         * @param array  $attrs Shortcode attributes.
+         * @param array  $eventArgs Workflow event arguments.
+         */
+        return (string) apply_filters(
+            'publishpress_notifications_shortcode_custom_field',
+            $output,
+            $value,
+            $attrs,
+            (array) $this->event_args
+        );
+    }
+
+    /**
+     * Render fields from a registered event object.
+     *
+     * @param array|string $attrs Shortcode attributes.
+     * @param string       $group Event object group.
+     * @param string       $defaultField Field used when no attribute is supplied.
+     *
+     * @return string
+     */
+    private function handle_registered_event_shortcode($attrs, $group, $defaultField)
+    {
+        if (! is_array($attrs)) {
+            $attrs = empty($attrs) ? [] : [$attrs];
+        }
+        if (empty($attrs)) {
+            $attrs[] = $defaultField;
+        }
+
+        $separator = isset($attrs['separator'])
+            ? (string) $attrs['separator']
+            : ', ';
+        $values = [];
+
+        foreach ($attrs as $index => $field) {
+            if ('separator' === $index || ! is_scalar($field)) {
+                continue;
+            }
+
+            if ($this->event_field_is_redacted($group, sanitize_key((string) $field))) {
+                continue;
+            }
+
+            $value = Event_Data::get_field(
+                (array) $this->event_args,
+                $group,
+                (string) $field
+            );
+            if ('' !== $value) {
+                $values[] = $value;
+            }
+        }
+
+        return implode($separator, $values);
+    }
+
+    /**
+     * Return details about the custom-field change that triggered a workflow.
+     *
+     * Accepted attributes:
+     *   - key
+     *   - old_value
+     *   - new_value
+     *   - change_type
+     *   - separator
+     *
+     * [psppno_meta key]
+     * [psppno_meta old_value new_value separator=" → "]
+     *
+     * @param array|string $attrs Shortcode attributes.
+     *
+     * @return string
+     */
+    public function handle_psppno_meta($attrs)
+    {
+        if (! is_array($attrs)) {
+            $attrs = empty($attrs) ? [] : [$attrs];
+        }
+
+        if (empty($attrs)) {
+            $attrs[] = 'new_value';
+        }
+
+        $separator = isset($attrs['separator'])
+            ? (string) $attrs['separator']
+            : ', ';
+        $params = isset($this->event_args['params'])
+            ? (array) $this->event_args['params']
+            : [];
+        $fieldMap = [
+            'key' => 'meta_key',
+            'old_value' => 'meta_old_value',
+            'new_value' => 'meta_new_value',
+            'change_type' => 'meta_change_type',
+        ];
+        $values = [];
+
+        foreach ($attrs as $index => $field) {
+            if ('separator' === $index) {
+                continue;
+            }
+
+            if (! is_scalar($field)) {
+                continue;
+            }
+
+            $field = sanitize_key((string) $field);
+            if (! isset($fieldMap[$field])) {
+                continue;
+            }
+
+            $eventField = $fieldMap[$field];
+
+            if (in_array($field, ['old_value', 'new_value'], true)) {
+                $metaKey = isset($params['meta_key']) && is_scalar($params['meta_key'])
+                    ? (string) $params['meta_key']
+                    : '';
+
+                if (! $this->is_shortcode_meta_key_allowed($metaKey, $this->get_post())) {
+                    continue;
+                }
+            }
+
+            $value = isset($params[$eventField]) ? $params[$eventField] : '';
+            $values[] = apply_filters(
+                'publishpress_notifications_shortcode_meta_data',
+                Custom_Field_Comparator::normalize_value($value),
+                $field,
+                $params,
+                $attrs
+            );
+        }
+
+        return implode($separator, $values);
     }
 
     /**
@@ -139,6 +492,10 @@ class Shortcodes
      */
     protected function get_user_data($user, $attrs)
     {
+        if (! is_object($user)) {
+            return '';
+        }
+
         if (!is_array($attrs)) {
             if (!empty($attrs)) {
                 $attrs[] = $attrs;
@@ -218,13 +575,14 @@ class Shortcodes
                 break;
 
             default:
-                if ($custom = apply_filters(
+                $custom = apply_filters(
                     'publishpress_notif_shortcode_user_data',
                     false,
                     $field,
                     $user,
                     $attrs
-                )) {
+                );
+                if ($custom) {
                     $result = $custom;
                 }
                 break;
@@ -273,6 +631,33 @@ class Shortcodes
         }
 
         return !$this->workflow_editor_can_list_users();
+    }
+
+    /**
+     * Whether an event shortcode would print private details of a person.
+     *
+     * @param string $group Event shortcode group.
+     * @param string $field Requested field.
+     *
+     * @return bool
+     */
+    private function event_field_is_redacted($group, $field)
+    {
+        if (in_array($group, ['user', 'customer'], true)) {
+            return in_array($field, ['ip_address', 'attempted_login'], true)
+                ? ! $this->workflow_editor_can_list_users()
+                : $this->user_field_is_redacted($field);
+        }
+
+        $privateFields = [
+            'order' => ['billing_email', 'billing_phone'],
+            'cart_subscription' => ['customer_email'],
+            'review' => ['author_email'],
+        ];
+
+        return isset($privateFields[$group])
+            && in_array($field, $privateFields[$group], true)
+            && ! $this->workflow_editor_can_list_users();
     }
 
     /**
@@ -441,7 +826,11 @@ class Shortcodes
      */
     protected function get_post()
     {
-        return get_post($this->event_args['params']['post_id']);
+        $postId = isset($this->event_args['params']['post_id'])
+            ? absint($this->event_args['params']['post_id'])
+            : 0;
+
+        return $postId ? get_post($postId) : null;
     }
 
     /**
@@ -590,6 +979,7 @@ class Shortcodes
                 $user_field = $field_map[$field];
                 $data       = $author_data->{$user_field};
 
+                // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Planner-compatible public hook kept for backward compatibility.
                 $result = apply_filters('pp_get_author_data', $data, $field, $post);
 
                 if ($this->user_field_is_redacted($gate_map[$field])) {
@@ -712,13 +1102,14 @@ class Shortcodes
                         }
                     }
                 } else {
-                    if ($custom = apply_filters(
+                    $custom = apply_filters(
                         'publishpress_notif_shortcode_post_data',
                         false,
                         $field,
                         $post,
                         $attrs
-                    )) {
+                    );
+                    if ($custom) {
                         $result = $custom;
                     }
                 }
@@ -751,13 +1142,14 @@ class Shortcodes
                 break;
 
             default:
-                if ($custom = apply_filters(
+                $custom = apply_filters(
                     'publishpress_notif_shortcode_term_data',
                     false,
                     $field,
                     $term,
                     $attrs
-                )) {
+                );
+                if ($custom) {
                     $result = $custom;
                 }
         }
@@ -818,6 +1210,63 @@ class Shortcodes
         }
 
         return implode($attrs['separator'], $info);
+    }
+
+    /**
+     * Return data from the standard comment that triggered the workflow.
+     *
+     * [psppno_comment content]
+     *
+     * @param array $attrs Requested comment fields.
+     *
+     * @return string
+     */
+    public function handle_psppno_comment($attrs)
+    {
+        if (empty($attrs)) {
+            $attrs = ['content'];
+        }
+
+        if (! isset($attrs['separator'])) {
+            $attrs['separator'] = ', ';
+        }
+
+        $commentId = isset($this->event_args['params']['comment_id'])
+            ? absint($this->event_args['params']['comment_id'])
+            : 0;
+        $comment = get_comment($commentId);
+
+        if (! $comment instanceof \WP_Comment) {
+            return '';
+        }
+
+        return $this->parse_comment($comment, $attrs);
+    }
+
+    /**
+     * Return data from the WordPress Note that triggered the workflow.
+     *
+     * [psppno_note content]
+     *
+     * @param array $attrs Requested Note fields.
+     *
+     * @return string
+     */
+    public function handle_psppno_note($attrs)
+    {
+        $commentId = isset($this->event_args['params']['comment_id'])
+            ? absint($this->event_args['params']['comment_id'])
+            : 0;
+        $comment = get_comment($commentId);
+
+        if (
+            ! $comment instanceof \WP_Comment
+            || 'note' !== (string) $comment->comment_type
+        ) {
+            return '';
+        }
+
+        return $this->handle_psppno_comment($attrs);
     }
 
     /**
@@ -894,9 +1343,13 @@ class Shortcodes
         return '';
     }
 
-    private function parse_comment($comment, $attrs) {
+    private function parse_comment($comment, $attrs)
+    {
         // Get the post's info
         $info = [];
+        $parentComment = (int) $comment->comment_parent > 0
+            ? get_comment($comment->comment_parent)
+            : null;
 
         foreach ($attrs as $index => $item) {
             switch ($item) {
@@ -944,6 +1397,58 @@ class Shortcodes
                     $info[] = $comment->comment_date;
                     break;
 
+                case 'status':
+                    $info[] = wp_get_comment_status($comment);
+                    break;
+
+                case 'type':
+                    $info[] = '' !== $comment->comment_type
+                        ? $comment->comment_type
+                        : 'comment';
+                    break;
+
+                case 'parent_id':
+                    $info[] = (int) $comment->comment_parent;
+                    break;
+
+                case 'parent_author':
+                    if ($parentComment instanceof \WP_Comment) {
+                        $info[] = $parentComment->comment_author;
+                    }
+                    break;
+
+                case 'parent_author_email':
+                    if ($parentComment instanceof \WP_Comment && $this->workflow_editor_can_list_users()) {
+                        $info[] = $parentComment->comment_author_email;
+                    }
+                    break;
+
+                case 'parent_content':
+                    if ($parentComment instanceof \WP_Comment) {
+                        $info[] = $parentComment->comment_content;
+                    }
+                    break;
+
+                case 'permalink':
+                    $info[] = 'note' === (string) $comment->comment_type
+                        ? admin_url(
+                            'post.php?post='
+                            . absint($comment->comment_post_ID)
+                            . '&action=edit'
+                        )
+                        : get_comment_link($comment);
+                    break;
+
+                case 'edit_link':
+                    $info[] = 'note' === (string) $comment->comment_type
+                        ? admin_url(
+                            'post.php?post='
+                            . absint($comment->comment_post_ID)
+                            . '&action=edit'
+                        )
+                        : get_edit_comment_link($comment->comment_ID);
+                    break;
+
                 default:
                     break;
             }
@@ -969,8 +1474,24 @@ class Shortcodes
         remove_shortcode('psppno_actor');
         remove_shortcode('psppno_post');
         remove_shortcode('psppno_workflow');
+        remove_shortcode('psppno_comment');
+        remove_shortcode('psppno_note');
         remove_shortcode('psppno_edcomment');
+        remove_shortcode('psppno_meta');
         remove_shortcode('psppno_receiver');
+        remove_shortcode('psppno_event');
+        remove_shortcode('psppno_media');
+        remove_shortcode('psppno_term');
+        remove_shortcode('psppno_site');
+        remove_shortcode('psppno_user');
+        remove_shortcode('psppno_update');
+        remove_shortcode('psppno_order');
+        remove_shortcode('publishpress_notifications_cart_subscription');
+        remove_shortcode('psppno_customer');
+        remove_shortcode('psppno_product');
+        remove_shortcode('psppno_coupon');
+        remove_shortcode('psppno_review');
+        remove_shortcode('psppno_custom_field');
 
         $this->cleanup();
     }
@@ -1022,7 +1543,7 @@ class Shortcodes
      * Notifications setting or publishpress_notif_shortcode_meta_keys.
      *
      * @param string  $meta_key
-     * @param WP_Post $post
+     * @param WP_Post|null $post
      *
      * @return bool
      */

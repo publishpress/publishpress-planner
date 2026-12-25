@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Receiver;
 
+defined('ABSPATH') || exit;
+
 use PublishPress\Legacy\Util;
 use PublishPress\Notifications\Traits\Dependency_Injector;
 use WP_Post;
@@ -27,7 +29,7 @@ class Follower extends Simple_Checkbox implements Receiver_Interface
     public function __construct()
     {
         $this->name        = 'follower';
-        $this->label       = __('Users who selected "Notify me" for the content', 'publishpress');
+        $this->label       = __('Users following the content', 'publishpress');
         $this->option_name = 'receiver_follower';
 
         parent::__construct();
@@ -48,7 +50,9 @@ class Follower extends Simple_Checkbox implements Receiver_Interface
 
         // If checked, add the authors to the list of receivers
         if ($this->is_selected($workflow->ID)) {
-            $post_id = $args['params']['post_id'];
+            $post_id = isset($args['params']['post_id'])
+                ? absint($args['params']['post_id'])
+                : 0;
 
             if (empty($post_id)) {
                 return $receivers;
@@ -108,6 +112,7 @@ class Follower extends Simple_Checkbox implements Receiver_Interface
                                     'receiver' => $user->ID,
                                     'group'    => self::META_VALUE,
                                     'subgroup' => sprintf(
+                                        /* translators: %s: role slug. */
                                         __('role:%s', 'publishpress'),
                                         ' ' . $role
                                     )
@@ -121,23 +126,25 @@ class Follower extends Simple_Checkbox implements Receiver_Interface
             // Extract users from groups.
             if (!empty($groups) && class_exists('PublishPress\Permissions\API')) {
                 foreach ((array)$groups as $group_term_slug) {
-                    if (0 === strpos($group_term_slug, 'group-')) {
-                        $group_id = str_replace('group-', '', $group_term_slug);
+                    if (0 !== strpos($group_term_slug, 'group-')) {
+                        continue;
                     }
+                    $group_id = str_replace('group-', '', $group_term_slug);
 
-                    if ($group = \PublishPress\Permissions\API::getGroup($group_id)) {
-                        if ($group_users = \PublishPress\Permissions\API::getGroupMembers($group_id, 'pp_group')) {
-                            foreach ($group_users as $user) {
-                                $followers[] = [
-                                    'receiver' => $user->ID,
-                                    'group'    => self::META_VALUE,
-                                    'subgroup' => sprintf(
-                                        __('group %d: %s', 'publishpress'),
-                                        $group_id,
-                                        $group->name
-                                    )
-                                ];
-                            }
+                    $group = \PublishPress\Permissions\API::getGroup($group_id);
+                    $group_users = \PublishPress\Permissions\API::getGroupMembers($group_id, 'pp_group');
+                    if ($group && $group_users) {
+                        foreach ($group_users as $user) {
+                            $followers[] = [
+                                'receiver' => $user->ID,
+                                'group'    => self::META_VALUE,
+                                'subgroup' => sprintf(
+                                    /* translators: 1: group ID, 2: group name. */
+                                    __('group %1$d: %2$s', 'publishpress'),
+                                    $group_id,
+                                    $group->name
+                                )
+                            ];
                         }
                     }
                 }
@@ -210,7 +217,7 @@ class Follower extends Simple_Checkbox implements Receiver_Interface
     public function filter_receivers_column_value($values, $post_id)
     {
         if ($this->is_selected($post_id)) {
-            $values[] = __('"Notify me"', 'publishpress');
+            $values[] = __('Following', 'publishpress');
         }
 
         return $values;

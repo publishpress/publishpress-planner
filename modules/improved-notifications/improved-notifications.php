@@ -1,4 +1,6 @@
 <?php
+defined('ABSPATH') || exit;
+
 /**
  * @package PublishPress
  * @author  PublishPress
@@ -33,15 +35,20 @@ use PublishPress\Notifications\Traits\Dependency_Injector;
 use PublishPress\Notifications\Traits\PublishPress_Module;
 use PublishPress\Notifications\Workflow\Step\Action\Notification as Notification;
 use PublishPress\Notifications\Workflow\Step\Content\Main as Content_Main;
+use PublishPress\Notifications\Workflow\Step\Event\Comment_Added;
+use PublishPress\Notifications\Workflow\Step\Event\Comment_Approved;
+use PublishPress\Notifications\Workflow\Step\Event\Comment_Awaiting_Moderation;
+use PublishPress\Notifications\Workflow\Step\Event\Comment_Reply;
 use PublishPress\Notifications\Workflow\Step\Event\Editorial_Comment as Event_Editorial_Comment;
 use PublishPress\Notifications\Workflow\Step\Event\Filter\Post_Status as Filter_Post_Status;
+use PublishPress\Notifications\Workflow\Step\Event\Note_Added;
+use PublishPress\Notifications\Workflow\Step\Event\Post_Meta_Change;
 use PublishPress\Notifications\Workflow\Step\Event\Post_StatusTransition;
 use PublishPress\Notifications\Workflow\Step\Event\Post_TaxonomyUpdate;
 use PublishPress\Notifications\Workflow\Step\Event\Post_Update;
 use PublishPress\Notifications\Workflow\Step\Event_Content\Filter\Post_Type as Post_Type_Filter;
 use PublishPress\Notifications\Workflow\Step\Event_Content\Post_Type;
 use PublishPress\Notifications\Workflow\Step\Receiver\Site_Admin as Receiver_Site_Admin;
-use PublishPress\NotificationsLog\NotificationsLogHandler;
 
 if (! class_exists('PP_Improved_Notifications')) {
     /**
@@ -87,6 +94,41 @@ if (! class_exists('PP_Improved_Notifications')) {
         protected $stored_defaults;
 
         /**
+         * Comment events already dispatched during the current request.
+         *
+         * @var array
+         */
+        private $triggered_standard_comment_events = [];
+
+        /**
+         * Note events already dispatched during the current request.
+         *
+         * @var array
+         */
+        private $triggered_note_events = [];
+
+        /**
+         * Original values captured before post metadata updates.
+         *
+         * @var array
+         */
+        private $pending_post_meta_updates = [];
+
+        /**
+         * Original values captured before post metadata deletions.
+         *
+         * @var array
+         */
+        private $pending_post_meta_deletions = [];
+
+        /**
+         * Custom-field events already dispatched during the current request.
+         *
+         * @var array
+         */
+        private $triggered_custom_field_events = [];
+
+        /**
          * Construct the Notifications class
          */
         public function __construct()
@@ -110,6 +152,7 @@ if (! class_exists('PP_Improved_Notifications')) {
                     'post_types' => ['post'],
                     'default_channels' => apply_filters('psppno_filter_default_notification_channel', 'email'),
                     'duplicated_notification_threshold' => Notification::DEFAULT_DUPLICATED_NOTIFICATION_THRESHOLD_IN_MINUTES,
+                    'workflow_revisions_enabled' => 'off',
                 ],
                 'notification_options' => true,
                 'autoload' => false,
@@ -172,6 +215,41 @@ if (! class_exists('PP_Improved_Notifications')) {
             // Add action to intercep new editorial comments
             add_action('pp_post_insert_editorial_comment', [$this, 'action_editorial_comment'], 999, 3);
 
+            add_action(
+                'wp_insert_comment',
+                [$this, 'action_standard_comment_inserted'],
+                999,
+                2
+            );
+            add_action(
+                'transition_comment_status',
+                [$this, 'action_standard_comment_status_changed'],
+                999,
+                3
+            );
+            add_action(
+                'rest_after_insert_comment',
+                [$this, 'action_note_inserted_via_rest'],
+                20,
+                3
+            );
+
+            add_filter(
+                'update_post_metadata',
+                [$this, 'capture_post_meta_before_update'],
+                999,
+                5
+            );
+            add_filter(
+                'delete_post_metadata',
+                [$this, 'capture_post_meta_before_delete'],
+                999,
+                5
+            );
+            add_action('added_post_meta', [$this, 'action_post_meta_added'], 10, 4);
+            add_action('updated_post_meta', [$this, 'action_post_meta_updated'], 10, 4);
+            add_action('deleted_post_meta', [$this, 'action_post_meta_deleted'], 10, 4);
+
             // Add action to intercep taxonomy term update
             add_action('set_object_terms', [$this, 'action_post_taxonomy_update'], 999, 4);
 
@@ -190,6 +268,24 @@ if (! class_exists('PP_Improved_Notifications')) {
             add_filter('publishpress_notifications_stop_sync_notifications', [$this, 'should_stop_notification'], 10,2);
             // Prevent notification schedule if even args is not array
             add_filter('publishpress_notifications_schedule_notification', [$this, 'should_schedule_notification'], 10,2);
+        }
+
+        /**
+         * Return all post types that can be used by notification workflows.
+         *
+         * Attachments are deliberately included so media upload and update
+         * events can use the existing post-type and taxonomy filter pipeline.
+         *
+         * @param object|null $module Module instance.
+         *
+         * @return array<string, string>
+         */
+        public function get_all_post_types($module = null)
+        {
+            $postTypes = parent::get_all_post_types($module);
+            $postTypes['attachment'] = __('Media', 'publishpress');
+
+            return $postTypes;
         }
 
         /**
@@ -261,6 +357,15 @@ if (! class_exists('PP_Improved_Notifications')) {
             );
 
             add_settings_field(
+                'workflow_revisions_enabled',
+                __('Workflow history:', 'publishpress'),
+                [$this, 'settings_workflow_revisions_option'],
+                $this->module->options_group_name,
+                $this->module->options_group_name . '_general',
+                ['class' => 'publishpress-notifications-workflow-revisions-setting']
+            );
+
+            add_settings_field(
                 'default_channels',
                 __('Default notification channels:', 'publishpress'),
                 [$this, 'settings_default_channels_option'],
@@ -285,7 +390,7 @@ if (! class_exists('PP_Improved_Notifications')) {
 
             $query_args = [
                 'post_type' => 'psppnotif_workflow',
-                'meta_query' => [
+                'meta_query' => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- workflows are a small, plugin-owned post type and their settings are stored as post meta
                     [
                         'key' => '_psppno_is_default_workflow',
                         'value' => '1',
@@ -324,7 +429,7 @@ if (! class_exists('PP_Improved_Notifications')) {
 
                 } else {
                     if (!empty($args['check_default_workflow_name'])) {
-                        $default_workflow_name = get_post_meta($post_id, '_psp_default_workflow_name', true);
+                        $default_workflow_name = get_metadata('post', $post_id, '_psp_default_workflow_name', true);
                     } else {
                         $default_workflow_name = '';
                     }
@@ -536,53 +641,50 @@ if (! class_exists('PP_Improved_Notifications')) {
 
             $default_workflows = ['existing-post-is-updated', 'new-post-is-created-in-draft-status', 'new-post-is-published', 'notify-on-editorial-comments'];
 
+            $name_conditions = [];
+            $query_values = ['psppnotif_workflow'];
             foreach ($default_workflows as $default_workflow_name) {
-                // If duplicates exist, they will have the standard post_name numerically suffixed with "-#"
-                // It is also possible that after duplication, the original workflow was manually deleted. In that case, subsequent duplicates will use the original post_name, then the next available "-#" suffix.
-                // The decision was made to keep the oldest existing default workflow, even if it has a suffixed post_name. If this is not the copy the user wants deactivated, they can restore it from Trash.
-                
-                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-                $posts = $wpdb->get_results(
-                    $wpdb->prepare(
-                        "SELECT ID, post_name FROM $wpdb->posts WHERE post_type = %s AND post_status = 'publish' AND (post_name = %s OR post_name LIKE %s) ORDER BY ID ASC",
-                        'psppnotif_workflow',
-                        $default_workflow_name,
-                        $wpdb->esc_like($default_workflow_name) . '-%'
-                    )
-                );
+                $name_conditions[] = '(post_name = %s OR post_name LIKE %s)';
+                $query_values[] = $default_workflow_name;
+                $query_values[] = $wpdb->esc_like($default_workflow_name) . '-%';
+            }
 
-                // Query results are ordered by ID ascending, and we are keeping the first-created instance of each default Notification Workflow.
-                $first_pass = true;
+            $name_sql = implode(' OR ', $name_conditions);
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+            $posts = $wpdb->get_results(
+                $wpdb->prepare(
+                    "SELECT ID, post_name FROM $wpdb->posts WHERE post_type = %s AND post_status = 'publish' AND ($name_sql) ORDER BY ID ASC", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table and condition fragments are fixed; values use placeholders.
+                    $query_values
+                )
+            );
 
-                foreach ($posts as $row) {
-                    if (strlen($row->post_name) > $default_workflow_name) {
-                        // Since the DB query's LIKE clause is not a regular expression ensuring numeric-only matches, disregard false matches now.
-                        $str_suffix = substr($post->post_name, strlen($default_workflow_name) + 1);
-
-                        if (!is_numeric($str_suffix)) {
-                            continue;
-                        }
-                    }
-                    
-                    if ($first_pass) {
-                        $first_pass = false;
+            $kept_workflows = [];
+            foreach ($posts as $row) {
+                foreach ($default_workflows as $default_workflow_name) {
+                    if ($row->post_name !== $default_workflow_name
+                        && 0 !== strpos($row->post_name, $default_workflow_name . '-')) {
                         continue;
                     }
 
-                    $trash_post_ids []= $row->ID;
+                    $suffix = substr($row->post_name, strlen($default_workflow_name));
+                    if ('' !== $suffix && 1 !== preg_match('/^-[0-9]+$/', $suffix)) {
+                        continue;
+                    }
+
+                    if (isset($kept_workflows[$default_workflow_name])) {
+                        $trash_post_ids[] = $row->ID;
+                    } else {
+                        $kept_workflows[$default_workflow_name] = $row->ID;
+                    }
+                    break;
                 }
             }
 
             if ($trash_post_ids) {
                 $ids = array_map('intval', $trash_post_ids);
 
-                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-                $wpdb->query(
-                    $wpdb->prepare(
-                        "UPDATE {$wpdb->posts} SET post_status = 'trash' WHERE post_type = %s AND ID IN (" . implode(',', array_fill(0, count($ids), '%d')) . ')',
-                        array_merge(array('psppnotif_workflow'), $ids)
-                    )
-                );
+                // Bulk status change of this plugin's own workflows; the post cache is cleaned below.
+                $wpdb->query($wpdb->prepare("UPDATE {$wpdb->posts} SET post_status = 'trash' WHERE post_type = %s AND ID IN (" . implode(',', array_fill(0, count($ids), '%d')) . ')', array_merge(['psppnotif_workflow'], $ids))); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- One placeholder is generated for each ID.
 
                 foreach ($trash_post_ids as $post_id) {
                     clean_post_cache($post_id);
@@ -664,7 +766,17 @@ if (! class_exists('PP_Improved_Notifications')) {
          */
         public function get_default_channel_choices(): array
         {
-            return apply_filters('psppno_filter_channels_user_profile', []);
+            $channels = (array) apply_filters('psppno_filter_channels_user_profile', []);
+
+            // Site-wide channels, such as webhooks, belong here even though they are not
+            // offered as a personal choice on a user's profile.
+            foreach ((array) apply_filters('psppno_filter_channels', []) as $channel) {
+                if (! empty($channel->site_wide_only)) {
+                    $channels[] = $channel;
+                }
+            }
+
+            return $channels;
         }
 
         /**
@@ -682,6 +794,31 @@ if (! class_exists('PP_Improved_Notifications')) {
         }
 
         /**
+         * Render the workflow revision-history setting.
+         */
+        public function settings_workflow_revisions_option()
+        {
+            $enabled = isset($this->module->options->workflow_revisions_enabled)
+                && 'on' === $this->module->options->workflow_revisions_enabled;
+            ?>
+            <label for="publishpress-notifications-workflow-revisions-enabled">
+                <input
+                    type="checkbox"
+                    id="publishpress-notifications-workflow-revisions-enabled"
+                    name="<?php echo esc_attr($this->module->options_group_name); ?>[workflow_revisions_enabled]"
+                    value="on"
+                    <?php checked($enabled); ?>
+                >
+                <?php esc_html_e('Save workflow history', 'publishpress'); ?>
+            </label>
+            <div style="max-width: 300px;">
+                <p><?php esc_html_e('Save up to 50 versions of each workflow. Compare changes and restore an earlier setup.', 'publishpress'); ?></p>
+                <p><?php esc_html_e('Turn this off to stop saving new versions. Versions already saved remain available.', 'publishpress'); ?></p>
+            </div>
+            <?php
+        }
+
+        /**
          * Returns true if we found any default workflow
          *
          * @return Bool
@@ -690,7 +827,7 @@ if (! class_exists('PP_Improved_Notifications')) {
         {
             $query_args = [
                 'post_type' => 'psppnotif_workflow',
-                'meta_query' => [
+                'meta_query' => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- workflows are a small, plugin-owned post type and their settings are stored as post meta
                     [
                         'key' => static::META_KEY_IS_DEFAULT_WORKFLOW,
                         'value' => '1',
@@ -766,7 +903,7 @@ if (! class_exists('PP_Improved_Notifications')) {
                 if (! empty($workflows)) {
                     foreach ($workflows as $workflow) {
                         // Get the user list
-                        $meta = get_post_meta($workflow->ID, '_psppno_touser');
+                        $meta = get_metadata('post', $workflow->ID, '_psppno_touser', false);
                         if (! empty($meta)) {
                             delete_post_meta($workflow->ID, '_psppno_touserlist');
 
@@ -779,7 +916,7 @@ if (! class_exists('PP_Improved_Notifications')) {
                         }
 
                         // Get the user group list
-                        $meta = get_post_meta($workflow->ID, '_psppno_togroup');
+                        $meta = get_metadata('post', $workflow->ID, '_psppno_togroup', false);
                         if (! empty($meta)) {
                             delete_post_meta($workflow->ID, '_psppno_togrouplist');
 
@@ -942,6 +1079,252 @@ if (! class_exists('PP_Improved_Notifications')) {
         }
 
         /**
+         * Capture the current field value before WordPress updates it.
+         *
+         * @param mixed  $check Short-circuit value from earlier filters.
+         * @param int    $postId Post ID.
+         * @param string $metaKey Metadata key.
+         * @param mixed  $metaValue New value.
+         * @param mixed  $previousValue Value used to limit matching rows.
+         *
+         * @return mixed
+         */
+        public function capture_post_meta_before_update(
+            $check,
+            $postId,
+            $metaKey,
+            $metaValue,
+            $previousValue
+        ) {
+            if (null !== $check || ! $this->can_track_custom_field_change($postId, $metaKey)) {
+                return $check;
+            }
+
+            $this->pending_post_meta_updates[
+                $this->get_custom_field_cache_key($postId, $metaKey)
+            ] = get_post_meta($postId, $metaKey, true);
+
+            return $check;
+        }
+
+        /**
+         * Capture the current field value before WordPress deletes it.
+         *
+         * @param mixed  $check Short-circuit value from earlier filters.
+         * @param int    $postId Post ID.
+         * @param string $metaKey Metadata key.
+         * @param mixed  $metaValue Specific value being deleted.
+         * @param bool   $deleteAll Whether matching metadata on all posts is deleted.
+         *
+         * @return mixed
+         */
+        public function capture_post_meta_before_delete(
+            $check,
+            $postId,
+            $metaKey,
+            $metaValue,
+            $deleteAll
+        ) {
+            if (null !== $check || ! $this->can_track_custom_field_change($postId, $metaKey)) {
+                return $check;
+            }
+
+            $values = get_post_meta($postId, $metaKey, false);
+            $oldValue = 1 === count($values) ? reset($values) : $values;
+            $this->pending_post_meta_deletions[
+                $this->get_custom_field_cache_key($postId, $metaKey)
+            ] = $oldValue;
+
+            return $check;
+        }
+
+        /**
+         * Trigger workflows when a custom field is added.
+         *
+         * @param int    $metaId Metadata row ID.
+         * @param int    $postId Post ID.
+         * @param string $metaKey Metadata key.
+         * @param mixed  $metaValue Added value.
+         */
+        public function action_post_meta_added($metaId, $postId, $metaKey, $metaValue)
+        {
+            $this->trigger_custom_field_workflow(
+                $postId,
+                $metaKey,
+                'added',
+                '',
+                $metaValue
+            );
+        }
+
+        /**
+         * Trigger workflows when a custom field is updated.
+         *
+         * @param int    $metaId Metadata row ID.
+         * @param int    $postId Post ID.
+         * @param string $metaKey Metadata key.
+         * @param mixed  $metaValue New value.
+         */
+        public function action_post_meta_updated($metaId, $postId, $metaKey, $metaValue)
+        {
+            $cacheKey = $this->get_custom_field_cache_key($postId, $metaKey);
+            $oldValue = array_key_exists($cacheKey, $this->pending_post_meta_updates)
+                ? $this->pending_post_meta_updates[$cacheKey]
+                : '';
+            unset($this->pending_post_meta_updates[$cacheKey]);
+
+            $this->trigger_custom_field_workflow(
+                $postId,
+                $metaKey,
+                'updated',
+                $oldValue,
+                $metaValue
+            );
+        }
+
+        /**
+         * Trigger workflows when a custom field is deleted.
+         *
+         * @param array  $metaIds Deleted metadata row IDs.
+         * @param int    $postId Post ID.
+         * @param string $metaKey Metadata key.
+         * @param mixed  $metaValue Value supplied to the delete operation.
+         */
+        public function action_post_meta_deleted($metaIds, $postId, $metaKey, $metaValue)
+        {
+            $cacheKey = $this->get_custom_field_cache_key($postId, $metaKey);
+            $oldValue = array_key_exists($cacheKey, $this->pending_post_meta_deletions)
+                ? $this->pending_post_meta_deletions[$cacheKey]
+                : $metaValue;
+            unset($this->pending_post_meta_deletions[$cacheKey]);
+
+            $this->trigger_custom_field_workflow(
+                $postId,
+                $metaKey,
+                'deleted',
+                $oldValue,
+                ''
+            );
+        }
+
+        /**
+         * Dispatch a custom-field event to matching workflows.
+         *
+         * @param int    $postId Post ID.
+         * @param string $metaKey Metadata key.
+         * @param string $changeType Added, updated, or deleted.
+         * @param mixed  $oldValue Previous value.
+         * @param mixed  $newValue New value.
+         */
+        private function trigger_custom_field_workflow(
+            $postId,
+            $metaKey,
+            $changeType,
+            $oldValue,
+            $newValue
+        ) {
+            if (! $this->can_track_custom_field_change($postId, $metaKey)) {
+                return;
+            }
+
+            $post = get_post($postId);
+            $signature = md5(
+                absint($postId)
+                . '|' . (string) $metaKey
+                . '|' . sanitize_key($changeType)
+                . '|' . maybe_serialize($oldValue)
+                . '|' . maybe_serialize($newValue)
+            );
+            if (isset($this->triggered_custom_field_events[$signature])) {
+                return;
+            }
+
+            /**
+             * Filter whether a post custom-field change should run workflows.
+             *
+             * @param bool     $shouldTrigger Whether workflows should run.
+             * @param \WP_Post $post Parent post.
+             * @param string   $metaKey Metadata key.
+             * @param string   $changeType Added, updated, or deleted.
+             * @param mixed    $oldValue Previous value.
+             * @param mixed    $newValue New value.
+             */
+            if (! apply_filters(
+                'publishpress_notifications_do_post_meta_change',
+                true,
+                $post,
+                $metaKey,
+                $changeType,
+                $oldValue,
+                $newValue
+            )) {
+                return;
+            }
+
+            $this->triggered_custom_field_events[$signature] = true;
+            do_action(
+                'publishpress_notifications_trigger_workflows',
+                [
+                    'event' => Post_Meta_Change::EVENT_NAME,
+                    'event_key' => Post_Meta_Change::META_KEY_SELECTED,
+                    'user_id' => get_current_user_id(),
+                    'params' => [
+                        'post_id' => (int) $post->ID,
+                        'meta_key' => (string) $metaKey, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- event parameter, not a query argument
+                        'meta_change_type' => sanitize_key($changeType),
+                        'meta_old_value' => $oldValue,
+                        'meta_new_value' => $newValue,
+                    ],
+                ]
+            );
+        }
+
+        /**
+         * Check whether a post metadata change is eligible for workflows.
+         *
+         * @param int    $postId Post ID.
+         * @param string $metaKey Metadata key.
+         *
+         * @return bool
+         */
+        private function can_track_custom_field_change($postId, $metaKey)
+        {
+            $postId = absint($postId);
+            $metaKey = is_scalar($metaKey) ? (string) $metaKey : '';
+
+            if ($postId < 1 || '' === $metaKey) {
+                return false;
+            }
+
+            if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
+                return false;
+            }
+
+            if (wp_is_post_revision($postId) || wp_is_post_autosave($postId)) {
+                return false;
+            }
+
+            $post = get_post($postId);
+
+            return $post instanceof WP_Post
+                && PUBLISHPRESS_NOTIF_POST_TYPE_WORKFLOW !== $post->post_type
+                && $this->is_supported_post_type($post->post_type);
+        }
+
+        /**
+         * Build a request-local cache key for an object and metadata key.
+         *
+         * @param int    $postId Post ID.
+         * @param string $metaKey Metadata key.
+         *
+         * @return string
+         */
+        private function get_custom_field_cache_key($postId, $metaKey)
+        {
+            return absint($postId) . ':' . md5((string) $metaKey);
+        }
+
+        /**
          * Action called on taxonomy term update. Used to trigger the
          * controller of workflows to filter and execute them.
          *
@@ -1007,6 +1390,308 @@ if (! class_exists('PP_Improved_Notifications')) {
         }
 
         /**
+         * Trigger workflows after a standard comment is inserted.
+         *
+         * Approved comments trigger the added event and, when applicable, the
+         * reply event. Unapproved comments trigger the moderation event.
+         *
+         * @param int        $commentId Comment ID.
+         * @param WP_Comment $comment Comment object.
+         *
+         * @return void
+         */
+        public function action_standard_comment_inserted($commentId, $comment)
+        {
+            if (
+                ! $this->is_standard_comment($comment)
+                || absint($commentId) !== (int) $comment->comment_ID
+            ) {
+                return;
+            }
+
+            $commentApproved = $comment->comment_approved;
+            if ($this->is_comment_approved($commentApproved)) {
+                $this->trigger_standard_comment_workflow(
+                    Comment_Added::EVENT_NAME,
+                    Comment_Added::META_KEY_SELECTED,
+                    $comment,
+                    (int) $comment->user_id
+                );
+
+                if ((int) $comment->comment_parent > 0) {
+                    $this->trigger_standard_comment_workflow(
+                        Comment_Reply::EVENT_NAME,
+                        Comment_Reply::META_KEY_SELECTED,
+                        $comment,
+                        (int) $comment->user_id
+                    );
+                }
+            } elseif ($this->is_comment_pending($commentApproved)) {
+                $this->trigger_standard_comment_workflow(
+                    Comment_Awaiting_Moderation::EVENT_NAME,
+                    Comment_Awaiting_Moderation::META_KEY_SELECTED,
+                    $comment,
+                    (int) $comment->user_id
+                );
+            }
+        }
+
+        /**
+         * Trigger workflows when a standard comment becomes approved.
+         *
+         * @param string     $newStatus New comment status.
+         * @param string     $oldStatus Previous comment status.
+         * @param WP_Comment $comment Comment object.
+         *
+         * @return void
+         */
+        public function action_standard_comment_status_changed($newStatus, $oldStatus, $comment)
+        {
+            if (
+                ! $this->is_standard_comment($comment)
+                || ! $this->is_comment_approved($newStatus)
+                || $this->is_comment_approved($oldStatus)
+            ) {
+                return;
+            }
+
+            $actorId = get_current_user_id();
+            $this->trigger_standard_comment_workflow(
+                Comment_Approved::EVENT_NAME,
+                Comment_Approved::META_KEY_SELECTED,
+                $comment,
+                $actorId,
+                $oldStatus,
+                $newStatus
+            );
+            $this->trigger_standard_comment_workflow(
+                Comment_Added::EVENT_NAME,
+                Comment_Added::META_KEY_SELECTED,
+                $comment,
+                $actorId,
+                $oldStatus,
+                $newStatus
+            );
+
+            if ((int) $comment->comment_parent > 0) {
+                $this->trigger_standard_comment_workflow(
+                    Comment_Reply::EVENT_NAME,
+                    Comment_Reply::META_KEY_SELECTED,
+                    $comment,
+                    $actorId,
+                    $oldStatus,
+                    $newStatus
+                );
+            }
+        }
+
+        /**
+         * Trigger workflows after WordPress adds a Note through the REST API.
+         *
+         * Note resolution and reopen records use the same comment type but are
+         * status markers rather than new Notes, so they are deliberately
+         * excluded.
+         *
+         * @param WP_Comment      $comment Note comment object.
+         * @param WP_REST_Request $request REST request that created the Note.
+         * @param bool            $creating Whether the Note was just created.
+         *
+         * @return void
+         */
+        public function action_note_inserted_via_rest($comment, $request, $creating)
+        {
+            if (
+                ! $creating
+                || ! $comment instanceof WP_Comment
+                || 'note' !== (string) $comment->comment_type
+            ) {
+                return;
+            }
+
+            $noteStatus = get_comment_meta(
+                $comment->comment_ID,
+                '_wp_note_status',
+                true
+            );
+            if (in_array($noteStatus, ['resolved', 'reopen'], true)) {
+                return;
+            }
+
+            $dispatchKey = Note_Added::EVENT_NAME . ':' . absint(
+                $comment->comment_ID
+            );
+            if (isset($this->triggered_note_events[$dispatchKey])) {
+                return;
+            }
+
+            $post = get_post($comment->comment_post_ID);
+            if (
+                ! $post instanceof WP_Post
+                || ! $this->is_supported_post_type($post->post_type)
+            ) {
+                return;
+            }
+
+            /**
+             * Filters whether a WordPress Note event should run workflows.
+             *
+             * @param bool            $shouldTrigger Whether workflows should run.
+             * @param WP_Comment      $comment Note comment object.
+             * @param WP_Post         $post Parent post.
+             * @param WP_REST_Request $request REST request that created the Note.
+             */
+            if (! apply_filters(
+                'publishpress_notifications_do_note_event',
+                true,
+                $comment,
+                $post,
+                $request
+            )) {
+                return;
+            }
+
+            $this->triggered_note_events[$dispatchKey] = true;
+            $actorId = (int) $comment->user_id;
+            if ($actorId < 1) {
+                $actorId = get_current_user_id();
+            }
+
+            do_action(
+                'publishpress_notifications_trigger_workflows',
+                [
+                    'event' => Note_Added::EVENT_NAME,
+                    'event_key' => Note_Added::META_KEY_SELECTED,
+                    'user_id' => absint($actorId),
+                    'params' => [
+                        'post_id' => (int) $post->ID,
+                        'comment_id' => (int) $comment->comment_ID,
+                        'comment_parent_id' => (int) $comment->comment_parent,
+                        'comment_status' => wp_get_comment_status($comment),
+                        'comment_type' => 'note',
+                        'note_id' => (int) $comment->comment_ID,
+                        'note_parent_id' => (int) $comment->comment_parent,
+                    ],
+                ]
+            );
+        }
+
+        /**
+         * Dispatch one comment event to matching notification workflows.
+         *
+         * @param string          $event Event name.
+         * @param string          $eventKey Workflow event metadata key.
+         * @param WP_Comment      $comment Triggering comment.
+         * @param int             $actorId User responsible for the event.
+         * @param string|null     $oldStatus Previous comment status.
+         * @param string|null     $newStatus New comment status.
+         *
+         * @return void
+         * @throws Exception
+         */
+        private function trigger_standard_comment_workflow(
+            $event,
+            $eventKey,
+            $comment,
+            $actorId,
+            $oldStatus = null,
+            $newStatus = null
+        ) {
+            $dispatchKey = sanitize_key($event) . ':' . absint($comment->comment_ID);
+            if (isset($this->triggered_standard_comment_events[$dispatchKey])) {
+                return;
+            }
+
+            $post = get_post($comment->comment_post_ID);
+            if (
+                ! $post instanceof WP_Post
+                || ! $this->is_supported_post_type($post->post_type)
+            ) {
+                return;
+            }
+
+            /**
+             * Filters whether a standard comment event should run workflows.
+             *
+             * @param bool       $shouldTrigger Whether workflows should run.
+             * @param string     $event Event name.
+             * @param WP_Comment $comment Comment object.
+             * @param WP_Post    $post Parent post.
+             */
+            if (! apply_filters(
+                'publishpress_notifications_do_standard_comment_event',
+                true,
+                $event,
+                $comment,
+                $post
+            )) {
+                return;
+            }
+
+            $this->triggered_standard_comment_events[$dispatchKey] = true;
+            $params = [
+                'event' => sanitize_key($event),
+                'event_key' => sanitize_key($eventKey),
+                'user_id' => absint($actorId),
+                'params' => [
+                    'post_id' => (int) $post->ID,
+                    'comment_id' => (int) $comment->comment_ID,
+                    'comment_parent_id' => (int) $comment->comment_parent,
+                    'comment_status' => wp_get_comment_status($comment),
+                    'comment_type' => 'comment',
+                ],
+            ];
+
+            if (null !== $oldStatus) {
+                $params['params']['comment_old_status'] = sanitize_key($oldStatus);
+            }
+            if (null !== $newStatus) {
+                $params['params']['comment_new_status'] = sanitize_key($newStatus);
+            }
+
+            do_action('publishpress_notifications_trigger_workflows', $params);
+        }
+
+        /**
+         * Check that a comment is a regular WordPress comment.
+         *
+         * Editorial comments, notification logs, pingbacks, and trackbacks are
+         * deliberately excluded.
+         *
+         * @param mixed $comment Potential comment object.
+         *
+         * @return bool
+         */
+        private function is_standard_comment($comment)
+        {
+            return $comment instanceof WP_Comment
+                && in_array((string) $comment->comment_type, ['', 'comment'], true);
+        }
+
+        /**
+         * Normalize WordPress's approved comment values.
+         *
+         * @param int|string $status Comment status.
+         *
+         * @return bool
+         */
+        private function is_comment_approved($status)
+        {
+            return in_array((string) $status, ['1', 'approved'], true);
+        }
+
+        /**
+         * Normalize WordPress's pending comment values.
+         *
+         * @param int|string $status Comment status.
+         *
+         * @return bool
+         */
+        private function is_comment_pending($status)
+        {
+            return in_array((string) $status, ['0', 'hold', 'unapproved'], true);
+        }
+
+        /**
          * @param $post_type
          *
          * @return bool
@@ -1022,6 +1707,26 @@ if (! class_exists('PP_Improved_Notifications')) {
         }
 
         /**
+         * Enqueue the searchable event selector assets.
+         */
+        private function enqueue_event_selector_assets()
+        {
+            wp_enqueue_script(
+                'publishpress-select2',
+                PUBLISHPRESS_URL . 'common/libs/select2/js/select2-full.min.js',
+                ['jquery'],
+                PUBLISHPRESS_VERSION,
+                false
+            );
+            wp_enqueue_style(
+                'publishpress-select2',
+                PUBLISHPRESS_URL . 'common/libs/select2/css/select2-full.min.css',
+                [],
+                PUBLISHPRESS_VERSION
+            );
+        }
+
+        /**
          * Enqueue scripts and stylesheets for the admin pages.
          *
          * @param string $hook_suffix
@@ -1033,7 +1738,8 @@ if (! class_exists('PP_Improved_Notifications')) {
                     'psppno-user-profile-notifications',
                     plugin_dir_url(__FILE__) . 'assets/js/user_profile.js',
                     [],
-                    PUBLISHPRESS_VERSION
+                    PUBLISHPRESS_VERSION,
+                    false
                 );
             }
 
@@ -1043,13 +1749,16 @@ if (! class_exists('PP_Improved_Notifications')) {
                         'psppno-multiple-select',
                         plugin_dir_url(__FILE__) . 'assets/js/multiple-select.js',
                         ['jquery'],
-                        PUBLISHPRESS_VERSION
+                        PUBLISHPRESS_VERSION,
+                        false
                     );
+                    $this->enqueue_event_selector_assets();
                     wp_enqueue_script(
                         'psppno-workflow-form',
                         plugin_dir_url(__FILE__) . 'assets/js/workflow_form.js',
-                        ['jquery', 'psppno-multiple-select'],
-                        PUBLISHPRESS_VERSION
+                        ['jquery', 'publishpress-select2', 'psppno-multiple-select'],
+                        PUBLISHPRESS_VERSION,
+                        false
                     );
 
                     wp_localize_script(
@@ -1058,58 +1767,58 @@ if (! class_exists('PP_Improved_Notifications')) {
                         [
                             'messages' => [
                                 'selectAllIn_event' => 'Select at least one event.',
+                                'selectEventsPlaceholder' => __(
+                                    'Search and select events',
+                                    'publishpress'
+                                ),
                                 'selectAllIn_event_content' => 'Select at least a filter for the content.',
+                                'selectContentScope' => __(
+                                    'Select a content filter for content-based events.',
+                                    'publishpress'
+                                ),
+                                'selectSystemScope' => __(
+                                    'Select the No content option for site, network, or WooCommerce events.',
+                                    'publishpress'
+                                ),
                                 'selectAPreviousStatus' => 'Select at least one previous status.',
                                 'selectANewStatus' => 'Select at least one new status.',
                                 'selectPostType' => 'Select at least one post type.',
                                 'selectCategory' => 'Select at least one category.',
                                 'selectTaxonomy' => 'Select at least one taxonomy.',
+                                'enterCustomFieldName' => __(
+                                    'Enter a custom field name.',
+                                    'publishpress'
+                                ),
+                                'selectCustomFieldChange' => __(
+                                    'Select at least one custom field change type.',
+                                    'publishpress'
+                                ),
+                                'enterCustomFieldValue' => __(
+                                    'Enter a custom field comparison value.',
+                                    'publishpress'
+                                ),
                                 'selectAReceiver' => 'Select at least one receiver.',
                                 'selectAUser' => 'Select at least one user.',
                                 'selectARole' => 'Select at least one role.',
+                                'selectAnEmailAddress' => __(
+                                    'Enter at least one valid recipient email address.',
+                                    'publishpress'
+                                ),
+                                'enterCustomFieldEmailKey' => __(
+                                    'Enter the custom field that contains recipient email addresses.',
+                                    'publishpress'
+                                ),
                                 'setASubject' => 'Type a subject for the notification.',
                                 'setABody' => 'Type a body text for the notification.',
+                                'listSearchPlaceholder' => __('Search', 'publishpress'),
+                                'listSearchLabel' => __('Search the list', 'publishpress'),
+                                'sectionHasErrors' => __('(has errors)', 'publishpress'),
                             ],
                         ]
                     );
                 }
             }
 
-            if (in_array($hook_suffix, ['edit.php'])) {
-                if (PUBLISHPRESS_NOTIF_POST_TYPE_WORKFLOW === get_post_type()) {
-            
-                    wp_enqueue_script(
-                        'improved-notifications-js',
-                        plugin_dir_url(__FILE__) . 'assets/js/improved-notifications.js',
-                        [
-                            'jquery'
-                        ],
-                        PUBLISHPRESS_VERSION,
-                        true
-                    );
-
-                    if ($this->module_enabled('notifications_log')) {
-                        $logHandler = new NotificationsLogHandler();
-                        $log_url    = admin_url('admin.php?page=pp-notif-log');
-                        $log_total  = number_format_i18n($logHandler->getNotificationLogEntries(null, null, null, true));
-                    } else {
-                        $log_url    = '';
-                        $log_total  = '';
-                        
-                    }
-            
-                    wp_localize_script(
-                        'improved-notifications-js',
-                        'ppNotif',
-                        [
-                            'log_total' => $log_total,
-                            'log_url'   => $log_url,
-                            'log_text'  => esc_html__('Notifications Log', 'publishpress'),
-                        ]
-                    );
-                }
-            
-            }
         }
 
         /**
@@ -1167,7 +1876,7 @@ if (! class_exists('PP_Improved_Notifications')) {
             );
         }
 
-        public function publishpress_notif_workflow_metabox()
+        public function publishpress_notif_workflow_metabox($workflowPost = null)
         {
             // Adds the nonce field
             wp_nonce_field('publishpress_notif_save_metabox', 'publishpress_notif_metabox_events_nonce');
@@ -1177,10 +1886,12 @@ if (! class_exists('PP_Improved_Notifications')) {
             $main_context = [];
 
             // Renders the event section
+            $eventSelector = $view->render('workflow_event_selector', []);
+            $eventFields = apply_filters('publishpress_notif_render_metabox_section_event', '');
             $context = [
                 'id' => 'event',
                 'header' => __('When to notify?', 'publishpress'),
-                'html' => apply_filters('publishpress_notif_render_metabox_section_event', ''),
+                'html' => $eventSelector . $eventFields,
                 'class' => 'pure-u-1-3 pure-u-sm-1 pure-u-md-1 pure-u-lg-1-3',
             ];
 
@@ -1240,86 +1951,83 @@ if (! class_exists('PP_Improved_Notifications')) {
             $view->display('workflow_metabox_options', $context);
         }
 
-        private function getShortcodePostFields()
+        /**
+         * Markup allowed when echoing this module's rendered admin views: the post
+         * allow-list plus the form controls, data-* and ARIA attributes the workflow
+         * editor, the settings tab and the user profile fields are built from.
+         *
+         * @return array
+         */
+        public static function get_view_allowed_html()
         {
-            return apply_filters(
-                'publishpress_notifications_shortcode_post_fields',
-                [
-                    'id',
-                    'title',
-                    'permalink',
-                    'date',
-                    'time',
-                    'old_status',
-                    'new_status',
-                    'content',
-                    'excerpt',
-                    'post_type',
-                    'edit_link',
-                    'author_display_name',
-                    'author_email',
-                    'author_login',
-                ]
-            );
-        }
+            static $allowed = null;
 
-        private function getShortcodeActorFields()
-        {
-            return apply_filters(
-                'publishpress_notifications_shortcode_actor_fields',
-                [
-                    'id',
-                    'login',
-                    'url',
-                    'display_name',
-                    'first_name',
-                    'last_name',
-                    'email',
-                ]
-            );
-        }
+            if (null !== $allowed) {
+                return $allowed;
+            }
 
-        private function getShortcodeWorkflowFields()
-        {
-            return apply_filters(
-                'publishpress_notifications_shortcode_workflow_fields',
-                [
-                    'id',
-                    'title',
-                ]
-            );
-        }
+            $global_attributes = [
+                'id' => true,
+                'class' => true,
+                'style' => true,
+                'title' => true,
+                'hidden' => true,
+                'role' => true,
+                'tabindex' => true,
+                'data-*' => true,
+                'aria-controls' => true,
+                'aria-current' => true,
+                'aria-describedby' => true,
+                'aria-disabled' => true,
+                'aria-expanded' => true,
+                'aria-haspopup' => true,
+                'aria-hidden' => true,
+                'aria-invalid' => true,
+                'aria-label' => true,
+                'aria-labelledby' => true,
+                'aria-live' => true,
+                'aria-modal' => true,
+                'aria-pressed' => true,
+                'aria-required' => true,
+                'aria-selected' => true,
+            ];
 
-        private function getShortcodeEdCommentsFields()
-        {
-            return apply_filters(
-                'publishpress_notifications_shortcode_edcomments_fields',
-                [
-                    'id',
-                    'content',
-                    'author',
-                    'author_email',
-                    'author_url',
-                    'author_ip',
-                    'date',
-                    'number',
-                ]
-            );
-        }
+            $form_controls = [
+                'form' => ['action', 'method', 'name', 'enctype', 'novalidate', 'target', 'autocomplete'],
+                'input' => [
+                    'type', 'name', 'value', 'checked', 'disabled', 'readonly', 'required', 'placeholder',
+                    'min', 'max', 'step', 'size', 'maxlength', 'minlength', 'pattern', 'multiple',
+                    'autocomplete', 'autofocus', 'list', 'form', 'accept',
+                ],
+                'select' => ['name', 'multiple', 'disabled', 'required', 'size', 'autocomplete', 'form'],
+                'option' => ['value', 'selected', 'disabled', 'label'],
+                'optgroup' => ['label', 'disabled'],
+                'textarea' => [
+                    'name', 'rows', 'cols', 'disabled', 'readonly', 'required', 'placeholder', 'maxlength',
+                    'autocomplete', 'wrap', 'form',
+                ],
+                'button' => ['type', 'name', 'value', 'disabled', 'form'],
+                'label' => ['for', 'form'],
+                'fieldset' => ['disabled', 'name', 'form'],
+                'legend' => [],
+                'datalist' => [],
+                'output' => ['for', 'name', 'form'],
+            ];
 
-        private function getShortcodeReceiverFields()
-        {
-            return apply_filters(
-                'publishpress_notifications_shortcode_receiver_fields',
-                [
-                    'name',
-                    'email',
-                    'first_name',
-                    'last_name',
-                    'login',
-                    'nickname',
-                ]
-            );
+            $allowed = wp_kses_allowed_html('post');
+
+            foreach ($form_controls as $tag => $attributes) {
+                $allowed[$tag] = array_merge(
+                    isset($allowed[$tag]) ? $allowed[$tag] : [],
+                    array_fill_keys($attributes, true)
+                );
+            }
+
+            foreach ($allowed as $tag => $attributes) {
+                $allowed[$tag] = array_merge($global_attributes, is_array($attributes) ? $attributes : []);
+            }
+
+            return $allowed;
         }
 
         /**
@@ -1334,33 +2042,23 @@ if (! class_exists('PP_Improved_Notifications')) {
                         'publishpress'
                     ),
                     'pre_text' => esc_html__(
-                        'You can add dynamic information to the Subject or Body text using the following shortcodes:',
+                        'Add dynamic information to the Subject or Body using the searchable shortcode browser.',
                         'publishpress'
                     ),
-                    'content' => esc_html__('Content', 'publishpress'),
-                    'edcomment' => esc_html__('Editorial Comment', 'publishpress'),
-                    'actor' => esc_html__('User making changes or comments', 'publishpress'),
-                    'workflow' => esc_html__('Workflow', 'publishpress'),
-                    'format' => esc_html__('Format', 'publishpress'),
-                    'receiver' => esc_html__('Receiver', 'publishpress'),
-                    'shortcode' => esc_html__('shortcode', 'publishpress'),
-                    'field' => esc_html__('field', 'publishpress'),
-                    'format_text' => esc_html__(
-                        'On each shortcode, you can select one or more fields. If more than one, they will be displayed separated by ", ".',
+                    'browse_shortcodes' => esc_html__(
+                        'Browse shortcodes',
                         'publishpress'
                     ),
-                    'available_fields' => esc_html__('Available fields', 'publishpress'),
-                    'meta_fields' => esc_html__('Meta fields', 'publishpress'),
+                    'browser_help' => esc_html__(
+                        'Search by name or field, then insert a shortcode without leaving the notification editor.',
+                        'publishpress'
+                    ),
+                    'body' => esc_html__('Body', 'publishpress'),
                     'read_more' => esc_html__(
-                        'Click here to read more about shortcode options...',
+                        'Read the notification workflows documentation',
                         'publishpress'
                     ),
                 ],
-                'psppno_post_fields_list' => esc_html(implode(', ', $this->getShortcodePostFields())),
-                'psppno_actor_fields_list' => esc_html(implode(', ', $this->getShortcodeActorFields())),
-                'psppno_workflow_fields_list' => esc_html(implode(', ', $this->getShortcodeWorkflowFields())),
-                'psppno_edcomment_fields_list' => esc_html(implode(', ', $this->getShortcodeEdCommentsFields())),
-                'psppno_receiver_fields_list' => esc_html(implode(', ', $this->getShortcodeReceiverFields())),
             ];
 
             $this->get_service('view')->display('workflow_help', $context);
@@ -1378,27 +2076,39 @@ if (! class_exists('PP_Improved_Notifications')) {
          */
         public function save_meta_boxes($id, $post)
         {
-            // Check if the saved post is a notification workflow
-            if (PUBLISHPRESS_NOTIF_POST_TYPE_WORKFLOW === $post->post_type) {
-                // Authentication checks. Make sure the data came from the metabox
-                if (! (
-                    isset($_POST['publishpress_notif_metabox_events_nonce'])
-                    && wp_verify_nonce(
-                        sanitize_text_field(wp_unslash($_POST['publishpress_notif_metabox_events_nonce'])),
-                        'publishpress_notif_save_metabox'
-                    )
-                )) {
-                    return $id;
-                }
+            $id = absint($id);
 
-                // Avoids autosave
-                if ((defined('DOING_AUTOSAVE') && DOING_AUTOSAVE)) {
-                    return $id;
-                }
-
-                // Do the action so each workflow step class can save its metabox data
-                do_action('publishpress_notif_save_workflow_metadata', $id, $post);
+            if (
+                ! $id
+                || ! $post instanceof \WP_Post
+                || PUBLISHPRESS_NOTIF_POST_TYPE_WORKFLOW !== $post->post_type
+                || (int) $post->ID !== $id
+                || wp_is_post_autosave($id)
+                || wp_is_post_revision($id)
+                || (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE)
+            ) {
+                return $id;
             }
+
+            // Authentication checks. Make sure the data came from the metabox.
+            if (
+                ! isset($_POST['publishpress_notif_metabox_events_nonce'])
+                || ! wp_verify_nonce(
+                    sanitize_text_field(wp_unslash($_POST['publishpress_notif_metabox_events_nonce'])),
+                    'publishpress_notif_save_metabox'
+                )
+            ) {
+                return $id;
+            }
+
+            if (! current_user_can('edit_post', $id)) {
+                return $id;
+            }
+
+            // Do the action so each workflow step class can save its metabox data.
+            do_action('publishpress_notif_save_workflow_metadata', $id, $post);
+
+            return $id;
         }
 
         private function isWPVIPEnvironment()
@@ -1455,7 +2165,7 @@ if (! class_exists('PP_Improved_Notifications')) {
                     'post_type' => PUBLISHPRESS_NOTIF_POST_TYPE_WORKFLOW,
                     'no_found_rows' => true,
                     'cache_results' => true,
-                    'meta_query' => $meta_query,
+                    'meta_query' => $meta_query, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- workflows are a small, plugin-owned post type and their settings are stored as post meta
                 ];
 
                 $query = new WP_Query($query_args);
@@ -1499,15 +2209,7 @@ if (! class_exists('PP_Improved_Notifications')) {
              *
              * @param array
              */
-            $default_channels = [
-                [
-                    'name' => 'mute',
-                    'label' => esc_html__('Muted', 'publishpress'),
-                    'options' => [],
-                    'icon' => PUBLISHPRESS_URL . 'modules/improved-notifications/assets/img/icon-mute.png',
-                ],
-            ];
-            $channels = apply_filters('psppno_filter_channels_user_profile', $default_channels);
+            $channels = $this->get_user_profile_channels();
 
             $workflow_channels = $this->get_user_workflow_channels($user);
             $channels_options = $this->get_user_workflow_channel_options($user);
@@ -1533,6 +2235,51 @@ if (! class_exists('PP_Improved_Notifications')) {
         }
 
         /**
+         * Return the channels registered for selection on user profiles.
+         *
+         * @return array
+         */
+        private function get_user_profile_channels()
+        {
+            $default_channels = [
+                [
+                    'name' => 'mute',
+                    'label' => esc_html__('Muted', 'publishpress'),
+                    'options' => [],
+                    'icon' => PUBLISHPRESS_URL . 'modules/improved-notifications/assets/img/icon-mute.png',
+                ],
+            ];
+
+            return (array) apply_filters('psppno_filter_channels_user_profile', $default_channels);
+        }
+
+        /**
+         * Return the registered channel slugs that may be saved as profile preferences.
+         *
+         * @return array
+         */
+        private function get_user_profile_channel_names()
+        {
+            $names = [];
+
+            foreach ($this->get_user_profile_channels() as $channel) {
+                if (is_array($channel)) {
+                    $name = isset($channel['name']) ? $channel['name'] : '';
+                } elseif (is_object($channel)) {
+                    $name = isset($channel->name) ? $channel->name : '';
+                } else {
+                    continue;
+                }
+
+                if (is_string($name) && '' !== $name && sanitize_key($name) === $name) {
+                    $names[] = $name;
+                }
+            }
+
+            return array_values(array_unique($names));
+        }
+
+        /**
          * Returns the list of channels for the workflows we find in the user's
          * meta data
          *
@@ -1544,9 +2291,11 @@ if (! class_exists('PP_Improved_Notifications')) {
         {
             $workflows = $this->get_published_workflows();
             $channels = [];
+            $userMeta = get_user_meta($user->ID);
 
             foreach ($workflows as $workflow) {
-                $channel = get_user_meta($user->ID, 'psppno_workflow_channel_' . $workflow->ID, true);
+                $metaKey = 'psppno_workflow_channel_' . $workflow->ID;
+                $channel = isset($userMeta[$metaKey][0]) ? $userMeta[$metaKey][0] : '';
 
                 // If no channel is set yet, use the default one
                 if (empty($channel)) {
@@ -1626,6 +2375,12 @@ if (! class_exists('PP_Improved_Notifications')) {
                 $new_options['duplicated_notification_threshold'] = Notification::DEFAULT_DUPLICATED_NOTIFICATION_THRESHOLD_IN_MINUTES;
             }
 
+            $new_options['workflow_revisions_enabled'] = isset($new_options['workflow_revisions_enabled'])
+                && is_scalar($new_options['workflow_revisions_enabled'])
+                && 'on' === sanitize_key((string) $new_options['workflow_revisions_enabled'])
+                    ? 'on'
+                    : 'off';
+
             return $new_options;
         }
 
@@ -1689,7 +2444,13 @@ if (! class_exists('PP_Improved_Notifications')) {
          */
         public function save_user_profile_fields($user_id)
         {
-            if (! current_user_can('edit_user', $user_id)) {
+            $user_id = absint($user_id);
+
+            if (
+                ! $user_id
+                || ! current_user_can('edit_user', $user_id)
+                || ! current_user_can('pp_set_notification_channel')
+            ) {
                 return false;
             }
 
@@ -1704,13 +2465,48 @@ if (! class_exists('PP_Improved_Notifications')) {
                 return;
             }
 
-            // Workflow Channels
-            if (isset($_POST['psppno_workflow_channel']) && ! empty($_POST['psppno_workflow_channel'])) {
-                $workflow_channels = wp_unslash($_POST['psppno_workflow_channel']);
-                $preferences = [];
-                foreach ((array) $workflow_channels as $workflow_id => $channel) {
-                    $preferences[] = ['workflow_id' => (int) $workflow_id, 'channel' => sanitize_key($channel)];
+            // Workflow channels are limited to published workflows and channels
+            // currently registered on the user profile screen.
+            if (
+                isset($_POST['psppno_workflow_channel'])
+                && is_array($_POST['psppno_workflow_channel'])
+            ) {
+                $submittedChannels = map_deep(
+                    wp_unslash($_POST['psppno_workflow_channel']),
+                    'sanitize_text_field'
+                );
+                $validWorkflows = [];
+
+                foreach ($this->get_published_workflows() as $workflow) {
+                    if ($workflow instanceof \WP_Post) {
+                        $validWorkflows[$workflow->ID] = true;
+                    }
                 }
+
+                $validChannels = $this->get_user_profile_channel_names();
+
+                $preferences = [];
+
+                foreach ($submittedChannels as $workflowId => $channel) {
+                    $rawWorkflowId = (string) $workflowId;
+                    $workflowId = absint($rawWorkflowId);
+                    if (
+                        ! $workflowId
+                        || (string) $workflowId !== $rawWorkflowId
+                        || ! isset($validWorkflows[$workflowId])
+                        || ! is_string($channel)
+                    ) {
+                        continue;
+                    }
+
+                    $channel = sanitize_key($channel);
+                    if (! in_array($channel, $validChannels, true)) {
+                        continue;
+                    }
+
+                    $preferences[] = ['workflow_id' => $workflowId, 'channel' => $channel];
+                }
+
                 $this->saveNotificationPreferences($user_id, $preferences);
             }
 
@@ -1724,14 +2520,16 @@ if (! class_exists('PP_Improved_Notifications')) {
          */
         public function add_admin_styles()
         {
-            wp_enqueue_style('psppno-admin-css', $this->module_url . 'assets/css/admin.css');
-            wp_enqueue_style('psppno-multiple-select', $this->module_url . 'assets/css/multiple-select.css');
-            wp_enqueue_style('psppno-grid', $this->module_url . 'assets/css/grids-min.css');
+            wp_enqueue_style('psppno-admin-css', $this->module_url . 'assets/css/admin.css', [], PUBLISHPRESS_VERSION);
+            wp_enqueue_style('psppno-multiple-select', $this->module_url . 'assets/css/multiple-select.css', [], PUBLISHPRESS_VERSION);
+            wp_enqueue_style('psppno-grid', $this->module_url . 'assets/css/grids-min.css', [], PUBLISHPRESS_VERSION);
             wp_enqueue_style(
                 'psppno-grid-responsive',
-                $this->module_url . 'assets/css/grids-responsive-min.css'
+                $this->module_url . 'assets/css/grids-responsive-min.css',
+                [],
+                PUBLISHPRESS_VERSION
             );
-            wp_enqueue_style('psppno-user-profile', $this->module_url . 'assets/css/user_profile.css');
+            wp_enqueue_style('psppno-user-profile', $this->module_url . 'assets/css/user_profile.css', [], PUBLISHPRESS_VERSION);
         }
 
         /**
@@ -1742,6 +2540,12 @@ if (! class_exists('PP_Improved_Notifications')) {
             global $current_screen;
 
             if (PUBLISHPRESS_NOTIF_POST_TYPE_WORKFLOW !== $current_screen->post_type) {
+                return $footer;
+            }
+
+            // Plugin pages (Settings, Log) print their own footer; only the workflow
+            // list and edit screens need it added here.
+            if (! in_array($current_screen->base, ['edit', 'post'], true)) {
                 return $footer;
             }
 
@@ -1779,12 +2583,35 @@ if (! class_exists('PP_Improved_Notifications')) {
                 $message_headers = [];
             }
 
-            $message_headers[] = 'Content-Type: text/html; charset=UTF-8';
+            $hasContentType = false;
+            $hasFrom = false;
+            foreach ($message_headers as $header) {
+                if (! is_string($header)) {
+                    continue;
+                }
 
-            // Set a default "from" name and email
-            $publishpress = $this->get_service('publishpress');
-            $email_from = $publishpress->notifications->get_email_from();
-            $message_headers[] = sprintf('from: %s <%s>', $email_from['name'], $email_from['email']);
+                $normalizedHeader = strtolower(ltrim($header));
+                if (0 === strpos($normalizedHeader, 'content-type:')) {
+                    $hasContentType = true;
+                } elseif (0 === strpos($normalizedHeader, 'from:')) {
+                    $hasFrom = true;
+                }
+            }
+
+            if (! $hasContentType) {
+                $message_headers[] = 'Content-Type: text/html; charset=UTF-8';
+            }
+
+            if (! $hasFrom) {
+                // Set the site-wide sender when the workflow does not override it.
+                $publishpress = $this->get_service('publishpress');
+                $email_from = $publishpress->notifications->get_email_from();
+                $message_headers[] = sprintf(
+                    'From: %s <%s>',
+                    $email_from['name'],
+                    $email_from['email']
+                );
+            }
 
             return $message_headers;
         }

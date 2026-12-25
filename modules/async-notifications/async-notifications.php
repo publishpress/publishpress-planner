@@ -1,4 +1,6 @@
 <?php
+defined('ABSPATH') || exit;
+
 /**
  * @package PublishPress
  * @author  PublishPress
@@ -28,6 +30,8 @@
  * along with PublishPress.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+use PublishPress\AsyncNotifications\DeliveryRetry;
+use PublishPress\AsyncNotifications\BusinessHoursDelivery;
 use PublishPress\AsyncNotifications\WPCronAdapter;
 use PublishPress\Legacy\Auto_loader;
 use PublishPress\Notifications\Traits\Dependency_Injector;
@@ -54,6 +58,11 @@ if (! class_exists('PP_Async_Notifications')) {
          * @var stdClass
          */
         public $module;
+
+        /**
+         * @var DeliveryRetry|null
+         */
+        private $deliveryRetry;
 
         /**
          * Construct the Notifications class
@@ -102,8 +111,23 @@ if (! class_exists('PP_Async_Notifications')) {
          */
         public function init()
         {
+            $this->deliveryRetry = new DeliveryRetry();
+            (new BusinessHoursDelivery())->init();
+
             add_action('publishpress_notifications_running_for_post', [$this, 'schedule_notifications'], 7);
             add_action(WPCronAdapter::SEND_NOTIFICATION_HOOK, [$this, 'send_notification'], 10, 8);
+            add_action(
+                'publishpress_notif_notification_sending',
+                [$this->deliveryRetry, 'record'],
+                5,
+                7
+            );
+            add_filter(
+                'publishpress_notifications_delivery_receivers',
+                [$this->deliveryRetry, 'filter_receivers'],
+                10,
+                3
+            );
             add_filter('debug_information', [$this, 'filterDebugInformation']);
             add_filter('publishpress_notifications_stop_sync_notifications', '__return_true');
         }
@@ -131,7 +155,13 @@ if (! class_exists('PP_Async_Notifications')) {
          */
         public function send_notification($params = [])
         {
-            if (empty($params) || ! is_array($params) || ! isset($params['workflow_id'])) {
+            if (
+                empty($params)
+                || ! is_array($params)
+                || empty($params['workflow_id'])
+                || empty($params['event_args'])
+                || ! is_array($params['event_args'])
+            ) {
                 return;
             }
 
@@ -140,12 +170,93 @@ if (! class_exists('PP_Async_Notifications')) {
             $workflow->event_args = $params['event_args'];
 
             if (!apply_filters('publishpress_notifications_should_send_notification', true, $workflow)) {
+                $params['cancelled'] = true;
+                do_action('publishpress_notifications_async_notification_sent', $params);
                 return;
             }
 
-            do_action('publishpress_notifications_send_notifications_action', $workflow, true);
+            $this->deliveryRetry->begin();
+            try {
+                do_action('publishpress_notifications_send_notifications_action', $workflow, true);
+            } catch (\Throwable $exception) {
+                $this->deliveryRetry->record_exception($exception);
+            }
+            $this->deliveryRetry->end();
+
+            $retry = $this->deliveryRetry->prepare($workflow->event_args);
+            if (! empty($retry['event_args'])) {
+                $timestamp = time() + $retry['delay'];
+                $scheduled = $this->schedule_delivery_retry(
+                    (int) $params['workflow_id'],
+                    $retry['event_args'],
+                    $timestamp
+                );
+
+                if ($scheduled) {
+                    do_action(
+                        'publishpress_notifications_delivery_retry_scheduled',
+                        $params,
+                        $retry,
+                        $timestamp
+                    );
+                } else {
+                    $retry['final'] = array_merge($retry['final'], $retry['retry']);
+                }
+            }
+
+            if (! empty($retry['final'])) {
+                do_action('publishpress_notifications_delivery_failed', $params, $retry['final']);
+            }
 
             do_action('publishpress_notifications_async_notification_sent', $params);
+        }
+
+        /**
+         * Schedule a failed delivery after its backoff period.
+         *
+         * Custom schedulers can return a boolean from the filter. Returning null
+         * lets the built-in scheduler handle the retry.
+         *
+         * @param int   $workflowId Workflow post ID.
+         * @param array $eventArgs Workflow event arguments.
+         * @param int   $timestamp Retry timestamp.
+         *
+         * @return bool
+         */
+        private function schedule_delivery_retry($workflowId, $eventArgs, $timestamp)
+        {
+            $scheduler = $this->get_service('notification_scheduler');
+
+            /**
+             * Filters retry scheduling for custom queue implementations.
+             *
+             * Return null to use the built-in scheduler, or a boolean to report
+             * whether the custom scheduler accepted the retry.
+             *
+             * @param bool|null $scheduled Retry scheduling result.
+             * @param int       $workflowId Workflow post ID.
+             * @param array     $eventArgs Workflow event arguments.
+             * @param int       $timestamp Retry timestamp.
+             * @param object    $scheduler Configured notification scheduler.
+             */
+            $scheduled = apply_filters(
+                'publishpress_notifications_schedule_delivery_retry',
+                null,
+                $workflowId,
+                $eventArgs,
+                $timestamp,
+                $scheduler
+            );
+
+            if (null !== $scheduled) {
+                return (bool) $scheduled;
+            }
+
+            if (method_exists($scheduler, 'scheduleNotificationAt')) {
+                return (bool) $scheduler->scheduleNotificationAt($workflowId, $eventArgs, $timestamp);
+            }
+
+            return (bool) (new WPCronAdapter())->scheduleNotificationAt($workflowId, $eventArgs, $timestamp);
         }
 
         /**
@@ -177,7 +288,8 @@ if (! class_exists('PP_Async_Notifications')) {
                             $scheduledNotifications["$hook-$sig-$time"] = [
                                 'label' => $formattedDate,
                                 'value' => sprintf(
-                                    __('Event: %s, Workflow ID: %s, Post ID: %s, User ID: %s', 'publishpress'),
+                                    /* translators: 1: notification event, 2: workflow ID, 3: post ID, 4: user ID */
+                                    __('Event: %1$s, Workflow ID: %2$s, Post ID: %3$s, User ID: %4$s', 'publishpress'),
                                     $data['args']['event'],
                                     $data['args']['workflowId'],
                                     $data['args']['postId'],

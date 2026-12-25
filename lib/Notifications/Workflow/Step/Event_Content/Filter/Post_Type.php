@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Event_Content\Filter;
 
+defined('ABSPATH') || exit;
+
 use PublishPress\Notifications\Workflow\Step\Event\Filter\Filter_Interface;
 use PublishPress\Notifications\Workflow\Step\Event_Content\Post_Type as Step_Post_Type;
 
@@ -24,7 +26,7 @@ class Post_Type extends Base implements Filter_Interface
      */
     public function render()
     {
-        $this->get_service('view')->display(
+        $html = $this->get_service('view')->render(
             'workflow_filter_multiple_select',
             [
                 'name'    => esc_attr("publishpress_notif[{$this->step_name}_filters][post_type]"),
@@ -35,6 +37,8 @@ class Post_Type extends Base implements Filter_Interface
                 ],
             ]
         );
+
+        echo wp_kses($html, $this->get_allowed_field_html());
     }
 
     /**
@@ -113,6 +117,9 @@ class Post_Type extends Base implements Filter_Interface
         }
 
         $post = get_post($event_args['params']['post_id']);
+        if (! $post instanceof \WP_Post) {
+            return parent::get_run_workflow_query_args($query_args, $event_args);
+        }
 
         // Add the filters
         $query_args['meta_query'][] = [

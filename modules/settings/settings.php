@@ -223,7 +223,7 @@ if (! class_exists('PP_Settings')) {
 					<?php // We keep the H2 tag to keep notices tied to the header?>
 					<h2>
 
-						<?php if ($current_module->short_description && empty($custom_text)): ?>
+						<?php if (! empty($current_module->short_description) && empty($custom_text)): ?>
 							<?php echo wp_kses_post($current_module->short_description); ?>
 						<?php endif; ?>
 

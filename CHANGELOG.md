@@ -2,6 +2,13 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 [Unreleased]
 
+- Added: The improvements made in the standalone PublishPress Notifications plugin are now part of Planner. The Notifications screen has tabs for Following, Notifications Log, Delivery Health, Channels, Templates, Import / Export and Setup Wizard.
+- Added: Microsoft Teams and webhook notification channels.
+- Added: Notification triggers for comments, notes, media, terms, users, logins, custom fields and site updates.
+- Added: Digests, delivery schedules, business hours, reminders, escalations, advanced conditions, workflow history, previews and test delivery.
+- Added: User subscriptions, and an option to replace the WordPress core emails.
+- Added: Notifications Log retention and privacy settings, with separate capabilities to view the log, manage it and read message content.
+- Changed: Custom field shortcodes only show keys allowed in the notification settings. Private user, order and review details stay blank unless the user who last saved the workflow can list users.
 - Fixed: Planner MCP settings use native validation and filtered default notification channels.
 
 [4.9.1] - 10 Dec, 2026

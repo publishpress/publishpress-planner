@@ -1,0 +1,298 @@
+.ppnotif-shortcode-browser[hidden],
+.ppnotif-shortcode-browser [hidden] {
+    display: none !important;
+}
+
+body.ppnotif-shortcode-browser-open {
+    overflow: hidden;
+}
+
+.ppnotif-shortcode-browser {
+    align-items: center;
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    padding: 32px;
+    position: fixed;
+    z-index: 160000;
+}
+
+.ppnotif-shortcode-browser__backdrop {
+    background: rgba(0, 0, 0, 0.55);
+    inset: 0;
+    position: absolute;
+}
+
+.ppnotif-shortcode-browser__dialog {
+    background: #fff;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.32);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 64px);
+    max-width: 980px;
+    position: relative;
+    width: 100%;
+}
+
+.ppnotif-shortcode-browser__header {
+    align-items: center;
+    border-bottom: 1px solid #dcdcde;
+    display: flex;
+    min-height: 68px;
+}
+
+.ppnotif-shortcode-browser__brand {
+    align-items: center;
+    align-self: stretch;
+    background: #655997;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    width: 68px;
+}
+
+.ppnotif-shortcode-browser__brand .dashicons {
+    font-size: 32px;
+    height: 32px;
+    width: 32px;
+}
+
+.ppnotif-shortcode-browser__header h2 {
+    font-size: 24px;
+    line-height: 1.2;
+    margin: 0;
+    padding: 0 20px;
+}
+
+.ppnotif-shortcode-browser__close {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    color: #646970;
+    cursor: pointer;
+    display: flex;
+    height: 48px;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: 10px;
+    padding: 0;
+    width: 48px;
+}
+
+.ppnotif-shortcode-browser__close:hover,
+.ppnotif-shortcode-browser__close:focus {
+    color: #d63638;
+}
+
+.ppnotif-shortcode-browser__close .dashicons {
+    font-size: 32px;
+    height: 32px;
+    width: 32px;
+}
+
+.ppnotif-shortcode-browser__body {
+    overflow-y: auto;
+    padding: 22px 28px 28px;
+}
+
+.ppnotif-shortcode-browser__body > p:first-child {
+    margin-top: 0;
+}
+
+.ppnotif-shortcode-browser__target {
+    color: #3c434a;
+    font-weight: 600;
+    margin: 8px 0 12px;
+}
+
+.ppnotif-shortcode-browser__search {
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.ppnotif-shortcode-browser__search .dashicons {
+    color: #646970;
+    left: 12px;
+    pointer-events: none;
+    position: absolute;
+    top: 11px;
+}
+
+.ppnotif-shortcode-browser__search input[type="search"] {
+    font-size: 16px;
+    line-height: 2;
+    min-height: 44px;
+    padding-left: 42px;
+    width: 100%;
+}
+
+.ppnotif-shortcode-browser__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.ppnotif-shortcode-browser__filter {
+    background: #f0f0f1;
+    border: 1px solid #c3c4c7;
+    border-radius: 3px;
+    color: #2c3338;
+    cursor: pointer;
+    font-weight: 600;
+    line-height: 1.4;
+    padding: 6px 10px;
+}
+
+.ppnotif-shortcode-browser__filter:hover,
+.ppnotif-shortcode-browser__filter:focus,
+.ppnotif-shortcode-browser__filter.is-active {
+    background: #655997;
+    border-color: #655997;
+    color: #fff;
+}
+
+.ppnotif-shortcode-browser__status {
+    color: #646970;
+    min-height: 20px;
+    padding: 4px 0;
+}
+
+.ppnotif-shortcode-browser__group {
+    border-top: 1px solid #dcdcde;
+    margin-top: 12px;
+    padding-top: 18px;
+}
+
+.ppnotif-shortcode-browser__group h3 {
+    font-size: 18px;
+    margin: 0 0 4px;
+}
+
+.ppnotif-shortcode-browser__group > p {
+    color: #50575e;
+    margin: 0 0 12px;
+}
+
+.ppnotif-shortcode-browser__items {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ppnotif-shortcode-browser__item {
+    align-items: center;
+    background: #f6f7f7;
+    border: 1px solid #dcdcde;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    min-width: 0;
+    padding: 12px;
+}
+
+.ppnotif-shortcode-browser__item-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.ppnotif-shortcode-browser__item-details > span {
+    color: #646970;
+    font-size: 12px;
+}
+
+.ppnotif-shortcode-browser__item-details > span code {
+    font-size: 11px;
+}
+
+.ppnotif-shortcode-browser__code {
+    background: transparent;
+    color: #1d2327;
+    display: block;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    padding: 0;
+}
+
+.ppnotif-shortcode-browser__actions {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 6px;
+}
+
+.ppnotif-shortcode-browser__actions .button {
+    align-items: center;
+    display: inline-flex;
+    gap: 3px;
+}
+
+.ppnotif-shortcode-browser__empty {
+    color: #646970;
+    padding: 48px 20px;
+    text-align: center;
+}
+
+.ppnotif-shortcode-browser__empty .dashicons {
+    font-size: 36px;
+    height: 36px;
+    width: 36px;
+}
+
+.ppnotif-shortcode-browser__empty p {
+    font-size: 16px;
+    margin-bottom: 0;
+}
+
+.ppnotif-shortcode-field-heading {
+    margin: 10px 0 6px;
+}
+
+#psppno-workflow-metabox-section-content .ppnotif-shortcode-field-heading label {
+    margin: 0;
+}
+
+.ppnotif-shortcode-editor-button-row {
+    margin-bottom: 4px;
+}
+
+.ppnotif-open-shortcode-browser .dashicons {
+    font-size: 16px;
+    height: 16px;
+    margin: 3px 3px 0 0;
+    width: 16px;
+}
+
+.ppnotif-shortcode-help-button {
+    margin: 10px 0;
+}
+
+@media screen and (max-width: 782px) {
+    .ppnotif-shortcode-browser {
+        padding: 0;
+    }
+
+    .ppnotif-shortcode-browser__dialog {
+        height: 100%;
+        max-height: none;
+        max-width: none;
+    }
+
+    .ppnotif-shortcode-browser__body {
+        padding: 18px;
+    }
+
+    .ppnotif-shortcode-browser__items {
+        grid-template-columns: 1fr;
+    }
+
+    .ppnotif-shortcode-browser__item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ppnotif-shortcode-browser__actions {
+        width: 100%;
+    }
+}

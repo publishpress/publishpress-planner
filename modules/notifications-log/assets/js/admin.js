@@ -56,13 +56,25 @@ jQuery(function ($) {
         allowClear: true
     });
 
+    /* Select2 hides the labelled select, so name its focusable replacement. */
+    $('.filter-posts, .filter-workflows, .filter-actions, .filter-channels, .filter-statuses')
+        .each(function () {
+            var $select = $(this);
+            var labelId = $select.attr('id') + '-label';
+
+            $select.next('.pp_select2-container')
+                .find('.pp_select2-selection')
+                .attr('aria-labelledby', labelId);
+        });
+
     $('.view-log').on('click', function (event) {
         event.preventDefault();
+        var $opener = $(event.currentTarget);
         var $dialog = $('<div class="notif-log-modal">Test!</div>');
-        var notificationId = $(event.target).data('id');
-        var receiver = $(event.target).data('receiver');
-        var receiverText = $(event.target).data('receiver-text');
-        var channel = $(event.target).data('channel');
+        var notificationId = $opener.data('id');
+        var receiver = $opener.data('receiver');
+        var receiverText = $opener.data('receiver-text');
+        var channel = $opener.data('channel');
 
 
         $('body').append($dialog);
@@ -92,6 +104,10 @@ jQuery(function ($) {
             create: function () {
                 // style fix for WordPress admin
                 $('.ui-dialog-titlebar-close').addClass('ui-button');
+            },
+            close: function () {
+                $dialog.dialog('destroy').remove();
+                $opener.trigger('focus');
             }
         });
 
@@ -104,6 +120,10 @@ jQuery(function ($) {
             receiver: receiver,
             channel: channel
         }, function () {
+            if (!$dialog.hasClass('ui-dialog-content')) {
+                return;
+            }
+
             $dialog.dialog("option", "position", {my: "center", at: "center", of: window});
         });
     });
@@ -111,25 +131,22 @@ jQuery(function ($) {
     $('.filter-date-begin').datepicker();
     $('.filter-date-end').datepicker();
 
-    $('.admin_page_pp-notif-log .slide-closed-text').on('click', function () {
-        $(this).next().slideDown();
-        $(this).remove();
-    });
+    $('.publishpress-notifications-log-page .slide-closed-text').on('click', function () {
+        var $button = $(this);
+        var $content = $button.next('.slide');
+        var expanded = 'true' === $button.attr('aria-expanded');
 
-    if ($('body').hasClass('admin_page_pp-notif-log')) {
-        $("#toplevel_page_pp-calendar")
-            .removeClass("wp-not-current-submenu")
-            .addClass(
-                "wp-has-current-submenu wp-menu-open toplevel_page_pp-calendar"
+        $button.attr('aria-expanded', expanded ? 'false' : 'true');
+        $button.find('.slide-closed-label').text(
+            expanded ? $button.data('show-label') : $button.data('hide-label')
         );
-        $('#toplevel_page_pp-calendar > a')
-            .removeClass("wp-not-current-submenu")
-            .addClass(
-                "wp-has-current-submenu wp-menu-open open-if-no-js menu-top-first"
-        );
-        $('#toplevel_page_pp-calendar li a[href="edit.php?post_type=psppnotif_workflow"]')
-            .closest('li')
-            .addClass('current'
-        );
-    }
+
+        if (expanded) {
+            $content.slideUp(function () {
+                $content.attr('hidden', true);
+            });
+        } else {
+            $content.removeAttr('hidden').hide().slideDown();
+        }
+    });
 });

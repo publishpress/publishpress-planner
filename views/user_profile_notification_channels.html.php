@@ -1,3 +1,7 @@
+<?php
+defined('ABSPATH') || exit;
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included inside a method (View::render() or its caller), so its variables are local, not globals.
+?>
 <h2><?php echo esc_html__('Editorial Notifications', 'publishpress'); ?></h2>
 
 <table class="form-table psppno_workflow_user_fields">
@@ -10,11 +14,14 @@
         </th>
         <td>
             <table class="psppno_workflows">
-                <tr>
-                    <th scope="col" class="psppno_workflow_column_header psppno_workflows"><?php echo esc_html__('Workflows', 'publishpress'); ?></th>
-                    <th scope="col" class="psppno_workflow_column_header psppno_channels"><?php echo esc_html__('Channels', 'publishpress'); ?></th>
-                    <th scope="col" class="psppno_workflow_column_header psppno_options"><span class="screen-reader-text"><?php esc_html_e('Options', 'publishpress'); ?></span></th>
-                </tr>
+                <thead>
+                    <tr>
+                        <th scope="col" class="psppno_workflow_column_header psppno_workflows"><?php echo esc_html__('Workflows', 'publishpress'); ?></th>
+                        <th scope="col" class="psppno_workflow_column_header psppno_channels"><?php echo esc_html__('Channels', 'publishpress'); ?></th>
+                        <th scope="col" class="psppno_workflow_column_header psppno_options"><span class="screen-reader-text"><?php esc_html_e('Options', 'publishpress'); ?></span></th>
+                    </tr>
+                </thead>
+                <tbody>
                 <?php 
                 foreach ($context['channels'] as $channel) {                    
                     if (isset($channel->options) && ! empty($channel->options)) {
@@ -24,7 +31,7 @@
                 
                 foreach ($context['workflows'] as $workflow) : ?>
                     <tr class="psppno_workflow_<?php echo esc_attr($workflow->ID); ?>">
-                        <td class="psppno_workflow_title"><?php echo esc_html($workflow->post_title); ?></td>
+                        <th scope="row" class="psppno_workflow_title"><?php echo esc_html($workflow->post_title); ?></th>
                         <td class="psppno_workflow_channel">
                             <?php foreach ($context['channels'] as $channel) : ?>
                                 <?php if (is_array($channel)) :
@@ -40,7 +47,7 @@
                                             <?php checked( $channel->name, $context['workflow_channels'][$workflow->ID]); ?> />
 
                                     <label for="psppno_workflow_channel_<?php echo esc_attr($workflow->ID); ?>_<?php echo esc_attr($channel->name); ?>">
-                                        <img alt="" src="<?php echo esc_url($channel->icon); ?>" />
+                                        <img src="<?php echo esc_url($channel->icon); ?>" alt="" />
                                         <span><?php echo esc_html($channel->label); ?></span>
                                     </label>
                                 </div>
@@ -71,6 +78,7 @@
                         <?php endif;?>
                     </tr>
                 <?php endforeach; ?>
+                </tbody>
             </table>
         </td>
     </tr>

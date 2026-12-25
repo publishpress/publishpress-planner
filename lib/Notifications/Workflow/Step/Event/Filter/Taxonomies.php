@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Event\Filter;
 
+defined('ABSPATH') || exit;
+
 use PP_Notifications;
 use PublishPress\Notifications\Workflow\Step\Event\Post_TaxonomyUpdate;
 
@@ -24,7 +26,7 @@ class Taxonomies extends Base implements Filter_Interface
      */
     public function render()
     {
-        $this->get_service('view')->display(
+        $html = $this->get_service('view')->render(
             'workflow_filter_multiple_select',
             [
                 'name'         => esc_attr("publishpress_notif[{$this->step_name}_filters][taxonomies]"),
@@ -35,6 +37,8 @@ class Taxonomies extends Base implements Filter_Interface
                 ],
             ]
         );
+
+        echo wp_kses($html, $this->get_allowed_field_html());
     }
 
     /**

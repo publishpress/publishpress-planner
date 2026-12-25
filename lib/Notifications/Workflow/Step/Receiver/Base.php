@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Receiver;
 
+defined('ABSPATH') || exit;
+
 use PublishPress\Notifications\Workflow\Step\Base as Base_Step;
 
 class Base extends Base_Step

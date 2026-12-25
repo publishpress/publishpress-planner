@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Event\Filter;
 
+defined('ABSPATH') || exit;
+
 interface Filter_Interface
 {
 

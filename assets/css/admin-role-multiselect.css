@@ -1,0 +1,15 @@
+.ppnotif-role-multiselect + .pp_select2-container .pp_select2-selection--multiple .pp_select2-selection__choice__remove {
+    align-items: center;
+    bottom: auto !important;
+    box-sizing: border-box;
+    display: flex;
+    height: 20px !important;
+    justify-content: center;
+    left: 0;
+    line-height: 1 !important;
+    min-height: 0 !important;
+    padding: 0 4px !important;
+    top: 50% !important;
+    transform: translateY(-50%);
+    width: 22px;
+}

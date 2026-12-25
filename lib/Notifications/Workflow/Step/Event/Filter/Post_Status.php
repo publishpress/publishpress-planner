@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Event\Filter;
 
+defined('ABSPATH') || exit;
+
 class Post_Status extends Base implements Filter_Interface
 {
     const META_KEY_POST_STATUS_FROM = '_psppno_poststatfrom';
@@ -23,7 +25,7 @@ class Post_Status extends Base implements Filter_Interface
      */
     public function render()
     {
-        $this->get_service('view')->display(
+        $html = $this->get_service('view')->render(
             'workflow_filter_post_status',
             [
                 'name'         => esc_attr("publishpress_notif[{$this->step_name}_filters][post_status]"),
@@ -38,6 +40,8 @@ class Post_Status extends Base implements Filter_Interface
                 ],
             ]
         );
+
+        echo wp_kses($html, $this->get_allowed_field_html());
     }
 
     /**
@@ -77,7 +81,7 @@ class Post_Status extends Base implements Filter_Interface
 
         $options[] = [
             'value'    => 'trash',
-            'label'    => esc_html(__('Trashed')),
+            'label'    => esc_html__('Trashed', 'publishpress'),
             'selected' => in_array('trash', $metadata[$group]),
         ];
 

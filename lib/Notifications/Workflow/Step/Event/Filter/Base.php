@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Event\Filter;
 
+defined('ABSPATH') || exit;
+
 use Exception;
 use PublishPress\Notifications\Traits\Dependency_Injector;
 use PublishPress\Notifications\Traits\Metadata;
@@ -47,6 +49,41 @@ class Base implements Filter_Interface
     public function render()
     {
         throw new Exception('The method ' . __CLASS__ . '::render have to be defined in the child class');
+    }
+
+    /**
+     * HTML allowed in the filter fields drawn in the workflow editor, for
+     * wp_kses() at output. Covers the markup of the workflow_filter_* views.
+     *
+     * @return array
+     */
+    protected function get_allowed_field_html()
+    {
+        return [
+            'fieldset' => ['class' => true],
+            'legend' => ['class' => true],
+            'p' => ['class' => true, 'hidden' => true, 'data-*' => true],
+            'span' => ['class' => true],
+            'label' => ['for' => true, 'class' => true],
+            'select' => [
+                'id' => true,
+                'name' => true,
+                'class' => true,
+                'multiple' => true,
+                'data-*' => true,
+            ],
+            'option' => ['value' => true, 'selected' => true],
+            'input' => [
+                'type' => true,
+                'id' => true,
+                'name' => true,
+                'value' => true,
+                'class' => true,
+                'checked' => true,
+                'maxlength' => true,
+                'autocomplete' => true,
+            ],
+        ];
     }
 
     /**

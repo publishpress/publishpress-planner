@@ -248,7 +248,7 @@ class Plugin
         $post = get_post();
 
         /* translators: Publish box date format, see https://secure.php.net/date */
-        $scheduled_date = date_i18n(__('M j, Y @ H:i'), strtotime($post->post_date));
+        $scheduled_date = date_i18n(__('M j, Y @ H:i', 'publishpress'), strtotime($post->post_date));
 
         $messages['post'][1]  = __('Notification workflow updated.', 'publishpress');
         $messages['post'][4]  = __('Notification workflow updated.', 'publishpress');
@@ -256,6 +256,7 @@ class Plugin
         $messages['post'][7]  = __('Notification workflow saved.', 'publishpress');
         $messages['post'][8]  = __('Notification workflow submitted.', 'publishpress');
         $messages['post'][9]  = sprintf(
+            /* translators: %s: the scheduled publish date. */
             __('Notification workflow scheduled for: %s.', 'publishpress'),
             '<strong>' . $scheduled_date . '</strong>'
         );
@@ -281,6 +282,7 @@ class Plugin
             return $bulk_messages;
         }
 
+        /* translators: %s: number of notification workflows. */
         $bulk_messages['post']['updated']   = _n(
             '%s notification workflow updated.',
             '%s notification workflows updated.',
@@ -291,24 +293,28 @@ class Plugin
             '1 notification workflow not updated, somebody is editing it.',
             'publishpress'
         ) :
+            /* translators: %s: number of notification workflows. */
             _n(
                 '%s notification workflow not updated, somebody is editing it.',
                 '%s notification workflows not updated, somebody is editing them.',
                 $bulk_counts['locked'],
                 'publishpress'
             );
+        /* translators: %s: number of notification workflows. */
         $bulk_messages['post']['deleted']   = _n(
             '%s notification workflow permanently deleted.',
             '%s notification workflows permanently deleted.',
             $bulk_counts['deleted'],
             'publishpress'
         );
+        /* translators: %s: number of notification workflows. */
         $bulk_messages['post']['trashed']   = _n(
             '%s notification workflow moved to the Trash.',
             '%s notification workflows moved to the Trash.',
             $bulk_counts['trashed'],
             'publishpress'
         );
+        /* translators: %s: number of notification workflows. */
         $bulk_messages['post']['untrashed'] = _n(
             '%s notification workflow restored from the Trash.',
             '%s notification workflows restored from the Trash.',
@@ -333,9 +339,10 @@ class Plugin
          */
         $metakeys = apply_filters('psppno_events_metakeys', []);
         $events   = [];
+        get_post_meta($post_id);
 
         foreach ($metakeys as $metakey => $label) {
-            $selected = get_post_meta($post_id, $metakey, true);
+            $selected = ! empty(get_post_meta($post_id, $metakey, true));
 
             if ($selected) {
                 $events[] = $label;
@@ -366,9 +373,10 @@ class Plugin
          */
         $metakeys = apply_filters('psppno_filter_metakeys', []);
         $filters  = [];
+        get_post_meta($post_id);
 
         foreach ($metakeys as $metakey => $label) {
-            $selected = get_post_meta($post_id, $metakey, true);
+            $selected = ! empty(get_post_meta($post_id, $metakey, true));
 
             if ($selected) {
                 $filters[] = $label;

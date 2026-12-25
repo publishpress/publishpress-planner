@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Content;
 
+defined('ABSPATH') || exit;
+
 use PublishPress\Notifications\Workflow\Step\Base as Base_Step;
 
 #[\AllowDynamicProperties]
@@ -52,6 +54,7 @@ class Main extends Base_Step
         $template_context['labels']     = [
             'subject' => __('Subject', 'publishpress'),
             'body'    => __('Body', 'publishpress'),
+            'browse_shortcodes' => __('Browse shortcodes', 'publishpress'),
         ];
 
         $template_context['subject'] = esc_attr($this->get_metadata(static::META_KEY_SUBJECT, true));
@@ -86,18 +89,27 @@ class Main extends Base_Step
             && is_array($data['publishpress_notif']['content_main'])) {
             $content_main = $data['publishpress_notif']['content_main'];
         } else {
+            if ($fromForm) {
+                // Some post updates omit this metabox. Preserve saved content when
+                // its fields were not submitted instead of replacing it with blanks.
+                return;
+            }
+
             // Assume it is disabled
             update_post_meta($id, static::META_KEY_SUBJECT, false);
             update_post_meta($id, static::META_KEY_BODY, false);
         }
 
-        // Sanitize the data
-        $subject = isset($content_main['subject']) ? sanitize_text_field($content_main['subject']) : '';
-        $body    = isset($content_main['body']) ? wp_kses_post($content_main['body']) : '';
+        // update_post_meta() unslashes its value, so slash sanitized text back.
+        if (! $fromForm || (isset($content_main['subject']) && is_scalar($content_main['subject']))) {
+            $subject = isset($content_main['subject']) ? sanitize_text_field($content_main['subject']) : '';
+            update_post_meta($id, static::META_KEY_SUBJECT, wp_slash($subject));
+        }
 
-        update_post_meta($id, static::META_KEY_SUBJECT, wp_slash($subject));
-        update_post_meta($id, static::META_KEY_BODY, wp_slash($body));
-
+        if (! $fromForm || (isset($content_main['body']) && is_string($content_main['body']))) {
+            $body = isset($content_main['body']) ? wp_kses_post($content_main['body']) : '';
+            update_post_meta($id, static::META_KEY_BODY, wp_slash($body));
+        }
     }
 
     /**

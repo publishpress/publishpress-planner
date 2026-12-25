@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Receiver;
 
+defined('ABSPATH') || exit;
+
 class User extends Simple_Checkbox implements Receiver_Interface
 {
     const META_KEY = '_psppno_touser';
@@ -164,6 +166,7 @@ class User extends Simple_Checkbox implements Receiver_Interface
                 $count = count($items);
 
                 $values[] = sprintf(
+                    /* translators: %d: number of users. */
                     _n('%d User', "%d Users", count($items), 'publishpress'),
                     count($items)
                 );

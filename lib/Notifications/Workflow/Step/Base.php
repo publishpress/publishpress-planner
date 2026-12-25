@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step;
 
+defined('ABSPATH') || exit;
+
 use Exception;
 use PublishPress\Notifications\Traits\Dependency_Injector;
 use PublishPress\Notifications\Traits\Metadata;
@@ -37,6 +39,13 @@ class Base
      * @var string
      */
     protected $attr_prefix = 'base';
+
+    /**
+     * The view template used to render the step.
+     *
+     * @var string
+     */
+    protected $view_name = '';
 
     /**
      * An array with the loaded metadata
@@ -76,7 +85,7 @@ class Base
     public function render_metabox_section($html)
     {
         if (empty($this->view_name)) {
-            throw new Exception('Undefined view template for the workflow metabox: ' . $this->name);
+            throw new Exception(esc_html('Undefined view template for the workflow metabox: ' . $this->name));
         }
 
         $context = [

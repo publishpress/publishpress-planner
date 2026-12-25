@@ -1,3 +1,4 @@
+<?php defined('ABSPATH') || exit; ?>
 <div id="psppno-workflow-metabox" class="pure-g">
 
     <!-- Events -->

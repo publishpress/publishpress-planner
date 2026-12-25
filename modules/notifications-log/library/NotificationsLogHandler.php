@@ -23,6 +23,8 @@
 
 namespace PublishPress\NotificationsLog;
 
+defined('ABSPATH') || exit;
+
 use Exception;
 
 /**
@@ -64,12 +66,15 @@ class NotificationsLogHandler
             'error' => null,
             'event_args' => null,
             'content' => null,
+            'post_id' => 0,
+            'delivery_latency_ms' => null,
+            'retry_attempt' => 0,
         ];
 
-        $data = array_merge($defaultData, $data);
+        $data = LogPrivacy::redact_log_data(array_merge($defaultData, $data));
 
         $commentData = [
-            'comment_post_ID' => $data['post_id'],
+            'comment_post_ID' => absint($data['post_id']),
             'comment_author' => NotificationsLogModel::COMMENT_AUTHOR,
             'comment_author_email' => '',
             'comment_content' => $data['content'],
@@ -95,6 +100,8 @@ class NotificationsLogHandler
                 NotificationsLogModel::META_NOTIF_ERROR => $data['error'],
                 NotificationsLogModel::META_NOTIF_EVENT_ARGS => $data['event_args'],
                 NotificationsLogModel::META_NOTIF_BLOG_ID => $currentBlogId,
+                NotificationsLogModel::META_NOTIF_DELIVERY_LATENCY_MS => $data['delivery_latency_ms'],
+                NotificationsLogModel::META_NOTIF_RETRY_ATTEMPT => absint($data['retry_attempt']),
             ],
         ];
 
@@ -233,7 +240,7 @@ class NotificationsLogHandler
             $metaQuery['relation'] = 'AND';
         }
 
-        $args['meta_query'] = $metaQuery;
+        $args['meta_query'] = $metaQuery; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- the log is stored as comments with meta by design (Planner-compatible)
 
         if (isset($filters['date_begin']) && ! empty($filters['date_begin'])) {
             $args['date_query'] = [

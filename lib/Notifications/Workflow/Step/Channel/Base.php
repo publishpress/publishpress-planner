@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Channel;
 
+defined('ABSPATH') || exit;
+
 use Exception;
 use PublishPress\Notifications\Workflow\Step\Base as Base_Step;
 use WP_User;
@@ -22,6 +24,16 @@ class Base extends Base_Step
      * @var string
      */
     protected $icon;
+
+    /**
+     * Whether users can select this channel on their profile.
+     *
+     * Broadcast channels such as webhooks have one site-wide destination, so
+     * presenting them as a personal delivery choice would create duplicates.
+     *
+     * @var bool
+     */
+    protected $supports_user_profile = true;
 
     /**
      * The constructor
@@ -48,8 +60,10 @@ class Base extends Base_Step
 
         parent::__construct();
 
-        // Add filter to display the channel in the user's profile
-        add_filter('psppno_filter_channels_user_profile', [$this, 'filter_channel']);
+        // Add personal channels to the user's profile.
+        if ($this->supports_user_profile) {
+            add_filter('psppno_filter_channels_user_profile', [$this, 'filter_channel']);
+        }
         add_filter('psppno_filter_channels', [$this, 'filter_channel']);
 
         // Hook to the notification action
@@ -108,10 +122,22 @@ class Base extends Base_Step
             'name'    => $this->name,
             'label'   => $this->label,
             'options' => $this->get_user_profile_option_fields(),
+            'site_wide_only' => ! $this->supports_user_profile,
             'icon'    => $this->icon,
+            'configured' => $this->is_configured(),
         ];
 
         return $channels;
+    }
+
+    /**
+     * Whether this channel has enough configuration to deliver messages.
+     *
+     * @return bool
+     */
+    public function is_configured()
+    {
+        return true;
     }
 
     /**
@@ -199,7 +225,12 @@ class Base extends Base_Step
      */
     protected function get_notification_signature($content, $channel)
     {
-        $signature = md5(wp_json_encode($content) . '|' . $channel);
+        $encodedContent = wp_json_encode($content);
+        if (false === $encodedContent) {
+            $encodedContent = '';
+        }
+
+        $signature = md5($encodedContent . '|' . $channel);
 
         return $signature;
     }

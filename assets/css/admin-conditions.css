@@ -1,0 +1,145 @@
+.ppnotif-condition-builder {
+    color: #1d2327;
+}
+
+.ppnotif-condition-builder__toggle {
+    align-items: center;
+    display: flex;
+    gap: 6px;
+    margin: 18px 0;
+}
+
+/*
+ * The rules stay editable and saved while conditional logic is off, so they are
+ * not faded (that dropped their contrast); a notice says they are not applied.
+ */
+.ppnotif-condition-builder__disabled-notice {
+    display: none;
+    margin: 0 0 14px;
+    padding: 8px 12px;
+    background: #fcf9e8;
+    border-left: 4px solid #dba617;
+    color: #1d2327;
+}
+
+.ppnotif-condition-builder.is-disabled .ppnotif-condition-builder__disabled-notice {
+    display: block;
+}
+
+.ppnotif-condition-builder__group-relation {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.ppnotif-condition-builder__group-relation label,
+.ppnotif-condition-group__relation label,
+.ppnotif-condition-rule__field > label,
+.ppnotif-condition-rule__operator > label {
+    display: block;
+    font-weight: 600;
+}
+
+.ppnotif-condition-group {
+    background: #f6f7f7;
+    border: 1px solid #c3c4c7;
+    border-radius: 3px;
+    margin: 0 0 16px;
+    padding: 16px;
+}
+
+.ppnotif-condition-group__header,
+.ppnotif-condition-rule__footer {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+}
+
+.ppnotif-condition-group__header h3 {
+    font-size: 15px;
+    margin: 0;
+}
+
+.ppnotif-condition-group__relation {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0;
+}
+
+.ppnotif-condition-rule {
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 3px;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: minmax(220px, 1fr) minmax(180px, 0.55fr) minmax(220px, 1fr);
+    margin-bottom: 12px;
+    padding: 14px;
+}
+
+.ppnotif-condition-rule__field > label,
+.ppnotif-condition-rule__operator > label {
+    margin-bottom: 5px;
+}
+
+.ppnotif-condition-rule__input {
+    display: flex;
+    gap: 6px;
+}
+
+.ppnotif-condition-rule__input input {
+    min-width: 0;
+    width: 100%;
+}
+
+.ppnotif-condition-rule__input .button {
+    white-space: nowrap;
+}
+
+.ppnotif-condition-rule__operator select {
+    max-width: 100%;
+    width: 100%;
+}
+
+.ppnotif-condition-rule__footer {
+    grid-column: 1 / -1;
+}
+
+.ppnotif-condition-rule__footer .button-link-delete:only-child {
+    margin-left: auto;
+}
+
+.ppnotif-condition-rule__case {
+    align-items: center;
+    display: flex;
+    gap: 4px;
+}
+
+.ppnotif-condition-builder__note {
+    margin-top: 14px !important;
+}
+
+@media screen and (max-width: 1100px) {
+    .ppnotif-condition-rule {
+        grid-template-columns: 1fr;
+    }
+
+    .ppnotif-condition-rule__footer {
+        grid-column: 1;
+    }
+}
+
+@media screen and (max-width: 782px) {
+    .ppnotif-condition-rule__input {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .ppnotif-condition-rule__input .button {
+        width: 100%;
+    }
+}

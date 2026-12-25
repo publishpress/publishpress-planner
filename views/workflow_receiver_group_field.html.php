@@ -1,3 +1,7 @@
+<?php
+defined('ABSPATH') || exit;
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included inside a method (View::render() or its caller), so its variables are local, not globals.
+?>
 <?php if (!empty($context['id'])):?>
     <?php include __DIR__ . '/workflow_receiver_checkbox_field.html.php'; ?>
 
@@ -7,7 +11,9 @@
             class="<?php echo esc_attr($context['id']); ?>_filters publishpress-filter-checkbox-list">
 
         <?php if (! empty($context['groups'])) : ?>
-            <label class="screen-reader-text" for="<?php echo esc_attr($context['input_id']); ?>"><?php printf(esc_html__('Select %s', 'publishpress'), esc_html($context['label'])); ?></label>
+            <label class="screen-reader-text" for="<?php echo esc_attr($context['input_id']); ?>">
+                <?php esc_html_e('Select permission groups', 'publishpress'); ?>
+            </label>
             <select multiple="multiple" class="<?php echo esc_attr($context['list_class']); ?>"
                     name="<?php echo esc_attr($context['input_name']); ?>" id="<?php echo esc_attr($context['input_id']); ?>">
                 <?php foreach ($context['groups'] as $group => $group_object) : ?>

@@ -1,57 +1,141 @@
-.admin_page_pp-notif-log .column-post {
+.publishpress-notifications-log-page .column-post {
     max-width: 180px;
 }
 
-.admin_page_pp-notif-log .column-action {
+.publishpress-notifications-log-page .column-action {
     width: 150px;
 }
 
-.admin_page_pp-notif-log .column-status .dashicons-yes-alt,
-.admin_page_pp-notif-log tr.success {
-    color: #789a55;
+.publishpress-notifications-log-page .column-status .dashicons-yes-alt,
+.publishpress-notifications-log-page tr.success {
+    color: #526b39;
 }
 
-.admin_page_pp-notif-log .column-status .dashicons-no,
-.admin_page_pp-notif-log .column-status .error,
-.admin_page_pp-notif-log .column-status .status-error,
-.admin_page_pp-notif-log tr.error {
+.publishpress-notifications-log-page .column-status .dashicons-no,
+.publishpress-notifications-log-page .column-status .error,
+.publishpress-notifications-log-page .column-status .status-error,
+.publishpress-notifications-log-page tr.error {
     color: #d0393b;
 }
 
-.admin_page_pp-notif-log .column-status .dashicons-warning {
-    color: #f1a23b;
+.publishpress-notifications-log-page .column-status .dashicons-warning {
+    color: #8a4b00;
 }
 
-.admin_page_pp-notif-log .filter-posts,
-.admin_page_pp-notif-log .filter-workflows {
+.publishpress-notifications-log-page .filter-posts,
+.publishpress-notifications-log-page .filter-workflows {
     width: 190px;
 }
 
-.admin_page_pp-notif-log .tablenav .select2-container {
-    margin-right: 7px;
+.publishpress-notifications-log-page .filter-statuses {
+    min-width: 140px;
 }
 
+.publishpress-notifications-log-page .tablenav .select2-container {
+    margin: 0 10px 8px 0;
+}
 
-.admin_page_pp-notif-log pre {
+.publishpress-notifications-log-page .publishpress-notifications-log-privacy {
+    margin: 0 0 24px;
+    padding: 18px 20px;
+    border: 1px solid #c3c4c7;
+    background: #fff;
+}
+
+.publishpress-notifications-log-page .publishpress-notifications-log-privacy h2 {
+    margin-top: 0;
+}
+
+.publishpress-notifications-log-page .publishpress-notifications-log-privacy .form-table {
+    margin-bottom: 12px;
+}
+
+.publishpress-notifications-log-page .publishpress-notifications-log-privacy .description {
+    max-width: 90ch;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.publishpress-notifications-log-page .publishpress-notifications-log-privacy__options {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 2px 0 12px;
+}
+
+.publishpress-notifications-log-page .publishpress-notifications-log-privacy__options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.5;
+}
+
+.publishpress-notifications-log-page .publishpress-notifications-log-privacy__help {
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 1px solid #dcdcde;
+}
+
+.publishpress-notifications-log-page .publishpress-notifications-log-privacy__help p:last-child {
+    margin-bottom: 0;
+}
+
+.publishpress-notifications-log-page #log-filter .tablenav.top .alignleft.actions > select {
+    margin: 0 8px 8px 0;
+    vertical-align: top;
+}
+
+.publishpress-notifications-log-page #log-filter .filter-2nd-line {
+    margin-top: 4px;
+}
+
+.publishpress-notifications-log-page #log-filter .filter-dates input {
+    margin-right: 8px;
+    margin-bottom: 8px;
+}
+
+.publishpress-notifications-log-page #log-filter #publishpress-notifications-log-receiver {
+    margin: 0 8px 8px 0;
+}
+
+.publishpress-notifications-log-page #log-filter .filter-2nd-line .button {
+    margin-bottom: 8px;
+}
+
+@media screen and (max-width: 782px) {
+    .publishpress-notifications-log-page .publishpress-notifications-log-privacy {
+        padding: 14px;
+    }
+
+    .publishpress-notifications-log-page #log-filter .tablenav.top .alignleft.actions > select,
+    .publishpress-notifications-log-page .tablenav .select2-container {
+        max-width: 100%;
+        margin-right: 8px;
+        margin-bottom: 8px;
+    }
+}
+
+.publishpress-notifications-log-page pre {
     line-height: 14px;
 }
 
 .notif-log-modal .user,
-.admin_page_pp-notif-log .wp-list-table .user {
-    color: silver;
+.publishpress-notifications-log-page .wp-list-table .user {
+    color: #646970;
 }
 
 .notif-log-modal table th {
     vertical-align: top;
     text-align: right;
-    border: 1px solid silver;
+    border: 1px solid #8c8f94;
     padding: 5px;
     background: #eaeaea;
     color: #2d2d2d;
 }
 
 .notif-log-modal table td {
-    border: 1px solid silver;
+    border: 1px solid #8c8f94;
     padding: 4px;
 }
 
@@ -63,103 +147,153 @@
     margin-left: 25px;
 }
 
-.admin_page_pp-notif-log .ui-dialog-titlebar {
+.publishpress-notifications-log-page .ui-dialog-titlebar {
     background: #655997;
     color: #fff;
 }
 
-.admin_page_pp-notif-log .ui-button.ui-dialog-titlebar-close {
+.publishpress-notifications-log-page .ui-button.ui-dialog-titlebar-close {
     color: #fff !important;
 }
 
-.filter-2nd-line {
+.publishpress-notifications-log-page .filter-2nd-line {
     display: inline-block;
 }
 
-.filter-2nd-line .filter-dates {
+.publishpress-notifications-log-page .filter-2nd-line .filter-dates {
     margin-right: 5px;
 }
 
-.admin_page_pp-notif-log .tablenav {
+.publishpress-notifications-log-page #ui-datepicker-div {
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+    box-sizing: border-box;
+    z-index: 100000 !important;
+}
+
+.publishpress-notifications-log-page .tablenav {
     min-height: 70px;
 }
 
-.admin_page_pp-notif-log .publishpress-notifications-receivers {
+.publishpress-notifications-log-page .publishpress-notifications-receivers {
     margin: 0;
 }
 
-.admin_page_pp-notif-log .publishpress-notifications-receivers li {
+.publishpress-notifications-log-page .publishpress-notifications-receivers li {
     list-style: none;
     margin-left: 9px;
 }
 
-.admin_page_pp-notif-log .publishpress-notifications-receivers .user-details {
+.publishpress-notifications-log-page .publishpress-notifications-receivers li:not(.receiver-title):not(.receiver-subgroup) {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.publishpress-notifications-log-page .publishpress-notifications-receivers .receiver-text {
+    min-width: 0;
+}
+
+.publishpress-notifications-log-page .publishpress-notifications-receivers .receiver-icons {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 5px;
+    min-height: 20px;
+}
+
+.publishpress-notifications-log-page .publishpress-notifications-receivers .user-details {
     margin-left: 5px;
 }
 
-.admin_page_pp-notif-log .publishpress-notifications-receivers li.receiver-title {
+.publishpress-notifications-log-page .publishpress-notifications-receivers li.receiver-title {
     list-style: none;
     margin-left: 0;
-    border-top: 1px solid silver;
+    border-top: 1px solid #8c8f94;
     padding-top: 5px;
     font-weight: bold;
-    color: gray;
+    color: #50575e;
 }
 
-.admin_page_pp-notif-log .publishpress-notifications-receivers li.receiver-title:nth-child(1) {
+.publishpress-notifications-log-page .publishpress-notifications-receivers li.receiver-title:nth-child(1) {
     border-top: none;
     padding-top: 0;
 }
 
-.admin_page_pp-notif-log .publishpress-notifications-receivers .receiver-subgroup {
+.publishpress-notifications-log-page .publishpress-notifications-receivers .receiver-subgroup {
     list-style: none;
     margin-left: 10px;
 }
 
-.admin_page_pp-notif-log .publishpress-notifications-receivers .receiver-subgroup span {
+.publishpress-notifications-log-page .publishpress-notifications-receivers .receiver-subgroup span {
     padding: 5px 6px;
     background: rgba(143, 133, 224, 0.25);
     border-radius: 4px;
-    color: gray;
+    color: #50575e;
 }
 
-.admin_page_pp-notif-log .publishpress-notifications-receivers .channel-icon {
-    color: rgba(101, 88, 151, 0.40);
+.publishpress-notifications-log-page .publishpress-notifications-receivers .channel-icon {
+    color: #655997;
     font-size: 18px;
-    margin-right: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 20px;
+    height: 20px;
+    margin: 0;
 }
 
-.admin_page_pp-notif-log .publishpress-notifications-receivers .view-log {
+.publishpress-notifications-log-page .publishpress-notifications-receivers .view-log {
+    background: transparent;
+    border: 0;
     color: rgb(101, 88, 151);
     font-size: 18px;
-    margin-right: 3px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
     cursor: pointer;
 }
 
-.admin_page_pp-notif-log .slide-closed-text {
-    color: rgba(143, 133, 224, 0.65);
-    font-style: italic;
+.publishpress-notifications-log-page .publishpress-notifications-receivers .view-log:focus-visible,
+.publishpress-notifications-log-page .slide-closed-text:focus-visible {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2271b1;
+    outline: 2px solid transparent;
 }
 
-.admin_page_pp-notif-log .slide {
+.publishpress-notifications-log-page .slide-closed-text {
+    background: transparent;
+    border: 0;
+    /* 6.1:1 on white, 5.7:1 on the striped row background. */
+    color: #655997;
+    cursor: pointer;
+    font-style: italic;
+    padding: 2px;
+}
+
+.publishpress-notifications-log-page .slide {
     display: none;
 }
 
-.admin_page_pp-notif-log .dashicons-clock {
+.publishpress-notifications-log-page .dashicons-clock {
     color: #0094ff;
 }
 
-.admin_page_pp-notif-log .muted {
-    color: #c0c0c0;
+.publishpress-notifications-log-page .muted {
+    color: #646970;
     font-weight: normal;
 }
 
-.admin_page_pp-notif-log .scheduled-wrapper,
-.admin_page_pp-notif-log .scheduled-wrapper * {
+.publishpress-notifications-log-page .scheduled-wrapper,
+.publishpress-notifications-log-page .scheduled-wrapper * {
     font-style: italic !important;
 }
 
-.admin_page_pp-notif-log .scheduled-wrapper i {
+.publishpress-notifications-log-page .scheduled-wrapper i {
     font-style: normal !important;
 }
 
@@ -175,5 +309,79 @@
     display: block;
     font-weight: bold;
     margin-bottom: 10px;
-    border-bottom: 1px solid silver;
+    border-bottom: 1px solid #8c8f94;
+}
+
+.publishpress-notifications-health-page .publishpress-notifications-health-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    margin: 20px 0;
+    padding: 16px;
+    border: 1px solid #c3c4c7;
+    background: #fff;
+}
+
+.publishpress-notifications-health-page .publishpress-notifications-health-filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-weight: 600;
+}
+
+.publishpress-notifications-health-page .publishpress-notifications-health-dashboard > .description {
+    max-width: 100ch;
+}
+
+.publishpress-notifications-health-page .publishpress-notifications-health-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.publishpress-notifications-health-page .publishpress-notifications-health-card {
+    display: flex;
+    min-height: 116px;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid #c3c4c7;
+    background: #fff;
+    color: #1d2327;
+    text-decoration: none;
+}
+
+.publishpress-notifications-health-page a.publishpress-notifications-health-card:hover,
+.publishpress-notifications-health-page a.publishpress-notifications-health-card:focus {
+    border-color: #655997;
+    color: #1d2327;
+    box-shadow: 0 0 0 1px #655997;
+}
+
+.publishpress-notifications-health-page .publishpress-notifications-health-card__label {
+    color: #50575e;
+    font-weight: 600;
+}
+
+.publishpress-notifications-health-page .publishpress-notifications-health-card strong {
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.publishpress-notifications-health-page .publishpress-notifications-health-breakdowns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    margin: 24px 0;
+}
+
+.publishpress-notifications-health-page .publishpress-notifications-health-breakdown h2 {
+    margin-top: 0;
+}
+
+.publishpress-notifications-health-page .publishpress-notifications-health-breakdown th:last-child,
+.publishpress-notifications-health-page .publishpress-notifications-health-breakdown td:last-child {
+    width: 100px;
 }

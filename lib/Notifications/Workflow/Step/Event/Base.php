@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Event;
 
+defined('ABSPATH') || exit;
+
 use PublishPress\Notifications\Traits\Metadata;
 use PublishPress\Notifications\Workflow\Step\Base as Base_Step;
 

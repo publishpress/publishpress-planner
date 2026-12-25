@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Event;
 
+defined('ABSPATH') || exit;
+
 use PublishPress\Notifications\Workflow\Step\Event\Filter;
 
 class Post_StatusTransition extends Base
@@ -115,11 +117,19 @@ class Post_StatusTransition extends Base
 
             $paramsString = '';
             if (is_object($oldStatus)) {
-                $paramsString .= '<div>' . sprintf(__('Old post status: %s', 'publishpress'), $oldStatus->label) . '</div>';
+                $paramsString .= '<div>' . sprintf(
+                    /* translators: %s: post status label. */
+                    esc_html__('Old post status: %s', 'publishpress'),
+                    esc_html($oldStatus->label)
+                ) . '</div>';
             }
 
             if (is_object($newStatus)) {
-                $paramsString .= '<div>' . sprintf(__('New post status: %s', 'publishpress'), $newStatus->label) . '</div>';
+                $paramsString .= '<div>' . sprintf(
+                    /* translators: %s: post status label. */
+                    esc_html__('New post status: %s', 'publishpress'),
+                    esc_html($newStatus->label)
+                ) . '</div>';
             }
         }
 

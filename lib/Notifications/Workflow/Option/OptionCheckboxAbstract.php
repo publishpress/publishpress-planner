@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Option;
 
+defined('ABSPATH') || exit;
+
 use PublishPress\Core\ViewInterface;
 use PublishPress\Notifications\Workflow\Workflow;
 use WP_Post;

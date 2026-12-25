@@ -9,6 +9,8 @@
 
 namespace PublishPress\Notifications\Workflow\Step\Event_Content;
 
+defined('ABSPATH') || exit;
+
 class Taxonomy extends Base
 {
     const META_KEY_SELECTED = '_psppno_evtconttaxonomy';

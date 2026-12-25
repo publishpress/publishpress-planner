@@ -23,6 +23,9 @@
 
 namespace PublishPress\NotificationsLog;
 
+defined('ABSPATH') || exit;
+
+use PublishPress\Notifications\Event_Data;
 use PublishPress\Notifications\Traits\Dependency_Injector;
 use WP_List_Table;
 
@@ -82,11 +85,15 @@ class NotificationsLogTable extends WP_List_Table
 
     private function wrapInALink($text, $url, $blankTarget = true)
     {
+        if (! $blankTarget) {
+            return sprintf('<a href="%s">%s</a>', $url, $text);
+        }
+
         return sprintf(
-            '<a target="%s" href="%s">%s</a>',
-            $blankTarget ? '_blank' : '',
+            '<a target="_blank" rel="noopener noreferrer" href="%s">%s <span class="screen-reader-text">%s</span></a>',
             esc_url($url),
-            esc_html($text)
+            esc_html($text),
+            esc_html__('(opens in a new tab)', 'publishpress')
         );
     }
 
@@ -113,6 +120,7 @@ class NotificationsLogTable extends WP_List_Table
                     $output .= apply_filters('publishpress_notifications_event_label', $log->event, $log->event);
                     $output .= '<div class="muted">';
                     $output .= '<div>' . sprintf(
+                            /* translators: %s: link to the notification workflow */
                             __('Workflow: %s', 'publishpress'),
                             $this->wrapInALink(
                                 $log->workflowTitle,
@@ -125,7 +133,8 @@ class NotificationsLogTable extends WP_List_Table
                     }
 
                     $output .= '<div>' . sprintf(
-                            __('User: %s (%d)', 'publishpress'),
+                            /* translators: 1: link to the user profile, 2: user ID */
+                            __('User: %1$s (%2$d)', 'publishpress'),
                             $this->wrapInALink(
                                 $userNicename,
                                 admin_url('user-edit.php?user_id=' . $log->userId)
@@ -143,30 +152,33 @@ class NotificationsLogTable extends WP_List_Table
 
             case 'content':
                 if ($log->workflowId !== null) {
-                    $post = get_post($log->postId);
+                    $summary = Event_Data::get_summary(
+                        is_array($log->eventArgs) ? $log->eventArgs : [],
+                        $log->postId
+                    );
+                    $label = isset($summary['label']) ? $summary['label'] : $log->postTitle;
+                    $url = isset($summary['url']) ? $summary['url'] : '';
 
-                    if (! empty($post) && ! is_wp_error($post)) {
-                        $postType = get_post_type_object($post->post_type);
-                        $postTypeLabels = $postType ? $postType->labels : null;
-
-                        $output .= $this->wrapInALink(
-                            $log->postTitle,
-                            admin_url('post.php?post=' . esc_attr($log->postId) . '&action=edit')
-                        );
-                    } else {
-                        $output .= esc_html__('Deleted post', 'publishpress');
-                    }
+                    $output .= $url
+                        ? $this->wrapInALink($label, $url)
+                        : esc_html($label);
 
                     $output .= '<div class="muted">';
-                    if (! empty($postTypeLabels)) {
+                    $output .= '<div>' . sprintf(
+                            /* translators: %s: type of the notified content, e.g. Post */
+                            __('Object type: %s', 'publishpress'),
+                            esc_html(isset($summary['type']) ? $summary['type'] : '')
+                        ) . '</div>';
+                    if (! empty($summary['id'])) {
                         $output .= '<div>' . sprintf(
-                                __('Post type: %s', 'publishpress'),
-                                $postTypeLabels->singular_name
-                            ) . '</div>';
+                            /* translators: %d: ID of the notified content */
+                            __('Object ID: %d', 'publishpress'),
+                            absint($summary['id'])
+                        ) . '</div>';
                     }
-                    $output .= '<div>' . sprintf(__('Post ID: %d', 'publishpress'), $log->postId) . '</div>';
 
                     if ($log->isFromAnotherBlog()) {
+                        /* translators: %d: ID of the site in the network */
                         $output .= '<div>' . sprintf(__('Blog ID: %d', 'publishpress'), $log->blogId) . '</div>';
                     }
 
@@ -177,6 +189,12 @@ class NotificationsLogTable extends WP_List_Table
                 break;
 
             case 'receiver':
+                $privacySettings = LogPrivacy::settings();
+                if (! empty($privacySettings['redact_recipient'])) {
+                    $output = esc_html__('Recipients redacted', 'publishpress');
+                    break;
+                }
+
                 if ($log->workflowId !== null) {
                     $receivers = $log->getReceiversByGroup();
                     $receiversCount = 0;
@@ -213,25 +231,38 @@ class NotificationsLogTable extends WP_List_Table
                                 $receiverData,
                                 $log->workflowId
                             );
+                            if (LogPrivacy::REDACTED === (string) $receiverText) {
+                                $receiverText = esc_html__('Recipient details unavailable', 'publishpress');
+                            }
 
+                            $output .= '<li><span class="receiver-icons">';
+                            $messageHasViewableDetails = LogPrivacy::message_content_has_viewable_details($log->content);
+                            if (LogPrivacy::current_user_can_view_content() && $messageHasViewableDetails) {
+                                $viewAction = $log->status === 'scheduled'
+                                    ? __('Preview the message', 'publishpress')
+                                    : __('View the message', 'publishpress');
+                                $output .= sprintf(
+                                    '<button type="button" class="view-log" aria-label="%s" data-id="%d" data-receiver-text="%s" data-receiver="%s" data-channel="%s"><span class="dashicons dashicons-visibility" aria-hidden="true"></span></button>',
+                                    esc_attr(sprintf('%1$s: %2$s', $viewAction, wp_strip_all_tags($receiverText))),
+                                    $log->id,
+                                    esc_attr(wp_strip_all_tags($receiverText)),
+                                    esc_attr($receiverData['receiver']),
+                                    esc_attr($receiverData['channel'])
+                                );
+                            }
                             $output .= sprintf(
-                                '<li><i title="%s" class="dashicons dashicons-visibility view-log" data-id="%d" data-receiver-text="%s" data-receiver="%s" data-channel="%s"></i><i class="channel-icon %s"></i>',
-                                $log->status === 'scheduled' ? __('Preview the message') : __('View the message'),
-                                $log->id,
-                                esc_attr(wp_strip_all_tags($receiverText)),
-                                esc_attr($receiverData['receiver']),
-                                esc_attr($receiverData['channel']),
-                                apply_filters('publishpress_notifications_channel_icon_class', $receiverData['channel'])
+                                '<i class="channel-icon %s" aria-hidden="true"></i>',
+                                esc_attr(apply_filters('publishpress_notifications_channel_icon_class', $receiverData['channel']))
                             );
 
-                            $output .= wp_kses(
+                            $output .= '</span><span class="receiver-text">' . wp_kses(
                                 $receiverText,
                                 [
                                     'span' => [
                                         'class' => true,
                                     ],
                                 ]
-                            );
+                            ) . '</span>';
                             $output .= '</li>';
 
                             $receiversCount++;
@@ -241,12 +272,22 @@ class NotificationsLogTable extends WP_List_Table
 
                     // Add the slide effect for scheduled notifications
                     if ($receiversCount > 4 && $log->status === 'scheduled') {
+                        $receiversId = 'publishpress-notifications-receivers-' . absint($log->id);
+                        $showReceivers = sprintf(
+                            /* translators: %d: number of receivers. */
+                            __('Show %d scheduled recipients', 'publishpress'),
+                            $receiversCount
+                        );
+                        $hideReceivers = sprintf(
+                            /* translators: %d: number of receivers. */
+                            __('Hide %d scheduled recipients', 'publishpress'),
+                            $receiversCount
+                        );
                         $output = sprintf(
-                            '<a href="#" class="slide-closed-text">%s <i class="dashicons dashicons-arrow-down-alt2"></i></a><div class="slide">%s</div>',
-                            sprintf(
-                                __('Scheduled for %d receivers. Click here to display them.', 'publishpress'),
-                                $receiversCount
-                            ),
+                            '<button type="button" class="slide-closed-text" aria-expanded="false" aria-controls="%1$s" data-show-label="%2$s" data-hide-label="%3$s"><span class="slide-closed-label">%2$s</span> <span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span></button><div id="%1$s" class="slide" hidden>%4$s</div>',
+                            esc_attr($receiversId),
+                            esc_attr($showReceivers),
+                            esc_attr($hideReceivers),
                             $output
                         );
                     }
@@ -278,7 +319,7 @@ class NotificationsLogTable extends WP_List_Table
                         }
 
                         $output .= sprintf(
-                            '<i class="dashicons dashicons-clock"></i> %s - %s',
+                            '<i class="dashicons dashicons-clock" aria-hidden="true"></i> %s - %s',
                             $label,
                             date_i18n(
                                 'Y-m-d H:i:s',
@@ -287,7 +328,7 @@ class NotificationsLogTable extends WP_List_Table
                         );
                     } else {
                         $output .= sprintf(
-                            '<span class="error"><i class="dashicons dashicons-no"></i> %s</span>',
+                            '<span class="error"><i class="dashicons dashicons-no" aria-hidden="true"></i> %s</span>',
                             __('Failed', 'publishpress')
                         );
 
@@ -299,12 +340,12 @@ class NotificationsLogTable extends WP_List_Table
                     }
                 } else {
                     if ($log->success) {
-                        $output .= '<i class="dashicons dashicons-yes-alt"></i> ' . __('Sent', 'publishpress');
+                        $output .= '<i class="dashicons dashicons-yes-alt" aria-hidden="true"></i> ' . __('Sent', 'publishpress');
                     } else {
                         if ('skipped' == $log->status) {
-                            $output .= '<i class="dashicons dashicons-warning"></i> ' . __('Skipped', 'publishpress');
+                            $output .= '<i class="dashicons dashicons-warning" aria-hidden="true"></i> ' . __('Skipped', 'publishpress');
                         } else {
-                            $output .= '<i class="dashicons dashicons-no"></i> ' . __('Failed', 'publishpress');
+                            $output .= '<i class="dashicons dashicons-no" aria-hidden="true"></i> ' . __('Failed', 'publishpress');
                         }
 
                         if (! empty($log->error)) {
@@ -323,7 +364,7 @@ class NotificationsLogTable extends WP_List_Table
                 break;
 
             default:
-                return print_r($item, true); //Show the whole array for troubleshooting purposes
+                return '';
         }
 
         if ('scheduled' === $log->status) {
@@ -343,9 +384,16 @@ class NotificationsLogTable extends WP_List_Table
     public function column_cb($item)
     {
         return sprintf(
-            '<input type="checkbox" name="%1$s[]" value="%2$s" />',
+            '<input type="checkbox" name="%1$s[]" value="%2$s" aria-label="%3$s" />',
             $this->_args['singular'],
-            $item->comment_ID
+            $item->comment_ID,
+            esc_attr(
+                sprintf(
+                    /* translators: %d: notification log entry ID. */
+                    __('Select notification log entry %d', 'publishpress'),
+                    $item->comment_ID
+                )
+            )
         );
     }
 
@@ -360,35 +408,42 @@ class NotificationsLogTable extends WP_List_Table
         $log = new NotificationsLogModel($item);
         $nonce = wp_create_nonce('bulk-notifications_log');
 
-        if ('scheduled' === $log->status || 'error' === $log->status) {
-            $actions['try_again'] = sprintf(
+        $privacySettings = LogPrivacy::settings();
+        $recipientCanBeReplayed = empty($privacySettings['redact_recipient'])
+            && ! empty($log->receiver)
+            && LogPrivacy::REDACTED !== $log->receiver;
+
+        if (LogCapabilities::current_user_can_manage()) {
+            if ('scheduled' === $log->status || ('error' === $log->status && $recipientCanBeReplayed)) {
+                $actions['try_again'] = sprintf(
+                    '<a href="%s">%s</a>',
+                    esc_url(
+                        add_query_arg(
+                            [
+                                'action' => 'try_again',
+                                $this->_args['singular'] => $log->id,
+                                '_wpnonce' => $nonce,
+                            ]
+                        )
+                    ),
+                    __('Reschedule', 'publishpress')
+                );
+            }
+
+            $actions['delete'] = sprintf(
                 '<a href="%s">%s</a>',
                 esc_url(
                     add_query_arg(
                         [
-                            'action' => 'try_again',
+                            'action' => 'delete',
                             $this->_args['singular'] => $log->id,
                             '_wpnonce' => $nonce,
                         ]
                     )
                 ),
-                __('Reschedule', 'publishpress')
+                __('Delete', 'publishpress')
             );
         }
-
-        $actions['delete'] = sprintf(
-            '<a href="%s">%s</a>',
-            esc_url(
-                add_query_arg(
-                    [
-                        'action' => 'delete',
-                        $this->_args['singular'] => $log->id,
-                        '_wpnonce' => $nonce,
-                    ]
-                )
-            ),
-            __('Delete', 'publishpress')
-        );
 
         $additionalText = '';
         if ($log->isFromAnotherBlog()) {
@@ -416,6 +471,10 @@ class NotificationsLogTable extends WP_List_Table
      */
     public function get_bulk_actions()
     {
+        if (! LogCapabilities::current_user_can_manage()) {
+            return [];
+        }
+
         return [
             self::BULK_ACTION_TRY_AGAIN => __('Reschedule', 'publishpress'),
             self::BULK_ACTION_DELETE => __('Delete', 'publishpress'),
@@ -441,45 +500,50 @@ class NotificationsLogTable extends WP_List_Table
 
         $current_page = $this->get_pagenum();
 
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only list filters, sorting and pagination of the Notifications Log
+        $request = wp_unslash($_REQUEST);
         $filters = [];
-        if (isset($_REQUEST['status'])) {
-            $filters['status'] = sanitize_text_field($_REQUEST['status']);
+        if (isset($request['status'])) {
+            $filters['status'] = static::sanitize_status_filter(
+                $request['status'] // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised and allow-listed by sanitize_status_filter()
+            );
         }
 
-        if (isset($_REQUEST['s'])) {
-            $filters['search'] = sanitize_text_field($_REQUEST['s']);
+        if (isset($request['s'])) {
+            $filters['search'] = sanitize_text_field($request['s']);
         }
 
-        if (isset($_REQUEST['workflow_id'])) {
-            $filters['workflow_id'] = (int)$_REQUEST['workflow_id'];
+        if (isset($request['workflow_id'])) {
+            $filters['workflow_id'] = (int) $request['workflow_id'];
         }
 
         $postId = null;
-        if (isset($_REQUEST['post_id'])) {
-            $postId = (int)$_REQUEST['post_id'];
+        if (isset($request['post_id'])) {
+            $postId = (int) $request['post_id'];
         }
 
-        if (isset($_REQUEST['event'])) {
-            $filters['event'] = sanitize_text_field($_REQUEST['event']);
+        if (isset($request['event'])) {
+            $filters['event'] = sanitize_text_field($request['event']);
         }
 
-        if (isset($_REQUEST['channel'])) {
-            $filters['channel'] = sanitize_text_field($_REQUEST['channel']);
+        if (isset($request['channel'])) {
+            $filters['channel'] = sanitize_text_field($request['channel']);
         }
 
-        if (isset($_REQUEST['date_begin']) && isset($_REQUEST['date_end'])) {
-            $filters['date_begin'] = sanitize_text_field($_REQUEST['date_begin']);
-            $filters['date_end'] = sanitize_text_field($_REQUEST['date_end']);
+        if (isset($request['date_begin']) && isset($request['date_end'])) {
+            $filters['date_begin'] = sanitize_text_field($request['date_begin']);
+            $filters['date_end'] = sanitize_text_field($request['date_end']);
         }
 
-        if (isset($_REQUEST['receiver'])) {
-            $filters['receiver'] = sanitize_text_field($_REQUEST['receiver']);
+        if (isset($request['receiver'])) {
+            $filters['receiver'] = sanitize_text_field($request['receiver']);
         }
 
         $total_items = $this->logHandler->getNotificationLogEntries($postId, null, null, true, $filters);
 
-        $orderBy = (! empty($_REQUEST['orderby'])) ? $_REQUEST['orderby'] : 'comment_date'; //If no sort, default to title
-        $order = (! empty($_REQUEST['order'])) ? $_REQUEST['order'] : 'desc'; //If no order, default to asc
+        $orderBy = (! empty($request['orderby'])) ? sanitize_key($request['orderby']) : 'comment_date'; //If no sort, default to title
+        $order = (! empty($request['order'])) ? sanitize_key($request['order']) : 'desc'; //If no order, default to asc
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended
 
         $this->items = $this->logHandler->getNotificationLogEntries(
             $postId,
@@ -506,7 +570,9 @@ class NotificationsLogTable extends WP_List_Table
     public function get_columns()
     {
         return [
-            'cb' => '<input type="checkbox" />',
+            'cb' => '<input type="checkbox" aria-label="'
+                . esc_attr__('Select all notification log entries', 'publishpress')
+                . '" />',
             'date' => __('Date', 'publishpress'),
             'event' => __('When to notify?', 'publishpress'),
             'content' => __('For which content?', 'publishpress'),
@@ -525,30 +591,35 @@ class NotificationsLogTable extends WP_List_Table
         ];
     }
 
-    protected function get_views()
+    /**
+     * Return the available delivery status filters.
+     *
+     * @return array<string, string>
+     */
+    public static function get_status_filter_options()
     {
         return [
-            'all' => '<a href="' . esc_url(add_query_arg('status', 'all')) . '">' . __(
-                    'All',
-                    'publishpress'
-                ) . '</a>',
-            'success' => '<a href="' . esc_url(add_query_arg('status', 'success')) . '">' . __(
-                    'Success',
-                    'publishpress'
-                ) . '</a>',
-            'skipped' => '<a href="' . esc_url(add_query_arg('status', 'skipped')) . '">' . __(
-                    'Skipped',
-                    'publishpress'
-                ) . '</a>',
-            'scheduled' => '<a href="' . esc_url(add_query_arg('status', 'scheduled')) . '">' . __(
-                    'Scheduled',
-                    'publishpress'
-                ) . '</a>',
-            'error' => '<a href="' . esc_url(add_query_arg('status', 'error')) . '">' . __(
-                    'Error',
-                    'publishpress'
-                ) . '</a>',
+            'all' => __('All statuses', 'publishpress'),
+            'success' => __('Success', 'publishpress'),
+            'skipped' => __('Skipped', 'publishpress'),
+            'scheduled' => __('Scheduled', 'publishpress'),
+            'error' => __('Error', 'publishpress'),
         ];
+    }
+
+    /**
+     * Sanitize a requested delivery status.
+     *
+     * @param mixed $status Requested status.
+     *
+     * @return string
+     */
+    public static function sanitize_status_filter($status)
+    {
+        $status = is_scalar($status) ? sanitize_key((string) $status) : 'all';
+        $options = static::get_status_filter_options();
+
+        return isset($options[$status]) ? $status : 'all';
     }
 
     /**
@@ -565,6 +636,8 @@ class NotificationsLogTable extends WP_List_Table
             return;
         }
 
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only list filters, read to redraw the filter controls of the Notifications Log
+
         // Post
         $postId = isset($_GET['post_id']) ? (int)$_GET['post_id'] : 0;
         $selectedOptionEscaped = '';
@@ -579,10 +652,13 @@ class NotificationsLogTable extends WP_List_Table
                 ) . '">' . esc_html($postTitle) . '</option>';
         }
 
-        // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
-        echo '<label class="screen-reader-text" for="publishpress-notifications-filter-posts">' . esc_html__('Filter by post', 'publishpress') . '</label>';
-        echo '<select class="filter-posts" id="publishpress-notifications-filter-posts" name="post_id">' . $selectedOptionEscaped . '</select>';
-        // phpcs:enable
+        echo '<label'
+            . ' id="publishpress-notifications-log-post-label"'
+            . ' class="screen-reader-text"'
+            . ' for="publishpress-notifications-log-post">'
+            . esc_html__('Filter by post', 'publishpress')
+            . '</label>';
+        echo '<select id="publishpress-notifications-log-post" class="filter-posts" name="post_id">' . $selectedOptionEscaped . '</select>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the option is built from esc_attr() and esc_html() above
 
         // Workflow
         $workflowId = isset($_GET['workflow_id']) ? (int)$_GET['workflow_id'] : 0;
@@ -598,16 +674,24 @@ class NotificationsLogTable extends WP_List_Table
                 ) . '">' . esc_html($workflowTitle) . '</option>';
         }
 
-        // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
-        echo '<label class="screen-reader-text" for="publishpress-notifications-filter-workflows">' . esc_html__('Filter by workflow', 'publishpress') . '</label>';
-        echo '<select class="filter-workflows" id="publishpress-notifications-filter-workflows" name="workflow_id">' . $selectedOptionEscaped . '</select>';
-        // phpcs:enable
+        echo '<label'
+            . ' id="publishpress-notifications-log-workflow-label"'
+            . ' class="screen-reader-text"'
+            . ' for="publishpress-notifications-log-workflow">'
+            . esc_html__('Filter by notification', 'publishpress')
+            . '</label>';
+        echo '<select id="publishpress-notifications-log-workflow" class="filter-workflows" name="workflow_id">' . $selectedOptionEscaped . '</select>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the option is built from esc_attr() and esc_html() above
 
         // Event
-        $selectedAction = isset($_GET['event']) ? sanitize_text_field($_GET['event']) : '';
+        $selectedAction = isset($_GET['event']) ? sanitize_text_field(wp_unslash($_GET['event'])) : '';
 
-        echo '<label class="screen-reader-text" for="publishpress-notifications-filter-events">' . esc_html__('Filter by event', 'publishpress') . '</label>';
-        echo '<select class="filter-actions" id="publishpress-notifications-filter-events" name="event">';
+        echo '<label'
+            . ' id="publishpress-notifications-log-event-label"'
+            . ' class="screen-reader-text"'
+            . ' for="publishpress-notifications-log-event">'
+            . esc_html__('Filter by event', 'publishpress')
+            . '</label>';
+        echo '<select id="publishpress-notifications-log-event" class="filter-actions" name="event">';
         $events = apply_filters('publishpress_notifications_workflow_events', []);
 
         echo '<option value="">' . esc_html__('All events', 'publishpress') . '</option>';
@@ -622,10 +706,15 @@ class NotificationsLogTable extends WP_List_Table
         echo '</select>';
 
         // Channel
-        $selectedChannel = isset($_GET['channel']) ? sanitize_text_field($_GET['channel']) : '';
+        $selectedChannel = isset($_GET['channel']) ? sanitize_text_field(wp_unslash($_GET['channel'])) : '';
 
-        echo '<label class="screen-reader-text" for="publishpress-notifications-filter-channels">' . esc_html__('Filter by channel', 'publishpress') . '</label>';
-        echo '<select class="filter-channels" id="publishpress-notifications-filter-channels" name="channel">';
+        echo '<label'
+            . ' id="publishpress-notifications-log-channel-label"'
+            . ' class="screen-reader-text"'
+            . ' for="publishpress-notifications-log-channel">'
+            . esc_html__('Filter by channel', 'publishpress')
+            . '</label>';
+        echo '<select id="publishpress-notifications-log-channel" class="filter-channels" name="channel">';
         $channels = apply_filters('psppno_filter_channels', []);
 
         echo '<option value="">' . esc_html__('All channels', 'publishpress') . '</option>';
@@ -638,22 +727,47 @@ class NotificationsLogTable extends WP_List_Table
         }
         echo '</select>';
 
+        // Status
+        $selectedStatus = isset($_GET['status'])
+            ? static::sanitize_status_filter(wp_unslash($_GET['status'])) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised and allow-listed by sanitize_status_filter()
+            : 'all';
+
+        echo '<label'
+            . ' id="publishpress-notifications-log-status-label"'
+            . ' class="screen-reader-text"'
+            . ' for="publishpress-notifications-log-status">'
+            . esc_html__('Filter by status', 'publishpress')
+            . '</label>';
+        echo '<select id="publishpress-notifications-log-status" class="filter-statuses" name="status">';
+        foreach (static::get_status_filter_options() as $status => $statusLabel) {
+            echo '<option'
+                . selected($selectedStatus, $status, false)
+                . ' value="' . esc_attr($status) . '">'
+                . esc_html($statusLabel)
+                . '</option>';
+        }
+        echo '</select>';
+
         echo '<br clear="all">';
 
-        $dateBegin = isset($_GET['date_begin']) ? sanitize_text_field($_GET['date_begin']) : '';
-        $dateEnd = isset($_GET['date_end']) ? sanitize_text_field($_GET['date_end']) : '';
+        $dateBegin = isset($_GET['date_begin']) ? sanitize_text_field(wp_unslash($_GET['date_begin'])) : '';
+        $dateEnd = isset($_GET['date_end']) ? sanitize_text_field(wp_unslash($_GET['date_end'])) : '';
 
         echo '<div class="filter-2nd-line">';
         echo '<span class="filter-dates">';
-        echo '<label class="screen-reader-text" for="publishpress-notifications-filter-date-begin">' . esc_html__('From date', 'publishpress') . '</label>';
-        echo '<input type="text" class="filter-date-begin" id="publishpress-notifications-filter-date-begin" name="date_begin" value="' . esc_attr(
+        echo '<label class="screen-reader-text" for="publishpress-notifications-log-date-begin">'
+            . esc_html__('From date', 'publishpress')
+            . '</label>';
+        echo '<input id="publishpress-notifications-log-date-begin" type="text" class="filter-date-begin" name="date_begin" value="' . esc_attr(
                 $dateBegin
             ) . '" placeholder="' . esc_attr__(
                 'From date',
                 'publishpress'
             ) . '" />&nbsp;';
-        echo '&nbsp;<label class="screen-reader-text" for="publishpress-notifications-filter-date-end">' . esc_html__('To date', 'publishpress') . '</label>';
-        echo '&nbsp;<input type="text" class="filter-date-end" id="publishpress-notifications-filter-date-end" name="date_end" value="' . esc_attr(
+        echo '&nbsp;<label class="screen-reader-text" for="publishpress-notifications-log-date-end">'
+            . esc_html__('To date', 'publishpress')
+            . '</label>';
+        echo '<input id="publishpress-notifications-log-date-end" type="text" class="filter-date-end" name="date_end" value="' . esc_attr(
                 $dateEnd
             ) . '" placeholder="' . esc_attr__(
                 'To date',
@@ -662,17 +776,19 @@ class NotificationsLogTable extends WP_List_Table
         echo '</span>';
 
         // Receiver
-        $receiver = isset($_GET['receiver']) ? sanitize_text_field($_GET['receiver']) : '';
-        echo '<label class="screen-reader-text" for="publishpress-notifications-filter-receiver">' . esc_html__('Filter by receiver', 'publishpress') . '</label>';
-        echo '<input type="text" id="publishpress-notifications-filter-receiver" placeholder="' . esc_attr__(
+        $receiver = isset($_GET['receiver']) ? sanitize_text_field(wp_unslash($_GET['receiver'])) : '';
+        echo '<label class="screen-reader-text" for="publishpress-notifications-log-receiver">'
+            . esc_html__('Filter by receiver', 'publishpress')
+            . '</label>';
+        echo '<input id="publishpress-notifications-log-receiver" type="text" placeholder="' . esc_attr__(
                 'All Receivers',
                 'publishpress'
             ) . '" name="receiver" value="' . esc_attr($receiver) . '" />';
 
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-        echo get_submit_button(esc_html__('Filter', 'publishpress'), 'secondary', 'submit', false);
+        echo get_submit_button(__('Filter', 'publishpress'), 'secondary', 'submit', false); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core builds the input and escapes its label
 
         echo '</div>';
         echo '<br>';
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended
     }
 }

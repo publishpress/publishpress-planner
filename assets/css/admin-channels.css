@@ -1,0 +1,166 @@
+.publishpress-notifications-channels {
+    max-width: 1100px;
+}
+
+.publishpress-notifications-channels-intro {
+    color: #50575e;
+    font-size: 14px;
+    margin: 8px 0 20px;
+    max-width: 760px;
+}
+
+.publishpress-notifications-channel-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    margin: 0 0 20px;
+}
+
+.publishpress-notifications-channel-card {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    min-height: 220px;
+    padding: 20px;
+}
+
+.publishpress-notifications-channel-card-header {
+    align-items: flex-start;
+    display: flex;
+    gap: 14px;
+}
+
+.publishpress-notifications-channel-card h2 {
+    font-size: 18px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+}
+
+.publishpress-notifications-channel-icon {
+    align-items: center;
+    background: #f0eff7;
+    border-radius: 4px;
+    color: #655997;
+    display: inline-flex;
+    flex: 0 0 48px;
+    height: 48px;
+    justify-content: center;
+}
+
+.publishpress-notifications-channel-icon .dashicons {
+    font-size: 28px;
+    height: 28px;
+    width: 28px;
+}
+
+.publishpress-notifications-channel-icon img {
+    height: 32px;
+    object-fit: contain;
+    width: 32px;
+}
+
+.publishpress-notifications-channel-status {
+    border-radius: 12px;
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.7;
+    padding: 0 9px;
+}
+
+.publishpress-notifications-channel-status.is-active {
+    background: #d7f0df;
+    color: #116329;
+}
+
+.publishpress-notifications-channel-status.is-unavailable {
+    background: #f0f0f1;
+    color: #50575e;
+}
+
+.publishpress-notifications-channel-status.needs-configuration {
+    background: #fcf0c3;
+    color: #5f4700;
+}
+
+.publishpress-notifications-channel-card > p {
+    color: #50575e;
+    line-height: 1.55;
+}
+
+.publishpress-notifications-channel-card-actions {
+    margin-top: auto;
+}
+
+.publishpress-notifications-channel-settings {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+    max-width: 900px;
+    padding: 20px 24px 24px;
+}
+
+.publishpress-notifications-channel-settings > h2:first-child {
+    margin-top: 0;
+}
+
+.publishpress-notifications-channel-settings hr {
+    border: 0;
+    border-top: 1px solid #dcdcde;
+    margin: 24px 0;
+}
+
+.publishpress-notifications-webhook-advanced {
+    border-top: 1px solid #dcdcde;
+    margin-top: 20px;
+    padding-top: 16px;
+}
+
+.publishpress-notifications-webhook-advanced > summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.publishpress-notifications-webhook-advanced > summary:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: 3px;
+}
+
+.publishpress-notifications-webhook-advanced > .description {
+    margin: 8px 0;
+}
+
+.publishpress-notifications-webhook-advanced .form-table {
+    margin-top: 8px;
+}
+
+.publishpress-notifications-webhook-json-validation {
+    display: block;
+    margin-top: 14px;
+}
+
+.publishpress-notifications-webhook-retry-setting + .publishpress-notifications-webhook-retry-setting {
+    margin-top: 18px;
+}
+
+.publishpress-notifications-webhook-retry-setting > label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.publishpress-notifications-webhook-retry-setting > input[type="number"] {
+    width: 120px;
+}
+
+.publishpress-notifications-webhook-retry-setting > .description {
+    margin: 5px 0 0;
+}
+
+@media screen and (max-width: 600px) {
+    .publishpress-notifications-channel-grid {
+        grid-template-columns: 1fr;
+    }
+}

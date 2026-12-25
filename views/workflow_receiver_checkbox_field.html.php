@@ -1,3 +1,4 @@
+<?php defined('ABSPATH') || exit; ?>
 <?php if (!empty($context['name'])):?>
 <div>
     <input
