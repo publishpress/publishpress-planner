@@ -72,7 +72,11 @@ class NotificationsLogHandler
             'comment_post_ID' => $data['post_id'],
             'comment_author' => NotificationsLogModel::COMMENT_AUTHOR,
             'comment_author_email' => '',
-            'comment_content' => $data['content'],
+            // wp_insert_comment() runs wp_unslash() on the data, so the content must be slashed
+            // going in. Without this, backslashes in a crafted post title (carried into the
+            // serialized subject/body) are stripped after the serialized byte-lengths were
+            // computed, realigning the string into attacker-chosen serialized data on read-back.
+            'comment_content' => wp_slash($data['content']),
             'comment_type' => NotificationsLogModel::COMMENT_TYPE,
             'comment_parent' => 0,
             'user_id' => $data['user_id'],

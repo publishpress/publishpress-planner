@@ -229,7 +229,11 @@ class NotificationsLogModel
 
         $this->postId = (int)$log->comment_post_ID;
         $this->author = self::COMMENT_AUTHOR;
-        $this->content = maybe_unserialize($log->comment_content);
+        // Never instantiate objects from stored log content. Decode with allowed_classes=>false
+        // so a crafted serialized object in comment_content cannot run magic methods (CWE-502).
+        $this->content = is_serialized($log->comment_content)
+            ? @unserialize($log->comment_content, array('allowed_classes' => false)) // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+            : $log->comment_content;
         $this->date = $log->comment_date;
 
         if ($log !== null) {
