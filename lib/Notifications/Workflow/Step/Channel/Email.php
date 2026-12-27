@@ -59,8 +59,12 @@ class Email extends Base implements Channel_Interface
         }
 
         // Make sure we unserialize the content when it comes from async notifications.
+        // Forbid object instantiation (allowed_classes=>false) so untrusted serialized
+        // content cannot trigger PHP object injection (CWE-502).
         if (is_string($content)) {
-            $content = maybe_unserialize($content);
+            $content = is_serialized($content)
+                ? @unserialize($content, array('allowed_classes' => false)) // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+                : $content;
         }
 
         $signature  = $this->get_notification_signature(
